@@ -39,10 +39,10 @@ assert.match(theme, /\.nav-link\.active/);
 assert.match(theme, /\.button\.secondary/);
 assert.match(theme, /\.standings-table tbody tr:is\(\.president-trophy, \.bye, \.leeward-highlight\)/);
 assert.match(standings, /row\.rank === 1 \? "president-trophy"/);
-assert.match(worker, /lsl-cache-v153/);
+assert.match(worker, /lsl-cache-v155/);
 assert.match(worker, /\.\/css\/brand-colors\.css\?v=20261122-palette1/);
 assert.match(worker, /theme-color" content="#17251c"/);
 assert.match(worker, /background: #17251c/);
-assert.match(main, /service-worker\.js\?v=20261122-palette1/);
+assert.match(main, /service-worker\.js\?v=20261129-imasjid1/);
 
 console.log(`Brand palette checks passed: ${themedPages} pages themed, ${imstPages} IMST page excluded, shared tokens and cache refresh verified.`);

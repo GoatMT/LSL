@@ -50,6 +50,7 @@ export const NAV_LINKS = [
   { label: "Matchday", href: "matchday.html", group: "League" },
   { label: "Media", href: "videos.html", group: "Info" },
   { label: "LSL Unites", href: "unites.html", group: "Info" },
+  { label: "Flemingdon Live", href: "live-audio.html", group: "Info" },
   { label: "Owners", href: "owners.html", group: "Info" },
   { label: "Franchise Mode", href: "franchise.html", group: "Franchise" },
   { label: "Admin", href: "admin.html", group: "Franchise" },

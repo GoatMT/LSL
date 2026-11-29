@@ -1,6 +1,6 @@
 import { loadAllSeasons } from "./dataLoader.js?v=20261108-data3";
 import { computeCombinedPlayerStats, computePlayerStats, getAwards, playerOVR } from "./leagueEngine.js?v=3.24-playoff-threshold";
-import { setupLayout } from "./main.js?v=20261109-greenprimary1";
+import { setupLayout } from "./main.js?v=20261129-imasjid1";
 import { escapeHTML, getQueryParam, initials, setDocumentTitle, statusMessage, unique } from "./utils.js";
 
 setupLayout("player-card-studio.html");

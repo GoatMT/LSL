@@ -28,7 +28,7 @@
       -> Automatically deleted on activation
    ========================================================= */
 
-const CACHE_NAME = "lsl-cache-v154";
+const CACHE_NAME = "lsl-cache-v155";
 const NETWORK_TIMEOUT_MS = 6_000;
 
 /*
@@ -55,6 +55,7 @@ const APP_SHELL = [
   "./team.html",
   "./unites.html",
   "./live-match-centre.html",
+  "./live-audio.html",
   "./manifest.json",
   "./data/shared/partners.json",
 
@@ -74,6 +75,7 @@ const APP_SHELL = [
   "./css/team-starting-seven.css?v=20261121-starting71",
   "./css/unites.css?v=20261121-unites1",
   "./css/live-match-centre.css?v=20261121-matchcentre3",
+  "./css/live-audio.css?v=20261129-imasjid1",
   "./css/player-tiers.css",
   "./css/home-facts.css",
   "./css/records.css",
@@ -85,12 +87,13 @@ const APP_SHELL = [
   "./js/homeFacts.js",
 
   /* Core JS */
-  "./js/main.js",
+  "./js/main.js?v=20261129-imasjid1",
   "./js/teamBuilder.js",
   "./js/teamBuilderCore.js",
-  "./js/tournament.js",
+  "./js/tournament.js?v=20261129-imasjid1",
   "./js/tournamentData.js",
   "./js/config.js",
+  "./js/config.js?v=20261129-imasjid1",
   "./js/utils.js",
   "./js/dataLoader.js",
   "./js/leagueEngine.js",
@@ -114,10 +117,12 @@ const APP_SHELL = [
   "./js/lslTimeline.js",
 
   /* Components */
-  "./components/navbar.js",
+  "./components/navbar.js?v=20261129-imasjid1",
+  "./components/liveAudioDock.js?v=20261129-imasjid1",
   "./components/footer.js",
   "./components/tabs.js",
   "./components/dialog.js",
+  "./js/liveAudioPage.js?v=20261129-imasjid1",
   "./js/homeSpotlights.js",
 
   /* Logo */

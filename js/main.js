@@ -1,5 +1,6 @@
 import { renderFooter } from "../components/footer.js?v=20261108-shared4";
-import { hydrateNavbar, renderNavbar } from "../components/navbar.js?v=20261108-shared4";
+import { hydrateNavbar, renderNavbar } from "../components/navbar.js?v=20261129-imasjid1";
+import { initGlobalAudioDock } from "../components/liveAudioDock.js?v=20261129-imasjid1";
 import { hydrateTabs } from "../components/tabs.js?v=20261108-shared4";
 import { SITE } from "./config.js";
 import { loadAllSeasons } from "./dataLoader.js?v=20261108-data3";
@@ -37,7 +38,7 @@ function registerPWA() {
 
     window.addEventListener("load", async () => {
       try {
-        const registration = await navigator.serviceWorker.register("./service-worker.js?v=20261122-palette1", {
+        const registration = await navigator.serviceWorker.register("./service-worker.js?v=20261129-imasjid1", {
           updateViaCache: "none",
         });
         await registration.update();
@@ -88,6 +89,7 @@ function hydrateMediaRecovery() {
 export function setupLayout(activeHref) {
   document.getElementById("site-navbar").innerHTML = renderNavbar(activeHref);
   document.getElementById("site-footer").innerHTML = renderFooter();
+  initGlobalAudioDock();
   hydrateNavbar();
   hydrateTabs();
   hydrateMediaRecovery();
