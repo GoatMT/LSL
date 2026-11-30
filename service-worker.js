@@ -28,7 +28,7 @@
       -> Automatically deleted on activation
    ========================================================= */
 
-const CACHE_NAME = "lsl-cache-v157";
+const CACHE_NAME = "lsl-cache-v159";
 const NETWORK_TIMEOUT_MS = 6_000;
 
 /*
@@ -65,6 +65,7 @@ const APP_SHELL = [
   "./css/responsive.css",
   "./css/modern-system.css",
   "./css/brand-colors.css?v=20261129-phase11polish1",
+  "./css/site-redesign.css?v=20261129-redesign2",
   "./css/projected.css?v=20261109-playerproj1",
   "./css/homepage.css",
   "./css/team-builder.css",
@@ -87,7 +88,7 @@ const APP_SHELL = [
   "./js/homeFacts.js",
 
   /* Core JS */
-  "./js/main.js?v=20261129-imasjid1",
+  "./js/main.js?v=20261129-redesign2",
   "./js/teamBuilder.js",
   "./js/teamBuilderCore.js",
   "./js/tournament.js?v=20261129-imasjid1",

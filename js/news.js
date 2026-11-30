@@ -1,5 +1,5 @@
 import { loadAllSeasons, loadJSON } from "./dataLoader.js?v=20261108-data3";
-import { setupLayout } from "./main.js?v=20261129-imasjid1";
+import { setupLayout } from "./main.js?v=20261129-redesign2";
 import { mirrorLatestNewsArticles } from "./newsMirror.js";
 import { initShareButtons, renderShareButtons } from "./shareLinks.js";
 import { escapeHTML, getQueryParam, setDocumentTitle, statusMessage } from "./utils.js";

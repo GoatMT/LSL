@@ -1,4 +1,4 @@
-import { setupLayout } from "./main.js?v=20261129-imasjid1";
+import { setupLayout } from "./main.js?v=20261129-redesign2";
 import { loadAllSeasons } from "./dataLoader.js?v=20261108-data3";
 import { calculateStandings, computePlayerStats } from "./leagueEngine.js?v=3.24-playoff-threshold";
 import { createPulseCloudStore, fetchAllPulseAccounts } from "./pulseFirebase.js?v=1.2";

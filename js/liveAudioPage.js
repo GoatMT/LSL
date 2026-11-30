@@ -1,4 +1,4 @@
-import { setupLayout } from "./main.js?v=20261129-imasjid1";
+import { setupLayout } from "./main.js?v=20261129-redesign2";
 import { setDocumentTitle } from "./utils.js";
 
 setupLayout("live-audio.html");

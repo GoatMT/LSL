@@ -37,8 +37,9 @@ assert.match(navbar, /window\.matchMedia\?\.\("\(max-width: 1040px\)"\)\?\.match
 assert.match(main, /initGlobalAudioDock\(\)/);
 assert.match(tournament, /liveAudioDock\.js\?v=20261129-imasjid2/);
 assert.match(tournament, /initGlobalAudioDock\(\)/);
-assert.match(worker, /lsl-cache-v157/);
+assert.match(worker, /lsl-cache-v159/);
 assert.match(worker, /\.\/live-audio\.html/);
+assert.match(worker, /\.\/css\/site-redesign\.css\?v=20261129-redesign2/);
 assert.match(worker, /\.\/components\/navbar\.js\?v=20261129-phase11polish1/);
 assert.match(worker, /\.\/components\/liveAudioDock\.js\?v=20261129-imasjid2/);
 assert.match(worker, /\.\/js\/liveAudioPage\.js\?v=20261129-imasjid1/);

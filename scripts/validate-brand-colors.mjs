@@ -6,6 +6,7 @@ const root = process.cwd();
 const pages = (await readdir(root)).filter((file) => file.endsWith(".html"));
 const theme = await readFile(resolve(root, "css/brand-colors.css"), "utf8");
 const system = await readFile(resolve(root, "css/modern-system.css"), "utf8");
+const redesign = await readFile(resolve(root, "css/site-redesign.css"), "utf8");
 const worker = await readFile(resolve(root, "service-worker.js"), "utf8");
 const main = await readFile(resolve(root, "js/main.js"), "utf8");
 const standings = await readFile(resolve(root, "components/standingsTable.js"), "utf8");
@@ -16,15 +17,18 @@ for (const page of pages) {
   const html = await readFile(resolve(root, page), "utf8");
   const isImst = /class="[^"]*imt-blue-page/.test(html);
   const hasTheme = html.includes("./css/brand-colors.css?v=20261129-phase11polish1");
+  const hasRedesign = html.includes("./css/site-redesign.css?v=20261129-redesign2");
   const hasGreenChrome = html.includes('name="theme-color" content="#1f2922"');
 
   if (isImst) {
     imstPages += 1;
     assert.equal(hasTheme, false, `${page} must keep its own IMST palette`);
+    assert.equal(hasRedesign, false, `${page} must keep its own IMST visual system`);
     assert.equal(hasGreenChrome, false, `${page} must keep its own IMST browser chrome color`);
   } else {
     themedPages += 1;
     assert.equal(hasTheme, true, `${page} is missing the shared color system`);
+    assert.equal(hasRedesign, true, `${page} is missing the shared redesign layer`);
     assert.equal(hasGreenChrome, true, `${page} browser chrome should follow the shared green page color`);
   }
 }
@@ -81,6 +85,7 @@ for (const [foreground, background] of [
   [tokenValue("gold"), tokenValue("panel")],
   [tokenValue("gold"), tokenValue("card")],
   [tokenValue("gold"), tokenValue("soft")],
+  ["#171a16", tokenValue("gold")],
   ["#ffffff", tokenValue("brand-green")],
   ["#ffffff", tokenValue("brand-green-strong")],
 ]) {
@@ -90,12 +95,23 @@ assert.match(theme, /\.site-header/);
 assert.match(theme, /\.nav-link\.active/);
 assert.match(theme, /\.button\.secondary/);
 assert.match(theme, /\.standings-table tbody tr:is\(\.president-trophy, \.bye, \.leeward-highlight\)/);
+assert.match(redesign, /body:not\(\.imt-blue-page\) \.site-header/);
+assert.match(redesign, /body:not\(\.imt-blue-page\) \.section-panel/);
+assert.match(redesign, /body:not\(\.imt-blue-page\) \.data-table th/);
+assert.match(redesign, /background:\s*var\(--gold\);/);
+assert.match(redesign, /background:\s*var\(--brand-green\);/);
+assert.match(redesign, /page-shell\s*>\s*\.section-panel:first-child/);
+assert.match(redesign, /border-bottom:\s*3px solid var\(--gold\)/);
+assert.match(redesign, /@media \(max-width: 1040px\)/);
+assert.match(redesign, /@media \(max-width: 760px\)/);
+assert.match(redesign, /prefers-reduced-motion: reduce/);
 assert.match(standings, /row\.rank === 1 \? "president-trophy"/);
-assert.match(worker, /lsl-cache-v157/);
+assert.match(worker, /lsl-cache-v159/);
 assert.match(worker, /\.\/css\/brand-colors\.css\?v=20261129-phase11polish1/);
+assert.match(worker, /\.\/css\/site-redesign\.css\?v=20261129-redesign2/);
 assert.match(worker, /theme-color" content="#1f2922"/);
 assert.match(worker, /background: #1f2922/);
-assert.match(main, /service-worker\.js\?v=20261129-phase11polish1/);
+assert.match(main, /service-worker\.js\?v=20261129-redesign2/);
 assert.match(main, /navbar\.js\?v=20261129-phase11polish1/);
 
-console.log(`Brand palette checks passed: ${themedPages} pages themed, ${imstPages} IMST page excluded, shared tokens and cache refresh verified.`);
+console.log(`Shared redesign checks passed: ${themedPages} LSL pages updated, ${imstPages} IMST page isolated, contrast, responsive, and cache assertions verified.`);
