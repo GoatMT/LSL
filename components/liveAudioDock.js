@@ -1,7 +1,7 @@
 const MINI_PLAYER_URL = "https://emasjidlive.co.uk/miniplayer/flemindonmusalla?theme=light";
 
 function ensureStylesheet() {
-  const href = "./css/live-audio.css?v=20261129-imasjid1";
+  const href = "./css/live-audio.css?v=20261129-imasjid2";
   if (document.querySelector(`link[href="${href}"]`)) return;
   const link = document.createElement("link");
   link.rel = "stylesheet";
@@ -20,9 +20,30 @@ function makePlayerFrame() {
 }
 
 export function initGlobalAudioDock() {
+  if (!document.body || typeof document.querySelector !== "function") return;
+
+  const mobileViewport = window.matchMedia?.("(max-width: 600px)");
+  if (!document.documentElement.dataset.liveAudioDockResponsive) {
+    const syncViewport = () => initGlobalAudioDock();
+    if (mobileViewport?.addEventListener) {
+      mobileViewport.addEventListener("change", syncViewport);
+    } else {
+      window.addEventListener?.("resize", syncViewport);
+    }
+    document.documentElement.dataset.liveAudioDockResponsive = "true";
+  }
+
   ensureStylesheet();
-  if (document.body.classList.contains("live-audio-page")) return;
-  if (document.querySelector("[data-global-live-audio]")) return;
+  if (document.body.classList.contains?.("live-audio-page")) return;
+  const existingDock = document.querySelector("[data-global-live-audio]");
+  const isMobile = mobileViewport?.matches ?? window.innerWidth <= 600;
+  if (isMobile) {
+    existingDock?.querySelector("[data-audio-frame-slot]")?.replaceChildren();
+    existingDock?.remove();
+    document.body.classList.remove?.("has-lsl-audio-dock");
+    return;
+  }
+  if (existingDock) return;
 
   const dock = document.createElement("aside");
   dock.className = "lsl-audio-dock";

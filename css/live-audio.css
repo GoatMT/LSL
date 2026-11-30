@@ -242,34 +242,11 @@ body.imt-blue-page .lsl-audio-full-link {
 
 @media (max-width: 600px) {
   .lsl-audio-dock {
-    right: 8px;
-    bottom: max(8px, env(safe-area-inset-bottom));
-    width: calc(100vw - 16px);
+    display: none !important;
   }
 
   body.has-lsl-audio-dock:not(.live-audio-page) {
-    padding-bottom: calc(254px + env(safe-area-inset-bottom));
-  }
-
-  .lsl-audio-dock-bar {
-    min-height: 48px;
-    padding-inline: 10px;
-  }
-
-  .lsl-audio-dock-title {
-    gap: 8px;
-  }
-
-  .lsl-audio-dock-title strong {
-    max-width: 34vw;
-    font-size: 0.8rem;
-  }
-
-  .lsl-audio-full-link,
-  .lsl-audio-toggle {
-    min-height: 36px;
-    padding-inline: 9px;
-    font-size: 0.72rem;
+    padding-bottom: 0;
   }
 
   .live-audio-page .live-audio-hero,

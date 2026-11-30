@@ -1,6 +1,6 @@
 import { loadSeasonData } from "./dataLoader.js?v=20261108-data3";
 import { renderFooter } from "../components/footer.js";
-import { initGlobalAudioDock } from "../components/liveAudioDock.js?v=20261129-imasjid1";
+import { initGlobalAudioDock } from "../components/liveAudioDock.js?v=20261129-imasjid2";
 import { controlSelect, escapeHTML, initials, setDocumentTitle, statusMessage } from "./utils.js";
 import { initPageAnimations } from "./animations.js?v=20260907-2";
 import { asList, normalizeTournamentArchive, playoffRounds, scheduleMatches, tournamentScore, tournamentWinner } from "./tournamentData.js?v=20261108-phase8";

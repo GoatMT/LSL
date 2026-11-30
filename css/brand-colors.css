@@ -1,28 +1,28 @@
 /* Shared LSL palette. The Inter-Madrasah page keeps its separate blue theme. */
 body:not(.imt-blue-page) {
   --brand-green: #0d4923;
-  --brand-green-strong: #176334;
+  --brand-green-strong: #1b5630;
   --green: #0d4923;
-  --green-2: #176334;
-  --gold: #d6b35e;
-  --gold-soft: #f0d99f;
-  --page: #17251c;
-  --panel: #222d25;
-  --card: #2c372f;
-  --card-2: #1b261f;
-  --soft: #344138;
+  --green-2: #1b5630;
+  --gold: #d1b166;
+  --gold-soft: #ead3a8;
+  --page: #1f2922;
+  --panel: #303230;
+  --card: #3a3c3a;
+  --card-2: #252725;
+  --soft: #444644;
   --soft-gold: #403a2b;
-  --ink: #f5f6f1;
-  --muted: #c3cbc4;
-  --line: #48554b;
-  --line-dark: rgba(235, 242, 233, 0.2);
-  --success: #70bd84;
-  --warning: #e4be68;
+  --ink: #f4f7f2;
+  --muted: #c0c3bf;
+  --line: #484b48;
+  --line-dark: rgba(255, 255, 255, 0.2);
+  --success: #65b47b;
+  --warning: #e1b85d;
   --error: #e17d72;
-  --focus: #f0d99f;
-  --focus-ring: 0 0 0 3px rgba(214, 179, 94, 0.34);
-  --border-interactive: rgba(214, 179, 94, 0.7);
-  --surface-hover: rgba(255, 255, 255, 0.055);
+  --focus: #f0d58f;
+  --focus-ring: 0 0 0 3px rgba(209, 177, 102, 0.34);
+  --border-interactive: rgba(209, 177, 102, 0.58);
+  --surface-hover: rgba(255, 255, 255, 0.045);
   color-scheme: dark;
   background-color: var(--page);
   color: var(--ink);
@@ -31,7 +31,7 @@ body:not(.imt-blue-page) {
 body:not(.imt-blue-page) .site-header {
   color: var(--ink);
   background: var(--brand-green);
-  border-bottom: 1px solid rgba(214, 179, 94, 0.48);
+  border-bottom: 1px solid rgba(209, 177, 102, 0.3);
 }
 
 body:not(.imt-blue-page) :is(.brand-link, .nav-link, .nav-dropdown-button, .nav-toggle) {
@@ -40,7 +40,7 @@ body:not(.imt-blue-page) :is(.brand-link, .nav-link, .nav-dropdown-button, .nav-
 
 body:not(.imt-blue-page) :is(.nav-link, .nav-dropdown-button, .nav-toggle) {
   background-color: rgba(255, 255, 255, 0.045);
-  border-color: rgba(240, 217, 159, 0.35);
+  border-color: rgba(234, 211, 168, 0.35);
 }
 
 body:not(.imt-blue-page) :is(.nav-link, .nav-dropdown-button, .nav-toggle):hover {
@@ -59,7 +59,7 @@ body:not(.imt-blue-page) :is(.nav-link.active, .nav-dropdown-button.active, .nav
 body:not(.imt-blue-page) .nav-more-button {
   color: #ffffff;
   background-color: var(--brand-green-strong);
-  border-color: rgba(240, 217, 159, 0.55);
+  border-color: rgba(234, 211, 168, 0.55);
 }
 
 body:not(.imt-blue-page) :is(.nav-dropdown-menu, .site-search-results) {
@@ -121,7 +121,7 @@ body:not(.imt-blue-page) :is(.button.primary, button.primary):hover:not(:disable
 body:not(.imt-blue-page) :is(.button.secondary, button.secondary) {
   color: #ffffff;
   background-color: var(--brand-green-strong);
-  border-color: rgba(214, 179, 94, 0.55);
+  border-color: rgba(209, 177, 102, 0.55);
 }
 
 body:not(.imt-blue-page) :is(.button.secondary, button.secondary):hover:not(:disabled):not([aria-disabled="true"]) {
@@ -151,7 +151,7 @@ body:not(.imt-blue-page) :is(.button, button, .nav-link, .nav-dropdown-button, [
 body:not(.imt-blue-page) .data-table thead th {
   color: var(--gold-soft);
   background-color: var(--brand-green);
-  border-color: rgba(240, 217, 159, 0.22);
+  border-color: rgba(234, 211, 168, 0.22);
 }
 
 body:not(.imt-blue-page) .data-table tbody tr {
@@ -177,7 +177,7 @@ body:not(.imt-blue-page) .standings-table tbody tr:is(.president-trophy, .bye, .
 body:not(.imt-blue-page) .site-footer {
   color: var(--muted);
   background-color: var(--card-2);
-  border-top-color: rgba(214, 179, 94, 0.38);
+  border-top-color: rgba(209, 177, 102, 0.38);
 }
 
 body:not(.imt-blue-page) :is(.button, button, input, select, textarea, summary) {

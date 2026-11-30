@@ -209,7 +209,7 @@ export function hydrateNavbar() {
     menu?.toggleAttribute("hidden", !isOpen);
     moreButton.setAttribute("aria-expanded", String(isOpen));
     moreButton.setAttribute("aria-label", isOpen ? "Close more navigation" : "Open more navigation");
-    if (isOpen && window.matchMedia("(max-width: 1040px)").matches) {
+    if (isOpen && (window.matchMedia?.("(max-width: 1040px)")?.matches ?? window.innerWidth <= 1040)) {
       menu?.querySelector("a")?.focus();
     }
   });
