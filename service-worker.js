@@ -28,7 +28,7 @@
       -> Automatically deleted on activation
    ========================================================= */
 
-const CACHE_NAME = "lsl-cache-v159";
+const CACHE_NAME = "lsl-cache-v161";
 const NETWORK_TIMEOUT_MS = 6_000;
 
 /*
@@ -60,12 +60,12 @@ const APP_SHELL = [
   "./data/shared/partners.json",
 
   /* Main CSS */
-  "./css/main.css",
+  "./css/main.css?v=20261205-colors1",
   "./css/components.css",
   "./css/responsive.css",
-  "./css/modern-system.css",
-  "./css/brand-colors.css?v=20261129-phase11polish1",
-  "./css/site-redesign.css?v=20261129-redesign2",
+  "./css/modern-system.css?v=20261205-colors1",
+  "./css/brand-colors.css?v=20261205-colors1",
+  "./css/site-redesign.css?v=20261205-stretch1",
   "./css/projected.css?v=20261109-playerproj1",
   "./css/homepage.css",
   "./css/team-builder.css",
@@ -88,7 +88,12 @@ const APP_SHELL = [
   "./js/homeFacts.js",
 
   /* Core JS */
-  "./js/main.js?v=20261129-redesign2",
+  "./js/main.js?v=20261205-layout1",
+  "./js/teams.js?v=20261205-teamlabels1",
+  "./js/allTime.js?v=20261205-teamlabels1",
+  "./js/records.js?v=20261205-teamlabels1",
+  "./js/teamNames.js",
+  "./components/teamCard.js?v=20261205-teamlabels1",
   "./js/teamBuilder.js",
   "./js/teamBuilderCore.js",
   "./js/tournament.js?v=20261129-imasjid1",
@@ -525,12 +530,12 @@ function offlinePageResponse() {
       <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="theme-color" content="#1f2922">
+        <meta name="theme-color" content="#202823">
         <title>LSL Offline</title>
         <style>
-          :root { color-scheme: dark; font-family: Inter, "Segoe UI", system-ui, sans-serif; background: #1f2922; color: #f4f7f2; }
+          :root { color-scheme: dark; font-family: Inter, "Segoe UI", system-ui, sans-serif; background: #202823; color: #f4f7f2; }
           * { box-sizing: border-box; }
-          body { min-height: 100vh; margin: 0; padding: 36px 20px; display: grid; place-items: center; background: #1f2922; }
+          body { min-height: 100vh; margin: 0; padding: 36px 20px; display: grid; place-items: center; background: #202823; }
           main { width: min(100%, 760px); text-align: center; }
           .status { display: inline-flex; align-items: center; gap: 9px; color: #e7bd70; font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
           .status::before { width: 9px; height: 9px; border-radius: 50%; background: #e7bd70; content: ""; box-shadow: 0 0 0 4px rgb(231 189 112 / 14%); }

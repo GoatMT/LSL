@@ -1,5 +1,6 @@
 import { escapeHTML, initials, leadershipRoleLabel, leadershipRoleShort, teamProfileHref } from "../js/utils.js";
 import { teamOVR } from "../js/leagueEngine.js?v=3.20";
+import { teamCodeForTeam } from "../js/teamNames.js";
 import { renderFormStrip } from "./formStrip.js";
 
 function teamMark(team) {
@@ -54,6 +55,7 @@ export function renderTeamCard(team, stats, coach, season, form = [], playerRati
   const roster = team.roster || [];
   const coachName = coach?.name || team.coachName || "Not listed";
   const href = teamProfileHref(team.id, season);
+  const teamCode = teamCodeForTeam(team);
   const ratingSummary = rosterRatingSummary(roster, playerRatings);
   return `
     <article class="card team-card">
@@ -61,7 +63,7 @@ export function renderTeamCard(team, stats, coach, season, form = [], playerRati
         ${teamMark(team)}
         <div>
           <h3 class="team-title-line">
-            <a href="${escapeHTML(href)}">${escapeHTML(team.name)}</a>
+            <a href="${escapeHTML(href)}">${escapeHTML(team.name)} <span class="team-name-code">(${escapeHTML(teamCode)})</span></a>
             <span class="team-meta">| ${escapeHTML(team.division)} | Coach: ${escapeHTML(coachName)} |</span>
           </h3>
         </div>

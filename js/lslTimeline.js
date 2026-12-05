@@ -1,5 +1,5 @@
 import { loadAllSeasons } from "./dataLoader.js?v=20261108-data3";
-import { setupLayout } from "./main.js?v=20261129-redesign2";
+import { setupLayout } from "./main.js?v=20261205-layout1";
 import { escapeHTML, setDocumentTitle, statusMessage } from "./utils.js";
 
 setupLayout("lsl-timeline.html");

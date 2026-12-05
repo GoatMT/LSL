@@ -38,7 +38,7 @@ function registerPWA() {
 
     window.addEventListener("load", async () => {
       try {
-        const registration = await navigator.serviceWorker.register("./service-worker.js?v=20261129-redesign2", {
+        const registration = await navigator.serviceWorker.register("./service-worker.js?v=20261205-layout1", {
           updateViaCache: "none",
         });
         await registration.update();

@@ -3,7 +3,8 @@ import { loadAllSeasons, loadJSON } from "./dataLoader.js?v=20261108-data3";
 import { decorateCoachGrade } from "./coachRatings.js";
 import { calculateTeamRecord, computeCombinedPlayerStats, computePlayerStats, playersWithOVR } from "./leagueEngine.js?v=3.24-playoff-threshold";
 import { escapeHTML, formatPercent, setDocumentTitle, slugify, statusMessage, teamProfileHref, unique } from "./utils.js";
-import { setupLayout } from "./main.js?v=20261129-redesign2";
+import { setupLayout } from "./main.js?v=20261205-layout1";
+import { buildTeamCodeMap, formatTeamLabel, teamCodeForTeam } from "./teamNames.js";
 
 setupLayout("all-time.html");
 setDocumentTitle("All Time Stats");
@@ -95,50 +96,8 @@ function yearsLabel(years = []) {
 }
 
 function teamsLabel(teams = []) {
-  const labels = unique(teams.filter(Boolean).map((team) => teamCodeForName(team)));
+  const labels = unique(teams.filter(Boolean).map((team) => formatTeamLabel(teamCodeMap, null, team)));
   return labels.length ? labels.join(" / ") : "Team TBA";
-}
-
-const teamCodeOverrides = {
-  "gangat-warriors": "GNG",
-};
-
-function normalizeTeamName(name) {
-  return String(name || "").trim().toLowerCase();
-}
-
-function fallbackTeamCode(name) {
-  const initials = String(name || "")
-    .split(/\s+/)
-    .filter(Boolean)
-    .map((word) => word.replace(/[^a-z0-9]/gi, "")[0])
-    .filter(Boolean)
-    .join("")
-    .toUpperCase();
-  return initials.slice(0, 3) || "TBA";
-}
-
-function teamCodeForTeam(team = {}) {
-  const override = teamCodeOverrides[team.id];
-  if (override) return override;
-  const existing = String(team.shortName || team.abbreviation || team.abbr || "").trim();
-  return existing ? existing.toUpperCase() : fallbackTeamCode(team.name);
-}
-
-function teamCodeForName(name) {
-  return teamCodeMap.get(normalizeTeamName(name)) || fallbackTeamCode(name);
-}
-
-function buildTeamCodeMap(allData) {
-  const map = new Map();
-  allData.forEach((season) => {
-    (season.teams || []).forEach((team) => {
-      const code = teamCodeForTeam(team);
-      map.set(team.id, code);
-      map.set(normalizeTeamName(team.name), code);
-    });
-  });
-  return map;
 }
 
 function defaultSortDirection(key) {
@@ -665,7 +624,7 @@ function renderTeamRows(teams) {
       (team, index) => `
         <tr>
           <td data-label="Rank">${index + 1}</td>
-          <td data-label="Team"><a title="${escapeHTML(team.name)}" href="${escapeHTML(teamProfileHref(team.id, team.seasons?.at(-1) || ""))}">${escapeHTML(team.teamCode || teamCodeForName(team.name))}</a></td>
+          <td data-label="Team"><a title="${escapeHTML(team.name)}" href="${escapeHTML(teamProfileHref(team.id, team.seasons?.at(-1) || ""))}">${escapeHTML(formatTeamLabel(teamCodeMap, team.id, team.name))}</a></td>
           <td data-label="Seasons">${escapeHTML(yearsLabel(team.seasons))}</td>
           <td class="num" data-label="GP">${team.games}</td>
           <td class="num" data-label="Wins">${team.wins}</td>

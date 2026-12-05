@@ -1,28 +1,28 @@
-/* Shared LSL palette. The Inter-Madrasah page keeps its separate blue theme. */
+/* LSL semantic palette. All shared LSL surfaces and controls resolve through these roles. */
 body:not(.imt-blue-page) {
-  --brand-green: #0d4923;
-  --brand-green-strong: #1b5630;
-  --green: #0d4923;
-  --green-2: #1b5630;
-  --gold: #d1b166;
-  --gold-soft: #ead3a8;
-  --page: #1f2922;
-  --panel: #303230;
-  --card: #3a3c3a;
-  --card-2: #252725;
-  --soft: #444644;
-  --soft-gold: #403a2b;
-  --ink: #f4f7f2;
-  --muted: #c0c3bf;
-  --line: #484b48;
-  --line-dark: rgba(255, 255, 255, 0.2);
-  --success: #65b47b;
-  --warning: #e1b85d;
-  --error: #e17d72;
-  --focus: #f0d58f;
-  --focus-ring: 0 0 0 3px rgba(209, 177, 102, 0.34);
-  --border-interactive: rgba(209, 177, 102, 0.58);
-  --surface-hover: rgba(255, 255, 255, 0.045);
+  --brand-green: var(--ls-primary);
+  --brand-green-strong: var(--ls-primary-hover);
+  --green: var(--ls-primary);
+  --green-2: var(--ls-primary-hover);
+  --gold: var(--ls-gold);
+  --gold-soft: var(--ls-gold-soft);
+  --page: var(--ls-canvas);
+  --panel: var(--ls-surface);
+  --card: var(--ls-card);
+  --card-2: var(--ls-deep);
+  --soft: var(--ls-hover);
+  --soft-gold: var(--ls-gold-surface);
+  --ink: var(--ls-text);
+  --muted: var(--ls-muted);
+  --line: var(--ls-border);
+  --line-dark: var(--ls-border-strong);
+  --success: var(--ls-success);
+  --warning: var(--ls-warning);
+  --error: var(--ls-error);
+  --focus: var(--ls-focus);
+  --focus-ring: var(--ls-focus-ring);
+  --border-interactive: var(--ls-border-interactive);
+  --surface-hover: var(--ls-neutral-wash);
   color-scheme: dark;
   background-color: var(--page);
   color: var(--ink);
@@ -31,7 +31,7 @@ body:not(.imt-blue-page) {
 body:not(.imt-blue-page) .site-header {
   color: var(--ink);
   background: var(--brand-green);
-  border-bottom: 1px solid rgba(209, 177, 102, 0.3);
+  border-bottom: 1px solid var(--ls-gold-line);
 }
 
 body:not(.imt-blue-page) :is(.brand-link, .nav-link, .nav-dropdown-button, .nav-toggle) {
@@ -39,27 +39,27 @@ body:not(.imt-blue-page) :is(.brand-link, .nav-link, .nav-dropdown-button, .nav-
 }
 
 body:not(.imt-blue-page) :is(.nav-link, .nav-dropdown-button, .nav-toggle) {
-  background-color: rgba(255, 255, 255, 0.045);
-  border-color: rgba(234, 211, 168, 0.35);
+  background-color: var(--ls-neutral-wash);
+  border-color: var(--ls-gold-line);
 }
 
 body:not(.imt-blue-page) :is(.nav-link, .nav-dropdown-button, .nav-toggle):hover {
-  color: #ffffff;
+  color: var(--ink);
   background-color: var(--brand-green-strong);
   border-color: var(--gold);
 }
 
 body:not(.imt-blue-page) :is(.nav-link.active, .nav-dropdown-button.active, .nav-links [aria-current="page"]) {
-  color: #ffffff;
+  color: var(--ink);
   background-color: var(--brand-green-strong);
   border-color: var(--gold);
   box-shadow: inset 0 -2px 0 var(--gold);
 }
 
 body:not(.imt-blue-page) .nav-more-button {
-  color: #ffffff;
+  color: var(--ink);
   background-color: var(--brand-green-strong);
-  border-color: rgba(234, 211, 168, 0.55);
+  border-color: var(--ls-gold-line);
 }
 
 body:not(.imt-blue-page) :is(.nav-dropdown-menu, .site-search-results) {
@@ -70,7 +70,7 @@ body:not(.imt-blue-page) :is(.nav-dropdown-menu, .site-search-results) {
 
 body:not(.imt-blue-page) .nav-dropdown-menu a:hover,
 body:not(.imt-blue-page) .nav-dropdown-menu a.active {
-  color: #ffffff;
+  color: var(--ink);
   background-color: var(--brand-green);
 }
 
@@ -102,13 +102,13 @@ body:not(.imt-blue-page) :is(.button, .text-link) {
 }
 
 body:not(.imt-blue-page) :is(.button, .text-link):hover:not(:disabled):not([aria-disabled="true"]) {
-  color: #ffffff;
+  color: var(--ink);
   background-color: var(--soft);
   border-color: var(--gold);
 }
 
 body:not(.imt-blue-page) :is(.button.primary, button.primary) {
-  color: #ffffff;
+  color: var(--ink);
   background-color: var(--brand-green);
   border-color: var(--brand-green-strong);
 }
@@ -119,9 +119,9 @@ body:not(.imt-blue-page) :is(.button.primary, button.primary):hover:not(:disable
 }
 
 body:not(.imt-blue-page) :is(.button.secondary, button.secondary) {
-  color: #ffffff;
+  color: var(--ink);
   background-color: var(--brand-green-strong);
-  border-color: rgba(209, 177, 102, 0.55);
+  border-color: var(--ls-gold-line);
 }
 
 body:not(.imt-blue-page) :is(.button.secondary, button.secondary):hover:not(:disabled):not([aria-disabled="true"]) {
@@ -137,7 +137,7 @@ body:not(.imt-blue-page) :is(.button, button):is(:disabled, [aria-disabled="true
 }
 
 body:not(.imt-blue-page) :is(.button.active, button.active, [role="tab"][aria-selected="true"], [aria-pressed="true"], [aria-expanded="true"]) {
-  color: #ffffff;
+  color: var(--ink);
   background-color: var(--brand-green-strong);
   border-color: var(--gold);
 }
@@ -151,7 +151,7 @@ body:not(.imt-blue-page) :is(.button, button, .nav-link, .nav-dropdown-button, [
 body:not(.imt-blue-page) .data-table thead th {
   color: var(--gold-soft);
   background-color: var(--brand-green);
-  border-color: rgba(234, 211, 168, 0.22);
+  border-color: var(--ls-gold-line);
 }
 
 body:not(.imt-blue-page) .data-table tbody tr {
@@ -167,17 +167,17 @@ body:not(.imt-blue-page) .data-table tbody tr:hover {
 }
 
 body:not(.imt-blue-page) .standings-table tbody tr:is(.president-trophy, .bye, .leeward-highlight) > td {
-  background-color: #1d432b;
+  background-color: var(--ls-success-surface);
 }
 
 body:not(.imt-blue-page) .standings-table tbody tr:is(.president-trophy, .bye, .leeward-highlight):hover > td {
-  background-color: #285536;
+  background-color: var(--ls-success-hover);
 }
 
 body:not(.imt-blue-page) .site-footer {
   color: var(--muted);
   background-color: var(--card-2);
-  border-top-color: rgba(209, 177, 102, 0.38);
+  border-top-color: var(--ls-gold-line);
 }
 
 body:not(.imt-blue-page) :is(.button, button, input, select, textarea, summary) {

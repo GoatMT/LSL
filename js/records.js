@@ -1,8 +1,9 @@
 import { SITE } from "./config.js";
 import { loadAllSeasons } from "./dataLoader.js?v=20261108-data3";
 import { calculateTeamRecord, computeCoachSummary, computeCombinedPlayerStats, computePlayerStats } from "./leagueEngine.js?v=3.24-playoff-threshold";
-import { setupLayout } from "./main.js?v=20261129-redesign2";
+import { setupLayout } from "./main.js?v=20261205-layout1";
 import { escapeHTML, setDocumentTitle, statusMessage, teamProfileHref } from "./utils.js";
+import { buildTeamCodeMap, formatTeamLabel, teamCodeFor } from "./teamNames.js";
 
 setupLayout("records.html");
 setDocumentTitle("Records");
@@ -33,54 +34,12 @@ const stageOptions = [
   { value: "playoffs", label: "Playoffs" },
 ];
 
-const teamCodeOverrides = {
-  "gangat-warriors": "GNG",
-};
-
-function normalizeTeamName(name) {
-  return String(name || "").trim().toLowerCase();
-}
-
-function fallbackTeamCode(name) {
-  const initials = String(name || "")
-    .split(/\s+/)
-    .filter(Boolean)
-    .map((word) => word.replace(/[^a-z0-9]/gi, "")[0])
-    .filter(Boolean)
-    .join("")
-    .toUpperCase();
-  return initials.slice(0, 3) || "TBA";
-}
-
-function teamCodeForTeam(team = {}) {
-  const override = teamCodeOverrides[team.id];
-  if (override) return override;
-  const existing = String(team.shortName || team.abbreviation || team.abbr || "").trim();
-  return existing ? existing.toUpperCase() : fallbackTeamCode(team.name);
-}
-
-function teamCodeFor(teamId, teamName) {
-  return teamCodeMap.get(teamId) || teamCodeMap.get(normalizeTeamName(teamName)) || fallbackTeamCode(teamName);
-}
-
 function teamDisplay(row = {}, nameKey = "teamName", idKey = "teamId") {
-  return teamCodeFor(row[idKey], row[nameKey] || "Team TBA");
+  return formatTeamLabel(teamCodeMap, row[idKey], row[nameKey] || "Team TBA");
 }
 
 function teamListDisplay(names = []) {
-  return [...new Set(names.filter(Boolean).map((name) => teamCodeFor(null, name)))].join(" / ") || "Team TBA";
-}
-
-function buildTeamCodeMap(allData) {
-  const map = new Map();
-  allData.forEach((season) => {
-    (season.teams || []).forEach((team) => {
-      const code = teamCodeForTeam(team);
-      map.set(team.id, code);
-      map.set(normalizeTeamName(team.name), code);
-    });
-  });
-  return map;
+  return [...new Set(names.filter(Boolean).map((name) => formatTeamLabel(teamCodeMap, null, name)))].join(" / ") || "Team TBA";
 }
 
 function stageLabel() {
@@ -130,8 +89,8 @@ function coachLink(coach) {
 
 function teamLink(team, season) {
   const fullName = team.teamName || team.name || "Team TBA";
-  const code = teamCodeFor(team.teamId || team.id, fullName);
-  return `<a title="${escapeHTML(fullName)}" href="${escapeHTML(teamProfileHref(team.teamId || team.id, season))}">${escapeHTML(code)}</a>`;
+  const label = formatTeamLabel(teamCodeMap, team.teamId || team.id, fullName);
+  return `<a title="${escapeHTML(label)}" href="${escapeHTML(teamProfileHref(team.teamId || team.id, season))}">${escapeHTML(fullName)} <span class="team-name-code">(${escapeHTML(teamCodeFor(teamCodeMap, team.teamId || team.id, fullName))})</span></a>`;
 }
 
 function recordRows(items, columns) {
@@ -856,8 +815,8 @@ function renderCupSection(allData) {
         ${recordTable("LSL Cup Champions", scopeDescription, champions, [
           { label: "Season", render: (row) => escapeHTML(row.season) },
           { label: "Division", render: (row) => escapeHTML(row.division) },
-          { label: "Champion", render: (row) => (row.championId ? teamLink({ teamId: row.championId, teamName: row.champion }, row.season) : escapeHTML(row.champion)) },
-          { label: "Runner-Up", render: (row) => escapeHTML(teamCodeFor(null, row.runnerUp || "TBA")) },
+          { label: "Champion", render: (row) => (row.championId ? teamLink({ teamId: row.championId, teamName: row.champion }, row.season) : escapeHTML(formatTeamLabel(teamCodeMap, null, row.champion))) },
+          { label: "Runner-Up", render: (row) => escapeHTML(formatTeamLabel(teamCodeMap, null, row.runnerUp || "TBA")) },
         ])}
         ${recordTable("Most LSL Cup Titles By A Team", "Teams with the most recorded league championships.", teamTitles, [
           { label: "Team", render: (row) => teamLink(row, row.latestSeason) },
@@ -1027,7 +986,7 @@ function renderPlayerRecordSection(allData, stage) {
             { label: "Player", render: (row) => playerLink(row) },
             { label: "Season", render: (row) => escapeHTML(row.season) },
             { label: "Team", render: (row) => escapeHTML(teamDisplay(row)) },
-            { label: "vs", render: (row) => escapeHTML(teamCodeFor(null, row.opponent)) },
+            { label: "vs", render: (row) => escapeHTML(formatTeamLabel(teamCodeMap, null, row.opponent)) },
             { label: "Goals", num: true, render: (row) => row.goals },
           ]
         )}
@@ -1189,26 +1148,26 @@ function renderTeamRecordSection(allData, stage) {
         ${recordTable(isPlayoffs ? "Most Goals In A Single Playoff Game" : "Most Goals In A Single Regular Season Game", `Most goals scored by one team in a single ${label.toLowerCase()} match.`, rows.singleMatchGoals, [
           { label: "Team", render: teamColumn },
           { label: "Season", render: seasonColumn },
-          { label: "Opponent", render: (row) => escapeHTML(teamCodeFor(null, row.opponent)) },
+          { label: "Opponent", render: (row) => escapeHTML(formatTeamLabel(teamCodeMap, null, row.opponent)) },
           { label: "Score", render: (row) => escapeHTML(row.score) },
           { label: "Goals", num: true, render: (row) => row.goals },
         ])}
         ${recordTable(isPlayoffs ? "Biggest Wins In The Playoffs" : "Biggest Wins In The Regular Season", `Largest listed ${label.toLowerCase()} score margins.`, rows.biggestWins, [
           { label: "Winner", render: (row) => teamLink(row.winner || { name: "Team TBA" }, row.season) },
-          { label: "Opponent", render: (row) => escapeHTML(teamCodeFor(row.loser?.id, row.loser?.name || "Team TBA")) },
+          { label: "Opponent", render: (row) => escapeHTML(formatTeamLabel(teamCodeMap, row.loser?.id, row.loser?.name || "Team TBA")) },
           { label: "Score", render: (row) => escapeHTML(row.score) },
           { label: "Margin", num: true, render: (row) => row.margin },
         ], "good")}
         ${recordTable(isPlayoffs ? "Biggest Losses In The Playoffs" : "Biggest Losses In The Regular Season", `Largest listed ${label.toLowerCase()} losses by goal margin.`, rows.biggestLosses, [
           { label: "Team", render: (row) => teamLink(row.loser || { name: "Team TBA" }, row.season) },
-          { label: "Opponent", render: (row) => escapeHTML(teamCodeFor(row.winner?.id, row.winner?.name || "Team TBA")) },
+          { label: "Opponent", render: (row) => escapeHTML(formatTeamLabel(teamCodeMap, row.winner?.id, row.winner?.name || "Team TBA")) },
           { label: "Score", render: (row) => escapeHTML(row.score) },
           { label: "Margin", num: true, render: (row) => row.margin },
         ], "bad")}
         ${recordTable(isPlayoffs ? "Worst Single-Game Defensive Performance In The Playoffs" : "Worst Single-Game Defensive Performance In The Regular Season", `Most goals conceded by one team in a single ${label.toLowerCase()} game.`, rows.defensive, [
           { label: "Team", render: (row) => teamLink(row, row.season) },
           { label: "Season", render: (row) => escapeHTML(row.season) },
-          { label: "vs", render: (row) => escapeHTML(teamCodeFor(null, row.opponent)) },
+          { label: "vs", render: (row) => escapeHTML(formatTeamLabel(teamCodeMap, null, row.opponent)) },
           { label: "Goals Conceded", num: true, render: (row) => row.conceded },
         ], "bad")}
       </div>

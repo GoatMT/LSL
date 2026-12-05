@@ -1,40 +1,68 @@
 /* Shared design tokens and interface foundation. */
 :root {
+  --ls-canvas: #202823;
+  --ls-surface: #2a312c;
+  --ls-card: #343a36;
+  --ls-deep: #1a211c;
+  --ls-hover: #414941;
+  --ls-primary: #1b5234;
+  --ls-primary-hover: #22613b;
+  --ls-gold: #d4b66f;
+  --ls-gold-soft: #ead7a7;
+  --ls-text: #f4f7f2;
+  --ls-muted: #c1c8c2;
+  --ls-border: #48514b;
+  --ls-border-strong: rgba(193, 200, 194, 0.22);
+  --ls-border-soft: rgba(193, 200, 194, 0.12);
+  --ls-gold-line: rgba(212, 182, 111, 0.32);
+  --ls-gold-wash: rgba(212, 182, 111, 0.07);
+  --ls-gold-surface: #403a2b;
+  --ls-border-interactive: rgba(212, 182, 111, 0.54);
+  --ls-focus-ring: 0 0 0 3px rgba(212, 182, 111, 0.28);
+  --ls-neutral-wash: rgba(244, 247, 242, 0.045);
+  --ls-neutral-row: rgba(244, 247, 242, 0.025);
+  --ls-shadow: rgba(0, 0, 0, 0.22);
+  --ls-success: #65b47b;
+  --ls-warning: #e1b85d;
+  --ls-error: #e17d72;
+  --ls-focus: #ead7a7;
+  --ls-success-surface: #1d432b;
+  --ls-success-hover: #285536;
   --brand-gold: var(--gold);
-  --brand-green: #0d4923;
-  --brand-green-strong: #1b5630;
-  --gold: #d1b166;
-  --gold-soft: #ead3a8;
-  --green: #0d4923;
-  --green-2: #1b5630;
-  --page: #1f2922;
-  --panel: #303230;
-  --card: #3a3c3a;
-  --card-2: #252725;
-  --soft: #444644;
-  --ink: #f4f7f2;
-  --muted: #c0c3bf;
-  --line: #484b48;
-  --line-dark: rgba(255, 255, 255, 0.2);
-  --success: #65b47b;
-  --warning: #e1b85d;
-  --error: #e17d72;
-  --focus: #f0d58f;
+  --brand-green: var(--ls-primary);
+  --brand-green-strong: var(--ls-primary-hover);
+  --gold: var(--ls-gold);
+  --gold-soft: var(--ls-gold-soft);
+  --green: var(--ls-primary);
+  --green-2: var(--ls-primary-hover);
+  --page: var(--ls-canvas);
+  --panel: var(--ls-surface);
+  --card: var(--ls-card);
+  --card-2: var(--ls-deep);
+  --soft: var(--ls-hover);
+  --ink: var(--ls-text);
+  --muted: var(--ls-muted);
+  --line: var(--ls-border);
+  --line-dark: var(--ls-border-strong);
+  --success: var(--ls-success);
+  --warning: var(--ls-warning);
+  --error: var(--ls-error);
+  --focus: var(--ls-focus);
   --radius-lg: 14px;
   --radius-md: 10px;
   --radius-sm: 7px;
   --radius-control: 8px;
   --shadow: 0 14px 36px rgba(0, 0, 0, 0.24);
   --shadow-raised: 0 18px 38px rgba(0, 0, 0, 0.3);
-  --focus-ring: 0 0 0 3px rgba(209, 177, 102, 0.34);
+  --focus-ring: var(--ls-focus-ring);
   --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-numeric: var(--font-sans);
   --motion-fast: 150ms;
   --motion-base: 190ms;
   --motion-enter: 440ms;
   --ease-standard: cubic-bezier(0.2, 0.65, 0.3, 1);
-  --surface-hover: rgba(255, 255, 255, 0.045);
-  --border-interactive: rgba(209, 177, 102, 0.58);
+  --surface-hover: var(--ls-neutral-wash);
+  --border-interactive: var(--ls-border-interactive);
 }
 
 html {
@@ -1255,7 +1283,7 @@ body:not(.imt-blue-page) input[type="radio"] {
 }
 
 body.home-page .home-expected-dates {
-  background-color: #16432a;
+  background-color: var(--brand-green);
   background-image: none;
   border-color: var(--gold);
   box-shadow: inset 0 1px 0 rgba(234, 211, 168, 0.12), var(--shadow);
