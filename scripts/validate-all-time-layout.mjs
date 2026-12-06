@@ -15,7 +15,7 @@ assert.match(styles, /all-time-filter-bar \.all-time-toggle button[\s\S]*?min-he
 assert.match(styles, /all-time-filter-bar > \.all-time-current-row[\s\S]*?grid-column:\s*1\s*\/\s*-1/);
 assert.match(styles, /all-time-section:not\(\.is-hidden\)[\s\S]*?padding:\s*22px[\s\S]*?border:\s*1px solid var\(--gold\)[\s\S]*?background:\s*var\(--ls-canvas\)/);
 assert.match(styles, /@media \(max-width:\s*760px\)/);
-assert.match(worker, /lsl-cache-v169/);
+assert.match(worker, /lsl-cache-v171/);
 assert.match(worker, /\.\/all-time\.html/);
 assert.match(worker, /\.\/css\/all-time\.css\?v=20261205-filterborders1/);
 assert.match(worker, /\.\/js\/allTime\.js\?v=20261205-alltime1/);

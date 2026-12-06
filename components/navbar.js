@@ -1,20 +1,14 @@
-import { NAV_LINKS, SITE } from "../js/config.js?v=20261205-navmodern1";
+import { NAV_LINKS, SITE } from "../js/config.js?v=20261206-navsimplify1";
 import { loadAllSeasons } from "../js/dataLoader.js?v=20261108-data3";
 import { computeCoachSummary, computeCombinedPlayerStats, regularSeasonGameLabel } from "../js/leagueEngine.js";
 import { escapeHTML } from "../js/utils.js";
 
-const MAIN_NAV_ORDER = ["index.html", "news.html", "matches.html", "standings.html", "teams.html", "players.html", "projected.html"];
+const MAIN_NAV_ORDER = ["index.html", "news.html", "lsl-pulse.html", "season-recap.html", "projected.html", "free-agents.html", "all-time.html"];
 const MAIN_NAV_HREFS = new Set(MAIN_NAV_ORDER);
 
 export function renderNavbar(activeHref = "") {
   const primary = MAIN_NAV_ORDER.map((href) => NAV_LINKS.find((link) => link.href === href)).filter(Boolean);
   const secondary = NAV_LINKS.filter((link) => !MAIN_NAV_HREFS.has(link.href));
-  const secondaryGroups = [...secondary.reduce((groups, link) => {
-    const group = link.group || "Other";
-    if (!groups.has(group)) groups.set(group, []);
-    groups.get(group).push(link);
-    return groups;
-  }, new Map())];
   const isActive = (href) => href === activeHref || (activeHref === "" && href === "index.html");
   const renderLink = (link) => {
     const featureClass = link.href === "tournament.html" ? " nav-link-imt" : "";
@@ -39,23 +33,16 @@ export function renderNavbar(activeHref = "") {
         </div>
         <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="primary-navigation" aria-expanded="false">Menu</button>
         <nav id="primary-navigation" class="nav-links" aria-label="Primary navigation">
-          <div class="nav-group">
-            <span class="nav-group-label">Main</span>
+          <div class="nav-group nav-primary-group">
             ${primary.map(renderLink).join("")}
           </div>
-          <div class="nav-group">
-            <span class="nav-group-label">More</span>
+          <div class="nav-group nav-secondary-group">
             <div class="nav-dropdown">
               <button id="nav-more-button" class="nav-dropdown-button nav-more-button${secondary.some((link) => isActive(link.href)) ? " active" : ""}" type="button" aria-label="Open more navigation" aria-controls="nav-more-menu" aria-haspopup="true" aria-expanded="false">
                 <span class="more-label">More</span>
               </button>
-              <div id="nav-more-menu" class="nav-dropdown-menu" hidden>
-                ${secondaryGroups.map(([group, links]) => `
-                  <div class="nav-more-group" role="group" aria-label="${escapeHTML(group)}">
-                    <span class="nav-more-group-title" aria-hidden="true">${escapeHTML(group)}</span>
-                    ${links.map((link) => `<a class="${isActive(link.href) ? "active" : ""}" href="./${link.href}"${isActive(link.href) ? ' aria-current="page"' : ""}>${escapeHTML(link.label)}</a>`).join("")}
-                  </div>
-                `).join("")}
+              <div id="nav-more-menu" class="nav-dropdown-menu" role="group" aria-label="More pages" hidden>
+                ${secondary.map((link) => `<a class="${isActive(link.href) ? "active" : ""}" href="./${link.href}"${isActive(link.href) ? ' aria-current="page"' : ""}>${escapeHTML(link.label)}</a>`).join("")}
               </div>
             </div>
           </div>

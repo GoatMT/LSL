@@ -3,33 +3,43 @@ import { readFile } from "node:fs/promises";
 
 const { renderNavbar } = await import("../components/navbar.js");
 const projectedPage = renderNavbar("projected.html");
-const primary = projectedPage.match(/<div class="nav-group">\s*<span class="nav-group-label">Main<\/span>([\s\S]*?)<\/div>\s*<div class="nav-group">/)?.[1] || "";
+const primary = projectedPage.match(/<div class="nav-group nav-primary-group">([\s\S]*?)<\/div>\s*<div class="nav-group nav-secondary-group">/)?.[1] || "";
 const primaryHrefs = [...primary.matchAll(/href="\.\/([^\"]+)"/g)].map((match) => match[1]);
+const primaryLabels = [...primary.matchAll(/href="\.\/[^\"]+"[^>]*>([^<]+)<\/a>/g)].map((match) => match[1]);
 const menuStart = projectedPage.indexOf("id=\"nav-more-menu\"");
 const moreMenu = projectedPage.slice(menuStart);
-const [config, styles, worker] = await Promise.all([
+const [config, styles, components, worker, main] = await Promise.all([
   readFile("js/config.js", "utf8"),
   readFile("css/site-redesign.css", "utf8"),
+  readFile("css/components.css", "utf8"),
   readFile("service-worker.js", "utf8"),
+  readFile("js/main.js", "utf8"),
 ]);
 
-assert.deepEqual(primaryHrefs, ["index.html", "news.html", "matches.html", "standings.html", "teams.html", "players.html", "projected.html"]);
-assert.doesNotMatch(primary, /tournament\.html/);
-assert.match(moreMenu, /aria-label="Tournament"[\s\S]*?href="\.\/tournament\.html"/);
-assert.doesNotMatch(moreMenu, /href="\.\/projected\.html"/);
+assert.deepEqual(primaryHrefs, ["index.html", "news.html", "lsl-pulse.html", "season-recap.html", "projected.html", "free-agents.html", "all-time.html"]);
+assert.deepEqual(primaryLabels, ["Home", "News", "LSL Pulse", "Recap", "Projection", "Free Agency", "All-Time Stats"]);
+assert.match(projectedPage, /class="nav-dropdown-button nav-more-button[^"]*"[^>]*aria-expanded="false"/);
+assert.match(moreMenu, /class="nav-dropdown-menu" role="group" aria-label="More pages" hidden/);
+assert.match(moreMenu, /href="\.\/tournament\.html"/);
+assert.doesNotMatch(moreMenu, /nav-more-group|nav-more-group-title|aria-label="(?:League|People|Info|Tournament|Franchise)"/);
 assert.match(projectedPage, /href="\.\/projected\.html" aria-current="page"/);
 assert.match(config, /label: "All-Time Stats", href: "all-time\.html"/);
+assert.match(config, /label: "Free Agency", href: "free-agents\.html"/);
+assert.match(config, /label: "LSL Pulse", href: "lsl-pulse\.html"/);
+assert.match(config, /label: "Recap", href: "season-recap\.html"/);
 
 const tournamentPage = renderNavbar("tournament.html");
 assert.match(tournamentPage, /nav-dropdown-button nav-more-button active/);
 assert.match(tournamentPage, /href="\.\/tournament\.html" aria-current="page"/);
-assert.match(styles, /body:not\(\.imt-blue-page\) \.nav-more-group/);
 assert.match(styles, /body:not\(\.imt-blue-page\) \.nav-more-button\[aria-expanded="true"\]/);
+assert.match(styles, /body:not\(\.imt-blue-page\) \.nav-dropdown-menu\[hidden\]\s*\{\s*display:\s*none\s*;/);
 assert.match(styles, /@media \(max-width: 1040px\)[\s\S]*?\.nav-dropdown-menu[\s\S]*?grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
-assert.match(await readFile("css/components.css", "utf8"), /\.nav-more-group-title\s*\{[\s\S]*?color: var\(--gold\)/);
-assert.match(worker, /lsl-cache-v169/);
-assert.match(worker, /\.\/components\/navbar\.js\?v=20261205-navmodern1/);
-assert.match(worker, /\.\/css\/site-redesign\.css\?v=20261205-polish1/);
-assert.match(worker, /\.\/css\/components\.css\?v=20261205-navmodern1/);
+assert.doesNotMatch(components, /\.nav-more-group-title/);
+assert.match(worker, /lsl-cache-v171/);
+assert.match(worker, /\.\/components\/navbar\.js\?v=20261206-navsimplify1/);
+assert.match(worker, /\.\/js\/config\.js\?v=20261206-navsimplify1/);
+assert.match(worker, /\.\/css\/site-redesign\.css\?v=20261206-fullpolish1/);
+assert.match(worker, /\.\/css\/components\.css\?v=20261206-navsimplify1/);
+assert.match(main, /navbar\.js\?v=20261206-navsimplify1/);
 
-console.log("Navbar checks passed: core links, Projections promotion, grouped More menu, IMST access, responsive styling, and cache versions.");
+console.log("Navbar checks passed: seven requested primary links, permanent More button, flat More menu, IMST access, responsive styling, and cache versions.");

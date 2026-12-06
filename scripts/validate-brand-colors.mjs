@@ -20,7 +20,7 @@ for (const page of pages) {
   const hasBase = html.includes("./css/main.css?v=20261205-polish1");
   const hasSystem = html.includes("./css/modern-system.css?v=20261205-polish1");
   const hasTheme = html.includes("./css/brand-colors.css?v=20261205-colors1");
-  const hasRedesign = html.includes("./css/site-redesign.css?v=20261205-polish1");
+  const hasRedesign = html.includes("./css/site-redesign.css?v=20261206-fullpolish1");
   const hasGreenChrome = html.includes('name="theme-color" content="#1f2922"');
 
   if (isImst) {
@@ -138,12 +138,15 @@ assert.match(redesign, /border-bottom:\s*3px solid var\(--gold\)/);
 assert.match(redesign, /@media \(max-width: 1040px\)/);
 assert.match(redesign, /@media \(max-width: 760px\)/);
 assert.match(redesign, /prefers-reduced-motion: reduce/);
+assert.match(redesign, /:is\(\.empty-state, \.loading-state, \.error-state, \.news-empty-state, \.projection-empty-state\)/);
+assert.match(redesign, /\.loading-state\s*\{\s*animation-duration:\s*1\.8s/);
+assert.match(redesign, /\.data-table th,[\s\S]*?vertical-align:\s*middle/);
 assert.match(standings, /row\.rank === 1 \? "president-trophy"/);
-assert.match(worker, /lsl-cache-v169/);
+assert.match(worker, /lsl-cache-v171/);
 assert.match(worker, /\.\/css\/main\.css\?v=20261205-polish1/);
 assert.match(worker, /\.\/css\/modern-system\.css\?v=20261205-polish1/);
 assert.match(worker, /\.\/css\/brand-colors\.css\?v=20261205-colors1/);
-assert.match(worker, /\.\/css\/site-redesign\.css\?v=20261205-polish1/);
+assert.match(worker, /\.\/css\/site-redesign\.css\?v=20261206-fullpolish1/);
 assert.match(worker, /theme-color" content="#1f2922"/);
 assert.match(worker, /background: #1f2922/);
 assert.match(worker, /\.\/js\/teamNames\.js/);
@@ -151,6 +154,6 @@ assert.match(worker, /\.\/js\/teams\.js\?v=20261205-teamlabels1/);
 assert.match(worker, /\.\/js\/allTime\.js\?v=20261205-alltime1/);
 assert.match(worker, /\.\/js\/records\.js\?v=20261205-teamlabels1/);
 assert.match(main, /service-worker\.js\?v=20261205-layout1/);
-assert.match(main, /navbar\.js\?v=20261205-navmodern1/);
+assert.match(main, /navbar\.js\?v=20261206-navsimplify1/);
 
 console.log(`Shared redesign checks passed: ${themedPages} LSL pages updated, ${imstPages} IMST page isolated, contrast, responsive, and cache assertions verified.`);

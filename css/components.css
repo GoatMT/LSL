@@ -81,10 +81,6 @@
   display: contents;
 }
 
-.nav-group-label {
-  display: none;
-}
-
 .site-search {
   position: relative;
   grid-column: 3;
@@ -14361,21 +14357,6 @@ summary.section-head::-webkit-details-marker {
   width: min(680px, calc(100vw - 32px));
   max-height: min(70vh, 620px);
   overflow-y: auto;
-}
-
-.nav-more-group {
-  display: grid;
-  align-content: start;
-  gap: 3px;
-  min-width: 0;
-}
-
-.nav-more-group-title {
-  padding: 7px 10px 5px;
-  color: var(--gold);
-  font-size: 0.7rem;
-  font-weight: 850;
-  text-transform: uppercase;
 }
 
 .hero,

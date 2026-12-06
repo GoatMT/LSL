@@ -1,5 +1,5 @@
 import { renderFooter } from "../components/footer.js?v=20261108-shared4";
-import { hydrateNavbar, renderNavbar } from "../components/navbar.js?v=20261205-navmodern1";
+import { hydrateNavbar, renderNavbar } from "../components/navbar.js?v=20261206-navsimplify1";
 import { initGlobalAudioDock } from "../components/liveAudioDock.js?v=20261205-footer-gap1";
 import { hydrateTabs } from "../components/tabs.js?v=20261108-shared4";
 import { SITE } from "./config.js";

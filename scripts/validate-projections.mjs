@@ -23,7 +23,7 @@ const juniorProjections = buildPlayerProjections(seasons, 2027, "Juniors");
 
 assert.equal(projections.targetSeason, 2027);
 assert.equal(projections.sourceSeason, 2026);
-assert.ok(NAV_LINKS.some((link) => link.label === "Projections" && link.href === "projected.html"));
+assert.ok(NAV_LINKS.some((link) => link.label === "Projection" && link.href === "projected.html"));
 assert.equal(projections.players.length, 82, "all 2026 Seniors roster players are represented");
 assert.equal(projections.scheduleBaseline, 7, "the 2027 schedule assumption matches the 2026 team median");
 assert.equal(projections.coverage.scoreboardGoals, 135);
@@ -58,7 +58,7 @@ assert.match(controller, /Team scenario/);
 assert.match(controller, /2026 goals/);
 assert.match(controller, /No player projections match these filters/);
 assert.match(stylesheet, /prefers-reduced-motion/);
-assert.match(serviceWorker, /lsl-cache-v169/);
+assert.match(serviceWorker, /lsl-cache-v171/);
 assert.match(serviceWorker, /\.\/js\/playerProjectionModel\.js/);
 assert.match(data.summary, /2024-2026 Seniors records/);
 assert.equal(data.lastUpdated, "November 9, 2026");

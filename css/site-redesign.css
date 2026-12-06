@@ -85,10 +85,6 @@ body:not(.imt-blue-page) .nav-group {
   display: contents;
 }
 
-body:not(.imt-blue-page) .nav-group-label {
-  display: none;
-}
-
 body:not(.imt-blue-page) .nav-link,
 body:not(.imt-blue-page) .nav-dropdown-button {
   width: 100%;
@@ -168,20 +164,8 @@ body:not(.imt-blue-page) .nav-dropdown-menu {
   background: var(--panel);
 }
 
-body:not(.imt-blue-page) .nav-more-group {
-  display: grid;
-  align-content: start;
-  gap: 3px;
-  min-width: 0;
-  padding: 2px;
-}
-
-body:not(.imt-blue-page) .nav-more-group-title {
-  padding: 7px 10px 5px;
-  color: var(--gold);
-  font-size: 0.7rem;
-  font-weight: 850;
-  text-transform: uppercase;
+body:not(.imt-blue-page) .nav-dropdown-menu[hidden] {
+  display: none;
 }
 
 body:not(.imt-blue-page) .nav-dropdown-menu a {
@@ -617,14 +601,6 @@ body:not(.imt-blue-page) :where(a, button, .button, .text-link, summary, input, 
     background: transparent;
   }
 
-  body:not(.imt-blue-page) .nav-group-label {
-    display: block;
-    grid-column: 1 / -1;
-    color: var(--gold);
-    font-size: 0.7rem;
-    font-weight: 850;
-  }
-
   body:not(.imt-blue-page) .nav-link,
   body:not(.imt-blue-page) .nav-dropdown-button {
     width: 100%;
@@ -647,10 +623,6 @@ body:not(.imt-blue-page) :where(a, button, .button, .text-link, summary, input, 
 
   body:not(.imt-blue-page) .nav-dropdown-menu[hidden] {
     display: none;
-  }
-
-  body:not(.imt-blue-page) .nav-more-group {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   body:not(.imt-blue-page) .nav-links.open {
@@ -821,6 +793,48 @@ body:not(.imt-blue-page) :where(.projection-result-count, .unites-result-count, 
   background: var(--ls-deep);
   font-size: 0.82rem;
   line-height: 1.4;
+}
+
+/* Consistent finishing details for shared cards and dynamic feedback. */
+body:not(.imt-blue-page) :is(.card, .person-card, .match-card, .award-card, .rule-card, .record-card, .summary-tile) {
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+body:not(.imt-blue-page) :is(.empty-state, .loading-state, .error-state, .news-empty-state, .projection-empty-state) {
+  padding: 16px 18px;
+  border: 1px dashed var(--ls-border-strong);
+  border-radius: 6px;
+  background: var(--ls-deep);
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+body:not(.imt-blue-page) :is(.loading-state, .projection-loading-state) {
+  border-style: solid;
+  border-color: var(--ls-gold-line);
+  background: var(--ls-gold-wash);
+  color: var(--ink);
+}
+
+body:not(.imt-blue-page) .loading-state {
+  animation-duration: 1.8s;
+}
+
+body:not(.imt-blue-page) .error-state {
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--ls-error) 48%, var(--ls-border));
+  background: color-mix(in srgb, var(--ls-error) 12%, var(--ls-deep));
+  color: var(--ls-error);
+}
+
+body:not(.imt-blue-page) .data-table th,
+body:not(.imt-blue-page) .data-table td {
+  vertical-align: middle;
+}
+
+body:not(.imt-blue-page) .data-table tbody tr {
+  transition: background-color var(--motion-fast) var(--ease-standard);
 }
 
 @media (max-width: 760px) {

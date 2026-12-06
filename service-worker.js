@@ -28,7 +28,7 @@
       -> Automatically deleted on activation
    ========================================================= */
 
-const CACHE_NAME = "lsl-cache-v169";
+const CACHE_NAME = "lsl-cache-v171";
 const NETWORK_TIMEOUT_MS = 6_000;
 
 /*
@@ -63,11 +63,11 @@ const APP_SHELL = [
 
   /* Main CSS */
   "./css/main.css?v=20261205-polish1",
-  "./css/components.css?v=20261205-navmodern1",
+  "./css/components.css?v=20261206-navsimplify1",
   "./css/responsive.css",
   "./css/modern-system.css?v=20261205-polish1",
   "./css/brand-colors.css?v=20261205-colors1",
-  "./css/site-redesign.css?v=20261205-polish1",
+  "./css/site-redesign.css?v=20261206-fullpolish1",
   "./css/all-time.css?v=20261205-filterborders1",
   "./css/projected.css?v=20261109-playerproj1",
   "./css/homepage.css",
@@ -99,7 +99,7 @@ const APP_SHELL = [
   "./js/tournament.js?v=20261129-imasjid1",
   "./js/tournamentData.js",
   "./js/config.js",
-  "./js/config.js?v=20261205-navmodern1",
+  "./js/config.js?v=20261206-navsimplify1",
   "./js/utils.js",
   "./js/dataLoader.js",
   "./js/leagueEngine.js",
@@ -123,7 +123,7 @@ const APP_SHELL = [
   "./js/lslTimeline.js",
 
   /* Components */
-  "./components/navbar.js?v=20261205-navmodern1",
+  "./components/navbar.js?v=20261206-navsimplify1",
   "./components/liveAudioDock.js?v=20261205-footer-gap1",
   "./components/footer.js",
   "./components/tabs.js",
