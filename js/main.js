@@ -1,6 +1,6 @@
 import { renderFooter } from "../components/footer.js?v=20261108-shared4";
 import { hydrateNavbar, renderNavbar } from "../components/navbar.js?v=20261129-phase11polish1";
-import { initGlobalAudioDock } from "../components/liveAudioDock.js?v=20261129-imasjid2";
+import { initGlobalAudioDock } from "../components/liveAudioDock.js?v=20261205-footer-gap1";
 import { hydrateTabs } from "../components/tabs.js?v=20261108-shared4";
 import { SITE } from "./config.js";
 import { loadAllSeasons } from "./dataLoader.js?v=20261108-data3";

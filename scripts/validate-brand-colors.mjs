@@ -19,7 +19,7 @@ for (const page of pages) {
   const hasBase = html.includes("./css/main.css?v=20261205-colors1");
   const hasSystem = html.includes("./css/modern-system.css?v=20261205-colors1");
   const hasTheme = html.includes("./css/brand-colors.css?v=20261205-colors1");
-  const hasRedesign = html.includes("./css/site-redesign.css?v=20261205-stretch1");
+  const hasRedesign = html.includes("./css/site-redesign.css?v=20261205-sitewide1");
   const hasGreenChrome = html.includes('name="theme-color" content="#202823"');
 
   if (isImst) {
@@ -110,6 +110,10 @@ assert.match(theme, /\.standings-table tbody tr:is\(\.president-trophy, \.bye, \
 assert.match(redesign, /body:not\(\.imt-blue-page\) \.site-header/);
 assert.match(redesign, /body:not\(\.imt-blue-page\) \.section-panel/);
 assert.match(redesign, /body:not\(\.imt-blue-page\) \.data-table th/);
+assert.match(redesign, /body:not\(\.imt-blue-page\) \.section-panel\s*\{[\s\S]*?border-color:\s*var\(--ls-gold-line\)/);
+assert.match(redesign, /section-panel:is\(\[class\*="filter"\], \[aria-label\*="filter" i\]\)[\s\S]*?background:\s*var\(--ls-deep\)/);
+assert.match(redesign, /:where\(\.button, button:not\(\.icon-button\)[\s\S]*?min-height:\s*46px/);
+assert.match(redesign, /records-search-status:not\(\[hidden\]\)[\s\S]*?border:\s*1px solid var\(--ls-gold-line\)/);
 assert.match(redesign, /background:\s*var\(--brand-green\);/);
 assert.match(redesign, /:is\(\.button\.primary, button\.primary\)[\s\S]*background:\s*var\(--brand-green\)/);
 assert.match(redesign, /:is\(\.button\.secondary, button\.secondary, \.button:not\(\.primary\)\)[\s\S]*background:\s*var\(--card\)/);
@@ -121,16 +125,16 @@ assert.match(redesign, /@media \(max-width: 1040px\)/);
 assert.match(redesign, /@media \(max-width: 760px\)/);
 assert.match(redesign, /prefers-reduced-motion: reduce/);
 assert.match(standings, /row\.rank === 1 \? "president-trophy"/);
-assert.match(worker, /lsl-cache-v161/);
+assert.match(worker, /lsl-cache-v165/);
 assert.match(worker, /\.\/css\/main\.css\?v=20261205-colors1/);
 assert.match(worker, /\.\/css\/modern-system\.css\?v=20261205-colors1/);
 assert.match(worker, /\.\/css\/brand-colors\.css\?v=20261205-colors1/);
-assert.match(worker, /\.\/css\/site-redesign\.css\?v=20261205-stretch1/);
+assert.match(worker, /\.\/css\/site-redesign\.css\?v=20261205-sitewide1/);
 assert.match(worker, /theme-color" content="#202823"/);
 assert.match(worker, /background: #202823/);
 assert.match(worker, /\.\/js\/teamNames\.js/);
 assert.match(worker, /\.\/js\/teams\.js\?v=20261205-teamlabels1/);
-assert.match(worker, /\.\/js\/allTime\.js\?v=20261205-teamlabels1/);
+assert.match(worker, /\.\/js\/allTime\.js\?v=20261205-alltime1/);
 assert.match(worker, /\.\/js\/records\.js\?v=20261205-teamlabels1/);
 assert.match(main, /service-worker\.js\?v=20261205-layout1/);
 assert.match(main, /navbar\.js\?v=20261129-phase11polish1/);

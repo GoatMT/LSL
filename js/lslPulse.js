@@ -1,6 +1,5 @@
 import { setupLayout } from "./main.js?v=20261205-layout1";
-import { loadAllSeasons } from "./dataLoader.js?v=20261108-data3";
-import { calculateStandings, computePlayerStats } from "./leagueEngine.js?v=3.24-playoff-threshold";
+import { loadJSON } from "./dataLoader.js?v=20261108-data3";
 import { createPulseCloudStore, fetchAllPulseAccounts } from "./pulseFirebase.js?v=1.2";
 import { initNotificationButton, renderNotificationButton } from "./pulseNotifications.js?v=20260913-1";
 import { avatarMarkup, compressImageToDataUrl, compressImageToSquareDataUrl, OFFICIAL_BASE_POSTS, normalizePost, pulseProfileHref, renderPostBody } from "./pulseShared.js";
@@ -26,7 +25,7 @@ let state = {
   posts: [],
   officialPosts: [],
   officialInteractions: {},
-  leaguePulse: null,
+  importantNews: [],
 };
 
 let cloudStore = null;
@@ -324,48 +323,25 @@ function renderHero() {
   `;
 }
 
-function buildWeeklyPulse(allData = []) {
-  const data = [...allData]
-    .filter((season) => (season.matches || []).some((match) => Number.isFinite(match.homeScore) && Number.isFinite(match.awayScore)))
-    .sort((a, b) => Number(b.year) - Number(a.year))[0];
-  if (!data) return null;
-
-  const completed = (data.matches || []).filter((match) => Number.isFinite(match.homeScore) && Number.isFinite(match.awayScore));
-  const latestWeek = Math.max(0, ...completed.filter((match) => match.stage === "regular").map((match) => Number(match.week) || 0));
-  const weekMatches = completed.filter((match) => match.stage === "regular" && Number(match.week) === latestWeek);
-  const standings = calculateStandings(data, { division: "Seniors" });
-  const topTeam = standings[0];
-  const topScorer = computePlayerStats(data, { stage: "regular" }).filter((player) => player.gamesPlayed > 0).sort((a, b) => b.goals - a.goals || b.wins - a.wins)[0];
-  const spotlight = [...weekMatches].sort((a, b) => (b.homeScore + b.awayScore) - (a.homeScore + a.awayScore))[0];
-  const teams = new Map((data.teams || []).map((team) => [team.id, team.shortName || team.name]));
-  return { season: data.year, latestWeek, topTeam, topScorer, spotlight, teams };
-}
-
-function renderWeeklyPulse() {
-  const pulse = state.leaguePulse;
-  if (pulse?.loading) {
-    return `
-      <section class="section-panel pulse-weekly-panel pulse-weekly-loading">
-        <div class="section-head">
-          <div><span class="eyebrow">Weekly League Pulse</span><h2>Updating the latest league read</h2><p>The rest of LSL Pulse is ready while the season summary loads.</p></div>
-          <a class="text-link" href="./matches.html">Open Match Center</a>
-        </div>
-        ${statusMessage("loading", "Updating weekly league pulse...")}
-      </section>
-    `;
-  }
-  if (!pulse) return "";
-  const spotlightTeams = pulse.spotlight ? `${pulse.teams.get(pulse.spotlight.homeTeamId) || "Home"} ${pulse.spotlight.homeScore}-${pulse.spotlight.awayScore} ${pulse.teams.get(pulse.spotlight.awayTeamId) || "Away"}` : "No completed match yet";
+function renderImportantNews() {
+  if (!state.importantNews.length) return "";
   return `
-    <section class="section-panel pulse-weekly-panel">
-      <div class="section-head">
-        <div><span class="eyebrow">Weekly League Pulse</span><h2>${escapeHTML(pulse.season)} Week ${escapeHTML(pulse.latestWeek || "TBA")}</h2><p>A quick read on the latest completed regular-season week.</p></div>
-        <a class="text-link" href="./matches.html">Open Match Center</a>
+    <section class="section-panel pulse-important-news">
+      <div class="section-head compact-head">
+        <div>
+          <span class="eyebrow">League Desk</span>
+          <h2>Important News</h2>
+          <p>Featured LSL updates, match results, and record alerts.</p>
+        </div>
+        <a class="button secondary small" href="./news.html">Open LSL News</a>
       </div>
-      <div class="pulse-weekly-grid">
-        <article><span class="eyebrow">Table Leader</span><strong>${escapeHTML(pulse.topTeam?.team?.shortName || pulse.topTeam?.team?.name || "TBA")}</strong><small>${pulse.topTeam ? `${pulse.topTeam.pts} pts | ${pulse.topTeam.w}-${pulse.topTeam.d}-${pulse.topTeam.l}` : "Standings pending"}</small></article>
-        <article><span class="eyebrow">Top Scorer</span><strong>${escapeHTML(pulse.topScorer?.name || "TBA")}</strong><small>${pulse.topScorer ? `${pulse.topScorer.goals} goals | ${pulse.topScorer.gamesPlayed} GP` : "Scoring pending"}</small></article>
-        <article><span class="eyebrow">Week Spotlight</span><strong>${escapeHTML(spotlightTeams)}</strong><small>Highest-scoring completed game in the latest week.</small></article>
+      <div class="pulse-important-grid">
+        ${state.importantNews.map((item) => `
+          <article class="pulse-important-card">
+            <div><span class="pulse-important-tag">${escapeHTML(item.label || "LSL Update")}</span><time>${escapeHTML(item.date || "")}</time></div>
+            <p>${escapeHTML(item.message || "")}</p>
+          </article>
+        `).join("")}
       </div>
     </section>
   `;
@@ -373,40 +349,39 @@ function renderWeeklyPulse() {
 
 function renderAccountCard() {
   const account = state.account;
+  const accountPanelOpen = state.accountPanelOpen;
+  const panelLabel = account ? "Account" : "Login";
+  const toggleLabel = `${accountPanelOpen ? "Hide" : "Open"} ${panelLabel}`;
   return `
-    <section class="section-panel pulse-account-panel${state.accountPanelOpen || !account ? " open" : ""}">
+    <section class="section-panel pulse-account-panel${accountPanelOpen ? " open" : ""}">
       <div class="pulse-account-top">
-        <button type="button" class="pulse-account-button" data-pulse-account-toggle aria-label="Open account panel">
+        <button type="button" class="pulse-account-button" data-pulse-account-toggle aria-label="${escapeHTML(toggleLabel)}" aria-expanded="${accountPanelOpen}" aria-controls="pulse-account-content">
           <span>${avatarMarkup(account?.username, account?.avatarDataUrl)}</span>
         </button>
-        <div>
+        <div class="pulse-account-copy">
           <span class="eyebrow">Account</span>
           <h2>${account ? escapeHTML(account.username) : "Log In To Interact"}</h2>
           <p>${account ? "You can like, dislike, repost, or reply as this account." : "Use a username and 4-digit PIN before liking or replying."}</p>
         </div>
-        ${account ? `<button type="button" class="button secondary small" data-pulse-logout>Log Out</button>` : ""}
+        <div class="pulse-account-actions">
+          <button type="button" class="button secondary small" data-pulse-account-toggle aria-expanded="${accountPanelOpen}" aria-controls="pulse-account-content">${escapeHTML(toggleLabel)}</button>
+          ${account ? `<button type="button" class="button secondary small" data-pulse-logout>Log Out</button>` : ""}
+        </div>
       </div>
-      ${
-        account
-          ? `<div class="pulse-avatar-change-row">
-              <label class="pulse-attach-button" title="Change profile photo">
-                📷 Change Photo
-                <input type="file" accept="image/*" data-pulse-avatar-input hidden>
-              </label>
-              <small data-pulse-avatar-message>${escapeHTML(state.avatarMessage || "Any photo works - it's automatically cropped and resized to fit.")}</small>
-            </div>`
-          : ""
-      }
-      ${
-        state.accountPanelOpen || !account
-          ? `<form class="pulse-account-form" data-pulse-account-form>
+      <div id="pulse-account-content" class="pulse-account-content"${accountPanelOpen ? "" : " hidden"}>
+        ${account ? `<div class="pulse-avatar-change-row">
+          <label class="pulse-attach-button" title="Change profile photo">
+            📷 Change Photo
+            <input type="file" accept="image/*" data-pulse-avatar-input hidden>
+          </label>
+          <small data-pulse-avatar-message>${escapeHTML(state.avatarMessage || "Any photo works - it's automatically cropped and resized to fit.")}</small>
+        </div>` : `<form class="pulse-account-form" data-pulse-account-form>
               <input data-pulse-username type="text" maxlength="28" autocomplete="username" placeholder="Username" value="${escapeHTML(account?.username || "")}">
               <input data-pulse-pin type="password" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" autocomplete="current-password" placeholder="4-digit PIN">
               <button type="submit" class="button primary">Log In</button>
               <small>${escapeHTML(state.accountMessage || (cloudStore ? "Use this same username and PIN on another device." : "Local mode: this account is saved on this device until Firebase is configured."))}</small>
-            </form>`
-          : ""
-      }
+            </form>`}
+      </div>
     </section>
   `;
 }
@@ -660,7 +635,7 @@ function render() {
     <div class="pulse-page-layout">
       <div class="pulse-main-column">
         ${renderHero()}
-        ${renderWeeklyPulse()}
+        ${renderImportantNews()}
         ${renderAccountCard()}
         ${renderComposer()}
         ${renderFeed()}
@@ -928,15 +903,19 @@ async function init() {
   state.posts = readStoredPosts();
   state.officialInteractions = readOfficialInteractions();
   state.officialPosts = officialFeedItems();
-  state.leaguePulse = { loading: true };
   render();
 
-  const allSeasons = await loadAllSeasons().catch((error) => {
-    console.warn("Could not load Weekly League Pulse data", error);
-    return [];
-  });
-  state.leaguePulse = buildWeeklyPulse(allSeasons);
-  render();
+  loadJSON("./data/shared/news.json", { items: [] })
+    .then((data) => {
+      state.importantNews = (Array.isArray(data.items) ? data.items : [])
+        .filter((item) => item.homeFeatured === true && item.message)
+        .sort((a, b) => (Date.parse(b.date || "") || 0) - (Date.parse(a.date || "") || 0)
+          || String(a.label || "").localeCompare(String(b.label || "")))
+        .slice(0, 3);
+      render();
+    })
+    .catch((error) => console.warn("Could not load featured LSL news", error));
+
   cloudStore = await createPulseCloudStore({
     onStatus(message) {
       state.syncMessage = message;

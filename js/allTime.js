@@ -558,7 +558,7 @@ function renderToggle(allData) {
             .join("")}
         </div>
       </div>
-      <div>
+      <div class="all-time-filter-stage">
         <span class="eyebrow">Stats Type</span>
         <div class="all-time-toggle wide" role="group" aria-label="All time stats type">
           ${stageOptions
@@ -573,6 +573,7 @@ function renderToggle(allData) {
         <span class="eyebrow">Week</span>
         ${renderWeekSelect(allData)}
       </div>`}
+      ${currentFilterPills()}
     </div>
   `;
 }
@@ -761,7 +762,6 @@ function render(allData, aliases) {
         </div>
       </div>
       ${renderToggle(allData)}
-      ${currentFilterPills()}
     </section>
 
     <section class="section-panel all-time-results-card records-results-panel">

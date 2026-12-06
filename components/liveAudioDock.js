@@ -1,7 +1,7 @@
 const MINI_PLAYER_URL = "https://emasjidlive.co.uk/miniplayer/flemindonmusalla?theme=light";
 
 function ensureStylesheet() {
-  const href = "./css/live-audio.css?v=20261129-imasjid2";
+  const href = "./css/live-audio.css?v=20261205-footer-gap1";
   if (document.querySelector(`link[href="${href}"]`)) return;
   const link = document.createElement("link");
   link.rel = "stylesheet";
@@ -41,6 +41,7 @@ export function initGlobalAudioDock() {
     existingDock?.querySelector("[data-audio-frame-slot]")?.replaceChildren();
     existingDock?.remove();
     document.body.classList.remove?.("has-lsl-audio-dock");
+    document.body.classList.remove?.("lsl-audio-expanded");
     return;
   }
   if (existingDock) return;
@@ -73,6 +74,7 @@ export function initGlobalAudioDock() {
 
   const setOpen = (open) => {
     panel.hidden = !open;
+    document.body.classList.toggle?.("lsl-audio-expanded", open);
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "Hide live audio player" : "Show live audio player");
     toggle.textContent = open ? "Hide" : "Listen";

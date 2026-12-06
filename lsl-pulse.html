@@ -10,7 +10,6 @@
     <link rel="stylesheet" href="./css/main.css?v=20261205-colors1">
     <link rel="stylesheet" href="./css/components.css?v=20261108-green2">
     <link rel="stylesheet" href="./css/responsive.css?v=20261108-green2">
-    <link rel="stylesheet" href="./css/pulse-weekly.css?v=1">
     <style>
       .pulse-tabs {
         display: grid;
@@ -87,6 +86,17 @@
         justify-content: space-between;
       }
 
+      .pulse-account-actions {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .pulse-account-content[hidden] {
+        display: none;
+      }
+
       .pulse-account-button {
         width: 58px;
         height: 58px;
@@ -135,7 +145,7 @@
         margin: 0;
       }
 
-      .pulse-account-top > div {
+      .pulse-account-top > .pulse-account-copy {
         min-width: 0;
         flex: 1;
       }
@@ -150,6 +160,45 @@
       .pulse-account-form small {
         color: rgba(255, 255, 255, 0.72);
         min-width: 180px;
+      }
+
+      .pulse-important-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .pulse-important-card {
+        min-width: 0;
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-top: 3px solid var(--gold);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.035);
+      }
+
+      .pulse-important-card > div {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 6px 12px;
+      }
+
+      .pulse-important-tag {
+        color: var(--gold);
+        font-size: 0.8rem;
+        font-weight: 850;
+      }
+
+      .pulse-important-card time {
+        color: var(--muted);
+        font-size: 0.78rem;
+      }
+
+      .pulse-important-card p {
+        margin: 12px 0 0;
+        line-height: 1.55;
       }
 
       .pulse-composer textarea {
@@ -499,7 +548,16 @@
         }
 
         .pulse-account-button {
-          width: 100%;
+          width: 58px;
+          align-self: flex-start;
+        }
+
+        .pulse-account-actions {
+          flex-wrap: wrap;
+        }
+
+        .pulse-important-grid {
+          grid-template-columns: 1fr;
         }
 
         .pulse-hero-badges {
@@ -513,13 +571,13 @@
     </style>
     <link rel="stylesheet" href="./css/modern-system.css?v=20261205-colors1">
     <link rel="stylesheet" href="./css/brand-colors.css?v=20261205-colors1">
-    <link rel="stylesheet" href="./css/site-redesign.css?v=20261205-stretch1">
+    <link rel="stylesheet" href="./css/site-redesign.css?v=20261205-sitewide1">
 </head>
   <body data-disable-animations>
     <div id="site-navbar"></div>
     <main id="page-root" class="page-shell"></main>
     <div id="site-footer"></div>
-    <script type="module" src="./js/lslPulse.js?v=20261108-green2"></script>
+    <script type="module" src="./js/lslPulse.js?v=20261205-important1"></script>
   </body>
 </html>
 

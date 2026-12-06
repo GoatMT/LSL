@@ -21,6 +21,8 @@ assert.match(dock, /frameSlot\.replaceChildren\(\)/);
 assert.match(dock, /matchMedia\?\.\("\(max-width: 600px\)"\)/);
 assert.match(dock, /if \(isMobile\)[\s\S]*?existingDock\?\.querySelector\("\[data-audio-frame-slot\]"\)\?\.replaceChildren\(\)[\s\S]*?existingDock\?\.remove\(\)[\s\S]*?return;/);
 assert.match(dock, /setOpen\(true\)/);
+assert.match(dock, /classList\.toggle\?\.\("lsl-audio-expanded", open\)/);
+assert.match(dock, /live-audio\.css\?v=20261205-footer-gap1/);
 assert.doesNotMatch(`${dock}\n${page}`, /\.m3u8|\.mp3|\.aac|\.mp4/);
 assert.doesNotMatch(`${dock}\n${page}`, /allow="[^"]*autoplay|autoplay\s*=/i);
 assert.match(page, /Flemingdon Musalla live audio player/);
@@ -28,6 +30,7 @@ assert.match(page, /https:\/\/emasjidlive\.co\.uk\/listen\/flemindonmusalla/);
 assert.match(page, /https:\/\/emasjidlive\.co\.uk\/recordings\/flemindonmusalla/);
 assert.match(page, /published by the Musalla/);
 assert.match(html, /class="live-audio-page"/);
+assert.match(html, /live-audio\.css\?v=20261205-footer-gap1/);
 assert.match(html, /liveAudioPage\.js\?v=20261129-imasjid1/);
 assert.match(config, /Flemingdon Live[\s\S]*live-audio\.html/);
 assert.match(config, /label: "Flemingdon Live", href: "live-audio\.html", group: "Info"/);
@@ -35,17 +38,21 @@ assert.match(navbar, /const secondary = NAV_LINKS\.filter\(\(link\) => !MAIN_NAV
 assert.match(navbar, /\$\{secondary[\s\S]*?nav-dropdown-menu/);
 assert.match(navbar, /window\.matchMedia\?\.\("\(max-width: 1040px\)"\)\?\.matches \?\? window\.innerWidth <= 1040/);
 assert.match(main, /initGlobalAudioDock\(\)/);
-assert.match(tournament, /liveAudioDock\.js\?v=20261129-imasjid2/);
+assert.match(main, /liveAudioDock\.js\?v=20261205-footer-gap1/);
+assert.match(tournament, /liveAudioDock\.js\?v=20261205-footer-gap1/);
 assert.match(tournament, /initGlobalAudioDock\(\)/);
-assert.match(worker, /lsl-cache-v161/);
+assert.match(worker, /lsl-cache-v165/);
 assert.match(worker, /\.\/live-audio\.html/);
-assert.match(worker, /\.\/css\/site-redesign\.css\?v=20261205-stretch1/);
+assert.match(worker, /\.\/css\/site-redesign\.css\?v=20261205-sitewide1/);
 assert.match(worker, /\.\/components\/navbar\.js\?v=20261129-phase11polish1/);
-assert.match(worker, /\.\/components\/liveAudioDock\.js\?v=20261129-imasjid2/);
+assert.match(worker, /\.\/components\/liveAudioDock\.js\?v=20261205-footer-gap1/);
+assert.match(worker, /\.\/css\/live-audio\.css\?v=20261205-footer-gap1/);
 assert.match(worker, /\.\/js\/liveAudioPage\.js\?v=20261129-imasjid1/);
 assert.match(css, /@media \(max-width: 600px\)/);
 assert.match(css, /\.lsl-audio-dock\s*\{\s*display:\s*none\s*!important;/);
 assert.match(css, /body\.has-lsl-audio-dock:not\(\.live-audio-page\)\s*\{\s*padding-bottom:\s*0;/);
+assert.match(css, /body\.has-lsl-audio-dock:not\(\.live-audio-page\) \.site-footer\s*\{\s*padding-bottom:\s*calc\(82px/);
+assert.match(css, /body\.has-lsl-audio-dock\.lsl-audio-expanded:not\(\.live-audio-page\) \.site-footer\s*\{\s*padding-bottom:\s*calc\(266px/);
 assert.match(css, /prefers-reduced-motion: reduce/);
 
 const rootPages = (await readdir(".")).filter((file) => file.endsWith(".html"));
@@ -114,6 +121,12 @@ const bodyClasses = new Set();
 body.classList = {
   add(value) { bodyClasses.add(value); },
   remove(value) { bodyClasses.delete(value); },
+  toggle(value, force) {
+    const shouldAdd = force ?? !bodyClasses.has(value);
+    if (shouldAdd) bodyClasses.add(value);
+    else bodyClasses.delete(value);
+    return shouldAdd;
+  },
   contains(value) { return bodyClasses.has(value); },
 };
 const dockParts = new Map();
@@ -146,7 +159,7 @@ fakeDocument.createElement = (tagName) => {
       ".lsl-audio-full-link": fullLink,
     })[selector] || null;
     element.remove = () => { body.children = body.children.filter((item) => item !== element); };
-    dockParts.set("parts", { slot });
+    dockParts.set("parts", { slot, toggle });
   }
   return element;
 };
@@ -163,11 +176,18 @@ viewport.matches = false;
 mediaListeners.at(-1)();
 assert.equal(body.children.some((item) => item.dataset.globalLiveAudio !== undefined), true, "desktop restores the dock");
 assert.equal(dockParts.get("parts").slot.firstElementChild?.tagName, "iframe", "desktop loads the player iframe");
+assert.equal(bodyClasses.has("lsl-audio-expanded"), true, "expanded player marks its reserved footer area");
+dockParts.get("parts").toggle.listeners.get("click")[0]();
+assert.equal(bodyClasses.has("lsl-audio-expanded"), false, "collapsing player releases expanded footer clearance");
+assert.equal(dockParts.get("parts").slot.firstElementChild, null, "collapsing player unloads the iframe");
+dockParts.get("parts").toggle.listeners.get("click")[0]();
+assert.equal(bodyClasses.has("lsl-audio-expanded"), true, "reopening player restores its footer clearance");
 
 viewport.matches = true;
 mediaListeners.at(-1)();
 assert.equal(dockParts.get("parts").slot.firstElementChild, null, "switching to mobile unloads the iframe");
 assert.equal(body.children.some((item) => item.dataset.globalLiveAudio !== undefined), false, "switching to mobile removes the dock");
 assert.equal(bodyClasses.has("has-lsl-audio-dock"), false, "mobile leaves no bottom spacer class");
+assert.equal(bodyClasses.has("lsl-audio-expanded"), false, "mobile clears expanded footer spacing");
 
-console.log(`Live audio checks passed: ${dockCoveredPages} pages load the shared dock, Flemingdon Live is in More, mobile unload/removal works, and cache/reduced-motion checks pass.`);
+console.log(`Live audio checks passed: ${dockCoveredPages} pages load the shared dock, Flemingdon Live is in More, footer clearance follows dock state, mobile unload/removal works, and cache/reduced-motion checks pass.`);

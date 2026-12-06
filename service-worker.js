@@ -28,7 +28,7 @@
       -> Automatically deleted on activation
    ========================================================= */
 
-const CACHE_NAME = "lsl-cache-v161";
+const CACHE_NAME = "lsl-cache-v165";
 const NETWORK_TIMEOUT_MS = 6_000;
 
 /*
@@ -40,6 +40,7 @@ const NETWORK_TIMEOUT_MS = 6_000;
 const APP_SHELL = [
   "./",
   "./index.html",
+  "./all-time.html",
   "./team-builder.html",
   "./tournament.html",
   "./hall-of-fame.html",
@@ -58,6 +59,7 @@ const APP_SHELL = [
   "./live-audio.html",
   "./manifest.json",
   "./data/shared/partners.json",
+  "./data/shared/news.json",
 
   /* Main CSS */
   "./css/main.css?v=20261205-colors1",
@@ -65,7 +67,8 @@ const APP_SHELL = [
   "./css/responsive.css",
   "./css/modern-system.css?v=20261205-colors1",
   "./css/brand-colors.css?v=20261205-colors1",
-  "./css/site-redesign.css?v=20261205-stretch1",
+  "./css/site-redesign.css?v=20261205-sitewide1",
+  "./css/all-time.css?v=20261205-alltime1",
   "./css/projected.css?v=20261109-playerproj1",
   "./css/homepage.css",
   "./css/team-builder.css",
@@ -76,7 +79,7 @@ const APP_SHELL = [
   "./css/team-starting-seven.css?v=20261121-starting71",
   "./css/unites.css?v=20261121-unites1",
   "./css/live-match-centre.css?v=20261121-matchcentre3",
-  "./css/live-audio.css?v=20261129-imasjid2",
+  "./css/live-audio.css?v=20261205-footer-gap1",
   "./css/player-tiers.css",
   "./css/home-facts.css",
   "./css/records.css",
@@ -84,13 +87,12 @@ const APP_SHELL = [
   "./css/free-agents.css",
   "./css/archive-pages.css",
   "./css/game-enhancements.css",
-  "./css/pulse-weekly.css",
   "./js/homeFacts.js",
 
   /* Core JS */
   "./js/main.js?v=20261205-layout1",
   "./js/teams.js?v=20261205-teamlabels1",
-  "./js/allTime.js?v=20261205-teamlabels1",
+  "./js/allTime.js?v=20261205-alltime1",
   "./js/records.js?v=20261205-teamlabels1",
   "./js/teamNames.js",
   "./components/teamCard.js?v=20261205-teamlabels1",
@@ -124,7 +126,7 @@ const APP_SHELL = [
 
   /* Components */
   "./components/navbar.js?v=20261129-phase11polish1",
-  "./components/liveAudioDock.js?v=20261129-imasjid2",
+  "./components/liveAudioDock.js?v=20261205-footer-gap1",
   "./components/footer.js",
   "./components/tabs.js",
   "./components/dialog.js",

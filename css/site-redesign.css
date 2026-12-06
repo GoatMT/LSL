@@ -733,3 +733,76 @@ body:not(.imt-blue-page) :where(a, button, .button, .text-link, summary, input, 
     transition-duration: 0.001ms !important;
   }
 }
+
+/* Sitewide LSL controls and framed surfaces. IMST retains its own system. */
+body:not(.imt-blue-page) .section-panel {
+  padding: clamp(22px, 2.3vw, 32px);
+  border-color: var(--ls-gold-line);
+  border-top-color: var(--gold);
+}
+
+body:not(.imt-blue-page) main .section-panel:is([class*="filter"], [aria-label*="filter" i]) {
+  padding: clamp(20px, 2.1vw, 28px);
+  border: 1px solid var(--gold);
+  border-top-width: 3px;
+  background: var(--ls-deep);
+}
+
+body:not(.imt-blue-page) main .controls {
+  padding: clamp(16px, 1.8vw, 20px);
+  border: 1px solid var(--ls-gold-line);
+  border-left: 3px solid var(--gold);
+  background: var(--ls-deep);
+}
+
+body:not(.imt-blue-page) :where(.button, button:not(.icon-button):not([class*="icon"]), [role="tab"]) {
+  min-height: 46px;
+  padding-block: 9px;
+}
+
+body:not(.imt-blue-page) .nav-link,
+body:not(.imt-blue-page) .nav-dropdown-button,
+body:not(.imt-blue-page) .nav-toggle {
+  min-height: 50px;
+}
+
+body:not(.imt-blue-page) :where(.projection-result-count, .unites-result-count, .records-search-status:not([hidden])) {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  margin: 0;
+  padding: 8px 11px;
+  border: 1px solid var(--ls-gold-line);
+  border-radius: 6px;
+  color: var(--gold-soft);
+  background: var(--ls-deep);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 760px) {
+  body:not(.imt-blue-page) .section-panel {
+    padding: 18px;
+  }
+
+  body:not(.imt-blue-page) main .section-panel:is([class*="filter"], [aria-label*="filter" i]) {
+    padding: 16px;
+  }
+
+  body:not(.imt-blue-page) .nav-link,
+  body:not(.imt-blue-page) .nav-dropdown-button,
+  body:not(.imt-blue-page) .nav-toggle {
+    min-height: 46px;
+  }
+}
+
+@media (max-width: 440px) {
+  body:not(.imt-blue-page) .section-panel {
+    padding: 15px;
+  }
+
+  body:not(.imt-blue-page) main .section-panel:is([class*="filter"], [aria-label*="filter" i]) {
+    padding: 14px;
+  }
+}
