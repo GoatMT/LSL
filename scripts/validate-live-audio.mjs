@@ -41,10 +41,10 @@ assert.match(main, /initGlobalAudioDock\(\)/);
 assert.match(main, /liveAudioDock\.js\?v=20261205-footer-gap1/);
 assert.match(tournament, /liveAudioDock\.js\?v=20261205-footer-gap1/);
 assert.match(tournament, /initGlobalAudioDock\(\)/);
-assert.match(worker, /lsl-cache-v165/);
+assert.match(worker, /lsl-cache-v169/);
 assert.match(worker, /\.\/live-audio\.html/);
-assert.match(worker, /\.\/css\/site-redesign\.css\?v=20261205-sitewide1/);
-assert.match(worker, /\.\/components\/navbar\.js\?v=20261129-phase11polish1/);
+assert.match(worker, /\.\/css\/site-redesign\.css\?v=20261205-polish1/);
+assert.match(worker, /\.\/components\/navbar\.js\?v=20261205-navmodern1/);
 assert.match(worker, /\.\/components\/liveAudioDock\.js\?v=20261205-footer-gap1/);
 assert.match(worker, /\.\/css\/live-audio\.css\?v=20261205-footer-gap1/);
 assert.match(worker, /\.\/js\/liveAudioPage\.js\?v=20261129-imasjid1/);
@@ -84,7 +84,7 @@ for (const pageName of rootPages) {
   assert.equal(loadsDock, true, `${pageName} should load the shared LOK Live Audio dock`);
   dockCoveredPages += 1;
 }
-assert.ok(dockCoveredPages >= 45, `Expected the dock on nearly every page; found ${dockCoveredPages}`);
+assert.ok(dockCoveredPages >= 44, `Expected the dock on every non-IMST LSL page; found ${dockCoveredPages}`);
 
 const makeElement = (tagName) => ({
   tagName,

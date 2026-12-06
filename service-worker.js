@@ -28,7 +28,7 @@
       -> Automatically deleted on activation
    ========================================================= */
 
-const CACHE_NAME = "lsl-cache-v165";
+const CACHE_NAME = "lsl-cache-v169";
 const NETWORK_TIMEOUT_MS = 6_000;
 
 /*
@@ -40,8 +40,8 @@ const NETWORK_TIMEOUT_MS = 6_000;
 const APP_SHELL = [
   "./",
   "./index.html",
+  "./season-recap.html",
   "./all-time.html",
-  "./team-builder.html",
   "./tournament.html",
   "./hall-of-fame.html",
   "./free-agents.html",
@@ -62,16 +62,15 @@ const APP_SHELL = [
   "./data/shared/news.json",
 
   /* Main CSS */
-  "./css/main.css?v=20261205-colors1",
-  "./css/components.css",
+  "./css/main.css?v=20261205-polish1",
+  "./css/components.css?v=20261205-navmodern1",
   "./css/responsive.css",
-  "./css/modern-system.css?v=20261205-colors1",
+  "./css/modern-system.css?v=20261205-polish1",
   "./css/brand-colors.css?v=20261205-colors1",
-  "./css/site-redesign.css?v=20261205-sitewide1",
-  "./css/all-time.css?v=20261205-alltime1",
+  "./css/site-redesign.css?v=20261205-polish1",
+  "./css/all-time.css?v=20261205-filterborders1",
   "./css/projected.css?v=20261109-playerproj1",
   "./css/homepage.css",
-  "./css/team-builder.css",
   "./css/playoff-bracket.css",
   "./css/players.css",
   "./css/player-profile.css?v=20261109-cardstudio1",
@@ -91,17 +90,16 @@ const APP_SHELL = [
 
   /* Core JS */
   "./js/main.js?v=20261205-layout1",
+  "./js/seasonRecap.js?v=20261205-all-years1",
   "./js/teams.js?v=20261205-teamlabels1",
   "./js/allTime.js?v=20261205-alltime1",
   "./js/records.js?v=20261205-teamlabels1",
   "./js/teamNames.js",
   "./components/teamCard.js?v=20261205-teamlabels1",
-  "./js/teamBuilder.js",
-  "./js/teamBuilderCore.js",
   "./js/tournament.js?v=20261129-imasjid1",
   "./js/tournamentData.js",
   "./js/config.js",
-  "./js/config.js?v=20261129-imasjid1",
+  "./js/config.js?v=20261205-navmodern1",
   "./js/utils.js",
   "./js/dataLoader.js",
   "./js/leagueEngine.js",
@@ -125,7 +123,7 @@ const APP_SHELL = [
   "./js/lslTimeline.js",
 
   /* Components */
-  "./components/navbar.js?v=20261129-phase11polish1",
+  "./components/navbar.js?v=20261205-navmodern1",
   "./components/liveAudioDock.js?v=20261205-footer-gap1",
   "./components/footer.js",
   "./components/tabs.js",
@@ -532,12 +530,12 @@ function offlinePageResponse() {
       <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="theme-color" content="#202823">
+        <meta name="theme-color" content="#1f2922">
         <title>LSL Offline</title>
         <style>
-          :root { color-scheme: dark; font-family: Inter, "Segoe UI", system-ui, sans-serif; background: #202823; color: #f4f7f2; }
+          :root { color-scheme: dark; font-family: Inter, "Segoe UI", system-ui, sans-serif; background: #1f2922; color: #f4f7f2; }
           * { box-sizing: border-box; }
-          body { min-height: 100vh; margin: 0; padding: 36px 20px; display: grid; place-items: center; background: #202823; }
+          body { min-height: 100vh; margin: 0; padding: 36px 20px; display: grid; place-items: center; background: #1f2922; }
           main { width: min(100%, 760px); text-align: center; }
           .status { display: inline-flex; align-items: center; gap: 9px; color: #e7bd70; font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
           .status::before { width: 9px; height: 9px; border-radius: 50%; background: #e7bd70; content: ""; box-shadow: 0 0 0 4px rgb(231 189 112 / 14%); }

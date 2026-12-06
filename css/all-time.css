@@ -23,7 +23,7 @@ body:not(.imt-blue-page).all-time-page .all-time-filter-bar > div {
   gap: 10px;
 }
 
-body:not(.imt-blue-page).all-time-page .all-time-filter-stage {
+body:not(.imt-blue-page).all-time-page .all-time-filter-bar > div:not(.all-time-current-row) {
   align-self: stretch;
   padding: 10px;
   background: var(--ls-deep);

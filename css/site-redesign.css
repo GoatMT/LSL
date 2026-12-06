@@ -70,16 +70,15 @@ body:not(.imt-blue-page) .nav-links {
   grid-column: 1 / -1;
   grid-row: 2;
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr)) minmax(104px, 1.1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr)) minmax(92px, 0.82fr);
   align-items: stretch;
-  gap: 6px;
+  gap: 5px;
   width: 100%;
   margin: 0;
-  padding: 9px 0 11px;
-  border: 0;
-  border-top: 1px solid var(--ls-gold-line);
-  border-radius: 0;
-  background: transparent;
+  padding: 6px;
+  border: 1px solid var(--ls-border);
+  border-radius: 8px;
+  background: var(--ls-deep);
 }
 
 body:not(.imt-blue-page) .nav-group {
@@ -94,13 +93,14 @@ body:not(.imt-blue-page) .nav-link,
 body:not(.imt-blue-page) .nav-dropdown-button {
   width: 100%;
   min-height: 46px;
-  padding: 7px 12px;
-  border: 1px solid var(--ls-border-strong);
-  border-radius: 4px;
-  color: var(--ink);
-  background: var(--ls-neutral-wash);
-  font-size: 0.78rem;
-  font-weight: 750;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--muted);
+  background: transparent;
+  font-size: 0.8rem;
+  font-weight: 760;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
 }
 
 body:not(.imt-blue-page) .nav-link-imt {
@@ -110,8 +110,9 @@ body:not(.imt-blue-page) .nav-link-imt {
 
 body:not(.imt-blue-page) .nav-link:hover,
 body:not(.imt-blue-page) .nav-dropdown-button:hover {
-  background: var(--brand-green-strong);
-  border-color: var(--gold);
+  color: var(--ink);
+  background: var(--card);
+  border-color: var(--ls-border-strong);
 }
 
 body:not(.imt-blue-page) .nav-link.active,
@@ -131,26 +132,62 @@ body:not(.imt-blue-page) .nav-more-button {
   min-width: 0;
   color: var(--ink);
   background: var(--brand-green);
-  border-color: var(--ls-border-strong);
+  border-color: var(--ls-gold-line);
+}
+
+body:not(.imt-blue-page) .nav-more-button::after {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin: 0 0 3px 9px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  content: "";
+  transform: rotate(45deg);
+  transition: transform 150ms ease;
+}
+
+body:not(.imt-blue-page) .nav-more-button[aria-expanded="true"]::after {
+  margin-bottom: -1px;
+  transform: rotate(225deg);
 }
 
 body:not(.imt-blue-page) .nav-dropdown-menu {
   left: auto;
   right: 0;
   top: calc(100% + 6px);
-  width: min(340px, calc(100vw - 32px));
-  max-height: min(68vh, 560px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: min(780px, calc(100vw - 32px));
+  max-height: min(70vh, 620px);
   overflow-y: auto;
-  padding: 6px;
+  padding: 10px;
   border: 1px solid var(--gold);
   border-radius: 7px;
   background: var(--panel);
 }
 
+body:not(.imt-blue-page) .nav-more-group {
+  display: grid;
+  align-content: start;
+  gap: 3px;
+  min-width: 0;
+  padding: 2px;
+}
+
+body:not(.imt-blue-page) .nav-more-group-title {
+  padding: 7px 10px 5px;
+  color: var(--gold);
+  font-size: 0.7rem;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
 body:not(.imt-blue-page) .nav-dropdown-menu a {
-  min-height: 40px;
-  padding: 9px 11px;
-  border-radius: 4px;
+  min-height: 38px;
+  padding: 8px 10px;
+  border-radius: 5px;
   color: var(--ink);
   background: transparent;
 }
@@ -557,6 +594,7 @@ body:not(.imt-blue-page) :where(a, button, .button, .text-link, summary, input, 
     grid-column: 1 / -1;
     grid-row: 3;
     display: none;
+    grid-template-columns: 1fr;
     gap: 10px;
     margin: 0 0 12px;
     padding: 12px;
@@ -609,6 +647,10 @@ body:not(.imt-blue-page) :where(a, button, .button, .text-link, summary, input, 
 
   body:not(.imt-blue-page) .nav-dropdown-menu[hidden] {
     display: none;
+  }
+
+  body:not(.imt-blue-page) .nav-more-group {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   body:not(.imt-blue-page) .nav-links.open {

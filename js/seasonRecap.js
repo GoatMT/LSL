@@ -1,7 +1,7 @@
 import { renderPlayoffBracket } from "../components/playoffBracket.js";
 import { renderStandingsTable } from "../components/standingsTable.js";
 import { SITE } from "./config.js";
-import { loadSeasonData } from "./dataLoader.js?v=20261108-data3";
+import { loadAllSeasons, loadSeasonData } from "./dataLoader.js?v=20261108-data3";
 import { calculateStandings, computePlayerStats } from "./leagueEngine.js?v=3.24-playoff-threshold";
 import { setupLayout } from "./main.js?v=20261205-layout1";
 import { controlSelect, escapeHTML, setDocumentTitle, statusMessage } from "./utils.js";
@@ -10,7 +10,10 @@ setupLayout("season-recap.html");
 setDocumentTitle("Season Recap");
 
 const root = document.getElementById("page-root");
-let state = { season: SITE.defaultSeason };
+const RECAP_SEASONS = SITE.seasons.filter((year) => Number(year) >= 2024 && Number(year) <= 2026);
+const RECAP_DATA_FILES = ["teams", "players", "matches", "playoffs", "awards"];
+let state = { season: "2026" };
+let currentData = null;
 
 function playoffDataForDivision(playoffs = {}, division) {
   if (Array.isArray(playoffs.divisions)) {
@@ -133,34 +136,67 @@ function renderDivisionRecap(data, division) {
   `;
 }
 
-function render(data) {
-  const isCurrentSeason = String(data.year) === String(SITE.defaultSeason) && !data.playoffs?.champion;
-  const divisions = [...new Set((data.teams || []).map((team) => team.division))];
+function render(data, errorMessage = "") {
+  const seasons = Array.isArray(data) ? data : [data];
+  const allYears = state.season === "all";
+  const selectedSeason = seasons[0] || {};
+  const isCurrentSeason = !allYears && String(selectedSeason.year) === String(SITE.defaultSeason) && !selectedSeason.playoffs?.champion;
+  const heading = allYears ? "All Years Recap" : `${selectedSeason.year} ${isCurrentSeason ? "Season So Far" : "Recap"}`;
+  const description = allYears
+    ? `Completed season recaps from ${RECAP_SEASONS[0]} to ${RECAP_SEASONS.at(-1)}.`
+    : `${selectedSeason.event?.name || "Season summary"} | ${selectedSeason.event?.dates || "Dates TBA"}${isCurrentSeason ? " | Results update as games are completed" : ""}`;
+  const seasonOptions = [
+    { value: "all", label: "All Years" },
+    ...RECAP_SEASONS.map((year) => ({ value: year, label: year })),
+  ];
   root.innerHTML = `
     <section class="section-panel people-panel people-hero-panel">
       <div class="section-head">
         <div>
-          <span class="eyebrow">${isCurrentSeason ? "Active Season" : "Season Recap"}</span>
-          <h1>${escapeHTML(data.year)} ${isCurrentSeason ? "Season So Far" : "Recap"}</h1>
-          <p>${escapeHTML(data.event?.name || "Season summary")} | ${escapeHTML(data.event?.dates || "Dates TBA")}${isCurrentSeason ? " | Results update as games are completed" : ""}</p>
+          <span class="eyebrow">${allYears ? "Season Archive" : isCurrentSeason ? "Active Season" : "Season Recap"}</span>
+          <h1>${escapeHTML(heading)}</h1>
+          <p>${escapeHTML(description)}</p>
         </div>
       </div>
       <div class="controls">
-        ${controlSelect("season", "Season", SITE.seasons, state.season)}
+        ${controlSelect("season", "Season", seasonOptions, state.season)}
       </div>
     </section>
-    ${divisions.length ? divisions.map((division) => renderDivisionRecap(data, division)).join("") : statusMessage("empty", "No divisions are listed for this season yet.")}
+    ${errorMessage ? statusMessage("error", errorMessage) : ""}
+    ${seasons.length ? seasons.map((season) => {
+      const divisions = [...new Set((season.teams || []).map((team) => team.division).filter(Boolean))];
+      return divisions.length
+        ? divisions.map((division) => renderDivisionRecap(season, division)).join("")
+        : statusMessage("empty", `No divisions are listed for ${escapeHTML(season.year)} yet.`);
+    }).join("") : statusMessage("empty", "No season recaps are available yet.")}
   `;
 
   document.getElementById("season").addEventListener("change", async (event) => {
+    const previousSeason = state.season;
     state.season = event.target.value;
-    render(await loadSeasonData(state.season));
+    root.innerHTML = statusMessage("loading", state.season === "all" ? "Loading all season recaps..." : `Loading ${state.season} recap...`);
+    try {
+      currentData = state.season === "all"
+        ? await loadAllSeasons(RECAP_SEASONS, RECAP_DATA_FILES)
+        : await loadSeasonData(state.season, RECAP_DATA_FILES);
+      render(currentData);
+    } catch (error) {
+      console.error("Could not load season recap", error);
+      state.season = previousSeason;
+      render(currentData, "The selected recap could not be loaded. Please try again.");
+    }
   });
 }
 
 async function init() {
   root.innerHTML = statusMessage("loading", "Loading season recap...");
-  render(await loadSeasonData(state.season));
+  try {
+    currentData = await loadSeasonData(state.season, RECAP_DATA_FILES);
+    render(currentData);
+  } catch (error) {
+    console.error("Could not load the 2026 season recap", error);
+    root.innerHTML = statusMessage("error", "The season recap could not be loaded. Please try again.");
+  }
 }
 
 init();

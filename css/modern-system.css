@@ -1,27 +1,27 @@
 /* Shared design tokens and interface foundation. */
 :root {
-  --ls-canvas: #202823;
-  --ls-surface: #2a312c;
-  --ls-card: #343a36;
-  --ls-deep: #1a211c;
-  --ls-hover: #414941;
-  --ls-primary: #1b5234;
-  --ls-primary-hover: #22613b;
-  --ls-gold: #d4b66f;
+  --ls-canvas: #1f2922;
+  --ls-surface: #303230;
+  --ls-card: #3a3c3a;
+  --ls-deep: #252725;
+  --ls-hover: #444644;
+  --ls-primary: #0d4923;
+  --ls-primary-hover: #1b5630;
+  --ls-gold: #d1b166;
   --ls-gold-soft: #ead7a7;
   --ls-text: #f4f7f2;
-  --ls-muted: #c1c8c2;
-  --ls-border: #48514b;
-  --ls-border-strong: rgba(193, 200, 194, 0.22);
-  --ls-border-soft: rgba(193, 200, 194, 0.12);
-  --ls-gold-line: rgba(212, 182, 111, 0.32);
-  --ls-gold-wash: rgba(212, 182, 111, 0.07);
+  --ls-muted: #c0c3bf;
+  --ls-border: #484b48;
+  --ls-border-strong: rgba(192, 195, 191, 0.28);
+  --ls-border-soft: rgba(192, 195, 191, 0.12);
+  --ls-gold-line: rgba(209, 177, 102, 0.42);
+  --ls-gold-wash: rgba(209, 177, 102, 0.08);
   --ls-gold-surface: #403a2b;
-  --ls-border-interactive: rgba(212, 182, 111, 0.54);
-  --ls-focus-ring: 0 0 0 3px rgba(212, 182, 111, 0.28);
+  --ls-border-interactive: rgba(209, 177, 102, 0.68);
+  --ls-focus-ring: 0 0 0 3px rgba(209, 177, 102, 0.3);
   --ls-neutral-wash: rgba(244, 247, 242, 0.045);
   --ls-neutral-row: rgba(244, 247, 242, 0.025);
-  --ls-shadow: rgba(0, 0, 0, 0.22);
+  --ls-shadow: rgba(0, 0, 0, 0.26);
   --ls-success: #65b47b;
   --ls-warning: #e1b85d;
   --ls-error: #e17d72;
@@ -495,18 +495,22 @@ body.imt-blue-page :where(a, button, input, select, textarea, summary, [role="ta
 
 /* Site-wide gray, gold, charcoal, and league-green palette. */
 body:not(.imt-blue-page) {
-  --page: #1f2922;
-  --panel: #303230;
-  --card: #3a3c3a;
-  --card-2: #252725;
-  --soft: #444644;
-  --green: #0d4923;
-  --green-2: #1b5630;
-  --ink: #f4f7f2;
-  --muted: #c0c3bf;
-  --line: #484b48;
-  --gold: #d1b166;
-  --border-interactive: rgba(101, 180, 123, 0.68);
+  --page: var(--ls-canvas);
+  --panel: var(--ls-surface);
+  --card: var(--ls-card);
+  --card-2: var(--ls-deep);
+  --soft: var(--ls-hover);
+  --green: var(--ls-primary);
+  --green-2: var(--ls-primary-hover);
+  --ink: var(--ls-text);
+  --muted: var(--ls-muted);
+  --line: var(--ls-border);
+  --gold: var(--ls-gold);
+  --border-interactive: var(--ls-border-interactive);
+  --radius-lg: 12px;
+  --radius-md: 8px;
+  --radius-sm: 5px;
+  --radius-control: 6px;
 }
 
 body:not(.imt-blue-page) .page-shell::before {
