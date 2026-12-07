@@ -1,5 +1,5 @@
-import { NAV_LINKS, SITE } from "../js/config.js?v=20261206-navsimplify1";
-import { loadAllSeasons } from "../js/dataLoader.js?v=20261108-data3";
+import { NAV_LINKS, SITE } from "../js/config.js?v=20261206-features1";
+import { loadAllSeasons } from "../js/dataLoader.js?v=20261206-data-availability1";
 import { computeCoachSummary, computeCombinedPlayerStats, regularSeasonGameLabel } from "../js/leagueEngine.js";
 import { escapeHTML } from "../js/utils.js";
 

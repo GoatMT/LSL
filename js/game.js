@@ -1,11 +1,12 @@
 import { renderFormStrip } from "../components/formStrip.js";
 import { renderMatchCard } from "../components/matchCard.js?v=3.2";
 import { SITE } from "./config.js";
-import { loadAllSeasons } from "./dataLoader.js?v=20261108-data3";
+import { loadAllSeasons } from "./dataLoader.js?v=20261206-data-availability1";
 import { calculateTeamForm, calculateTeamRecord, computePlayerStats, getMatchTeams, matchGameNumberForWeek, regularSeasonGameLabel, scoreText, winnerTeamId } from "./leagueEngine.js?v=3.24-playoff-threshold";
-import { setupLayout } from "./main.js?v=20261205-layout1";
+import { setupLayout } from "./main.js?v=20261206-features1";
 import { initShareButtons, renderShareButtons } from "./shareLinks.js";
 import { escapeHTML, formatDateWithISO, getQueryParam, initials, setDocumentTitle, statusMessage, teamProfileHref } from "./utils.js";
+import { initializeMatchSummaryImage, renderMatchSummarySection } from "./matchSummaryImage.js?v=20261206-features1";
 
 setupLayout("matches.html");
 
@@ -347,6 +348,8 @@ async function init() {
       ${renderMatchCard(data, { ...match, label: matchDisplayLabel(data.matches, match), detailsOpen: true })}
     </section>
 
+    ${renderMatchSummarySection(match, data, homeName, awayName)}
+
     ${renderDataCompleteness(match)}
 
     <section class="section-panel game-teams-panel">
@@ -367,6 +370,7 @@ async function init() {
   `;
 
   initShareButtons(root);
+  initializeMatchSummaryImage(root, match, data, homeName, awayName);
 }
 
 init();

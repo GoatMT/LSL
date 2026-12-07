@@ -1,13 +1,14 @@
 import { renderFooter } from "../components/footer.js?v=20261108-shared4";
-import { hydrateNavbar, renderNavbar } from "../components/navbar.js?v=20261206-navsimplify1";
+import { hydrateNavbar, renderNavbar } from "../components/navbar.js?v=20261206-features1";
 import { initGlobalAudioDock } from "../components/liveAudioDock.js?v=20261205-footer-gap1";
 import { hydrateTabs } from "../components/tabs.js?v=20261108-shared4";
 import { SITE } from "./config.js";
-import { loadAllSeasons } from "./dataLoader.js?v=20261108-data3";
+import { loadAllSeasons } from "./dataLoader.js?v=20261206-data-availability1";
 import { computeCombinedPlayerStats, computePlayerStats, getAwards, isCompletedMatch, teamMap, winnerTeamId } from "./leagueEngine.js?v=3.24-playoff-threshold";
 import { controlSelect, escapeHTML, formatDate, formatDateWithISO, initials, setDocumentTitle, statusMessage, teamProfileHref } from "./utils.js?v=1.0";
 import { initPageAnimations } from "./animations.js?v=20260907-2";
 import { renderHomeOnThisDay, renderHomeRecordWatch, hydrateHomeRecordWatch } from "./homeSpotlights.js?v=20261108-home1";
+import { EXPECTED_LEAGUE_DATES } from "./seasonDates.js?v=20261206-features1";
 
 function playerHref(playerId = "") {
   return playerId ? `./player.html?id=${encodeURIComponent(playerId)}` : "./players.html";
@@ -804,12 +805,6 @@ function seasonStartDate(event = {}) {
 }
 
 function renderExpectedDates(allData = []) {
-  const dates = [
-    { label: "Combine Day Expected", date: "May 24, 2027" },
-    { label: "First Week", date: "Saturday Morning, June 5, 2027" },
-    { label: "Get Your Jerseys", date: "Wednesday, June 2, 2027" },
-    { label: "Teams", date: "Wednesday, June 2, 2027" },
-  ];
   const pastSeasons = allData.filter((season) => Number(season.year) >= 2024 && Number(season.year) < 2027);
 
   return `
@@ -823,7 +818,7 @@ function renderExpectedDates(allData = []) {
         <span class="pill">Planning</span>
       </div>
       <div class="home-expected-grid">
-        ${dates
+        ${EXPECTED_LEAGUE_DATES
           .map(
             (item) => `
               <article class="home-expected-card">

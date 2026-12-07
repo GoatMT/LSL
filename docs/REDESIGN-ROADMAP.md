@@ -102,6 +102,18 @@ Added an admin publishing form using Firebase email/password sign-in and a serve
 
 Checks passed: 104 fixtures and unique live-document keys, completed/live/cancelled status resolution, score/event validation, admin-claim checks, read-only Firestore rule assertions, focused page/cache checks, site asset scan, competition runtime data, projections, team tools, Starting 7, Player Card Studio, homepage leaders, and IMST checks. Live Firebase credentials/permissions and browser visual QA remain pending; Phase 11 remains in progress.
 
+## Phase 17: Personal Follows, Match Sharing, Calendar, Comparison, and Verification (Feature Complete; Browser QA Pending)
+
+Added Follow controls to individual player and team profiles, with followed entries and the last 12 distinct recently viewed profiles stored only in local browser storage. Added a My LSL destination in the More menu for reopening or unfollowing saved profiles. No account or Firebase data is used.
+
+Individual match pages now render a downloadable/shareable 1200x630 PNG containing the recorded score, scorer list, date, teams, division, and season. Missing score/scorer data is explicitly labeled rather than inferred. Added Season Comparison Lab, comparing 2024-2026 source-recorded goals, complete-score standings tables, reconciled scorer leaders, and highest-total/largest-margin records. Added a month-view Calendar with season/division/type filters, match/league-activity/expected-2027 entries, and `.ics` download. Undocumented kickoff times remain all-day events; no default kickoff is invented.
+
+Added Stats Verification Center with score/scorer reconciliation, presence checks for assists and shots, match-sheet attachment coverage, filters, and a dated correction register. The current data contains no linked match-sheet files and no dated correction entries; the UI explains that an unlinked file does not prove that no paper sheet existed. Added the correction-register schema and methodology documentation. Existing Season Recap remains the Season Hub; no duplicate page was created.
+
+The normalized loader now preserves source-field availability before converting absent event fields to arrays. Updated its session-cache key, versioned affected modules, added the pages/resources to the service-worker app shell, and bumped the worker to v172 for normal update pickup. The comparison uses only regular/playoff results with both scores present: 2024 has 19 scored matches / 70 goals, 2025 has 35 / 127, and 2026 has 35 / 156. Scorer leaders require listed goals to reconcile to each match score. These figures derive from the published data and are not an independent review of paper sheets.
+
+Automated feature, calendar export, asset, competition-data, IMST isolation, and existing page validators pass; 93 JavaScript modules/scripts parse. Live browser interaction and visual QA remain unavailable in this environment; Phase 11 remains in progress.
+
 ## Phase 1 Risks and Open Items
 
 - No Git worktree was detectable in the canonical folder during this audit, so change history and preexisting uncommitted work are unavailable here.

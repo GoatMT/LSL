@@ -28,7 +28,7 @@
       -> Automatically deleted on activation
    ========================================================= */
 
-const CACHE_NAME = "lsl-cache-v171";
+const CACHE_NAME = "lsl-cache-v173";
 const NETWORK_TIMEOUT_MS = 6_000;
 
 /*
@@ -56,10 +56,15 @@ const APP_SHELL = [
   "./team.html",
   "./unites.html",
   "./live-match-centre.html",
+  "./season-comparison.html",
+  "./calendar.html",
+  "./stats-verification.html",
+  "./my-lsl.html",
   "./live-audio.html",
   "./manifest.json",
   "./data/shared/partners.json",
   "./data/shared/news.json",
+  "./data/shared/stat-corrections.json",
 
   /* Main CSS */
   "./css/main.css?v=20261205-polish1",
@@ -86,10 +91,11 @@ const APP_SHELL = [
   "./css/free-agents.css",
   "./css/archive-pages.css",
   "./css/game-enhancements.css",
+  "./css/feature-tools.css?v=20261206-features1",
   "./js/homeFacts.js",
 
   /* Core JS */
-  "./js/main.js?v=20261205-layout1",
+  "./js/main.js?v=20261206-features1",
   "./js/seasonRecap.js?v=20261205-all-years1",
   "./js/teams.js?v=20261205-teamlabels1",
   "./js/allTime.js?v=20261205-alltime1",
@@ -99,15 +105,17 @@ const APP_SHELL = [
   "./js/tournament.js?v=20261129-imasjid1",
   "./js/tournamentData.js",
   "./js/config.js",
-  "./js/config.js?v=20261206-navsimplify1",
+  "./js/config.js?v=20261206-features1",
+  "./js/dataLoader.js?v=20261206-data-availability1",
   "./js/utils.js",
   "./js/dataLoader.js",
   "./js/leagueEngine.js",
   "./js/playerVsPlayer.js",
   "./js/playerTiers.js",
-  "./js/playerProfile.js?v=20261124-tournament-normalization",
+  "./js/playerProfile.js?v=20261206-features1",
   "./js/playerCardStudio.js?v=20261109-cardstudio1",
-  "./js/teamProfile.js?v=20261121-starting71",
+  "./js/teamProfile.js?v=20261206-features1",
+  "./js/game.js?v=20261206-features1",
   "./js/teamStartingSeven.js?v=20261121-starting71",
   "./js/unites.js?v=20261121-unites1",
   "./js/liveMatchCentre.js?v=20261121-matchcentre3",
@@ -121,9 +129,19 @@ const APP_SHELL = [
   "./js/recordWatch.js",
   "./js/captaincy.js",
   "./js/lslTimeline.js",
+  "./js/calendarLinks.js",
+  "./js/seasonDates.js?v=20261206-features1",
+  "./js/userCollections.js?v=20261206-features1",
+  "./js/statsVerificationModel.js",
+  "./js/seasonComparisonModel.js",
+  "./js/matchSummaryImage.js?v=20261206-features1",
+  "./js/myLsl.js?v=20261206-features1",
+  "./js/seasonComparison.js?v=20261206-features1",
+  "./js/calendar.js?v=20261206-features1",
+  "./js/statsVerification.js?v=20261206-features1",
 
   /* Components */
-  "./components/navbar.js?v=20261206-navsimplify1",
+  "./components/navbar.js?v=20261206-features1",
   "./components/liveAudioDock.js?v=20261205-footer-gap1",
   "./components/footer.js",
   "./components/tabs.js",

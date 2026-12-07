@@ -38,8 +38,8 @@ globalThis.document = {
   createElement() { return makeElement(); },
 };
 globalThis.window = {
-  location: { hash: "#bracket", pathname: "/tournament.html" },
-  history: { replaceState() {} },
+  location: { hash: "#bracket", pathname: "/tournament.html", search: "" },
+  history: { urls: [], replaceState(_state, _title, url) { this.urls.push(url); } },
   requestAnimationFrame(callback) { callback(); },
 };
 globalThis.MutationObserver = class { observe() {} };
@@ -70,7 +70,9 @@ function selectView(id) {
 }
 
 await selectYear("2025");
+assert.ok(window.history.urls.includes("/tournament.html?season=2025"));
 selectView("bracket");
+assert.ok(window.history.urls.includes("/tournament.html?season=2025#bracket"));
 assert.match(root.innerHTML, /Grand Final/);
 assert.match(root.innerHTML, /Hifz City/);
 assert.match(root.innerHTML, />4</);

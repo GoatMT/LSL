@@ -2,7 +2,7 @@ import { DATA_FILES, SITE } from "./config.js";
 import { slugify } from "./utils.js";
 
 let playerAliasCache;
-const DATA_CACHE_VERSION = "20261108-competition-data3";
+const DATA_CACHE_VERSION = "20261206-data-availability1";
 const DATA_CACHE_TTL_MS = 10 * 60_000;
 const DATA_FETCH_TIMEOUT_MS = 8_000;
 const jsonCache = new Map();
@@ -113,6 +113,15 @@ function canonicalizePlayerEvent(event, aliases = {}) {
 function canonicalizeMatch(match, aliases = {}) {
   if (!match || typeof match !== "object") return match;
   const next = { ...match };
+  const hasSourceField = (key) => Object.prototype.hasOwnProperty.call(match, key) && match[key] != null;
+  next.dataAvailability = {
+    ...(match.dataAvailability || {}),
+    score: match.homeScore != null && match.awayScore != null && match.homeScore !== "" && match.awayScore !== "" && Number.isFinite(Number(match.homeScore)) && Number.isFinite(Number(match.awayScore)),
+    scorers: hasSourceField("scorers") || hasSourceField("goalscorers"),
+    assists: hasSourceField("assists"),
+    shots: hasSourceField("shots"),
+    matchSheet: Boolean(match.matchSheet || match.matchSheetUrl || match.sheetImage || match.sheetUrl),
+  };
   ["scorers", "assists", "shots", "stars"].forEach((key) => {
     const entries = Array.isArray(next[key]) ? next[key] : next[key] ? [next[key]] : [];
     next[key] = entries.map((event) => canonicalizePlayerEvent(event, aliases));

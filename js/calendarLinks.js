@@ -7,11 +7,29 @@ function pad(value) {
 function parseClockToDate(baseDate, clock = "") {
   const parsed = /^(\d{1,2}):(\d{2})\s*(AM|PM)$/i.exec(String(clock).trim());
   if (!parsed) return null;
-  let hours = Number(parsed[1]) % 12;
+  const rawHours = Number(parsed[1]);
+  const minutes = Number(parsed[2]);
+  if (rawHours < 1 || rawHours > 12 || minutes > 59) return null;
+  let hours = rawHours % 12;
   if (/PM/i.test(parsed[3])) hours += 12;
   const date = new Date(baseDate);
-  date.setHours(hours, Number(parsed[2]), 0, 0);
+  date.setHours(hours, minutes, 0, 0);
   return date;
+}
+
+function parseEventTimes(baseDate, value = "") {
+  const text = String(value).trim();
+  const range = /^(.+?)(?:\s*[-\u2013]\s*|\s+to\s+)(.+)$/i.exec(text);
+  if (range) {
+    const endSuffix = /(AM|PM)$/i.exec(range[2])?.[1] || "";
+    const startText = /(?:AM|PM)$/i.test(range[1]) || !endSuffix ? range[1] : `${range[1]} ${endSuffix}`;
+    return {
+      start: parseClockToDate(baseDate, startText),
+      end: parseClockToDate(baseDate, range[2]),
+    };
+  }
+  const startOnly = /^(\d{1,2}:\d{2}\s*(?:AM|PM))(?:\s+onwards)?$/i.exec(text);
+  return { start: parseClockToDate(baseDate, startOnly?.[1] || text), end: null };
 }
 
 // Floating local date/time for ICS (no trailing Z) - calendar apps read this as
@@ -28,8 +46,29 @@ function icsUtcStamp(date) {
   return `${date.getUTCFullYear()}${pad(date.getUTCMonth() + 1)}${pad(date.getUTCDate())}T${pad(date.getUTCHours())}${pad(date.getUTCMinutes())}00Z`;
 }
 
+function icsDateStamp(date) {
+  return `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}`;
+}
+
 function escapeIcsText(value = "") {
   return String(value).replace(/\\/g, "\\\\").replace(/,/g, "\\,").replace(/;/g, "\\;").replace(/\n/g, "\\n");
+}
+
+export function parseCalendarDateKey(value = "") {
+  const text = String(value).trim();
+  const iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
+  if (iso) {
+    const [year, month, day] = iso.slice(1).map(Number);
+    const date = new Date(year, month - 1, day);
+    return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day ? text : "";
+  }
+  const natural = /^(?:(Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday),\s*)?([A-Za-z]+\s+\d{1,2},\s+\d{4})$/i.exec(text);
+  if (!natural) return "";
+  const date = new Date(natural[2]);
+  if (Number.isNaN(date.getTime())) return "";
+  const weekday = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][date.getDay()];
+  if (natural[1] && natural[1].toLowerCase() !== weekday.toLowerCase()) return "";
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
 /**
@@ -41,14 +80,23 @@ export function matchToCalendarEvent(match, data = {}, teamNames = {}) {
   const base = new Date(`${match.date}T00:00:00`);
   if (Number.isNaN(base.getTime())) return null;
 
-  const [startRaw, endRaw] = String(match.time || "").split(/\s+(?:-|to|\u2013)\s+/i);
-  const start = parseClockToDate(base, startRaw) || (() => {
-    const fallback = new Date(base);
-    fallback.setHours(9, 0, 0, 0);
-    return fallback;
-  })();
-  const parsedEnd = endRaw ? parseClockToDate(base, endRaw) : null;
-  const end = parsedEnd && parsedEnd > start ? parsedEnd : new Date(start.getTime() + 45 * 60000);
+  const { start, end: parsedEnd } = parseEventTimes(base, match.time || "");
+  if (!start) {
+    const end = new Date(base);
+    end.setDate(end.getDate() + 1);
+    const title = match.activityTitle || `${teamNames.home || match.homeTeamName || "Home team"} vs ${teamNames.away || match.awayTeamName || "Away team"}`;
+    const location = [data.event?.venue, data.event?.address].filter(Boolean).join(", ");
+    return {
+      uid: `${match.id || title}-${match.date}@lanternsoccerleague`,
+      title,
+      location,
+      description: `${data.year || ""} ${match.division || "LSL"} ${match.label || ""} - ${title}.`.replace(/\s+/g, " ").trim(),
+      start: base,
+      end,
+      allDay: true,
+    };
+  }
+  const end = parsedEnd && parsedEnd > start ? parsedEnd : null;
 
   const title = match.activityTitle || `${teamNames.home || match.homeTeamName || "Home team"} vs ${teamNames.away || match.awayTeamName || "Away team"}`;
   const location = [data.event?.venue, data.event?.address].filter(Boolean).join(", ");
@@ -63,6 +111,7 @@ export function matchToCalendarEvent(match, data = {}, teamNames = {}) {
     description,
     start,
     end,
+    allDay: false,
   };
 }
 
@@ -72,9 +121,9 @@ export function buildIcsCalendar(events = []) {
     lines.push(
       "BEGIN:VEVENT",
       `UID:${event.uid}`,
-      `DTSTAMP:${icsLocalStamp(new Date())}`,
-      `DTSTART:${icsLocalStamp(event.start)}`,
-      `DTEND:${icsLocalStamp(event.end)}`,
+      `DTSTAMP:${icsUtcStamp(new Date())}`,
+      event.allDay ? `DTSTART;VALUE=DATE:${icsDateStamp(event.start)}` : `DTSTART:${icsLocalStamp(event.start)}`,
+      event.allDay ? `DTEND;VALUE=DATE:${icsDateStamp(event.end)}` : event.end ? `DTEND:${icsLocalStamp(event.end)}` : "",
       `SUMMARY:${escapeIcsText(event.title)}`,
       event.location ? `LOCATION:${escapeIcsText(event.location)}` : "",
       event.description ? `DESCRIPTION:${escapeIcsText(event.description)}` : "",
@@ -89,7 +138,9 @@ export function googleCalendarUrl(event) {
   const params = new URLSearchParams({
     action: "TEMPLATE",
     text: event.title,
-    dates: `${icsUtcStamp(event.start)}/${icsUtcStamp(event.end)}`,
+    dates: event.allDay
+      ? `${icsDateStamp(event.start)}/${icsDateStamp(event.end)}`
+      : `${icsUtcStamp(event.start)}/${icsUtcStamp(event.end)}`,
     details: event.description || "",
     location: event.location || "",
   });
@@ -125,12 +176,14 @@ export function renderCalendarButtons(event, { compact = false } = {}) {
   if (!event) return "";
   const filename = `${event.title.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}.ics`;
   const apple = isApplePlatform();
-  const label = apple ? "Add to Apple Calendar" : "Add to Google Calendar";
-  const extraAttrs = apple ? `download="${escapeHTML(filename)}"` : `target="_blank" rel="noopener"`;
-  const href = apple ? icsDataHref([event]) : googleCalendarUrl(event);
+  const useGoogleCalendar = !apple && (event.allDay || event.end);
+  const linkClass = useGoogleCalendar ? "google" : apple ? "apple" : "";
+  const label = apple ? "Add to Apple Calendar" : useGoogleCalendar ? "Add to Google Calendar" : "Download .ics";
+  const extraAttrs = apple || !useGoogleCalendar ? `download="${escapeHTML(filename)}"` : `target="_blank" rel="noopener"`;
+  const href = useGoogleCalendar ? googleCalendarUrl(event) : icsDataHref([event]);
   return `
     <div class="calendar-add-row${compact ? " compact" : ""}">
-      <a class="calendar-add-link ${apple ? "apple" : "google"}" href="${escapeHTML(href)}" ${extraAttrs} title="${escapeHTML(label)}">
+      <a class="calendar-add-link${linkClass ? ` ${linkClass}` : ""}" href="${escapeHTML(href)}" ${extraAttrs} title="${escapeHTML(label)}">
         <span>${escapeHTML(label)}</span>
       </a>
     </div>

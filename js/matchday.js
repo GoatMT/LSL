@@ -1,8 +1,8 @@
 import { SITE } from "./config.js";
 import { matchToCalendarEvent, renderCalendarDownloadButton } from "./calendarLinks.js";
-import { loadSeasonData } from "./dataLoader.js?v=20261108-data3";
+import { loadSeasonData } from "./dataLoader.js?v=20261206-data-availability1";
 import { filterMatches, getMatchTeams, isCompletedMatch, regularSeasonGameLabel, scoreText, winnerTeamId } from "./leagueEngine.js?v=3.24-playoff-threshold";
-import { setupLayout } from "./main.js?v=20261205-layout1";
+import { setupLayout } from "./main.js?v=20261206-features1";
 import { controlSelect, escapeHTML, formatDate, formatDateWithISO, setDocumentTitle, statusMessage, teamProfileHref } from "./utils.js";
 
 setupLayout("matchday.html");

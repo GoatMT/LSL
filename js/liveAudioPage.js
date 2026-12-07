@@ -1,4 +1,4 @@
-import { setupLayout } from "./main.js?v=20261205-layout1";
+import { setupLayout } from "./main.js?v=20261206-features1";
 import { setDocumentTitle } from "./utils.js";
 
 setupLayout("live-audio.html");

@@ -142,7 +142,7 @@ assert.match(redesign, /:is\(\.empty-state, \.loading-state, \.error-state, \.ne
 assert.match(redesign, /\.loading-state\s*\{\s*animation-duration:\s*1\.8s/);
 assert.match(redesign, /\.data-table th,[\s\S]*?vertical-align:\s*middle/);
 assert.match(standings, /row\.rank === 1 \? "president-trophy"/);
-assert.match(worker, /lsl-cache-v171/);
+assert.match(worker, /lsl-cache-v173/);
 assert.match(worker, /\.\/css\/main\.css\?v=20261205-polish1/);
 assert.match(worker, /\.\/css\/modern-system\.css\?v=20261205-polish1/);
 assert.match(worker, /\.\/css\/brand-colors\.css\?v=20261205-colors1/);
@@ -154,6 +154,6 @@ assert.match(worker, /\.\/js\/teams\.js\?v=20261205-teamlabels1/);
 assert.match(worker, /\.\/js\/allTime\.js\?v=20261205-alltime1/);
 assert.match(worker, /\.\/js\/records\.js\?v=20261205-teamlabels1/);
 assert.match(main, /service-worker\.js\?v=20261205-layout1/);
-assert.match(main, /navbar\.js\?v=20261206-navsimplify1/);
+assert.match(main, /navbar\.js\?v=20261206-features1/);
 
 console.log(`Shared redesign checks passed: ${themedPages} LSL pages updated, ${imstPages} IMST page isolated, contrast, responsive, and cache assertions verified.`);

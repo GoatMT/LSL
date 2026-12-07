@@ -1,10 +1,11 @@
 import { renderPlayerCareerTable } from "../components/careerTable.js";
 import { renderFormStrip } from "../components/formStrip.js";
 import { scheduleMatches } from "./tournamentData.js";
-import { loadAllSeasons, loadJSON } from "./dataLoader.js?v=20261108-data3";
+import { loadAllSeasons, loadJSON } from "./dataLoader.js?v=20261206-data-availability1";
 import { buildPlayerCareer, calculatePlayerForm, computeCombinedPlayerStats, computePlayerStats, computePlayerVsTeamStatsBySeason, getAwards, getCurrentPlayer, getNextTeamMatch, playerOVR, playerTeamForMatch, winnerTeamId } from "./leagueEngine.js?v=3.24-playoff-threshold";
-import { setupLayout } from "./main.js?v=20261205-layout1";
+import { setupLayout } from "./main.js?v=20261206-features1";
 import { controlSelect, escapeHTML, formatDate, getQueryParam, initials, setDocumentTitle, slugify, statusMessage, unique } from "./utils.js";
+import { bindUserCollectionControls, recordRecentlyViewed, renderFollowButton } from "./userCollections.js?v=20261206-features1";
 
 setupLayout("players.html");
 
@@ -847,6 +848,8 @@ function renderProfileHeader(profile, current, ovr, careerRows = []) {
         <strong>${escapeHTML(ovr)}</strong>
       </div>
       <div class="official-profile-actions">
+        ${renderFollowButton({ type: "player", id: profile.id, name: profile.name, href: `./player.html?id=${encodeURIComponent(profile.id)}` })}
+        <a class="button secondary" href="./my-lsl.html">My LSL</a>
         <a class="button primary" href="./player-card-studio.html?id=${encodeURIComponent(profile.id)}">Create Player Card</a>
         <a class="button secondary" href="./players.html">Back To Stats</a>
       </div>
@@ -1489,6 +1492,8 @@ async function init() {
     return;
   }
 
+  recordRecentlyViewed({ type: "player", id: profile.id, name: profile.name, href: `./player.html?id=${encodeURIComponent(profile.id)}` });
+
   function render() {
     const total = computeCombinedPlayerStats(allData, { stage: state.stage }).find((player) => player.id === id) || profile;
     const career = buildPlayerCareer(allData, id, { stage: state.stage }).map((row) => ({
@@ -1530,6 +1535,7 @@ async function init() {
         </section>
       </section>
     `;
+    bindUserCollectionControls(root);
 
     document.querySelectorAll(".official-profile-photo:not(.placeholder)").forEach((photo) => {
       photo.addEventListener("error", () => {

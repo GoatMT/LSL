@@ -83,7 +83,7 @@ const renderer = await readFile(resolve(siteRoot, "js/teamStartingSeven.js"), "u
 const styles = await readFile(resolve(siteRoot, "css/team-starting-seven.css"), "utf8");
 const serviceWorker = await readFile(resolve(siteRoot, "service-worker.js"), "utf8");
 assert.match(page, /team-starting-seven\.css\?v=20261121-starting71/);
-assert.match(page, /teamProfile\.js\?v=20261121-starting71/);
+assert.match(page, /teamProfile\.js\?v=20261206-features1/);
 assert.match(controller, /Starting 7/);
 assert.match(controller, /renderStartingSevenPanel\(team, data\.year\)/);
 assert.match(controller, /setupStartingSevenGraphic\(team, data\.year\)/);
@@ -92,7 +92,7 @@ assert.match(renderer, /navigator\.share/);
 assert.match(renderer, /player\.photo/);
 assert.match(styles, /@media \(max-width: 620px\)/);
 assert.match(styles, /prefers-reduced-motion/);
-assert.match(serviceWorker, /lsl-cache-v171/);
+assert.match(serviceWorker, /lsl-cache-v173/);
 assert.match(serviceWorker, /\.\/team\.html/);
 assert.match(serviceWorker, /\.\/js\/teamStartingSeven\.js\?v=20261121-starting71/);
 assert.match(serviceWorker, /\/js\/teamStartingSeven\.js/);

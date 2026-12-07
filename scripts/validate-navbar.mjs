@@ -35,11 +35,11 @@ assert.match(styles, /body:not\(\.imt-blue-page\) \.nav-more-button\[aria-expand
 assert.match(styles, /body:not\(\.imt-blue-page\) \.nav-dropdown-menu\[hidden\]\s*\{\s*display:\s*none\s*;/);
 assert.match(styles, /@media \(max-width: 1040px\)[\s\S]*?\.nav-dropdown-menu[\s\S]*?grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
 assert.doesNotMatch(components, /\.nav-more-group-title/);
-assert.match(worker, /lsl-cache-v171/);
-assert.match(worker, /\.\/components\/navbar\.js\?v=20261206-navsimplify1/);
-assert.match(worker, /\.\/js\/config\.js\?v=20261206-navsimplify1/);
+assert.match(worker, /lsl-cache-v173/);
+assert.match(worker, /\.\/components\/navbar\.js\?v=20261206-features1/);
+assert.match(worker, /\.\/js\/config\.js\?v=20261206-features1/);
 assert.match(worker, /\.\/css\/site-redesign\.css\?v=20261206-fullpolish1/);
 assert.match(worker, /\.\/css\/components\.css\?v=20261206-navsimplify1/);
-assert.match(main, /navbar\.js\?v=20261206-navsimplify1/);
+assert.match(main, /navbar\.js\?v=20261206-features1/);
 
 console.log("Navbar checks passed: seven requested primary links, permanent More button, flat More menu, IMST access, responsive styling, and cache versions.");

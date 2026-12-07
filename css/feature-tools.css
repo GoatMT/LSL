@@ -1,0 +1,695 @@
+body:not(.imt-blue-page) .feature-page-heading h1 {
+  margin: 4px 0 8px;
+  font-size: 2rem;
+}
+
+body:not(.imt-blue-page) .feature-page-heading > p {
+  max-width: 76ch;
+  color: var(--ls-muted);
+}
+
+body:not(.imt-blue-page) .feature-controls,
+body:not(.imt-blue-page) .button-row.match-share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+body:not(.imt-blue-page) .feature-controls .button,
+body:not(.imt-blue-page) .calendar-filters .button {
+  min-height: 40px;
+}
+
+body:not(.imt-blue-page) .match-share-actions [hidden] {
+  display: none !important;
+}
+
+body:not(.imt-blue-page) .lsl-follow-button {
+  white-space: nowrap;
+}
+
+body:not(.imt-blue-page) .lsl-follow-button.is-followed {
+  color: var(--ls-gold-soft);
+  border-color: var(--ls-gold-line);
+  background: var(--ls-gold-wash);
+}
+
+body:not(.imt-blue-page) .lsl-follow-feedback {
+  align-self: center;
+  color: var(--ls-muted);
+  font-size: 0.76rem;
+}
+
+body:not(.imt-blue-page) .lsl-collection-columns,
+body:not(.imt-blue-page) .comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+body:not(.imt-blue-page) .lsl-collection-panel {
+  min-width: 0;
+}
+
+body:not(.imt-blue-page) .lsl-collection-list {
+  display: grid;
+  gap: 8px;
+}
+
+body:not(.imt-blue-page) .lsl-collection-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--ls-border);
+  border-radius: var(--radius-sm);
+  background: var(--ls-deep);
+}
+
+body:not(.imt-blue-page) .lsl-collection-row > a {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  color: var(--ls-text);
+  text-decoration: none;
+}
+
+body:not(.imt-blue-page) .lsl-collection-row > a:hover strong {
+  color: var(--ls-gold-soft);
+}
+
+body:not(.imt-blue-page) .lsl-collection-row strong {
+  overflow-wrap: anywhere;
+}
+
+body:not(.imt-blue-page) .lsl-recent-time,
+body:not(.imt-blue-page) .lsl-local-note {
+  color: var(--ls-muted);
+  font-size: 0.82rem;
+}
+
+body:not(.imt-blue-page) .comparison-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+body:not(.imt-blue-page) .comparison-season-card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--ls-gold-line);
+  background: var(--ls-deep);
+}
+
+body:not(.imt-blue-page) .comparison-season-card header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--ls-border);
+}
+
+body:not(.imt-blue-page) .comparison-season-card h2 {
+  margin: 0 0 12px;
+}
+
+body:not(.imt-blue-page) .comparison-goals,
+body:not(.imt-blue-page) .comparison-kpis > div {
+  display: grid;
+  gap: 5px;
+}
+
+body:not(.imt-blue-page) .comparison-goals {
+  margin: 16px 0 12px;
+}
+
+body:not(.imt-blue-page) .comparison-goals > span,
+body:not(.imt-blue-page) .comparison-kpis span,
+body:not(.imt-blue-page) .comparison-subsection h3,
+body:not(.imt-blue-page) .comparison-division > span {
+  color: var(--ls-muted);
+  font-size: 0.84rem;
+}
+
+body:not(.imt-blue-page) .comparison-goals > strong {
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+body:not(.imt-blue-page) .comparison-bar {
+  height: 9px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--ls-border);
+}
+
+body:not(.imt-blue-page) .comparison-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ls-gold);
+}
+
+body:not(.imt-blue-page) .comparison-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 11px 0;
+  border-top: 1px solid var(--ls-border);
+  border-bottom: 1px solid var(--ls-border);
+}
+
+body:not(.imt-blue-page) .comparison-kpis strong {
+  font-size: 1.1rem;
+}
+
+body:not(.imt-blue-page) .comparison-subsection {
+  padding-top: 14px;
+}
+
+body:not(.imt-blue-page) .comparison-subsection h3 {
+  margin: 0 0 8px;
+  color: var(--ls-gold-soft);
+  font-size: 0.95rem;
+}
+
+body:not(.imt-blue-page) .comparison-leader-list {
+  margin: 0;
+  padding-left: 20px;
+}
+
+body:not(.imt-blue-page) .comparison-leader-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--ls-border-soft);
+}
+
+body:not(.imt-blue-page) .comparison-division {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0;
+}
+
+body:not(.imt-blue-page) .comparison-division > div {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  gap: 6px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--ls-border-soft);
+  font-size: 0.88rem;
+}
+
+body:not(.imt-blue-page) .comparison-division b {
+  color: var(--ls-gold-soft);
+}
+
+body:not(.imt-blue-page) .comparison-record {
+  margin: 8px 0;
+  font-size: 0.88rem;
+}
+
+body:not(.imt-blue-page) .comparison-record small {
+  display: block;
+  margin-top: 3px;
+  color: var(--ls-muted);
+}
+
+body:not(.imt-blue-page) .comparison-full-standings {
+  margin-top: 8px;
+  border-top: 1px solid var(--ls-border);
+}
+
+body:not(.imt-blue-page) .comparison-full-standings summary {
+  padding: 8px 0;
+  color: var(--ls-gold-soft);
+  font-size: 0.82rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+body:not(.imt-blue-page) .comparison-table-wrap {
+  overflow-x: auto;
+}
+
+body:not(.imt-blue-page) .comparison-table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+}
+
+body:not(.imt-blue-page) .comparison-table-wrap th,
+body:not(.imt-blue-page) .comparison-table-wrap td {
+  padding: 6px 5px;
+  border-bottom: 1px solid var(--ls-border);
+  text-align: right;
+  white-space: nowrap;
+}
+
+body:not(.imt-blue-page) .comparison-table-wrap th:first-child,
+body:not(.imt-blue-page) .comparison-table-wrap th:nth-child(2) {
+  text-align: left;
+}
+
+body:not(.imt-blue-page) .comparison-overview {
+  display: grid;
+  grid-template-columns: minmax(160px, 0.45fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  border-color: var(--ls-gold-line);
+}
+
+body:not(.imt-blue-page) .comparison-overview > div {
+  display: grid;
+  gap: 4px;
+}
+
+body:not(.imt-blue-page) .comparison-overview strong {
+  color: var(--ls-gold-soft);
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+body:not(.imt-blue-page) .comparison-overview > p {
+  margin: 0;
+  color: var(--ls-muted);
+}
+
+body:not(.imt-blue-page) .calendar-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(145px, 1fr)) auto;
+  align-items: end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+body:not(.imt-blue-page) .calendar-filters label {
+  display: grid;
+  gap: 5px;
+  color: var(--ls-gold-soft);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+body:not(.imt-blue-page) .calendar-filters select {
+  width: 100%;
+  min-height: 42px;
+}
+
+body:not(.imt-blue-page) .calendar-month-head {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+body:not(.imt-blue-page) .calendar-month-head h2 {
+  margin: 0;
+  text-align: center;
+}
+
+body:not(.imt-blue-page) .calendar-month-head .button {
+  width: 44px;
+  min-width: 44px;
+  padding: 0;
+  font-size: 1.1rem;
+}
+
+body:not(.imt-blue-page) .calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+
+body:not(.imt-blue-page) .calendar-weekday {
+  padding: 8px 3px;
+  color: var(--ls-gold-soft);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+body:not(.imt-blue-page) .calendar-day {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 8px;
+  min-width: 0;
+  min-height: 72px;
+  padding: 9px;
+  border: 1px solid var(--ls-border);
+  border-radius: var(--radius-sm);
+  color: var(--ls-text);
+  background: var(--ls-deep);
+  text-align: left;
+  cursor: pointer;
+}
+
+body:not(.imt-blue-page) .calendar-day:hover,
+body:not(.imt-blue-page) .calendar-day.is-selected {
+  border-color: var(--ls-gold);
+  background: var(--ls-gold-wash);
+}
+
+body:not(.imt-blue-page) .calendar-day.is-outside {
+  color: var(--ls-muted);
+  opacity: 0.58;
+}
+
+body:not(.imt-blue-page) .calendar-day.is-today > span {
+  color: var(--ls-gold-soft);
+  font-weight: 850;
+}
+
+body:not(.imt-blue-page) .calendar-day.has-events > span::after {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 0 2px 6px;
+  border-radius: 50%;
+  background: var(--ls-gold);
+  content: "";
+}
+
+body:not(.imt-blue-page) .calendar-day small {
+  color: var(--ls-muted);
+  font-size: 0.7rem;
+  overflow-wrap: anywhere;
+  line-height: 1.1;
+}
+
+body:not(.imt-blue-page) .calendar-archive-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+body:not(.imt-blue-page) .calendar-archive-grid article {
+  padding: 13px;
+  border: 1px solid var(--ls-border);
+  border-radius: var(--radius-sm);
+  background: var(--ls-deep);
+}
+
+body:not(.imt-blue-page) .calendar-archive-grid h3 {
+  margin: 0 0 8px;
+  color: var(--ls-gold-soft);
+  font-size: 1rem;
+}
+
+body:not(.imt-blue-page) .calendar-archive-grid dl {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+body:not(.imt-blue-page) .calendar-archive-grid dl > div {
+  display: grid;
+  gap: 2px;
+}
+
+body:not(.imt-blue-page) .calendar-archive-grid dt {
+  color: var(--ls-muted);
+  font-size: 0.74rem;
+  font-weight: 750;
+}
+
+body:not(.imt-blue-page) .calendar-archive-grid dd {
+  margin: 0;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+body:not(.imt-blue-page) .calendar-event-list,
+body:not(.imt-blue-page) .verification-match-list,
+body:not(.imt-blue-page) .correction-history-list {
+  display: grid;
+  gap: 9px;
+}
+
+body:not(.imt-blue-page) .calendar-event-row,
+body:not(.imt-blue-page) .verification-match-row,
+body:not(.imt-blue-page) .correction-history-list > article {
+  display: grid;
+  grid-template-columns: minmax(130px, 0.25fr) minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px;
+  border: 1px solid var(--ls-border);
+  border-radius: var(--radius-sm);
+  background: var(--ls-deep);
+}
+
+body:not(.imt-blue-page) .calendar-event-row time,
+body:not(.imt-blue-page) .correction-history-list time {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  color: var(--ls-gold-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+body:not(.imt-blue-page) .calendar-event-row time span {
+  color: var(--ls-muted);
+  font-size: 0.82rem;
+}
+
+body:not(.imt-blue-page) .calendar-event-row h3,
+body:not(.imt-blue-page) .verification-match-row h3 {
+  margin: 4px 0;
+  font-size: 1.05rem;
+}
+
+body:not(.imt-blue-page) .calendar-event-row h3 a,
+body:not(.imt-blue-page) .verification-match-row h3 a {
+  color: var(--ls-text);
+  text-decoration: none;
+}
+
+body:not(.imt-blue-page) .calendar-event-row h3 a:hover,
+body:not(.imt-blue-page) .verification-match-row h3 a:hover {
+  color: var(--ls-gold-soft);
+}
+
+body:not(.imt-blue-page) .calendar-event-row p {
+  margin: 6px 0 0;
+  color: var(--ls-muted);
+  font-size: 0.86rem;
+}
+
+body:not(.imt-blue-page) .verification-summary {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 9px;
+}
+
+body:not(.imt-blue-page) .verification-summary article {
+  display: grid;
+  align-content: space-between;
+  gap: 8px;
+  min-height: 84px;
+  padding: 12px;
+  border: 1px solid var(--ls-gold-line);
+  border-radius: var(--radius-sm);
+  background: var(--ls-deep);
+}
+
+body:not(.imt-blue-page) .verification-summary span {
+  color: var(--ls-muted);
+  font-size: 0.78rem;
+}
+
+body:not(.imt-blue-page) .verification-summary strong {
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+}
+
+body:not(.imt-blue-page) .verification-disclosure {
+  padding: 12px 14px;
+  border-left: 3px solid var(--ls-gold);
+  background: var(--ls-neutral-wash);
+}
+
+body:not(.imt-blue-page) .verification-match-row {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+body:not(.imt-blue-page) .verification-match-row.is-reconciled {
+  border-left: 3px solid var(--ls-success);
+}
+
+body:not(.imt-blue-page) .verification-match-row.is-review {
+  border-left: 3px solid var(--ls-warning);
+}
+
+body:not(.imt-blue-page) .verification-match-row.is-missing {
+  border-left: 3px solid var(--ls-error);
+}
+
+body:not(.imt-blue-page) .verification-match-heading {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+body:not(.imt-blue-page) .verification-status {
+  flex: none;
+  padding: 6px 9px;
+  border: 1px solid var(--ls-border);
+  border-radius: 99px;
+  color: var(--ls-gold-soft);
+  font-size: 0.75rem;
+  font-weight: 750;
+}
+
+body:not(.imt-blue-page) .verification-field-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 7px;
+}
+
+body:not(.imt-blue-page) .verification-field-grid span {
+  padding: 8px;
+  border: 1px solid var(--ls-border-soft);
+  border-radius: 5px;
+  font-size: 0.78rem;
+}
+
+body:not(.imt-blue-page) .verification-field-grid .field-recorded {
+  color: var(--ls-success);
+}
+
+body:not(.imt-blue-page) .verification-field-grid .field-missing {
+  color: var(--ls-warning);
+}
+
+body:not(.imt-blue-page) .verification-field-grid .field-unknown {
+  color: var(--ls-muted);
+}
+
+body:not(.imt-blue-page) .verification-missing-list {
+  margin: 0;
+  color: var(--ls-muted);
+  font-size: 0.84rem;
+}
+
+body:not(.imt-blue-page) .correction-history-list > article {
+  grid-template-columns: minmax(120px, 0.22fr) minmax(0, 1fr);
+}
+
+body:not(.imt-blue-page) .correction-history-list p {
+  margin: 4px 0;
+}
+
+body:not(.imt-blue-page) .correction-history-list span,
+body:not(.imt-blue-page) .correction-history-list a {
+  display: block;
+  margin-top: 5px;
+  color: var(--ls-muted);
+  font-size: 0.82rem;
+}
+
+body:not(.imt-blue-page) .match-summary-canvas {
+  display: block;
+  width: min(100%, 960px);
+  height: auto;
+  margin: 0 auto;
+  border: 1px solid var(--ls-gold-line);
+  border-radius: var(--radius-sm);
+  background: var(--ls-canvas);
+}
+
+body:not(.imt-blue-page) .match-summary-alt {
+  max-width: 960px;
+  margin: 9px auto 0;
+  color: var(--ls-muted);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+body:not(.imt-blue-page) .match-share-actions,
+body:not(.imt-blue-page) .match-summary-status {
+  max-width: 960px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+@media (max-width: 900px) {
+  body:not(.imt-blue-page) .comparison-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body:not(.imt-blue-page) .verification-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  body:not(.imt-blue-page) .verification-field-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  body:not(.imt-blue-page) .lsl-collection-columns,
+  body:not(.imt-blue-page) .comparison-grid,
+  body:not(.imt-blue-page) .comparison-overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body:not(.imt-blue-page) .calendar-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body:not(.imt-blue-page) .calendar-archive-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body:not(.imt-blue-page) .calendar-filters .calendar-download-button {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  body:not(.imt-blue-page) .calendar-day {
+    min-height: 54px;
+    padding: 6px;
+    gap: 5px;
+  }
+
+  body:not(.imt-blue-page) .calendar-day small {
+    font-size: 0.62rem;
+  }
+
+  body:not(.imt-blue-page) .calendar-event-row,
+  body:not(.imt-blue-page) .correction-history-list > article {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  body:not(.imt-blue-page) .verification-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body:not(.imt-blue-page) .verification-field-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body:not(.imt-blue-page) .verification-match-heading {
+    flex-direction: column;
+  }
+
+  body:not(.imt-blue-page) .lsl-collection-row {
+    align-items: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:not(.imt-blue-page) .comparison-bar span,
+  body:not(.imt-blue-page) .calendar-day {
+    transition: none;
+  }
+}

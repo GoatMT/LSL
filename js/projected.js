@@ -1,5 +1,5 @@
-import { loadAllSeasons, loadJSON, loadSeasonData } from "./dataLoader.js?v=20261108-data3";
-import { setupLayout } from "./main.js?v=20261205-layout1";
+import { loadAllSeasons, loadJSON, loadSeasonData } from "./dataLoader.js?v=20261206-data-availability1";
+import { setupLayout } from "./main.js?v=20261206-features1";
 import { SITE } from "./config.js";
 import { buildPlayerProjections } from "./playerProjectionModel.js?v=20261109-playerproj1";
 import { escapeHTML, initials, leadershipRoleLabel, leadershipRoleShort, setDocumentTitle, statusMessage, teamProfileHref } from "./utils.js";

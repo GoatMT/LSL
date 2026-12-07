@@ -1,5 +1,5 @@
-import { setupLayout } from "./main.js?v=20261205-layout1";
-import { loadJSON } from "./dataLoader.js?v=20261108-data3";
+import { setupLayout } from "./main.js?v=20261206-features1";
+import { loadJSON } from "./dataLoader.js?v=20261206-data-availability1";
 import { createPulseCloudStore, fetchAllPulseAccounts } from "./pulseFirebase.js?v=1.2";
 import { initNotificationButton, renderNotificationButton } from "./pulseNotifications.js?v=20260913-1";
 import { avatarMarkup, compressImageToDataUrl, compressImageToSquareDataUrl, OFFICIAL_BASE_POSTS, normalizePost, pulseProfileHref, renderPostBody } from "./pulseShared.js";

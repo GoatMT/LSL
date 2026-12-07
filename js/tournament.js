@@ -1,4 +1,4 @@
-import { loadSeasonData } from "./dataLoader.js?v=20261108-data3";
+import { loadSeasonData } from "./dataLoader.js?v=20261206-data-availability1";
 import { renderFooter } from "../components/footer.js";
 import { initGlobalAudioDock } from "../components/liveAudioDock.js?v=20261205-footer-gap1";
 import { controlSelect, escapeHTML, initials, setDocumentTitle, statusMessage } from "./utils.js";
@@ -14,6 +14,7 @@ initGlobalAudioDock();
 const root = document.getElementById("page-root");
 initPageAnimations();
 const YEARS = ["2027", "2026", "2025"];
+const requestedSeason = new URLSearchParams(window.location.search).get("season");
 const VIEWS = [
   { id: "home", label: "Tournament Home" },
   { id: "schedule", label: "Schedule" },
@@ -26,10 +27,17 @@ const VIEWS = [
 ];
 
 let state = {
-  season: "2027",
+  season: YEARS.includes(requestedSeason) ? requestedSeason : "2027",
   view: window.location.hash?.replace("#", "") || "home",
   standingsView: "",
 };
+
+function tournamentUrl(view = "") {
+  const params = new URLSearchParams(window.location.search || "");
+  params.set("season", state.season);
+  const hash = view ? `#${view}` : "";
+  return `${window.location.pathname || "./tournament.html"}?${params.toString()}${hash}`;
+}
 
 function playerHref(playerId = "") {
   return playerId ? `./player.html?id=${encodeURIComponent(playerId)}` : "./players.html";
@@ -779,12 +787,13 @@ function hydrate(tournament) {
     state.season = event.target.value;
     state.view = "home";
     state.standingsView = "";
-    window.history.replaceState(null, "", window.location.pathname);
+    window.history.replaceState(null, "", tournamentUrl());
     try {
       render(await loadSeasonData(state.season));
     } catch (error) {
       console.error("Could not load the Inter-Madrasah season", error);
       state.season = previousSeason;
+      window.history.replaceState(null, "", tournamentUrl());
       root.innerHTML = statusMessage("error", "This tournament season could not load. Please try again.");
     }
   });
@@ -792,7 +801,7 @@ function hydrate(tournament) {
   root.querySelectorAll("[data-imt-view]").forEach((button) => {
     button.addEventListener("click", () => {
       state.view = button.dataset.imtView || "home";
-      window.history.replaceState(null, "", `#${state.view}`);
+      window.history.replaceState(null, "", tournamentUrl(state.view));
       render({ tournament });
       root.querySelector(`[data-imt-view="${state.view}"]`)?.focus();
     });

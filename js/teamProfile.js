@@ -1,10 +1,11 @@
 import { renderFormStrip } from "../components/formStrip.js";
 import { SITE } from "./config.js";
-import { loadAllSeasons } from "./dataLoader.js?v=20261108-data3";
+import { loadAllSeasons } from "./dataLoader.js?v=20261206-data-availability1";
 import { renderStartingSevenPanel, setupStartingSevenGraphic } from "./teamStartingSeven.js?v=20261121-starting71";
 import { calculateStandings, calculateTeamForm, calculateTeamRecord, computeCombinedPlayerStats, computePlayerStats, getAwards, getNextTeamMatch, isCompletedMatch, playersWithOVR, regularSeasonGameLabel, scoreText, teamOVR, winnerTeamId } from "./leagueEngine.js?v=3.24-playoff-threshold";
-import { setupLayout } from "./main.js?v=20261205-layout1";
+import { setupLayout } from "./main.js?v=20261206-features1";
 import { escapeHTML, formatDateWithISO, getQueryParam, initials, leadershipRoleLabel, leadershipRoleShort, setDocumentTitle, statusMessage } from "./utils.js";
+import { bindUserCollectionControls, recordRecentlyViewed, renderFollowButton } from "./userCollections.js?v=20261206-features1";
 
 setupLayout("teams.html");
 
@@ -577,6 +578,8 @@ function render(allData) {
   const players = teamPlayers(data, team.id).map((player) => ({ ...player, ovr: ratings.get(player.id) || 60 }));
   const matches = teamMatches(data, team.id);
 
+  recordRecentlyViewed({ type: "team", id: team.id, name: team.name, href: `./team.html?id=${encodeURIComponent(team.id)}&season=${encodeURIComponent(data.year)}` });
+
   setDocumentTitle(team.name);
   root.innerHTML = `
     <section class="section-panel team-profile-hero">
@@ -587,6 +590,8 @@ function render(allData) {
           <h1>${escapeHTML(team.name)}</h1>
           <p>${escapeHTML(team.division)} | Coach: ${coachLink(coach || { id: team.coachId, name: team.coachName })}</p>
           <div class="team-profile-actions">
+            ${renderFollowButton({ type: "team", id: team.id, name: team.name, href: `./team.html?id=${encodeURIComponent(team.id)}&season=${encodeURIComponent(data.year)}` })}
+            <a class="text-link" href="./my-lsl.html">My LSL</a>
             <a class="text-link" href="./teams.html">Back to teams</a>
           </div>
         </div>
@@ -668,6 +673,7 @@ function render(allData) {
 
   setupProfilePanels();
   setupStartingSevenGraphic(team, data.year);
+  bindUserCollectionControls(root);
 }
 
 async function init() {
