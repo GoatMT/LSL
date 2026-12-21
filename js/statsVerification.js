@@ -1,4 +1,4 @@
-import { setupLayout } from "./main.js?v=20261206-features1";
+import { setupLayout } from "./main.js?v=20261207-cleanup1";
 import { loadAllSeasons, loadJSON } from "./dataLoader.js?v=20261206-data-availability1";
 import { inspectMatchRecord } from "./statsVerificationModel.js";
 import { getMatchTeams, regularSeasonGameLabel, scoreText } from "./leagueEngine.js?v=3.24-playoff-threshold";

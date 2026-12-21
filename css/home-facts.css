@@ -13,7 +13,7 @@
 .home-facts a:focus-visible, .home-facts button:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
 .home-facts > .text-link { justify-self: start; }
 .home-expected-dates {
-  border-color: rgba(199, 163, 103, 0.38);
+  border-color: rgba(213, 181, 111, 0.38);
   background: #202a23;
 }
 .home-lantern-rush {
@@ -21,7 +21,7 @@
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 20px;
-  border-color: rgba(199, 163, 103, 0.52);
+  border-color: rgba(213, 181, 111, 0.52);
   background:
     linear-gradient(120deg, rgba(39, 41, 39, 0.94), rgba(32, 42, 35, 0.96)),
     var(--panel);
@@ -33,10 +33,10 @@
   width: 160px;
   height: 126px;
   padding: 10px;
-  border: 1px solid rgba(199, 163, 103, 0.66);
+  border: 1px solid rgba(213, 181, 111, 0.66);
   border-radius: 18px;
-  background: radial-gradient(circle at 50% 34%, rgba(199, 163, 103, 0.12), transparent 58%), rgba(7, 24, 12, 0.66);
-  box-shadow: inset 0 0 0 3px rgba(199, 163, 103, 0.08), 0 12px 28px rgba(0, 0, 0, 0.2);
+  background: radial-gradient(circle at 50% 34%, rgba(213, 181, 111, 0.12), transparent 58%), rgba(7, 24, 12, 0.66);
+  box-shadow: inset 0 0 0 3px rgba(213, 181, 111, 0.08), 0 12px 28px rgba(0, 0, 0, 0.2);
 }
 .home-lantern-rush-mark img {
   width: 100%;
@@ -76,7 +76,7 @@
   display: grid;
   gap: 8px;
   padding: 18px;
-  border: 1px solid rgba(199, 163, 103, 0.28);
+  border: 1px solid rgba(213, 181, 111, 0.28);
   border-radius: 14px;
   background: #172018;
 }
@@ -107,7 +107,7 @@
 .home-season-date-card {
   min-width: 0;
   padding: 16px 0 0;
-  border-top: 2px solid rgba(199, 163, 103, 0.58);
+  border-top: 2px solid rgba(213, 181, 111, 0.58);
 }
 .home-season-date-year {
   display: block;

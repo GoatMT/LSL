@@ -1,6 +1,6 @@
 import { loadAllSeasons } from "./dataLoader.js?v=20261206-data-availability1";
 import { computeCombinedPlayerStats, computePlayerStats, getAwards, playerOVR } from "./leagueEngine.js?v=3.24-playoff-threshold";
-import { setupLayout } from "./main.js?v=20261206-features1";
+import { setupLayout } from "./main.js?v=20261207-cleanup1";
 import { escapeHTML, getQueryParam, initials, setDocumentTitle, statusMessage, unique } from "./utils.js";
 
 setupLayout("player-card-studio.html");
@@ -144,11 +144,11 @@ function renderCard(ctx, player, photo) {
   const width = ctx.canvas.width;
   const height = ctx.canvas.height;
   ctx.clearRect(0, 0, width, height);
-  ctx.fillStyle = "#252725";
+  ctx.fillStyle = "#1d211e";
   ctx.fillRect(0, 0, width, height);
-  roundedRect(ctx, 20, 20, width - 40, height - 40, 40, "#303230", "#d1b166", 4);
-  roundedRect(ctx, 22, 22, width - 44, 335, 38, "#0d4923", null);
-  ctx.fillStyle = "#d1b166";
+  roundedRect(ctx, 20, 20, width - 40, height - 40, 40, "#222623", "#d5b56f", 4);
+  roundedRect(ctx, 22, 22, width - 44, 335, 38, "#14532d", null);
+  ctx.fillStyle = "#d5b56f";
   ctx.fillRect(22, 350, width - 44, 7);
 
   ctx.fillStyle = "#e1c783";
@@ -157,16 +157,16 @@ function renderCard(ctx, player, photo) {
   ctx.fillStyle = "#f5f5f2";
   fitText(ctx, player.name, 1030, 76, 900);
   ctx.fillText(player.name, 72, 190);
-  ctx.fillStyle = "#c0c3bf";
+  ctx.fillStyle = "#bdc3bd";
   ctx.font = "600 28px system-ui, 'Segoe UI', sans-serif";
   ctx.fillText(clean(player.position, "Position not recorded") + "  |  " + clean(player.division, "Division not recorded"), 76, 250);
 
   const portrait = { x: 72, y: 410, width: 430, height: 500 };
-  roundedRect(ctx, portrait.x - 8, portrait.y - 8, portrait.width + 16, portrait.height + 16, 36, "#252725", "#d1b166", 3);
+  roundedRect(ctx, portrait.x - 8, portrait.y - 8, portrait.width + 16, portrait.height + 16, 36, "#1d211e", "#d5b56f", 3);
   if (photo) {
     drawCover(ctx, photo, portrait.x, portrait.y, portrait.width, portrait.height);
   } else {
-    roundedRect(ctx, portrait.x, portrait.y, portrait.width, portrait.height, 28, "#1b5630", null);
+    roundedRect(ctx, portrait.x, portrait.y, portrait.width, portrait.height, 28, "#1d6838", null);
     ctx.fillStyle = "#f5f5f2";
     ctx.textAlign = "center";
     fitText(ctx, initials(player.name), 360, 124, 900);
@@ -174,22 +174,22 @@ function renderCard(ctx, player, photo) {
     ctx.textAlign = "left";
   }
 
-  ctx.fillStyle = "#d1b166";
+  ctx.fillStyle = "#d5b56f";
   ctx.font = "900 26px system-ui, 'Segoe UI', sans-serif";
   ctx.fillText("JERSEY", 570, 445);
   ctx.fillStyle = "#f5f5f2";
   const jersey = player.latestJersey ? "#" + player.latestJersey : "Not listed";
   fitText(ctx, jersey, 520, 72, 900);
   ctx.fillText(jersey, 570, 525);
-  roundedRect(ctx, 570, 585, 280, 190, 24, "#252725", "#484b48", 2);
-  ctx.fillStyle = "#d1b166";
+  roundedRect(ctx, 570, 585, 280, 190, 24, "#1d211e", "#3c433e", 2);
+  ctx.fillStyle = "#d5b56f";
   ctx.font = "900 25px system-ui, 'Segoe UI', sans-serif";
   ctx.fillText("LSL OVR", 600, 632);
   ctx.fillStyle = "#f5f5f2";
   ctx.font = "900 92px system-ui, 'Segoe UI', sans-serif";
   ctx.fillText(String(player.ovr), 598, 732);
 
-  ctx.fillStyle = "#d1b166";
+  ctx.fillStyle = "#d5b56f";
   ctx.font = "900 25px system-ui, 'Segoe UI', sans-serif";
   ctx.fillText("CLUB HISTORY  |  2024-2026", 570, 838);
   ctx.fillStyle = "#f5f5f2";
@@ -210,8 +210,8 @@ function renderCard(ctx, player, photo) {
   const statWidth = (1056 - statGap * 3) / 4;
   statValues.forEach(([label, value], index) => {
     const x = statX + index * (statWidth + statGap);
-    roundedRect(ctx, x, statY, statWidth, 150, 18, "#252725", "#484b48", 2);
-    ctx.fillStyle = "#d1b166";
+    roundedRect(ctx, x, statY, statWidth, 150, 18, "#1d211e", "#3c433e", 2);
+    ctx.fillStyle = "#d5b56f";
     ctx.font = "900 20px system-ui, 'Segoe UI', sans-serif";
     ctx.textAlign = "center";
     ctx.fillText(label, x + statWidth / 2, statY + 43);
@@ -221,8 +221,8 @@ function renderCard(ctx, player, photo) {
     ctx.textAlign = "left";
   });
 
-  roundedRect(ctx, 72, 1170, 1056, 235, 22, "#3a3c3a", "#484b48", 2);
-  ctx.fillStyle = "#d1b166";
+  roundedRect(ctx, 72, 1170, 1056, 235, 22, "#2b302c", "#3c433e", 2);
+  ctx.fillStyle = "#d5b56f";
   ctx.font = "900 25px system-ui, 'Segoe UI', sans-serif";
   ctx.fillText("HONORS & ACHIEVEMENTS", 105, 1220);
   ctx.fillStyle = "#f5f5f2";
@@ -231,16 +231,16 @@ function renderCard(ctx, player, photo) {
   if (honors.length) {
     honors.forEach((honor, index) => wrapText(ctx, "- " + honor, 108, 1270 + index * 43, 980, 32, 1));
     if (player.honors.length > 3) {
-      ctx.fillStyle = "#c0c3bf";
+      ctx.fillStyle = "#bdc3bd";
       ctx.font = "600 20px system-ui, 'Segoe UI', sans-serif";
       ctx.fillText("+ " + (player.honors.length - 3) + " more listed honor" + (player.honors.length === 4 ? "" : "s"), 108, 1390);
     }
   } else {
-    ctx.fillStyle = "#c0c3bf";
+    ctx.fillStyle = "#bdc3bd";
     ctx.fillText("No verified honors recorded", 108, 1270);
   }
   ctx.textAlign = "right";
-  ctx.fillStyle = "#c0c3bf";
+  ctx.fillStyle = "#bdc3bd";
   ctx.font = "600 18px system-ui, 'Segoe UI', sans-serif";
   ctx.fillText("Verified LSL data through 2026", 1095, 1450);
   ctx.textAlign = "left";

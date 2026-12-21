@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Lantern Soccer League (LSL) is a static multi-page league platform for seasons, standings, matches, player/team/coach records, awards, media, playoff brackets, the Hall of Fame, and the separate Inter-Madrasah Soccer Tournament (IMST). The site also includes account-backed community features and Franchise Mode.
+Lantern Soccer League (LSL) is a static multi-page league platform for seasons, standings, matches, player/team/coach records, awards, media, playoff brackets, the Hall of Fame, and the separate Inter-Madrasah Soccer Tournament (IMST). The site also includes account-backed community features and a link to the separate Lantern Rush game.
 
 ## Runtime
 
@@ -16,7 +16,7 @@ Lantern Soccer League (LSL) is a static multi-page league platform for seasons, 
 - 41 active root HTML entry pages (including `404.html`); 2 archived HTML files under `_archive/`.
 - 58 JavaScript modules in `js/`, plus 11 shared component modules.
 - 14 CSS files under `css/`.
-- 42 season JSON files across 2024-2027, plus 15 shared/franchise JSON files (57 JSON files total under `data/`).
+- 42 season JSON files across 2024-2027 plus shared site JSON data under `data/`; retired Franchise Mode data has been removed.
 - Approximately 50 logo assets and 180 media assets (119 MP4 files).
 - No root package manifest or checked-in test runner was found. `functions/package.json` is scoped to backend functions.
 - The LSL Website folder did not expose a Git worktree during this audit; repository history/status could not be verified here.

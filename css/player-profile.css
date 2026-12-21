@@ -9,7 +9,7 @@
   background:
     linear-gradient(110deg, rgba(13, 73, 35, 0.74), rgba(48, 50, 48, 0.94) 48%),
     var(--panel);
-  border-color: rgba(209, 177, 102, 0.48);
+  border-color: rgba(213, 181, 111, 0.48);
   border-radius: 16px;
 }
 
@@ -25,7 +25,7 @@
 }
 
 .official-profile-identity .official-profile-latest-team {
-  color: #c0c3bf;
+  color: #bdc3bd;
   font-size: 0.86rem;
   font-weight: 550;
 }
@@ -35,7 +35,7 @@
 }
 
 .official-profile-latest-team span {
-  color: #d1b166;
+  color: #d5b56f;
   font-size: 0.8rem;
   white-space: nowrap;
 }
@@ -43,7 +43,7 @@
 .official-profile-ovr-card {
   min-height: 112px;
   border-radius: 12px;
-  background: #0d4923;
+  background: #14532d;
 }
 
 .official-profile-actions {
@@ -59,8 +59,8 @@
 
 .official-profile-actions .button.primary {
   color: #fff;
-  background: #0d4923;
-  border-color: #d1b166;
+  background: #14532d;
+  border-color: #d5b56f;
 }
 
 .player-jump-nav {
@@ -76,13 +76,13 @@
   min-height: 104px;
   gap: 6px;
   padding: 14px 10px;
-  background: #303230;
-  border-color: #484b48;
+  background: #222623;
+  border-color: #3c433e;
   border-radius: 12px;
 }
 
 .official-stat-card span {
-  color: #d1b166;
+  color: #d5b56f;
   font-size: 0.76rem;
   line-height: 1.25;
   text-align: center;

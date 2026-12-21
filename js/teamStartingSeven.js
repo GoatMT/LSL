@@ -126,7 +126,7 @@ function drawPhoto(ctx, image, x, y, radius, player) {
     const sy = (image.height - side) / 2;
     ctx.drawImage(image, sx, sy, side, side, x - radius, y - radius, radius * 2, radius * 2);
   } else {
-    ctx.fillStyle = "#1b5630";
+    ctx.fillStyle = "#1d6838";
     ctx.fill();
     const playerInitials = String(player.name || "?").split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
     ctx.fillStyle = "#f5f5f2";
@@ -143,15 +143,15 @@ function drawGraphic(canvas, team, lineup, images) {
   const width = canvas.width;
   const height = canvas.height;
   ctx.clearRect(0, 0, width, height);
-  ctx.fillStyle = "#252725";
+  ctx.fillStyle = "#1d211e";
   ctx.fillRect(0, 0, width, height);
-  ctx.strokeStyle = "#d1b166";
+  ctx.strokeStyle = "#d5b56f";
   ctx.lineWidth = 4;
   ctx.beginPath();
   ctx.roundRect(18, 18, width - 36, height - 36, 28);
   ctx.stroke();
 
-  ctx.fillStyle = "#d1b166";
+  ctx.fillStyle = "#d5b56f";
   ctx.font = "800 22px system-ui, 'Segoe UI', sans-serif";
   ctx.textAlign = "left";
   ctx.fillText("LANTERN SOCCER LEAGUE  |  CONFIRMED STARTING 7", 58, 65);
@@ -166,9 +166,9 @@ function drawGraphic(canvas, team, lineup, images) {
   ctx.textAlign = "right";
   ctx.beginPath();
   ctx.roundRect(960, 76, 180, 58, 15);
-  ctx.fillStyle = "#303230";
+  ctx.fillStyle = "#222623";
   ctx.fill();
-  ctx.strokeStyle = "#d1b166";
+  ctx.strokeStyle = "#d5b56f";
   ctx.lineWidth = 2;
   ctx.stroke();
   ctx.fillStyle = "#e1c783";
@@ -212,9 +212,9 @@ function drawGraphic(canvas, team, lineup, images) {
     const py = field.y + y * field.h;
     ctx.beginPath();
     ctx.arc(px, py, radius + 5, 0, Math.PI * 2);
-    ctx.fillStyle = "#252725";
+    ctx.fillStyle = "#1d211e";
     ctx.fill();
-    ctx.strokeStyle = "#d1b166";
+    ctx.strokeStyle = "#d5b56f";
     ctx.lineWidth = 4;
     ctx.stroke();
     drawPhoto(ctx, images.get(player.id), px, py, radius, player);
@@ -224,9 +224,9 @@ function drawGraphic(canvas, team, lineup, images) {
     const jerseyWidth = Math.max(62, ctx.measureText(jersey).width + 22);
     ctx.beginPath();
     ctx.roundRect(px - jerseyWidth / 2, py - radius - 23, jerseyWidth, 31, 10);
-    ctx.fillStyle = "#d1b166";
+    ctx.fillStyle = "#d5b56f";
     ctx.fill();
-    ctx.fillStyle = "#252725";
+    ctx.fillStyle = "#1d211e";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText(jersey, px, py - radius - 8);
@@ -241,9 +241,9 @@ function drawGraphic(canvas, team, lineup, images) {
     const labelWidth = Math.max(105, ctx.measureText(name).width + 20);
     ctx.beginPath();
     ctx.roundRect(px - labelWidth / 2, py + radius + 7, labelWidth, 31, 9);
-    ctx.fillStyle = "#252725";
+    ctx.fillStyle = "#1d211e";
     ctx.fill();
-    ctx.strokeStyle = "rgba(209,177,102,0.75)";
+    ctx.strokeStyle = "rgba(213,181,111,0.75)";
     ctx.lineWidth = 1.5;
     ctx.stroke();
     ctx.fillStyle = "#f5f5f2";
@@ -255,7 +255,7 @@ function drawGraphic(canvas, team, lineup, images) {
 
   ctx.textAlign = "right";
   ctx.textBaseline = "alphabetic";
-  ctx.fillStyle = "#c0c3bf";
+  ctx.fillStyle = "#bdc3bd";
   ctx.font = "600 17px system-ui, 'Segoe UI', sans-serif";
   ctx.fillText("Confirmed " + lineup.confirmedAt.slice(0, 10) + " | " + lineup.source, width - 58, height - 38);
   ctx.textAlign = "left";

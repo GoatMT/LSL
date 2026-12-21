@@ -3,7 +3,7 @@ import { renderFormStrip } from "../components/formStrip.js";
 import { scheduleMatches } from "./tournamentData.js";
 import { loadAllSeasons, loadJSON } from "./dataLoader.js?v=20261206-data-availability1";
 import { buildPlayerCareer, calculatePlayerForm, computeCombinedPlayerStats, computePlayerStats, computePlayerVsTeamStatsBySeason, getAwards, getCurrentPlayer, getNextTeamMatch, playerOVR, playerTeamForMatch, winnerTeamId } from "./leagueEngine.js?v=3.24-playoff-threshold";
-import { setupLayout } from "./main.js?v=20261206-features1";
+import { setupLayout } from "./main.js?v=20261207-cleanup1";
 import { controlSelect, escapeHTML, formatDate, getQueryParam, initials, setDocumentTitle, slugify, statusMessage, unique } from "./utils.js";
 import { bindUserCollectionControls, recordRecentlyViewed, renderFollowButton } from "./userCollections.js?v=20261206-features1";
 

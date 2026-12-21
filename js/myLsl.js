@@ -1,4 +1,4 @@
-import { setupLayout } from "./main.js?v=20261206-features1";
+import { setupLayout } from "./main.js?v=20261207-cleanup1";
 import { escapeHTML, setDocumentTitle, statusMessage } from "./utils.js";
 import { bindUserCollectionControls, getUserCollections, renderCollectionLink } from "./userCollections.js?v=20261206-features1";
 

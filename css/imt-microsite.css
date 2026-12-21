@@ -1,0 +1,108 @@
+/* Independent Inter-Madrasah microsite: retain its blue identity, refine its surfaces. */
+body.imt-blue-page {
+  --imt-canvas: #e7edf3;
+  --imt-panel: #f8fafc;
+  --imt-card: #ffffff;
+  --imt-ink: #14263a;
+  --imt-muted: #4a6075;
+  --imt-blue: #0c3159;
+  --imt-blue-hover: #154c7f;
+  --imt-accent: #3a91d6;
+  --imt-line: #cbd6e1;
+  min-height: 100vh;
+  color: var(--imt-ink);
+  background: var(--imt-canvas);
+}
+
+.imt-blue-page .page-shell {
+  width: min(calc(100% - 40px), 1320px);
+  padding-block: 20px 46px;
+}
+
+.imt-blue-page .imt-page-shell {
+  gap: 16px;
+}
+
+.imt-blue-page :is(.imt-site-bar, .imt-blue-hero, .imt-subnav, .imt-status-panel, .imt-section, .imt-quick-actions) {
+  min-width: 0;
+  border: 1px solid var(--imt-line);
+  border-radius: 10px;
+  box-shadow: 0 5px 16px rgba(18, 38, 58, 0.07);
+}
+
+.imt-blue-page .imt-site-bar {
+  padding: 16px 18px;
+  border-color: #1d527e;
+  background: var(--imt-blue);
+}
+
+.imt-blue-page .imt-blue-hero {
+  border-color: #1e527e;
+  background: linear-gradient(120deg, #092744, #174e7d);
+}
+
+.imt-blue-page .imt-section,
+.imt-blue-page .imt-status-panel,
+.imt-blue-page .imt-quick-actions {
+  background: var(--imt-panel);
+}
+
+.imt-blue-page .imt-section {
+  padding: 18px;
+}
+
+.imt-blue-page .imt-subnav {
+  padding: 8px;
+  background: #dce7f0;
+}
+
+.imt-blue-page :is(.imt-blue-button, .imt-quick-actions button, .imt-choice-row button, .imt-lsl-home) {
+  min-height: 42px;
+  border: 1px solid #2a628e;
+  border-radius: 6px;
+  background: var(--imt-blue);
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+
+.imt-blue-page :is(.imt-blue-button, .imt-quick-actions button, .imt-choice-row button):hover:not(:disabled) {
+  border-color: var(--imt-accent);
+  background: var(--imt-blue-hover);
+}
+
+.imt-blue-page :is(input, select, textarea) {
+  min-height: 42px;
+  border: 1px solid var(--imt-line);
+  border-radius: 6px;
+  color: var(--imt-ink);
+  background: var(--imt-card);
+}
+
+.imt-blue-page :is(a, button, input, select, textarea, [role="tab"]):focus-visible {
+  outline: 2px solid #1675bd;
+  outline-offset: 2px;
+}
+
+.imt-blue-page .site-footer {
+  border-top: 1px solid #234c70;
+  background: var(--imt-blue);
+}
+
+@media (max-width: 760px) {
+  .imt-blue-page .page-shell {
+    width: min(calc(100% - 24px), 640px);
+    padding-block: 12px 32px;
+  }
+
+  .imt-blue-page .imt-section {
+    padding: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .imt-blue-page *,
+  .imt-blue-page *::before,
+  .imt-blue-page *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

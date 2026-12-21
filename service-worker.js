@@ -28,7 +28,7 @@
       -> Automatically deleted on activation
    ========================================================= */
 
-const CACHE_NAME = "lsl-cache-v173";
+const CACHE_NAME = "lsl-cache-v175";
 const NETWORK_TIMEOUT_MS = 6_000;
 
 /*
@@ -67,35 +67,36 @@ const APP_SHELL = [
   "./data/shared/stat-corrections.json",
 
   /* Main CSS */
-  "./css/main.css?v=20261205-polish1",
-  "./css/components.css?v=20261206-navsimplify1",
+  "./css/main.css?v=20261207-cleanup1",
+  "./css/components.css?v=20261207-cleanup1",
   "./css/responsive.css",
-  "./css/modern-system.css?v=20261205-polish1",
+  "./css/modern-system.css?v=20261207-cleanup1",
   "./css/brand-colors.css?v=20261205-colors1",
-  "./css/site-redesign.css?v=20261206-fullpolish1",
+  "./css/site-redesign.css?v=20261207-cleanup1",
   "./css/all-time.css?v=20261205-filterborders1",
-  "./css/projected.css?v=20261109-playerproj1",
-  "./css/homepage.css",
+  "./css/projected.css?v=20261207-cleanup1",
+  "./css/homepage.css?v=20261207-cleanup1",
+  "./css/imt-microsite.css?v=20261207-cleanup1",
   "./css/playoff-bracket.css",
-  "./css/players.css",
-  "./css/player-profile.css?v=20261109-cardstudio1",
-  "./css/player-card-studio.css?v=20261109-cardstudio1",
-  "./css/team-starting-seven.css?v=20261121-starting71",
-  "./css/unites.css?v=20261121-unites1",
-  "./css/live-match-centre.css?v=20261121-matchcentre3",
-  "./css/live-audio.css?v=20261205-footer-gap1",
-  "./css/player-tiers.css",
-  "./css/home-facts.css",
-  "./css/records.css",
-  "./css/hall-of-fame.css",
-  "./css/free-agents.css",
+  "./css/players.css?v=20261207-cleanup1",
+  "./css/player-profile.css?v=20261207-cleanup1",
+  "./css/player-card-studio.css?v=20261207-cleanup1",
+  "./css/team-starting-seven.css?v=20261207-cleanup1",
+  "./css/unites.css?v=20261207-cleanup1",
+  "./css/live-match-centre.css?v=20261207-cleanup1",
+  "./css/live-audio.css?v=20261207-cleanup1",
+  "./css/player-tiers.css?v=20261207-cleanup1",
+  "./css/home-facts.css?v=20261207-cleanup1",
+  "./css/records.css?v=20261207-cleanup1",
+  "./css/hall-of-fame.css?v=20261207-cleanup1",
+  "./css/free-agents.css?v=20261207-cleanup1",
   "./css/archive-pages.css",
   "./css/game-enhancements.css",
   "./css/feature-tools.css?v=20261206-features1",
   "./js/homeFacts.js",
 
   /* Core JS */
-  "./js/main.js?v=20261206-features1",
+  "./js/main.js?v=20261207-cleanup1",
   "./js/seasonRecap.js?v=20261205-all-years1",
   "./js/teams.js?v=20261205-teamlabels1",
   "./js/allTime.js?v=20261205-alltime1",
@@ -113,10 +114,10 @@ const APP_SHELL = [
   "./js/playerVsPlayer.js",
   "./js/playerTiers.js",
   "./js/playerProfile.js?v=20261206-features1",
-  "./js/playerCardStudio.js?v=20261109-cardstudio1",
+  "./js/playerCardStudio.js?v=20261207-cleanup1",
   "./js/teamProfile.js?v=20261206-features1",
   "./js/game.js?v=20261206-features1",
-  "./js/teamStartingSeven.js?v=20261121-starting71",
+  "./js/teamStartingSeven.js?v=20261207-cleanup1",
   "./js/unites.js?v=20261121-unites1",
   "./js/liveMatchCentre.js?v=20261121-matchcentre3",
   "./js/liveMatchCentreModel.js?v=20261121-matchcentre3",
@@ -134,7 +135,7 @@ const APP_SHELL = [
   "./js/userCollections.js?v=20261206-features1",
   "./js/statsVerificationModel.js",
   "./js/seasonComparisonModel.js",
-  "./js/matchSummaryImage.js?v=20261206-features1",
+  "./js/matchSummaryImage.js?v=20261207-cleanup1",
   "./js/myLsl.js?v=20261206-features1",
   "./js/seasonComparison.js?v=20261206-features1",
   "./js/calendar.js?v=20261206-features1",
@@ -142,12 +143,13 @@ const APP_SHELL = [
 
   /* Components */
   "./components/navbar.js?v=20261206-features1",
-  "./components/liveAudioDock.js?v=20261205-footer-gap1",
+  "./components/liveAudioDock.js?v=20261207-cleanup1",
   "./components/footer.js",
   "./components/tabs.js",
   "./components/dialog.js",
   "./js/liveAudioPage.js?v=20261129-imasjid1",
-  "./js/homeSpotlights.js",
+  "./js/homeSpotlights.js?v=20261207-cleanup1",
+  "./js/onThisWeek.js?v=20261207-cleanup1",
 
   /* Logo */
   "./Logos/lsl-logo.png",
@@ -548,12 +550,12 @@ function offlinePageResponse() {
       <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="theme-color" content="#1f2922">
+        <meta name="theme-color" content="#171a18">
         <title>LSL Offline</title>
         <style>
-          :root { color-scheme: dark; font-family: Inter, "Segoe UI", system-ui, sans-serif; background: #1f2922; color: #f4f7f2; }
+          :root { color-scheme: dark; font-family: Inter, "Segoe UI", system-ui, sans-serif; background: #171a18; color: #f2f3ef; }
           * { box-sizing: border-box; }
-          body { min-height: 100vh; margin: 0; padding: 36px 20px; display: grid; place-items: center; background: #1f2922; }
+          body { min-height: 100vh; margin: 0; padding: 36px 20px; display: grid; place-items: center; background: #171a18; }
           main { width: min(100%, 760px); text-align: center; }
           .status { display: inline-flex; align-items: center; gap: 9px; color: #e7bd70; font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
           .status::before { width: 9px; height: 9px; border-radius: 50%; background: #e7bd70; content: ""; box-shadow: 0 0 0 4px rgb(231 189 112 / 14%); }

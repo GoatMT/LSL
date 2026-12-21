@@ -40,8 +40,8 @@ const profileStyles = await readFile(resolve(siteRoot, "css/player-profile.css")
 const serviceWorker = await readFile(resolve(siteRoot, "service-worker.js"), "utf8");
 
 assert.ok(NAV_LINKS.some((link) => link.label === "Card Studio" && link.href === "player-card-studio.html"));
-assert.match(page, /playerCardStudio\.js\?v=20261109-cardstudio1/);
-assert.match(page, /player-card-studio\.css\?v=20261109-cardstudio1/);
+assert.match(page, /playerCardStudio\.js\?v=20261207-cleanup1/);
+assert.match(page, /player-card-studio\.css\?v=20261207-cleanup1/);
 assert.match(controller, /loadAllSeasons\(\["2024", "2025", "2026"\]/);
 assert.match(controller, /canvas\.toBlob/);
 assert.match(controller, /navigator\.share/);
@@ -50,15 +50,15 @@ assert.match(controller, /getAwards/);
 assert.match(controller, /Verified LSL data through 2026/);
 assert.match(controller, /GAA/);
 assert.match(studioStyles, /prefers-reduced-motion/);
-assert.match(profilePage, /player-profile\.css\?v=20261109-cardstudio1/);
+assert.match(profilePage, /player-profile\.css\?v=20261207-cleanup1/);
 assert.match(profileController, /Create Player Card/);
 assert.match(profileController, /Goals Against \/ Game/);
 assert.match(profileController, /Clean Sheets/);
 assert.match(profileController, /official-profile-photo:not\(\.placeholder\)/);
 assert.match(profileStyles, /@media \(max-width: 700px\)/);
-assert.match(serviceWorker, /lsl-cache-v173/);
+assert.match(serviceWorker, /lsl-cache-v175/);
 assert.match(serviceWorker, /\.\/player-card-studio\.html/);
-assert.match(serviceWorker, /\.\/js\/playerCardStudio\.js\?v=20261109-cardstudio1/);
+assert.match(serviceWorker, /\.\/js\/playerCardStudio\.js\?v=20261207-cleanup1/);
 assert.match(serviceWorker, /\/js\/playerCardStudio\.js/);
 
 console.log("Player Card Studio checks passed: " + players.length + " unique player cards, shared OVR calculations, recorded goalkeeper rates, source-backed honors, profile entry points, reduced-motion styling, and service-worker updates.");

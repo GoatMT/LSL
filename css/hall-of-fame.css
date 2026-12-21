@@ -39,7 +39,7 @@
   background: #1b2d20;
   border: 2px solid var(--gold);
   border-radius: 50%;
-  box-shadow: 0 0 0 8px rgba(199, 163, 103, 0.1), 0 0 30px rgba(199, 163, 103, 0.16);
+  box-shadow: 0 0 0 8px rgba(213, 181, 111, 0.1), 0 0 30px rgba(213, 181, 111, 0.16);
   text-align: center;
 }
 
@@ -64,11 +64,11 @@
 .hof-member-topline-right { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
 .hof-member-number { color: var(--gold); font-size: 1rem; font-weight: 900; letter-spacing: 0.08em; }
 .hof-member-trophy-count { color: var(--gold); font-size: 0.7rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; }
-.hof-member-badge { padding: 6px 10px; color: var(--ink); background: rgba(199, 163, 103, 0.14); border: 1px solid rgba(199, 163, 103, 0.44); border-radius: 999px; font-size: 0.7rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; }
+.hof-member-badge { padding: 6px 10px; color: var(--ink); background: rgba(213, 181, 111, 0.14); border: 1px solid rgba(213, 181, 111, 0.44); border-radius: 999px; font-size: 0.7rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; }
 .hof-member-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
 .hof-member-heading h2 { margin: 8px 0 4px; font-size: clamp(1.45rem, 2.5vw, 2rem); }
 .hof-member-heading p { margin: 0; color: var(--muted); font-weight: 700; }
-.hof-laurel { display: grid; place-items: center; flex: 0 0 54px; width: 54px; height: 54px; color: var(--gold); border: 1px solid rgba(199, 163, 103, 0.58); border-radius: 50%; font-size: 0.7rem; font-weight: 900; letter-spacing: 0.05em; }
+.hof-laurel { display: grid; place-items: center; flex: 0 0 54px; width: 54px; height: 54px; color: var(--gold); border: 1px solid rgba(213, 181, 111, 0.58); border-radius: 50%; font-size: 0.7rem; font-weight: 900; letter-spacing: 0.05em; }
 .hof-member-teams { display: grid; gap: 6px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
 .hof-member-teams span { color: var(--muted); font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }
 .hof-member-teams strong { color: var(--ink); font-size: 0.9rem; line-height: 1.5; }
@@ -462,8 +462,8 @@
 }
 
 @keyframes hof-emblem-breathe {
-  0%, 100% { box-shadow: 0 0 0 8px rgba(199, 163, 103, 0.1), 0 0 30px rgba(199, 163, 103, 0.16); }
-  50% { box-shadow: 0 0 0 15px rgba(199, 163, 103, 0.04), 0 0 58px rgba(212, 175, 55, 0.35); }
+  0%, 100% { box-shadow: 0 0 0 8px rgba(213, 181, 111, 0.1), 0 0 30px rgba(213, 181, 111, 0.16); }
+  50% { box-shadow: 0 0 0 15px rgba(213, 181, 111, 0.04), 0 0 58px rgba(212, 175, 55, 0.35); }
 }
 
 @keyframes hof-light-wheel {
@@ -586,7 +586,7 @@
 .hof-member-detail-block { display: grid; gap: 10px; padding-top: 18px; border-top: 1px solid var(--line); }
 .hof-member-detail-head { display: flex; align-items: center; justify-content: space-between; }
 .hof-timeline-list { display: grid; gap: 8px; }
-.hof-timeline-row { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; align-items: start; padding: 9px 0; border-bottom: 1px solid rgba(199, 163, 103, 0.16); }
+.hof-timeline-row { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; align-items: start; padding: 9px 0; border-bottom: 1px solid rgba(213, 181, 111, 0.16); }
 .hof-timeline-row:last-child { border-bottom: 0; }
 .hof-timeline-row > strong { color: var(--gold); font-size: 0.8rem; }
 .hof-timeline-row div { display: grid; gap: 3px; min-width: 0; }

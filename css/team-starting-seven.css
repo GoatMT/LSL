@@ -29,8 +29,8 @@
   flex: 0 0 auto;
   padding: 8px 11px;
   color: #f5f5f2;
-  background: #0d4923;
-  border: 1px solid #d1b166;
+  background: #14532d;
+  border: 1px solid #d5b56f;
   border-radius: 8px;
   font-size: 0.8rem;
   font-weight: 800;
@@ -39,7 +39,7 @@
 .starting-seven-confirmed > span {
   width: 8px;
   height: 8px;
-  background: #d1b166;
+  background: #d5b56f;
   border-radius: 50%;
 }
 
@@ -49,8 +49,8 @@
   align-items: center;
   gap: 14px;
   padding: 20px;
-  background: #303230;
-  border: 1px solid #484b48;
+  background: #222623;
+  border: 1px solid #3c433e;
   border-radius: 12px;
 }
 
@@ -59,8 +59,8 @@
   place-items: center;
   width: 52px;
   aspect-ratio: 1;
-  color: #252725;
-  background: #d1b166;
+  color: #1d211e;
+  background: #d5b56f;
   border-radius: 10px;
   font-size: 1.5rem;
   font-weight: 900;
@@ -91,8 +91,8 @@
   display: grid;
   gap: 10px;
   padding: 12px;
-  background: #252725;
-  border: 1px solid #484b48;
+  background: #1d211e;
+  border: 1px solid #3c433e;
   border-radius: 12px;
 }
 
@@ -115,7 +115,7 @@
 }
 
 .starting-seven-preview-foot strong {
-  color: #d1b166;
+  color: #d5b56f;
 }
 
 .starting-seven-accessible-list {
@@ -134,13 +134,13 @@
   gap: 8px;
   min-width: 0;
   padding: 10px 12px;
-  background: #303230;
-  border: 1px solid #484b48;
+  background: #222623;
+  border: 1px solid #3c433e;
   border-radius: 8px;
 }
 
 .starting-seven-accessible-list li > span {
-  color: #d1b166;
+  color: #d5b56f;
   font-size: 0.76rem;
   font-weight: 900;
 }
@@ -172,7 +172,7 @@
   flex: 1 1 100%;
   min-height: 1.3em;
   margin: 0;
-  color: #d1b166;
+  color: #d5b56f;
   font-size: 0.88rem;
 }
 

@@ -1,13 +1,13 @@
 import { renderFooter } from "../components/footer.js?v=20261108-shared4";
 import { hydrateNavbar, renderNavbar } from "../components/navbar.js?v=20261206-features1";
-import { initGlobalAudioDock } from "../components/liveAudioDock.js?v=20261205-footer-gap1";
+import { initGlobalAudioDock } from "../components/liveAudioDock.js?v=20261207-cleanup1";
 import { hydrateTabs } from "../components/tabs.js?v=20261108-shared4";
 import { SITE } from "./config.js";
 import { loadAllSeasons } from "./dataLoader.js?v=20261206-data-availability1";
-import { computeCombinedPlayerStats, computePlayerStats, getAwards, isCompletedMatch, teamMap, winnerTeamId } from "./leagueEngine.js?v=3.24-playoff-threshold";
+import { calculateStandings, computeCombinedPlayerStats, computePlayerStats, getAwards, isCompletedMatch, teamMap, winnerTeamId } from "./leagueEngine.js?v=3.24-playoff-threshold";
 import { controlSelect, escapeHTML, formatDate, formatDateWithISO, initials, setDocumentTitle, statusMessage, teamProfileHref } from "./utils.js?v=1.0";
 import { initPageAnimations } from "./animations.js?v=20260907-2";
-import { renderHomeOnThisDay, renderHomeRecordWatch, hydrateHomeRecordWatch } from "./homeSpotlights.js?v=20261108-home1";
+import { renderHomeOnThisWeek } from "./homeSpotlights.js?v=20261207-cleanup1";
 import { EXPECTED_LEAGUE_DATES } from "./seasonDates.js?v=20261206-features1";
 
 function playerHref(playerId = "") {
@@ -39,7 +39,7 @@ function registerPWA() {
 
     window.addEventListener("load", async () => {
       try {
-        const registration = await navigator.serviceWorker.register("./service-worker.js?v=20261205-layout1", {
+        const registration = await navigator.serviceWorker.register("./service-worker.js?v=20261207-cleanup1", {
           updateViaCache: "none",
         });
         await registration.update();
@@ -883,36 +883,20 @@ function renderLanternRushSpotlight() {
 
 export function renderHomeContent(data, allData) {
   const allChampions = getAwards(allData, { division: "Seniors" }).filter((award) => award.category === "Champion Team");
+  const bestRegularSeasonByYear = new Map(allData.map((season) => {
+    const leader = calculateStandings(season, { division: "Seniors" })
+      .find((row) => row.gp > 0 && row.pendingScores === 0);
+    return [String(season.year), leader || null];
+  }));
 
   return `
-    ${renderExpectedDates(allData)}
-
     ${renderChampionBanner(data, allData)}
 
-    <section class="hero">
-      <div class="hero-copy">
-        <span class="hero-kicker">Lantern Soccer League</span>
-        <h1>Lantern Soccer League</h1>
-        <p>Follow LSL seasons, playoff brackets, player output, coaching records, awards, and the Inter-Madrasah Tournament.</p>
-        <div class="button-row hero-actions">
-          <a class="button primary matchday-cta" href="./matchday.html">Matchday</a>
-          <a class="button" href="./standings.html">Standings</a>
-          <a class="button" href="./matches.html">Matches</a>
-        </div>
-      </div>
-      <aside class="hero-logo-card" aria-label="League logo">
-        <img src="${SITE.logo}" alt="Lantern Soccer League logo">
-        <strong>Lantern Soccer League</strong>
-        <span class="pill">${escapeHTML(data.event?.dates || "Season dates TBA")}</span>
-      </aside>
-    </section>
+    ${renderExpectedDates(allData)}
 
     ${renderHomeLeaders(allData)}
 
-    <div class="home-spotlight-grid">
-      ${renderHomeRecordWatch(allData)}
-      ${renderHomeOnThisDay(allData)}
-    </div>
+    ${renderHomeOnThisWeek(allData)}
 
     ${renderLanternRushSpotlight()}
 
@@ -921,7 +905,7 @@ export function renderHomeContent(data, allData) {
         <div>
           <span class="eyebrow">Senior Champions</span>
           <h2>History</h2>
-          <p>Season winners and current title status.</p>
+          <p>Season champions and the teams that led the regular-season table.</p>
         </div>
         <a class="text-link" href="./awards.html">Awards</a>
       </div>
@@ -931,13 +915,19 @@ export function renderHomeContent(data, allData) {
             (award) => {
               const pending = /to be announced/i.test(award.winner);
               return `
-                <article class="card history-card${pending ? " pending" : ""}">
+                <article class="history-card${pending ? " pending" : ""}">
                   <div class="history-card-top">
                     <span class="history-season">${escapeHTML(award.season)}</span>
                     <span class="pill ${pending ? "" : "green"}">${pending ? "Pending" : "Champion"}</span>
                   </div>
                   <h3>${escapeHTML(award.winner)}</h3>
                   <p>${escapeHTML(award.sourceNote || "Season champion.")}</p>
+                  ${(() => {
+                    const leader = bestRegularSeasonByYear.get(String(award.season));
+                    if (!leader) return `<p class="history-best-team"><strong>Best regular-season team</strong><span>Not recorded</span></p>`;
+                    const rankText = leader.rankLabel.includes("/") ? "Tied for best regular-season record" : "Best regular-season team";
+                    return `<p class="history-best-team"><strong>${escapeHTML(rankText)}</strong><a href="${escapeHTML(teamProfileHref(leader.teamId, award.season))}">${escapeHTML(leader.team.name)}</a><span>${leader.w}-${leader.d}-${leader.l} | ${leader.pts} pts</span></p>`;
+                  })()}
                 </article>
               `;
             }
@@ -960,7 +950,6 @@ async function renderHome() {
     const data = allData.find((season) => String(season.year) === "2026") || allData.at(-1) || {};
     root.innerHTML = renderHomeContent(data, allData);
     hydrateHomeLeaders(allData);
-    hydrateHomeRecordWatch(root);
   } catch (error) {
     console.error("Could not load the LSL homepage", error);
     root.innerHTML = `<section class="section-panel">${statusMessage("error", "The LSL homepage could not load right now. Please check your connection and try again.")}</section>`;

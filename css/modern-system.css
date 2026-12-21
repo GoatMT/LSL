@@ -1,24 +1,24 @@
 /* Shared design tokens and interface foundation. */
 :root {
-  --ls-canvas: #1f2922;
-  --ls-surface: #303230;
-  --ls-card: #3a3c3a;
-  --ls-deep: #252725;
+  --ls-canvas: #171a18;
+  --ls-surface: #222623;
+  --ls-card: #2b302c;
+  --ls-deep: #1d211e;
   --ls-hover: #444644;
-  --ls-primary: #0d4923;
-  --ls-primary-hover: #1b5630;
-  --ls-gold: #d1b166;
+  --ls-primary: #14532d;
+  --ls-primary-hover: #1d6838;
+  --ls-gold: #d5b56f;
   --ls-gold-soft: #ead7a7;
   --ls-text: #f4f7f2;
-  --ls-muted: #c0c3bf;
-  --ls-border: #484b48;
+  --ls-muted: #bdc3bd;
+  --ls-border: #3c433e;
   --ls-border-strong: rgba(192, 195, 191, 0.28);
   --ls-border-soft: rgba(192, 195, 191, 0.12);
-  --ls-gold-line: rgba(209, 177, 102, 0.42);
-  --ls-gold-wash: rgba(209, 177, 102, 0.08);
+  --ls-gold-line: rgba(213, 181, 111, 0.42);
+  --ls-gold-wash: rgba(213, 181, 111, 0.08);
   --ls-gold-surface: #403a2b;
-  --ls-border-interactive: rgba(209, 177, 102, 0.68);
-  --ls-focus-ring: 0 0 0 3px rgba(209, 177, 102, 0.3);
+  --ls-border-interactive: rgba(213, 181, 111, 0.68);
+  --ls-focus-ring: 0 0 0 3px rgba(213, 181, 111, 0.3);
   --ls-neutral-wash: rgba(244, 247, 242, 0.045);
   --ls-neutral-row: rgba(244, 247, 242, 0.025);
   --ls-shadow: rgba(0, 0, 0, 0.26);
@@ -132,7 +132,7 @@ body:not(.imt-blue-page) {
 }
 
 .site-header {
-  border-bottom: 1px solid rgba(209, 177, 102, 0.3);
+  border-bottom: 1px solid rgba(213, 181, 111, 0.3);
 }
 
 .nav-inner {
@@ -265,7 +265,7 @@ body:not(.imt-blue-page) .rule-card {
 
 .site-footer {
   margin-top: 12px;
-  border-top-color: rgba(199, 163, 103, 0.34);
+  border-top-color: rgba(213, 181, 111, 0.34);
 }
 
 .footer-inner {
@@ -320,17 +320,17 @@ body:not(.imt-blue-page) .footer-partner {
   place-items: center;
   padding: 8px;
   overflow: hidden;
-  border: 1px solid rgba(199, 163, 103, 0.5);
+  border: 1px solid rgba(213, 181, 111, 0.5);
   border-radius: 50%;
   background: radial-gradient(circle at 35% 25%, rgba(255, 255, 255, 0.1), transparent 48%), #17281d;
-  box-shadow: inset 0 0 0 3px rgba(199, 163, 103, 0.08), 0 8px 20px rgba(0, 0, 0, 0.2);
+  box-shadow: inset 0 0 0 3px rgba(213, 181, 111, 0.08), 0 8px 20px rgba(0, 0, 0, 0.2);
 }
 
 .footer-partner-link:hover,
 .footer-partner-link:focus-visible {
   border-color: #efd196;
   background: radial-gradient(circle at 35% 25%, rgba(255, 255, 255, 0.16), transparent 48%), #1d3425;
-  box-shadow: 0 0 0 3px rgba(199, 163, 103, 0.18), 0 12px 24px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 0 0 3px rgba(213, 181, 111, 0.18), 0 12px 24px rgba(0, 0, 0, 0.28);
   transform: translateY(-2px);
 }
 
@@ -388,7 +388,7 @@ body:not(.imt-blue-page) [role="dialog"][aria-modal="true"]:not([hidden]) {
   }
 
   body:not(.imt-blue-page) .section-panel:hover {
-    border-color: rgba(199, 163, 103, 0.42);
+    border-color: rgba(213, 181, 111, 0.42);
     box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
   }
 }
@@ -515,7 +515,7 @@ body:not(.imt-blue-page) {
 
 body:not(.imt-blue-page) .page-shell::before {
   background:
-    radial-gradient(circle at 12% 18%, rgba(209, 177, 102, 0.075), transparent 22rem),
+    radial-gradient(circle at 12% 18%, rgba(213, 181, 111, 0.075), transparent 22rem),
     radial-gradient(circle at 88% 62%, rgba(255, 255, 255, 0.035), transparent 26rem),
     linear-gradient(118deg, transparent 32%, rgba(255, 255, 255, 0.025) 49%, transparent 64%);
 }
@@ -629,7 +629,7 @@ body:not(.imt-blue-page) :is(button.active, .button.active, .nav-link.active, .n
 
 body:not(.imt-blue-page) :where(input, select, textarea) {
   color: var(--ink);
-  background-color: #252725;
+  background-color: #1d211e;
   border-color: var(--line);
 }
 
@@ -640,7 +640,6 @@ body:not(.imt-blue-page) :where(.stat-box, .person-card, .player-profile-summary
 body:not(.imt-blue-page) .players-summary-row > div,
 body:not(.imt-blue-page) .players-leader-spotlight,
 body:not(.imt-blue-page) .awards-hero-copy,
-body:not(.imt-blue-page) .home-record-watch-slide,
 body:not(.imt-blue-page) .news-sidebar-actions,
 body:not(.imt-blue-page) .news-developing-block {
   background-color: var(--card-2);
@@ -671,7 +670,7 @@ body:not(.imt-blue-page) :where(.footer-partner-link) {
 body:not(.imt-blue-page) .hof-hero-panel,
 body:not(.imt-blue-page) .pvp-hero-panel {
   background-color: var(--panel);
-  background-image: radial-gradient(circle at 78% 35%, rgba(209, 177, 102, 0.12), transparent 24rem), linear-gradient(120deg, #303230, #202220);
+  background-image: radial-gradient(circle at 78% 35%, rgba(213, 181, 111, 0.12), transparent 24rem), linear-gradient(120deg, #222623, #202220);
 }
 
 body:not(.imt-blue-page) :where(.hof-trophy-card--2024-seniors, .hof-trophy-card--2025-seniors, .hof-trophy-card--2025-juniors, .hof-trophy-card--2026-seniors) {
@@ -707,7 +706,7 @@ body:not(.imt-blue-page) .section-head h3 {
 
 body:not(.imt-blue-page) .controls {
   border-radius: 10px;
-  border-color: rgba(199, 163, 103, 0.24);
+  border-color: rgba(213, 181, 111, 0.24);
 }
 
 body:not(.imt-blue-page) :where(.card, .match-card, .team-card, .person-card, .award-card, .rule-card, .record-card, .table-wrap, .summary-tile) {
@@ -721,8 +720,8 @@ body:not(.imt-blue-page) .stat-grid {
 body:not(.imt-blue-page) .stat-box {
   min-height: 82px;
   padding: 11px 9px;
-  border: 1px solid rgba(199, 163, 103, 0.25);
-  border-top: 2px solid rgba(199, 163, 103, 0.62);
+  border: 1px solid rgba(213, 181, 111, 0.25);
+  border-top: 2px solid rgba(213, 181, 111, 0.62);
   border-radius: 7px;
   background: linear-gradient(155deg, rgba(44, 54, 47, 0.96), rgba(31, 39, 33, 0.98));
 }
@@ -820,7 +819,7 @@ body:not(.imt-blue-page) .standings-table.data-table tbody tr.leeward-highlight:
 }
 
 body:not(.imt-blue-page) .data-table tbody tr:hover td {
-  background: rgba(199, 163, 103, 0.07);
+  background: rgba(213, 181, 111, 0.07);
 }
 
 body:not(.imt-blue-page) :where(button, .button, .text-link, summary) {
@@ -994,7 +993,6 @@ body:not(.imt-blue-page) .person-card,
 body:not(.imt-blue-page) .players-summary-row > div,
 body:not(.imt-blue-page) .players-leader-spotlight,
 body:not(.imt-blue-page) .awards-hero-copy,
-body:not(.imt-blue-page) .home-record-watch-slide,
 body:not(.imt-blue-page) .news-sidebar-actions,
 body:not(.imt-blue-page) .news-developing-block {
   color: var(--ink);
@@ -1097,7 +1095,7 @@ body:not(.imt-blue-page) .builder-player-list {
 body:not(.imt-blue-page) .hof-hero-panel,
 body:not(.imt-blue-page) .pvp-hero-panel {
   background-color: var(--panel);
-  background-image: radial-gradient(circle at 78% 35%, rgba(209, 177, 102, 0.12), transparent 24rem), linear-gradient(120deg, #303230, #202220);
+  background-image: radial-gradient(circle at 78% 35%, rgba(213, 181, 111, 0.12), transparent 24rem), linear-gradient(120deg, #222623, #202220);
 }
 
 body:not(.imt-blue-page) .hof-trophy-card--2024-seniors,
@@ -1127,7 +1125,7 @@ body:not(.imt-blue-page) .trade-row:hover {
 body:not(.imt-blue-page) .trade-row-date a,
 body:not(.imt-blue-page) .news-related-block a {
   color: var(--gold-soft);
-  text-decoration-color: rgba(209, 177, 102, 0.6);
+  text-decoration-color: rgba(213, 181, 111, 0.6);
 }
 
 body:not(.imt-blue-page) .trade-row-date a:hover,
@@ -1205,7 +1203,7 @@ body:not(.imt-blue-page) .pulse-post-card.pulse-post-user:hover {
 
 body:not(.imt-blue-page) .pulse-mention {
   color: var(--gold-soft);
-  text-decoration-color: rgba(209, 177, 102, 0.6);
+  text-decoration-color: rgba(213, 181, 111, 0.6);
 }
 
 body:not(.imt-blue-page) .pulse-mention:hover,
@@ -1229,7 +1227,7 @@ body:not(.imt-blue-page) .pulse-heart-button.liked {
 
 body:not(.imt-blue-page) .pulse-dislike-button.disliked {
   color: var(--gold-soft) !important;
-  background: rgba(209, 177, 102, 0.12) !important;
+  background: rgba(213, 181, 111, 0.12) !important;
   border-color: var(--border-interactive) !important;
   box-shadow: none !important;
 }

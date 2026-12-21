@@ -4,7 +4,7 @@ import { COACH_GRADE_SCALE, decorateCoachGrade } from "./coachRatings.js";
 import { SITE } from "./config.js";
 import { loadAllSeasons, loadJSON } from "./dataLoader.js?v=20261206-data-availability1";
 import { calculateCoachForm, computeCoachSummary } from "./leagueEngine.js?v=3.24-playoff-threshold";
-import { setupLayout } from "./main.js?v=20261206-features1";
+import { setupLayout } from "./main.js?v=20261207-cleanup1";
 import { controlInput, controlSelect, escapeHTML, setDocumentTitle, statusMessage } from "./utils.js";
 
 setupLayout("coaches.html");

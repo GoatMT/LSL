@@ -1,7 +1,7 @@
 const MINI_PLAYER_URL = "https://emasjidlive.co.uk/miniplayer/flemindonmusalla?theme=light";
 
 function ensureStylesheet() {
-  const href = "./css/live-audio.css?v=20261205-footer-gap1";
+  const href = "./css/live-audio.css?v=20261207-cleanup1";
   if (document.querySelector(`link[href="${href}"]`)) return;
   const link = document.createElement("link");
   link.rel = "stylesheet";

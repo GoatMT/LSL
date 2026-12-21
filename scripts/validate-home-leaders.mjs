@@ -16,7 +16,8 @@ globalThis.fetch = async (request) => {
 };
 
 const { loadAllSeasons } = await import("../js/dataLoader.js");
-const { computePlayerStats } = await import("../js/leagueEngine.js");
+const { calculateStandings, computePlayerStats } = await import("../js/leagueEngine.js");
+const { findOnThisWeekHighlight } = await import("../js/onThisWeek.js");
 const { homeLeaderRows, renderHomeContent } = await import("../js/main.js");
 const seasons = await loadAllSeasons(["2024", "2025", "2026"], ["teams", "players", "matches", "standings", "playoffs", "awards"]);
 const current = seasons.find((season) => season.year === "2026");
@@ -41,9 +42,30 @@ const indexHtml = await readFile(resolve(siteRoot, "index.html"), "utf8");
 const serviceWorker = await readFile(resolve(siteRoot, "service-worker.js"), "utf8");
 const leaderCategories = [...home.matchAll(/data-home-leader-stat="([^"]+)"/g)].map((match) => match[1]);
 assert.deepEqual(leaderCategories, ["goals", "goalies", "rookies"]);
-assert.ok(home.indexOf("2027 Expected Dates") < home.indexOf("Congratulations, EM Haulers FC!"), "2027 dates are the first homepage section");
+const homeOrder = [
+  home.indexOf('class="champion-banner"'),
+  home.indexOf("2027 Expected Dates"),
+  home.indexOf("home-leaders-panel"),
+  home.indexOf("On This Week"),
+  home.indexOf("Try Lantern Rush"),
+  home.indexOf('id="history"'),
+];
+assert.ok(homeOrder.every((position) => position >= 0), "homepage contains the approved content sequence");
+assert.deepEqual(homeOrder, [...homeOrder].sort((a, b) => a - b), "homepage sections follow the requested order");
+assert.doesNotMatch(home, /class="hero"|hero-logo-card/, "the duplicate home hero and logo are removed");
+assert.match(home, /Best regular-season team/, "history includes the regular-season table leader");
+for (const season of seasons) {
+  const leader = calculateStandings(season, { division: "Seniors" }).find((row) => row.gp > 0 && row.pendingScores === 0);
+  if (leader) assert.ok(home.includes(leader.team.name), `${season.year} regular-season leader is derived from recorded results`);
+}
+const weekArchive = [{ year: "2025", matches: [
+  { id: "in-week", date: "2025-07-06", homeScore: 2, awayScore: 1 },
+  { id: "out-of-week", date: "2025-07-05", homeScore: 4, awayScore: 0 },
+] }];
+assert.equal(findOnThisWeekHighlight(weekArchive, new Date(2026, 6, 10)).id, "in-week", "On This Week finds a completed result in the same calendar week");
+assert.equal(findOnThisWeekHighlight(weekArchive, new Date(2026, 6, 17)), null, "On This Week does not pull a result from a different calendar week");
 assert.doesNotMatch(home, /score-ticker-bar|Extremely Important News|Crazy Stats &amp; Records/);
-assert.match(indexHtml, /home-facts\.css\?v=20261108-green2/, "the expected dates component stylesheet is loaded");
+assert.match(indexHtml, /home-facts\.css\?v=20261207-cleanup1/, "the expected dates component stylesheet is loaded");
 assert.match(serviceWorker, /\.\/css\/home-facts\.css/, "the expected dates stylesheet is available to the offline app shell");
 
 console.log(`2026 leaders verified: ${goals.length} scorers, ${goalies.length} goalkeepers, ${rookies.length} first-season players.`);

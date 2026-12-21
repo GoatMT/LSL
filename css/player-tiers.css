@@ -73,7 +73,7 @@
   padding: 10px 14px;
   color: rgba(255, 255, 255, 0.78);
   background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(199, 163, 103, 0.3);
+  border: 1px solid rgba(213, 181, 111, 0.3);
   border-radius: 11px;
   font: inherit;
   font-weight: 900;
@@ -84,7 +84,7 @@
 .player-tiers-metric-button:hover,
 .player-tiers-metric-button:focus-visible {
   color: #ffffff;
-  background: rgba(199, 163, 103, 0.12);
+  background: rgba(213, 181, 111, 0.12);
   border-color: var(--gold);
   outline: none;
 }
@@ -93,7 +93,7 @@
   color: #ffffff;
   background: var(--green);
   border-color: var(--gold);
-  box-shadow: 0 0 0 2px rgba(199, 163, 103, 0.16);
+  box-shadow: 0 0 0 2px rgba(213, 181, 111, 0.16);
 }
 
 .player-tiers-search {
@@ -134,7 +134,7 @@
 
 .player-tiers-scope strong {
   padding: 7px 11px;
-  border: 1px solid rgba(199, 163, 103, 0.35);
+  border: 1px solid rgba(213, 181, 111, 0.35);
   border-radius: 999px;
   background: #16251a;
   color: var(--white);
@@ -195,7 +195,7 @@
   flex: 0 0 auto;
   min-height: 38px;
   padding: 8px 12px;
-  border: 1px solid rgba(199, 163, 103, 0.5);
+  border: 1px solid rgba(213, 181, 111, 0.5);
   border-radius: 999px;
   background: rgba(0, 0, 0, 0.2);
   color: var(--white);

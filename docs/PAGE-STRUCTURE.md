@@ -16,7 +16,7 @@ The active root pages below are current entry points. Pages are grouped by user-
 
 ## Operations, Accounts, and Other
 
-`forms.html`; `rules.html`; `transactions.html`; `trade.html`; `franchise.html`; `admin.html`; `pulse-user.html`; `voting.html`; `404.html`.
+`forms.html`; `rules.html`; `transactions.html`; `trade.html`; `admin.html`; `pulse-user.html`; `voting.html`; `404.html`.
 
 ## Archived
 
@@ -29,6 +29,12 @@ The active root pages below are current entry points. Pages are grouped by user-
 - CSS: base, components, responsive rules, modernization overlay, and page-specific styles under `css/`.
 - Firebase/Pulse: `firebaseConfig.js`, `pulseFirebase.js`, `pulseShared.js`, `pulseNotifications.js`, `pulseUser.js`, `lslPulse.js`, `functions/`, `firestore.rules`.
 - PWA: `manifest.json`, `service-worker.js`, registration in `js/main.js`.
+
+## Homepage Hierarchy
+
+The home page leads with the full-width championship banner, then 2027 Expected Dates, League Leaders, On This Week, Try Lantern Rush, and History. History pairs each recorded Seniors champion with the team that finished at the top of that season's regular-season table. The duplicate hero/logo block and home-only Record Watch carousel are omitted; the dedicated `record-watch.html` page remains the place for that feature.
+
+The shared LSL design uses open section layouts with thin separators. Keep table/filter boundaries and repeated data items legible, but do not wrap every content section in a card. `tournament.html` remains a separate blue microsite and does not load the LSL shared redesign layer.
 
 ## Known UX Follow-Up
 

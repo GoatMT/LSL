@@ -70,7 +70,7 @@ export function initializeMatchSummaryImage(root, match, data, homeName, awayNam
     return;
   }
 
-  const colors = { canvas: "#1f2922", panel: "#303230", green: "#0d4923", gold: "#d1b166", ink: "#f5f5f2", muted: "#c0c3bf", line: "#484b48" };
+  const colors = { canvas: "#171a18", panel: "#222623", green: "#14532d", gold: "#d5b56f", ink: "#f2f3ef", muted: "#bdc3bd", line: "#3c433e" };
   context.fillStyle = colors.canvas;
   context.fillRect(0, 0, WIDTH, HEIGHT);
   context.fillStyle = colors.green;

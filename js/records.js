@@ -1,7 +1,7 @@
 import { SITE } from "./config.js";
 import { loadAllSeasons } from "./dataLoader.js?v=20261206-data-availability1";
 import { calculateTeamRecord, computeCoachSummary, computeCombinedPlayerStats, computePlayerStats } from "./leagueEngine.js?v=3.24-playoff-threshold";
-import { setupLayout } from "./main.js?v=20261206-features1";
+import { setupLayout } from "./main.js?v=20261207-cleanup1";
 import { escapeHTML, setDocumentTitle, statusMessage, teamProfileHref } from "./utils.js";
 import { buildTeamCodeMap, formatTeamLabel, teamCodeFor } from "./teamNames.js";
 
@@ -846,7 +846,7 @@ function renderCupSection(allData) {
           { label: "Goals", num: true, render: (row) => row.goals },
         ])}
       </div>
-      ${!multi.length ? `<p class="franchise-note">No player has won the LSL Cup more than once yet \u2014 each completed championship so far has gone to a different roster.</p>` : ""}
+      ${!multi.length ? `<p class="source-note">No player has won the LSL Cup more than once yet \u2014 each completed championship so far has gone to a different roster.</p>` : ""}
     </section>
   `;
 }
