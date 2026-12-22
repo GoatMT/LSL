@@ -1,12 +1,56 @@
-/* Shared LSL system: charcoal structure, neutral surfaces, green actions, gold detail. */
+/* Shared LSL system: IMST-inspired light surfaces with green and gold identity. */
 body:not(.imt-blue-page) {
+  --ls-canvas: #e7edf3;
+  --ls-surface: #f8fafc;
+  --ls-card: #ffffff;
+  --ls-deep: #edf2f6;
+  --ls-hover: #dce7f0;
+  --ls-primary: #14532d;
+  --ls-primary-hover: #1d6838;
+  --ls-gold: #987525;
+  --ls-gold-soft: #795d20;
+  --ls-text: #14263a;
+  --ls-muted: #4a6075;
+  --ls-border: #cbd6e1;
+  --ls-border-strong: rgba(20, 38, 58, 0.22);
+  --ls-border-soft: rgba(20, 38, 58, 0.11);
+  --ls-gold-line: rgba(152, 117, 37, 0.4);
+  --ls-gold-wash: rgba(152, 117, 37, 0.09);
+  --ls-gold-surface: #f3ecd9;
+  --ls-border-interactive: rgba(152, 117, 37, 0.62);
+  --ls-focus-ring: 0 0 0 3px rgba(152, 117, 37, 0.2);
+  --ls-neutral-wash: rgba(20, 38, 58, 0.04);
+  --ls-neutral-row: rgba(20, 38, 58, 0.025);
+  --ls-shadow: rgba(18, 38, 58, 0.07);
+  --ls-success-surface: #deeee3;
+  --ls-success-hover: #c9e2d0;
+  --page: var(--ls-canvas);
+  --panel: var(--ls-surface);
+  --card: var(--ls-card);
+  --card-2: var(--ls-deep);
+  --soft: var(--ls-hover);
+  --ink: var(--ls-text);
+  --muted: var(--ls-muted);
+  --line: var(--ls-border);
+  --border-interactive: var(--ls-border-interactive);
+  --brand-green: var(--ls-primary);
+  --brand-green-strong: var(--ls-primary-hover);
+  --gold: var(--ls-gold);
+  --gold-soft: var(--ls-gold-soft);
+  color-scheme: light;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--ls-canvas);
+  color: var(--ls-text);
+  font-family: var(--font-sans);
+}
+
+html[data-lsl-theme="dark"] body:not(.imt-blue-page) {
   --ls-canvas: #171a18;
   --ls-surface: #222623;
   --ls-card: #2b302c;
   --ls-deep: #1d211e;
   --ls-hover: #343a35;
-  --ls-primary: #14532d;
-  --ls-primary-hover: #1d6838;
   --ls-gold: #d5b56f;
   --ls-gold-soft: #e9d49e;
   --ls-text: #f2f3ef;
@@ -24,25 +68,7 @@ body:not(.imt-blue-page) {
   --ls-shadow: rgba(0, 0, 0, 0.2);
   --ls-success-surface: #1d432b;
   --ls-success-hover: #285536;
-  --page: var(--ls-canvas);
-  --panel: var(--ls-surface);
-  --card: var(--ls-card);
-  --card-2: var(--ls-deep);
-  --soft: var(--ls-hover);
-  --ink: var(--ls-text);
-  --muted: var(--ls-muted);
-  --line: var(--ls-border);
-  --border-interactive: var(--ls-border-interactive);
-  --brand-green: var(--ls-primary);
-  --brand-green-strong: var(--ls-primary-hover);
-  --gold: var(--ls-gold);
-  --gold-soft: var(--ls-gold-soft);
   color-scheme: dark;
-  min-height: 100vh;
-  overflow-x: clip;
-  background: var(--ls-canvas);
-  color: var(--ls-text);
-  font-family: var(--font-sans);
 }
 
 body:not(.imt-blue-page) :where(*, *::before, *::after) {
@@ -58,10 +84,9 @@ body:not(.imt-blue-page) .site-header {
   top: 0;
   z-index: 60;
   color: var(--ls-text);
-  background: rgba(23, 26, 24, 0.97);
+  background: var(--ls-surface);
   border-bottom: 1px solid var(--ls-border);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
-  backdrop-filter: blur(12px);
+  box-shadow: 0 5px 16px var(--ls-shadow);
 }
 
 body:not(.imt-blue-page) .nav-inner {
@@ -113,6 +138,42 @@ body:not(.imt-blue-page) .site-search input {
   min-height: 40px;
   border-radius: 6px;
   background: var(--ls-card);
+}
+
+body:not(.imt-blue-page) .site-search-controls {
+  display: flex;
+  align-items: stretch;
+  gap: 7px;
+}
+
+body:not(.imt-blue-page) .site-search-controls input {
+  flex: 1 1 auto;
+  width: 100%;
+}
+
+body:not(.imt-blue-page) .theme-toggle {
+  flex: 0 0 auto;
+  min-width: 90px;
+  min-height: 40px;
+  padding-inline: 10px;
+  border: 1px solid var(--ls-border);
+  border-radius: 6px;
+  color: var(--ls-text);
+  background: var(--ls-deep);
+  font-size: 0.75rem;
+  font-weight: 740;
+  white-space: nowrap;
+}
+
+body:not(.imt-blue-page) .theme-toggle:hover {
+  border-color: var(--ls-border-interactive);
+  background: var(--ls-hover);
+}
+
+body:not(.imt-blue-page) .theme-toggle[aria-pressed="true"] {
+  border-color: var(--ls-primary);
+  color: #fff;
+  background: var(--ls-primary);
 }
 
 body:not(.imt-blue-page) .nav-links {
@@ -200,7 +261,7 @@ body:not(.imt-blue-page) .nav-dropdown-menu {
   border: 1px solid var(--ls-border);
   border-radius: 7px;
   background: var(--ls-surface);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.32);
+  box-shadow: 0 10px 24px var(--ls-shadow);
 }
 
 body:not(.imt-blue-page) .nav-dropdown-menu[hidden] {
@@ -231,28 +292,29 @@ body:not(.imt-blue-page) .nav-toggle {
 }
 
 body:not(.imt-blue-page) .page-shell {
-  width: min(calc(100% - 48px), 1360px);
+  width: min(calc(100% - 40px), 1320px);
   min-width: 0;
-  gap: 0;
-  padding: 0 0 52px;
-}
-
-body:not(.imt-blue-page) .section-panel {
-  position: relative;
-  display: grid;
-  min-width: 0;
-  gap: 20px;
-  padding: 27px 0;
+  gap: 16px;
+  padding: 20px 0 46px;
   border: 0;
-  border-bottom: 1px solid var(--ls-border);
-  border-radius: 0;
   background: transparent;
   box-shadow: none;
 }
 
+body:not(.imt-blue-page) .page-shell > .section-panel {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--ls-border);
+  border-radius: 10px;
+  background: var(--ls-surface);
+  box-shadow: 0 5px 16px var(--ls-shadow);
+}
+
 body:not(.imt-blue-page) .page-shell > .section-panel:first-child {
-  border-top: 0;
-  background: transparent;
+  background: var(--ls-surface);
 }
 
 body:not(.imt-blue-page) .section-head {
@@ -322,6 +384,7 @@ body:not(.imt-blue-page) :where(input, select, textarea) {
   border-radius: 5px;
   color: var(--ls-text);
   background: var(--ls-card);
+  color-scheme: inherit;
   font-family: var(--font-sans);
 }
 
@@ -410,7 +473,7 @@ body:not(.imt-blue-page) .data-table {
 body:not(.imt-blue-page) .data-table th {
   padding: 11px 13px;
   color: var(--ls-gold-soft);
-  background: #202b24;
+  background: var(--ls-deep);
   border-bottom: 1px solid var(--ls-border);
   font-size: 0.74rem;
   font-weight: 780;
@@ -427,7 +490,7 @@ body:not(.imt-blue-page) .data-table td {
 }
 
 body:not(.imt-blue-page) .data-table tbody tr:nth-child(even) {
-  background: rgba(255, 255, 255, 0.025);
+  background: var(--ls-neutral-row);
 }
 
 body:not(.imt-blue-page) .data-table tbody tr:hover {
@@ -488,7 +551,17 @@ body:not(.imt-blue-page) .loading-state {
 body:not(.imt-blue-page) .site-footer {
   margin-top: 0;
   border-top: 1px solid var(--ls-border);
-  background: #141715;
+  background: var(--ls-surface);
+  color: var(--ls-muted);
+}
+
+body:not(.imt-blue-page) .site-footer :is(strong, b) {
+  color: var(--ls-text);
+}
+
+body:not(.imt-blue-page) .site-footer a {
+  color: var(--ls-text);
+  text-underline-offset: 3px;
 }
 
 body:not(.imt-blue-page) .footer-inner {
@@ -607,29 +680,26 @@ body:not(.imt-blue-page).records-page .records-search-field {
 }
 
 body:not(.imt-blue-page) .champion-banner {
-  position: relative;
-  left: 50%;
   display: flex;
-  width: 100vw;
-  min-height: 142px;
+  width: 100%;
+  min-height: 0;
   align-items: center;
-  gap: 22px;
-  margin: 0 0 24px;
-  padding: 25px max(24px, calc((100vw - 1360px) / 2));
-  transform: translateX(-50%);
-  border: 0;
-  border-top: 2px solid var(--ls-gold);
-  border-bottom: 1px solid rgba(213, 181, 111, 0.38);
-  border-radius: 0;
-  background: linear-gradient(105deg, #16442a, #1d3828 64%, #202a23);
-  box-shadow: none;
+  gap: 14px;
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--ls-border);
+  border-left: 3px solid var(--ls-gold);
+  border-radius: 8px;
+  background: var(--ls-surface);
+  box-shadow: 0 5px 16px var(--ls-shadow);
 }
 
 body:not(.imt-blue-page) .champion-banner-logo {
-  width: 58px;
-  height: 58px;
-  border: 1px solid rgba(233, 212, 158, 0.5);
-  border-radius: 7px;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--ls-border);
+  border-radius: 6px;
 }
 
 body:not(.imt-blue-page) .champion-banner-copy {
@@ -637,13 +707,15 @@ body:not(.imt-blue-page) .champion-banner-copy {
 }
 
 body:not(.imt-blue-page) .champion-banner-copy h2 {
-  font-size: 1.38rem;
+  margin: 0;
+  font-size: 1.12rem;
 }
 
 body:not(.imt-blue-page) .champion-banner-copy p {
   max-width: 75ch;
   margin: 0;
-  color: rgba(242, 243, 239, 0.82);
+  color: var(--ls-muted);
+  font-size: 0.88rem;
   line-height: 1.45;
 }
 
@@ -651,14 +723,14 @@ body:not(.imt-blue-page) .home-expected-dates {
   gap: 20px;
   margin: 0;
   padding: 21px 22px;
-  border: 1px solid #356744;
+  border: 1px solid var(--ls-primary-hover);
   border-radius: 7px;
-  background: #173c27;
+  background: var(--ls-success-surface);
 }
 
 body:not(.imt-blue-page) .home-expected-dates .section-head {
   align-items: center;
-  border-bottom-color: rgba(233, 212, 158, 0.22);
+  border-bottom-color: var(--ls-gold-line);
 }
 
 body:not(.imt-blue-page) .home-expected-dates .home-expected-grid {
@@ -674,7 +746,7 @@ body:not(.imt-blue-page) .home-expected-dates .home-expected-card {
   min-width: 0;
   padding: 8px 16px;
   border: 0;
-  border-left: 1px solid rgba(233, 212, 158, 0.26);
+  border-left: 1px solid var(--ls-gold-line);
   border-radius: 0;
   background: transparent;
   box-shadow: none;
@@ -692,13 +764,13 @@ body:not(.imt-blue-page) .home-expected-dates .home-season-date-card dt {
 }
 
 body:not(.imt-blue-page) .home-expected-dates .home-expected-card strong {
-  color: #f6f4eb;
+  color: var(--ls-text);
   line-height: 1.4;
 }
 
 body:not(.imt-blue-page) .home-season-history {
   padding-top: 16px;
-  border-top: 1px solid rgba(233, 212, 158, 0.25);
+  border-top: 1px solid var(--ls-gold-line);
 }
 
 body:not(.imt-blue-page) .home-season-history-heading {
@@ -724,7 +796,7 @@ body:not(.imt-blue-page) .home-season-date-card {
   min-width: 0;
   padding: 5px 16px 4px;
   border: 0;
-  border-left: 1px solid rgba(233, 212, 158, 0.2);
+  border-left: 1px solid var(--ls-gold-line);
   border-radius: 0;
   background: transparent;
 }
@@ -753,7 +825,7 @@ body:not(.imt-blue-page) .home-season-date-card dl div {
 
 body:not(.imt-blue-page) .home-season-date-card dl div + div {
   padding-top: 6px;
-  border-top: 1px solid rgba(233, 212, 158, 0.12);
+  border-top: 1px solid var(--ls-border-soft);
 }
 
 body:not(.imt-blue-page) .home-leaders-panel,
@@ -844,8 +916,11 @@ body:not(.imt-blue-page) .home-lantern-rush {
   grid-template-columns: 70px minmax(0, 1fr) auto;
   align-items: center;
   gap: 16px;
-  padding: 21px 0;
-  border-top: 1px solid var(--ls-border);
+  padding: 16px;
+  border: 1px solid var(--ls-border);
+  border-radius: 8px;
+  background: var(--ls-surface);
+  box-shadow: 0 5px 16px var(--ls-shadow);
 }
 
 body:not(.imt-blue-page) .home-lantern-rush-mark {
@@ -855,7 +930,7 @@ body:not(.imt-blue-page) .home-lantern-rush-mark {
   place-items: center;
   border: 1px solid var(--ls-border);
   border-radius: 50%;
-  background: #20251f;
+  background: var(--ls-deep);
 }
 
 body:not(.imt-blue-page) .home-lantern-rush-mark img {
@@ -1023,15 +1098,33 @@ body:not(.imt-blue-page) .page-shell.page-enter > :nth-child(4) { animation-dela
     padding-inline: 12px;
   }
 
-  body:not(.imt-blue-page) .section-panel {
+  body:not(.imt-blue-page) .page-shell > .section-panel {
     gap: 16px;
-    padding: 21px 0;
+    padding: 16px;
+  }
+
+  body:not(.imt-blue-page) .site-search-controls {
+    gap: 5px;
+  }
+
+  body:not(.imt-blue-page) .theme-toggle {
+    min-width: 82px;
+    padding-inline: 7px;
   }
 
   body:not(.imt-blue-page) .section-head {
     align-items: start;
     flex-direction: column;
     gap: 10px;
+  }
+
+  body:not(.imt-blue-page) .champion-banner {
+    align-items: flex-start;
+    padding: 12px;
+  }
+
+  body:not(.imt-blue-page) .champion-banner-copy h2 {
+    font-size: 1rem;
   }
 
   body:not(.imt-blue-page) .section-head h1 {
@@ -1085,7 +1178,7 @@ body:not(.imt-blue-page) .page-shell.page-enter > :nth-child(4) { animation-dela
   body:not(.imt-blue-page) .home-season-date-card,
   body:not(.imt-blue-page) .home-season-date-card:first-child {
     padding: 10px 0 0;
-    border-top: 1px solid rgba(233, 212, 158, 0.17);
+    border-top: 1px solid var(--ls-gold-line);
     border-left: 0;
   }
 
@@ -1149,7 +1242,7 @@ body:not(.imt-blue-page) .page-shell.page-enter > :nth-child(4) { animation-dela
   body:not(.imt-blue-page) .home-expected-dates .home-expected-card:first-child,
   body:not(.imt-blue-page) .home-expected-dates .home-expected-card:nth-child(odd) {
     padding: 10px 0;
-    border-top: 1px solid rgba(233, 212, 158, 0.16);
+    border-top: 1px solid var(--ls-gold-line);
     border-left: 0;
   }
 

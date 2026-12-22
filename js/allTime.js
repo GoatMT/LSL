@@ -3,7 +3,7 @@ import { loadAllSeasons, loadJSON } from "./dataLoader.js?v=20261206-data-availa
 import { decorateCoachGrade } from "./coachRatings.js";
 import { calculateTeamRecord, computeCombinedPlayerStats, computePlayerStats, playersWithOVR } from "./leagueEngine.js?v=3.24-playoff-threshold";
 import { escapeHTML, formatPercent, setDocumentTitle, slugify, statusMessage, teamProfileHref, unique } from "./utils.js";
-import { setupLayout } from "./main.js?v=20261207-cleanup1";
+import { setupLayout } from "./main.js?v=20261221-lighttheme1";
 import { buildTeamCodeMap, formatTeamLabel, teamCodeForTeam } from "./teamNames.js";
 
 setupLayout("all-time.html");

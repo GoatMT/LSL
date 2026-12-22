@@ -129,7 +129,7 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
   padding: 8px;
-  background: #171d18;
+  background: var(--ls-deep);
   border: 1px solid var(--line);
   border-radius: 12px;
 }
@@ -137,26 +137,25 @@
 .free-agents-status-toggle button {
   min-height: 44px;
   padding: 9px 12px;
-  color: rgba(255, 255, 255, 0.8);
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(213, 181, 111, 0.3);
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--ls-gold-line);
   border-radius: 8px;
   font-weight: 800;
   transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
 }
 
 .free-agents-status-toggle button:hover,
-.free-agents-status-toggle button:focus-visible,
 .free-agents-status-toggle button:focus-visible {
-  color: #ffffff;
-  background: rgba(213, 181, 111, 0.12);
+  color: var(--ink);
+  background: var(--ls-gold-wash);
   border-color: var(--gold);
   outline: none;
 }
 
 .free-agents-status-toggle button.active {
   color: #ffffff;
-  background: var(--green);
+  background: var(--ls-primary);
   border-color: var(--gold);
   box-shadow: 0 0 0 2px rgba(213, 181, 111, 0.16);
 }

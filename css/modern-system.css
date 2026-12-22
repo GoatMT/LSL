@@ -629,7 +629,7 @@ body:not(.imt-blue-page) :is(button.active, .button.active, .nav-link.active, .n
 
 body:not(.imt-blue-page) :where(input, select, textarea) {
   color: var(--ink);
-  background-color: #1d211e;
+  background-color: var(--ls-deep);
   border-color: var(--line);
 }
 

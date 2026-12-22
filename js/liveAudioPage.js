@@ -1,4 +1,4 @@
-import { setupLayout } from "./main.js?v=20261207-cleanup1";
+import { setupLayout } from "./main.js?v=20261221-lighttheme1";
 import { setDocumentTitle } from "./utils.js";
 
 setupLayout("live-audio.html");

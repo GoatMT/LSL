@@ -14,7 +14,7 @@
 .home-facts > .text-link { justify-self: start; }
 .home-expected-dates {
   border-color: rgba(213, 181, 111, 0.38);
-  background: #202a23;
+  background: var(--ls-deep);
 }
 .home-lantern-rush {
   display: grid;
@@ -78,7 +78,7 @@
   padding: 18px;
   border: 1px solid rgba(213, 181, 111, 0.28);
   border-radius: 14px;
-  background: #172018;
+  background: var(--ls-deep);
 }
 .home-expected-card span {
   color: var(--gold);

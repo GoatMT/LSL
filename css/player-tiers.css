@@ -62,7 +62,7 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
   padding: 8px;
-  background: #171d18;
+  background: var(--ls-deep);
   border: 1px solid var(--line);
   border-radius: 16px;
 }
@@ -71,9 +71,9 @@
   min-width: 0;
   min-height: 48px;
   padding: 10px 14px;
-  color: rgba(255, 255, 255, 0.78);
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(213, 181, 111, 0.3);
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--ls-gold-line);
   border-radius: 11px;
   font: inherit;
   font-weight: 900;
@@ -83,15 +83,15 @@
 
 .player-tiers-metric-button:hover,
 .player-tiers-metric-button:focus-visible {
-  color: #ffffff;
-  background: rgba(213, 181, 111, 0.12);
+  color: var(--ink);
+  background: var(--ls-gold-wash);
   border-color: var(--gold);
   outline: none;
 }
 
 .player-tiers-metric-button.active {
   color: #ffffff;
-  background: var(--green);
+  background: var(--ls-primary);
   border-color: var(--gold);
   box-shadow: 0 0 0 2px rgba(213, 181, 111, 0.16);
 }

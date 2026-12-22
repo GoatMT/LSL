@@ -7,9 +7,9 @@
   gap: 20px;
   padding: 24px;
   background:
-    linear-gradient(110deg, rgba(13, 73, 35, 0.74), rgba(48, 50, 48, 0.94) 48%),
+    linear-gradient(110deg, var(--ls-success-surface), var(--panel) 68%),
     var(--panel);
-  border-color: rgba(213, 181, 111, 0.48);
+  border-color: var(--ls-gold-line);
   border-radius: 16px;
 }
 
@@ -25,17 +25,17 @@
 }
 
 .official-profile-identity .official-profile-latest-team {
-  color: #bdc3bd;
+  color: var(--muted);
   font-size: 0.86rem;
   font-weight: 550;
 }
 
 .official-profile-latest-team strong {
-  color: #f5f5f2;
+  color: var(--ink);
 }
 
 .official-profile-latest-team span {
-  color: #d5b56f;
+  color: var(--ls-gold-soft);
   font-size: 0.8rem;
   white-space: nowrap;
 }
@@ -76,13 +76,13 @@
   min-height: 104px;
   gap: 6px;
   padding: 14px 10px;
-  background: #222623;
-  border-color: #3c433e;
+  background: var(--ls-surface);
+  border-color: var(--line);
   border-radius: 12px;
 }
 
 .official-stat-card span {
-  color: #d5b56f;
+  color: var(--ls-gold-soft);
   font-size: 0.76rem;
   line-height: 1.25;
   text-align: center;

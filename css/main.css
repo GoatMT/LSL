@@ -152,7 +152,7 @@ button {
 .hero-copy {
   min-width: 0;
   color: #ffffff;
-  background: #222623;
+  background: var(--ls-surface);
   border: 1px solid var(--line-dark);
   border-radius: var(--radius-lg);
   padding: 34px;
@@ -226,7 +226,7 @@ button {
   gap: 16px;
   margin-bottom: 24px;
   padding: 12px 16px;
-  background: #222623;
+  background: var(--ls-surface);
   border: 1px solid var(--line-dark);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow);
@@ -398,7 +398,7 @@ button {
 
 .home-priority-panel {
   border-color: rgba(213, 181, 111, 0.48);
-  background: #202a23;
+  background: var(--ls-deep);
 }
 
 .matchday-panel {
@@ -406,7 +406,7 @@ button {
 }
 
 .home-priority-panel .section-head {
-  background: #222623;
+  background: var(--ls-surface);
   border-color: rgba(213, 181, 111, 0.34);
 }
 
@@ -698,7 +698,7 @@ button {
 }
 
 .team-week-panel {
-  background: #202a23;
+  background: var(--ls-deep);
   border-color: rgba(213, 181, 111, 0.44);
 }
 

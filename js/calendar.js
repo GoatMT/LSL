@@ -1,4 +1,4 @@
-import { setupLayout } from "./main.js?v=20261207-cleanup1";
+import { setupLayout } from "./main.js?v=20261221-lighttheme1";
 import { loadAllSeasons, loadJSON } from "./dataLoader.js?v=20261206-data-availability1";
 import { matchToCalendarEvent, parseCalendarDateKey, renderCalendarDownloadButton } from "./calendarLinks.js";
 import { EXPECTED_LEAGUE_DATES } from "./seasonDates.js?v=20261206-features1";

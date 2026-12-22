@@ -8,7 +8,7 @@ import {
   playerTeamForMatch,
   winnerTeamId,
 } from "./leagueEngine.js?v=3.24-playoff-threshold";
-import { setupLayout } from "./main.js?v=20261207-cleanup1";
+import { setupLayout } from "./main.js?v=20261221-lighttheme1";
 import {
   controlSelect,
   escapeHTML,

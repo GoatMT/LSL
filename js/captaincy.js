@@ -1,5 +1,5 @@
 import { loadAllSeasons } from "./dataLoader.js?v=20261206-data-availability1";
-import { setupLayout } from "./main.js?v=20261207-cleanup1";
+import { setupLayout } from "./main.js?v=20261221-lighttheme1";
 import { escapeHTML, setDocumentTitle, statusMessage } from "./utils.js";
 
 setupLayout("captaincy.html");

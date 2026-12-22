@@ -17,13 +17,13 @@
   align-items: center;
   padding: 34px;
   background:
-    linear-gradient(110deg, rgba(39, 41, 39, 0.96), rgba(46, 48, 46, 0.86)),
-    #222623;
+    linear-gradient(110deg, var(--ls-success-surface), var(--panel) 72%),
+    var(--ls-surface);
 }
 
 .players-page-hero h1 {
   margin: 4px 0 10px;
-  color: #ffffff;
+  color: var(--ink);
   font-size: clamp(2.35rem, 5vw, 4.4rem);
   line-height: 0.98;
 }
@@ -31,7 +31,7 @@
 .players-page-hero p {
   max-width: 720px;
   margin: 0;
-  color: rgba(255, 255, 255, 0.82);
+  color: var(--muted);
   font-size: 1.05rem;
 }
 
@@ -55,12 +55,12 @@
   gap: 24px;
   align-items: center;
   padding-bottom: 18px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid var(--line);
 }
 
 .players-section-heading h2 {
   margin: 3px 0 5px;
-  color: #ffffff;
+  color: var(--ink);
   font-size: clamp(1.55rem, 2.5vw, 2.2rem);
 }
 
@@ -90,7 +90,7 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
   padding: 8px;
-  background: #171d18;
+  background: var(--ls-deep);
   border: 1px solid var(--line);
   border-radius: 16px;
 }
@@ -99,9 +99,9 @@
   min-width: 0;
   min-height: 48px;
   padding: 10px 14px;
-  color: rgba(255, 255, 255, 0.78);
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(213, 181, 111, 0.3);
+  color: var(--muted);
+  background: var(--ls-surface);
+  border: 1px solid var(--ls-gold-line);
   border-radius: 11px;
   font: inherit;
   font-weight: 900;
@@ -111,15 +111,15 @@
 
 .players-metric-button:hover,
 .players-metric-button:focus-visible {
-  color: #ffffff;
-  background: rgba(213, 181, 111, 0.12);
+  color: var(--ink);
+  background: var(--ls-gold-wash);
   border-color: var(--gold);
   outline: none;
 }
 
 .players-metric-button.active {
   color: #ffffff;
-  background: var(--green);
+  background: var(--ls-primary);
   border-color: var(--gold);
   box-shadow: 0 0 0 2px rgba(213, 181, 111, 0.16);
 }
@@ -149,9 +149,9 @@
 .players-filter-warning {
   margin: 0;
   padding: 12px 14px;
-  color: #ffd1ca;
-  background: rgba(133, 36, 28, 0.22);
-  border: 1px solid rgba(224, 92, 77, 0.45);
+  color: #8f342b;
+  background: #f9e8e5;
+  border: 1px solid #d9a39b;
   border-radius: 10px;
   font-weight: 800;
 }
@@ -173,8 +173,8 @@
   align-items: center;
   min-height: 31px;
   padding: 5px 10px;
-  color: #ffffff;
-  background: #183c23;
+  color: #fff;
+  background: var(--ls-primary);
   border: 1px solid rgba(213, 181, 111, 0.3);
   border-radius: 999px;
   font-size: 0.76rem;
@@ -194,7 +194,7 @@
   align-content: center;
   min-height: 96px;
   padding: 16px;
-  background: #29312b;
+  background: var(--ls-surface);
   border: 1px solid rgba(213, 181, 111, 0.2);
   border-radius: 14px;
 }
@@ -207,7 +207,7 @@
 }
 
 .players-summary-row strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: clamp(1.15rem, 2vw, 1.65rem);
   line-height: 1.1;
   overflow-wrap: anywhere;
@@ -219,7 +219,7 @@
   gap: 16px;
   align-items: center;
   padding: 18px;
-  background: #142b1b;
+  background: var(--ls-success-surface);
   border: 1px solid rgba(213, 181, 111, 0.46);
   border-radius: 16px;
 }
@@ -268,7 +268,7 @@
 .players-leader-copy h3 a,
 .players-name-cell a,
 .players-team-link {
-  color: #ffffff;
+  color: var(--ink);
   text-decoration: none;
 }
 
@@ -295,7 +295,7 @@
 }
 
 .players-leader-value strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 1.8rem;
   line-height: 1;
 }
@@ -339,15 +339,15 @@
   padding: 14px 11px;
   text-align: left;
   vertical-align: middle;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--ls-border-soft);
 }
 
 .players-rank-table th {
   position: sticky;
   top: 0;
   z-index: 1;
-  color: #f1d29e;
-  background: #0f4722;
+  color: var(--ls-gold-soft);
+  background: var(--ls-deep);
   font-size: 0.72rem;
   font-weight: 950;
   text-transform: uppercase;
@@ -374,15 +374,15 @@
 }
 
 .players-rank-table tbody tr {
-  background: #242c26;
+  background: var(--ls-surface);
 }
 
 .players-rank-table tbody tr:nth-child(even) {
-  background: #202822;
+  background: var(--ls-deep);
 }
 
 .players-rank-table tbody tr:hover {
-  background: #29342c;
+  background: var(--ls-hover);
 }
 
 .players-rank-table tbody tr:last-child td {
@@ -390,7 +390,7 @@
 }
 
 .players-rank-table td {
-  color: rgba(255, 255, 255, 0.86);
+  color: var(--ink);
   font-size: 0.87rem;
   overflow-wrap: anywhere;
 }
@@ -402,8 +402,8 @@
 }
 
 .players-rank-table .active-metric {
-  color: #ffffff;
-  background: rgba(17, 83, 39, 0.5);
+  color: #fff;
+  background: var(--ls-primary);
 }
 
 .players-name-cell {
@@ -434,15 +434,15 @@
   place-items: center;
   min-width: 38px;
   min-height: 32px;
-  color: #ffffff;
-  background: #303a32;
+  color: var(--ink);
+  background: var(--ls-deep);
   border: 1px solid var(--line);
   border-radius: 9px;
   font-weight: 950;
 }
 
 .players-table-rank.top-three {
-  color: #fff4dd;
+  color: #fff;
   background: #164d28;
   border-color: rgba(213, 181, 111, 0.58);
 }
@@ -462,7 +462,7 @@
 }
 
 .players-title-count {
-  color: #fff2d8;
+  color: var(--ls-gold-soft);
   background: #55411f;
 }
 
@@ -499,7 +499,7 @@
     display: grid;
     gap: 12px;
     padding: 12px;
-    background: #171d18;
+    background: var(--ls-deep);
   }
 
   .players-rank-table tbody tr,
@@ -507,8 +507,8 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     overflow: hidden;
-    background: #242c26;
-    border: 1px solid rgba(213, 181, 111, 0.25);
+    background: var(--ls-surface);
+    border: 1px solid var(--ls-gold-line);
     border-radius: 13px;
   }
 
@@ -520,7 +520,7 @@
     gap: 10px;
     padding: 11px 12px;
     border: 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    border-bottom: 1px solid var(--ls-border-soft);
   }
 
   .players-rank-table td::before {

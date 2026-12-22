@@ -23,6 +23,15 @@ assert.match(moreMenu, /class="nav-dropdown-menu" role="group" aria-label="More 
 assert.match(moreMenu, /href="\.\/tournament\.html"/);
 assert.doesNotMatch(moreMenu, /nav-more-group|nav-more-group-title|aria-label="(?:League|People|Info|Tournament|Franchise)"/);
 assert.match(projectedPage, /href="\.\/projected\.html" aria-current="page"/);
+assert.match(projectedPage, /class="theme-toggle"[^>]*data-theme-toggle[^>]*aria-pressed="false"/);
+assert.match(projectedPage, /data-theme-label>Dark mode/);
+const previousDocument = globalThis.document;
+globalThis.document = { documentElement: { dataset: { lslTheme: "dark" } } };
+const darkPage = renderNavbar("projected.html");
+assert.match(darkPage, /class="theme-toggle"[^>]*aria-pressed="true"/);
+assert.match(darkPage, /data-theme-label>Light mode/);
+if (previousDocument === undefined) delete globalThis.document;
+else globalThis.document = previousDocument;
 assert.match(config, /label: "All-Time Stats", href: "all-time\.html"/);
 assert.match(config, /label: "Free Agency", href: "free-agents\.html"/);
 assert.match(config, /label: "LSL Pulse", href: "lsl-pulse\.html"/);
@@ -35,11 +44,12 @@ assert.match(styles, /body:not\(\.imt-blue-page\) \.nav-more-button\[aria-expand
 assert.match(styles, /body:not\(\.imt-blue-page\) \.nav-dropdown-menu\[hidden\]\s*\{\s*display:\s*none\s*;/);
 assert.match(styles, /@media \(max-width: 1180px\)[\s\S]*?\.nav-dropdown-menu[\s\S]*?grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
 assert.doesNotMatch(components, /\.nav-more-group-title/);
-assert.match(worker, /lsl-cache-v175/);
-assert.match(worker, /\.\/components\/navbar\.js\?v=20261206-features1/);
+assert.match(worker, /lsl-cache-v176/);
+assert.match(worker, /\.\/components\/navbar\.js\?v=20261221-lighttheme1/);
 assert.match(worker, /\.\/js\/config\.js\?v=20261206-features1/);
-assert.match(worker, /\.\/css\/site-redesign\.css\?v=20261207-cleanup1/);
-assert.match(worker, /\.\/css\/components\.css\?v=20261207-cleanup1/);
-assert.match(main, /navbar\.js\?v=20261206-features1/);
+assert.match(worker, /\.\/css\/site-redesign\.css\?v=20261221-lighttheme1/);
+assert.match(worker, /\.\/css\/components\.css\?v=20261221-lighttheme1/);
+assert.match(main, /navbar\.js\?v=20261221-lighttheme1/);
+assert.match(main, /service-worker\.js\?v=20261221-lighttheme1/);
 
 console.log("Navbar checks passed: seven requested primary links, permanent More button, flat More menu, IMST access, responsive styling, and cache versions.");

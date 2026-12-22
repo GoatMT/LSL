@@ -28,7 +28,7 @@
       -> Automatically deleted on activation
    ========================================================= */
 
-const CACHE_NAME = "lsl-cache-v175";
+const CACHE_NAME = "lsl-cache-v176";
 const NETWORK_TIMEOUT_MS = 6_000;
 
 /*
@@ -67,36 +67,36 @@ const APP_SHELL = [
   "./data/shared/stat-corrections.json",
 
   /* Main CSS */
-  "./css/main.css?v=20261207-cleanup1",
-  "./css/components.css?v=20261207-cleanup1",
+  "./css/main.css?v=20261221-lighttheme1",
+  "./css/components.css?v=20261221-lighttheme1",
   "./css/responsive.css",
-  "./css/modern-system.css?v=20261207-cleanup1",
-  "./css/brand-colors.css?v=20261205-colors1",
-  "./css/site-redesign.css?v=20261207-cleanup1",
-  "./css/all-time.css?v=20261205-filterborders1",
-  "./css/projected.css?v=20261207-cleanup1",
-  "./css/homepage.css?v=20261207-cleanup1",
-  "./css/imt-microsite.css?v=20261207-cleanup1",
+  "./css/modern-system.css?v=20261221-lighttheme1",
+  "./css/brand-colors.css?v=20261221-lighttheme1",
+  "./css/site-redesign.css?v=20261221-lighttheme1",
+  "./css/all-time.css?v=20261221-lighttheme1",
+  "./css/projected.css?v=20261221-lighttheme1",
+  "./css/homepage.css?v=20261221-lighttheme1",
+  "./css/imt-microsite.css?v=20261221-lighttheme1",
   "./css/playoff-bracket.css",
-  "./css/players.css?v=20261207-cleanup1",
-  "./css/player-profile.css?v=20261207-cleanup1",
-  "./css/player-card-studio.css?v=20261207-cleanup1",
-  "./css/team-starting-seven.css?v=20261207-cleanup1",
-  "./css/unites.css?v=20261207-cleanup1",
-  "./css/live-match-centre.css?v=20261207-cleanup1",
-  "./css/live-audio.css?v=20261207-cleanup1",
-  "./css/player-tiers.css?v=20261207-cleanup1",
-  "./css/home-facts.css?v=20261207-cleanup1",
-  "./css/records.css?v=20261207-cleanup1",
-  "./css/hall-of-fame.css?v=20261207-cleanup1",
-  "./css/free-agents.css?v=20261207-cleanup1",
+  "./css/players.css?v=20261221-lighttheme1",
+  "./css/player-profile.css?v=20261221-lighttheme1",
+  "./css/player-card-studio.css?v=20261221-lighttheme1",
+  "./css/team-starting-seven.css?v=20261221-lighttheme1",
+  "./css/unites.css?v=20261221-lighttheme1",
+  "./css/live-match-centre.css?v=20261221-lighttheme1",
+  "./css/live-audio.css?v=20261221-lighttheme1",
+  "./css/player-tiers.css?v=20261221-lighttheme1",
+  "./css/home-facts.css?v=20261221-lighttheme1",
+  "./css/records.css?v=20261221-lighttheme1",
+  "./css/hall-of-fame.css?v=20261221-lighttheme1",
+  "./css/free-agents.css?v=20261221-lighttheme1",
   "./css/archive-pages.css",
   "./css/game-enhancements.css",
-  "./css/feature-tools.css?v=20261206-features1",
+  "./css/feature-tools.css?v=20261221-lighttheme1",
   "./js/homeFacts.js",
 
   /* Core JS */
-  "./js/main.js?v=20261207-cleanup1",
+  "./js/main.js?v=20261221-lighttheme1",
   "./js/seasonRecap.js?v=20261205-all-years1",
   "./js/teams.js?v=20261205-teamlabels1",
   "./js/allTime.js?v=20261205-alltime1",
@@ -142,8 +142,9 @@ const APP_SHELL = [
   "./js/statsVerification.js?v=20261206-features1",
 
   /* Components */
-  "./components/navbar.js?v=20261206-features1",
-  "./components/liveAudioDock.js?v=20261207-cleanup1",
+  "./components/navbar.js?v=20261221-lighttheme1",
+  "./js/themeBootstrap.js?v=20261221-lighttheme1",
+  "./components/liveAudioDock.js?v=20261221-lighttheme1",
   "./components/footer.js",
   "./components/tabs.js",
   "./components/dialog.js",

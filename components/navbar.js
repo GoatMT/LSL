@@ -10,6 +10,7 @@ export function renderNavbar(activeHref = "") {
   const primary = MAIN_NAV_ORDER.map((href) => NAV_LINKS.find((link) => link.href === href)).filter(Boolean);
   const secondary = NAV_LINKS.filter((link) => !MAIN_NAV_HREFS.has(link.href));
   const isActive = (href) => href === activeHref || (activeHref === "" && href === "index.html");
+  const darkTheme = globalThis.document?.documentElement?.dataset?.lslTheme === "dark";
   const renderLink = (link) => {
     const featureClass = link.href === "tournament.html" ? " nav-link-imt" : "";
     const current = isActive(link.href) ? ' aria-current="page"' : "";
@@ -28,7 +29,10 @@ export function renderNavbar(activeHref = "") {
         </a>
         <div class="site-search" role="search">
           <label class="site-search-label" for="site-search-input">Search LSL</label>
-          <input id="site-search-input" type="search" autocomplete="off" placeholder="Search players, teams, matches..." role="combobox" aria-autocomplete="list" aria-controls="site-search-results" aria-expanded="false">
+          <div class="site-search-controls">
+            <input id="site-search-input" type="search" autocomplete="off" placeholder="Search players, teams, matches..." role="combobox" aria-autocomplete="list" aria-controls="site-search-results" aria-expanded="false">
+            <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="${darkTheme}" aria-label="Switch to ${darkTheme ? "light" : "dark"} mode" title="Switch to ${darkTheme ? "light" : "dark"} mode"><span data-theme-label>${darkTheme ? "Light" : "Dark"} mode</span></button>
+          </div>
           <div id="site-search-results" class="site-search-results" role="listbox" aria-label="Search results" hidden></div>
         </div>
         <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="primary-navigation" aria-expanded="false">Menu</button>
@@ -167,6 +171,8 @@ export function hydrateNavbar() {
   const links = document.querySelector(".nav-links");
   const moreButton = document.querySelector(".nav-dropdown-button");
   const menu = document.querySelector(".nav-dropdown-menu");
+  const themeButton = document.querySelector("[data-theme-toggle]");
+  const themeLabel = themeButton?.querySelector("[data-theme-label]");
   const searchInput = document.getElementById("site-search-input");
   const searchResults = document.getElementById("site-search-results");
   let searchIndex = [];
@@ -192,6 +198,29 @@ export function hydrateNavbar() {
     searchResults.hidden = !open;
     searchInput.setAttribute("aria-expanded", String(open));
   };
+
+  const syncThemeControl = () => {
+    const isDark = document.documentElement.dataset.lslTheme === "dark";
+    const nextLabel = isDark ? "Light mode" : "Dark mode";
+    const nextAction = `Switch to ${isDark ? "light" : "dark"} mode`;
+    if (themeLabel) themeLabel.textContent = nextLabel;
+    themeButton?.setAttribute("aria-label", nextAction);
+    themeButton?.setAttribute("title", nextAction);
+    themeButton?.setAttribute("aria-pressed", String(isDark));
+  };
+
+  syncThemeControl();
+  themeButton?.addEventListener("click", () => {
+    const nextTheme = document.documentElement.dataset.lslTheme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.lslTheme = nextTheme;
+    try {
+      localStorage.setItem("lsl-theme", nextTheme);
+    } catch {
+      // The selected theme still applies for this page when storage is unavailable.
+    }
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", nextTheme === "dark" ? "#171a18" : "#e7edf3");
+    syncThemeControl();
+  });
 
   toggle?.addEventListener("click", () => {
     const isOpen = links?.classList.toggle("open") || false;
