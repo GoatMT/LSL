@@ -41,7 +41,7 @@ for (const season of seasons) {
 }
 
 assert.match(page, /LSL Unites/);
-assert.match(page, /unites\.css\?v=20261221-lighttheme1/);
+assert.match(page, /unites\.css\?v=20261226-maihl1/);
 assert.match(page, /unites\.js\?v=20261121-unites1/);
 assert.match(moduleSource, /Sponsors who support LSL/);
 assert.match(moduleSource, /not presented as sponsors/);
@@ -51,7 +51,7 @@ assert.match(moduleSource, /unites-division/);
 assert.match(styles, /@media \(max-width: 620px\)/);
 assert.match(styles, /prefers-reduced-motion/);
 assert.match(config, /label: "LSL Unites", href: "unites\.html"/);
-assert.match(serviceWorker, /lsl-cache-v176/);
+assert.match(serviceWorker, /lsl-cache-v177/);
 assert.match(serviceWorker, /\.\/unites\.html/);
 assert.match(serviceWorker, /\.\/data\/shared\/partners\.json/);
 assert.match(serviceWorker, /\.\/js\/unites\.js\?v=20261121-unites1/);

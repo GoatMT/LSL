@@ -1,6 +1,7 @@
 import { loadSeasonData } from "./dataLoader.js?v=20261206-data-availability1";
 import { renderFooter } from "../components/footer.js";
-import { initGlobalAudioDock } from "../components/liveAudioDock.js?v=20261221-lighttheme1";
+import { initGlobalAudioDock } from "../components/liveAudioDock.js?v=20261226-maihl1";
+import { hydrateThemeToggle, renderThemeToggle } from "./theme.js?v=20261226-maihl1";
 import { controlSelect, escapeHTML, initials, setDocumentTitle, statusMessage } from "./utils.js";
 import { initPageAnimations } from "./animations.js?v=20260907-2";
 import { asList, normalizeTournamentArchive, playoffRounds, scheduleMatches, tournamentScore, tournamentWinner } from "./tournamentData.js?v=20261108-phase8";
@@ -9,6 +10,7 @@ document.getElementById("site-navbar").innerHTML = "";
 document.getElementById("site-footer").innerHTML = renderFooter();
 setDocumentTitle("Inter-Madrasah Tournament");
 document.body.classList.add("imt-blue-page");
+hydrateThemeToggle();
 initGlobalAudioDock();
 
 const root = document.getElementById("page-root");
@@ -95,8 +97,11 @@ function renderPageChrome(tournament) {
   return `
     <section class="imt-site-bar">
       <a class="imt-lsl-home" href="./index.html">Back To LSL Home</a>
-      <div class="imt-year-control">
-        ${controlSelect("imt-year", "Tournament Year", YEARS.map((year) => ({ value: year, label: year })), state.season)}
+      <div class="imt-site-actions">
+        <div class="imt-year-control">
+          ${controlSelect("imt-year", "Tournament Year", YEARS.map((year) => ({ value: year, label: year })), state.season)}
+        </div>
+        ${renderThemeToggle()}
       </div>
     </section>
 

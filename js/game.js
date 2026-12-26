@@ -3,7 +3,7 @@ import { renderMatchCard } from "../components/matchCard.js?v=3.2";
 import { SITE } from "./config.js";
 import { loadAllSeasons } from "./dataLoader.js?v=20261206-data-availability1";
 import { calculateTeamForm, calculateTeamRecord, computePlayerStats, getMatchTeams, matchGameNumberForWeek, regularSeasonGameLabel, scoreText, winnerTeamId } from "./leagueEngine.js?v=3.24-playoff-threshold";
-import { setupLayout } from "./main.js?v=20261221-lighttheme1";
+import { setupLayout } from "./main.js?v=20261226-maihl1";
 import { initShareButtons, renderShareButtons } from "./shareLinks.js";
 import { escapeHTML, formatDateWithISO, getQueryParam, initials, setDocumentTitle, statusMessage, teamProfileHref } from "./utils.js";
 import { initializeMatchSummaryImage, renderMatchSummarySection } from "./matchSummaryImage.js?v=20261207-cleanup1";

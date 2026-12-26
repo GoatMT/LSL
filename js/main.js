@@ -1,6 +1,6 @@
 import { renderFooter } from "../components/footer.js?v=20261108-shared4";
-import { hydrateNavbar, renderNavbar } from "../components/navbar.js?v=20261221-lighttheme1";
-import { initGlobalAudioDock } from "../components/liveAudioDock.js?v=20261221-lighttheme1";
+import { hydrateNavbar, renderNavbar } from "../components/navbar.js?v=20261226-maihl1";
+import { initGlobalAudioDock } from "../components/liveAudioDock.js?v=20261226-maihl1";
 import { hydrateTabs } from "../components/tabs.js?v=20261108-shared4";
 import { SITE } from "./config.js";
 import { loadAllSeasons } from "./dataLoader.js?v=20261206-data-availability1";
@@ -39,7 +39,7 @@ function registerPWA() {
 
     window.addEventListener("load", async () => {
       try {
-        const registration = await navigator.serviceWorker.register("./service-worker.js?v=20261221-lighttheme1", {
+        const registration = await navigator.serviceWorker.register("./service-worker.js?v=20261226-maihl1", {
           updateViaCache: "none",
         });
         await registration.update();

@@ -65,7 +65,7 @@ const weekArchive = [{ year: "2025", matches: [
 assert.equal(findOnThisWeekHighlight(weekArchive, new Date(2026, 6, 10)).id, "in-week", "On This Week finds a completed result in the same calendar week");
 assert.equal(findOnThisWeekHighlight(weekArchive, new Date(2026, 6, 17)), null, "On This Week does not pull a result from a different calendar week");
 assert.doesNotMatch(home, /score-ticker-bar|Extremely Important News|Crazy Stats &amp; Records/);
-assert.match(indexHtml, /home-facts\.css\?v=20261221-lighttheme1/, "the expected dates component stylesheet is loaded");
+assert.match(indexHtml, /home-facts\.css\?v=20261226-maihl1/, "the expected dates component stylesheet is loaded");
 assert.match(serviceWorker, /\.\/css\/home-facts\.css/, "the expected dates stylesheet is available to the offline app shell");
 
 console.log(`2026 leaders verified: ${goals.length} scorers, ${goalies.length} goalkeepers, ${rookies.length} first-season players.`);

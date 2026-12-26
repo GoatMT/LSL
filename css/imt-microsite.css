@@ -1,83 +1,134 @@
-/* Independent Inter-Madrasah microsite: retain its blue identity, refine its surfaces. */
+/* MAIHL desk styling with the IMST mini-site's independent navigation and content. */
 body.imt-blue-page {
-  --imt-canvas: #e7edf3;
-  --imt-panel: #f8fafc;
-  --imt-card: #ffffff;
-  --imt-ink: #14263a;
-  --imt-muted: #4a6075;
-  --imt-blue: #0c3159;
-  --imt-blue-hover: #154c7f;
-  --imt-accent: #3a91d6;
-  --imt-line: #cbd6e1;
+  --imt-canvas: #0c1218;
+  --imt-panel: #141d26;
+  --imt-card: #1a2631;
+  --imt-deep: #111b24;
+  --imt-hover: #202d38;
+  --imt-ink: #f3f7f9;
+  --imt-muted: #aab9c4;
+  --imt-cyan: #5ad1c7;
+  --imt-lime: #d7e86b;
+  --imt-line: #2b3a47;
   --ls-canvas: var(--imt-canvas);
   --ls-surface: var(--imt-panel);
   --ls-card: var(--imt-card);
-  --ls-deep: #dce7f0;
-  --ls-hover: #d0deea;
-  --ls-primary: var(--imt-blue);
-  --ls-primary-hover: var(--imt-blue-hover);
-  --ls-gold: var(--imt-accent);
-  --ls-gold-soft: #24638f;
+  --ls-deep: var(--imt-deep);
+  --ls-hover: var(--imt-hover);
+  --ls-primary: var(--imt-cyan);
+  --ls-primary-hover: #82e2d9;
+  --ls-gold: var(--imt-lime);
+  --ls-gold-soft: #eef39b;
   --ls-text: var(--imt-ink);
   --ls-muted: var(--imt-muted);
   --ls-border: var(--imt-line);
-  --ls-border-strong: rgba(20, 38, 58, 0.22);
-  --ls-border-soft: rgba(20, 38, 58, 0.11);
-  --ls-gold-line: rgba(58, 145, 214, 0.4);
-  --ls-gold-wash: rgba(58, 145, 214, 0.09);
-  --ls-gold-surface: #dce7f0;
-  --ls-success-surface: #dce7f0;
-  --ls-success-hover: #d0deea;
-  --ls-border-interactive: rgba(58, 145, 214, 0.62);
-  --ls-focus-ring: 0 0 0 3px rgba(58, 145, 214, 0.2);
-  --ls-neutral-wash: rgba(20, 38, 58, 0.04);
-  --ls-neutral-row: rgba(20, 38, 58, 0.025);
-  --ls-shadow: rgba(18, 38, 58, 0.07);
+  --ls-border-strong: rgba(170, 190, 202, 0.3);
+  --ls-border-soft: rgba(170, 190, 202, 0.14);
+  --ls-gold-line: rgba(215, 232, 107, 0.38);
+  --ls-gold-wash: rgba(215, 232, 107, 0.1);
+  --ls-gold-surface: #27313a;
+  --ls-border-interactive: rgba(90, 209, 199, 0.68);
+  --ls-focus-ring: 0 0 0 3px rgba(90, 209, 199, 0.24);
+  --ls-neutral-wash: rgba(243, 247, 249, 0.05);
+  --ls-neutral-row: rgba(243, 247, 249, 0.028);
+  --ls-shadow: rgba(0, 0, 0, 0.26);
+  --ls-success: var(--imt-cyan);
+  --ls-warning: #f0a35c;
+  --ls-error: #f07a9b;
+  --ls-focus: var(--imt-lime);
+  --ls-success-surface: #173834;
+  --ls-success-hover: #214a45;
   --page: var(--imt-canvas);
   --panel: var(--imt-panel);
+  --panel-strong: var(--imt-card);
   --card: var(--imt-card);
-  --card-2: var(--ls-deep);
-  --soft: var(--ls-hover);
+  --card-2: var(--imt-deep);
+  --soft: var(--imt-hover);
   --ink: var(--imt-ink);
   --muted: var(--imt-muted);
   --line: var(--imt-line);
-  --brand-green: var(--imt-blue);
-  --brand-green-strong: var(--imt-blue-hover);
-  --green: var(--imt-blue);
-  --green-2: var(--imt-blue-hover);
-  --gold: var(--imt-accent);
-  --gold-soft: var(--ls-gold-soft);
-  color-scheme: light;
+  --brand-green: var(--imt-cyan);
+  --brand-green-strong: #82e2d9;
+  --green: var(--imt-cyan);
+  --green-2: #82e2d9;
+  --gold: var(--imt-lime);
+  --gold-soft: #eef39b;
+  color-scheme: dark;
   min-height: 100vh;
   color: var(--imt-ink);
   background: var(--imt-canvas);
 }
 
+html[data-lsl-theme="light"] body.imt-blue-page {
+  --imt-canvas: #f4f6f8;
+  --imt-panel: #ffffff;
+  --imt-card: #f8fafb;
+  --imt-deep: #f0f4f6;
+  --imt-hover: #e9f5f3;
+  --imt-ink: #17232e;
+  --imt-muted: #53616d;
+  --imt-cyan: #087f78;
+  --imt-lime: #82951f;
+  --imt-line: #d5dfe5;
+  --ls-primary-hover: #11655f;
+  --ls-gold-soft: #65760e;
+  --ls-border-strong: rgba(23, 35, 46, 0.2);
+  --ls-border-soft: rgba(23, 35, 46, 0.1);
+  --ls-gold-line: rgba(130, 149, 31, 0.34);
+  --ls-gold-wash: rgba(130, 149, 31, 0.09);
+  --ls-gold-surface: #f0f4dd;
+  --ls-border-interactive: rgba(8, 127, 120, 0.58);
+  --ls-focus-ring: 0 0 0 3px rgba(8, 127, 120, 0.2);
+  --ls-neutral-wash: rgba(23, 35, 46, 0.04);
+  --ls-neutral-row: rgba(23, 35, 46, 0.025);
+  --ls-shadow: rgba(23, 35, 46, 0.08);
+  --ls-success-surface: #e7f3f0;
+  --ls-success-hover: #d7ebe7;
+  --brand-green-strong: #11655f;
+  --green-2: #11655f;
+  --gold-soft: #65760e;
+  color-scheme: light;
+}
+
 .imt-blue-page .page-shell {
-  width: min(calc(100% - 40px), 1320px);
-  padding-block: 20px 46px;
+  width: min(calc(100% - 40px), 1220px);
+  padding-block: 24px 54px;
 }
 
 .imt-blue-page .imt-page-shell {
-  gap: 16px;
+  gap: 18px;
 }
 
 .imt-blue-page :is(.imt-site-bar, .imt-blue-hero, .imt-subnav, .imt-status-panel, .imt-section, .imt-quick-actions) {
   min-width: 0;
   border: 1px solid var(--imt-line);
-  border-radius: 10px;
-  box-shadow: 0 5px 16px rgba(18, 38, 58, 0.07);
+  border-radius: 8px;
+  box-shadow: 0 14px 34px var(--ls-shadow);
 }
 
 .imt-blue-page .imt-site-bar {
-  padding: 16px 18px;
-  border-color: #1d527e;
-  background: var(--imt-blue);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  background: color-mix(in srgb, var(--imt-canvas) 92%, transparent);
+  backdrop-filter: blur(16px);
+}
+
+.imt-blue-page .imt-site-actions {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+}
+
+.imt-blue-page .imt-year-control {
+  min-width: 150px;
 }
 
 .imt-blue-page .imt-blue-hero {
-  border-color: #1e527e;
-  background: linear-gradient(120deg, #092744, #174e7d);
+  border-top: 4px solid var(--imt-cyan);
+  background: var(--imt-panel);
 }
 
 .imt-blue-page .imt-section,
@@ -87,49 +138,98 @@ body.imt-blue-page {
 }
 
 .imt-blue-page .imt-section {
-  padding: 18px;
+  padding: 20px;
 }
 
 .imt-blue-page .imt-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
   padding: 8px;
-  background: #dce7f0;
+  background: var(--imt-panel);
+}
+
+.imt-blue-page .imt-subnav button {
+  min-height: 40px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--imt-muted);
+  background: transparent;
+}
+
+.imt-blue-page .imt-subnav button:hover,
+.imt-blue-page .imt-subnav button.active {
+  border-color: var(--imt-line);
+  color: var(--imt-ink);
+  background: var(--imt-card);
 }
 
 .imt-blue-page :is(.imt-blue-button, .imt-quick-actions button, .imt-choice-row button, .imt-lsl-home) {
   min-height: 42px;
-  border: 1px solid #2a628e;
-  border-radius: 6px;
-  background: var(--imt-blue);
+  border: 1px solid var(--ls-border-interactive);
+  border-radius: 8px;
+  color: #071716;
+  background: var(--imt-cyan);
   transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
 }
 
 .imt-blue-page :is(.imt-blue-button, .imt-quick-actions button, .imt-choice-row button):hover:not(:disabled) {
-  border-color: var(--imt-accent);
-  background: var(--imt-blue-hover);
+  border-color: var(--imt-lime);
+  color: #182009;
+  background: var(--imt-lime);
+}
+
+.imt-blue-page .theme-toggle {
+  min-height: 42px;
+  padding-inline: 12px;
+  border: 1px solid var(--imt-line);
+  border-radius: 8px;
+  color: var(--imt-ink);
+  background: var(--imt-card);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 .imt-blue-page :is(input, select, textarea) {
   min-height: 42px;
   border: 1px solid var(--imt-line);
-  border-radius: 6px;
+  border-radius: 8px;
   color: var(--imt-ink);
   background: var(--imt-card);
+  color-scheme: inherit;
 }
 
 .imt-blue-page :is(a, button, input, select, textarea, [role="tab"]):focus-visible {
-  outline: 2px solid #1675bd;
+  outline: 2px solid var(--imt-cyan);
   outline-offset: 2px;
+  box-shadow: var(--ls-focus-ring);
 }
 
 .imt-blue-page .site-footer {
-  border-top: 1px solid #234c70;
-  background: var(--imt-blue);
+  border-top: 1px solid var(--imt-line);
+  background: var(--imt-canvas);
 }
 
 @media (max-width: 760px) {
   .imt-blue-page .page-shell {
     width: min(calc(100% - 24px), 640px);
-    padding-block: 12px 32px;
+    padding-block: 14px 36px;
+  }
+
+  .imt-blue-page .imt-site-bar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .imt-blue-page .imt-site-actions {
+    align-items: stretch;
+  }
+
+  .imt-blue-page .imt-year-control {
+    flex: 1;
+    min-width: 0;
   }
 
   .imt-blue-page .imt-section {

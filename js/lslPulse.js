@@ -1,4 +1,4 @@
-import { setupLayout } from "./main.js?v=20261221-lighttheme1";
+import { setupLayout } from "./main.js?v=20261226-maihl1";
 import { loadJSON } from "./dataLoader.js?v=20261206-data-availability1";
 import { createPulseCloudStore, fetchAllPulseAccounts } from "./pulseFirebase.js?v=1.2";
 import { initNotificationButton, renderNotificationButton } from "./pulseNotifications.js?v=20260913-1";

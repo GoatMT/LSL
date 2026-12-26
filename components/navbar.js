@@ -2,6 +2,7 @@ import { NAV_LINKS, SITE } from "../js/config.js?v=20261206-features1";
 import { loadAllSeasons } from "../js/dataLoader.js?v=20261206-data-availability1";
 import { computeCoachSummary, computeCombinedPlayerStats, regularSeasonGameLabel } from "../js/leagueEngine.js";
 import { escapeHTML } from "../js/utils.js";
+import { hydrateThemeToggle, renderThemeToggle } from "../js/theme.js?v=20261226-maihl1";
 
 const MAIN_NAV_ORDER = ["index.html", "news.html", "lsl-pulse.html", "season-recap.html", "projected.html", "free-agents.html", "all-time.html"];
 const MAIN_NAV_HREFS = new Set(MAIN_NAV_ORDER);
@@ -10,7 +11,6 @@ export function renderNavbar(activeHref = "") {
   const primary = MAIN_NAV_ORDER.map((href) => NAV_LINKS.find((link) => link.href === href)).filter(Boolean);
   const secondary = NAV_LINKS.filter((link) => !MAIN_NAV_HREFS.has(link.href));
   const isActive = (href) => href === activeHref || (activeHref === "" && href === "index.html");
-  const darkTheme = globalThis.document?.documentElement?.dataset?.lslTheme === "dark";
   const renderLink = (link) => {
     const featureClass = link.href === "tournament.html" ? " nav-link-imt" : "";
     const current = isActive(link.href) ? ' aria-current="page"' : "";
@@ -31,7 +31,7 @@ export function renderNavbar(activeHref = "") {
           <label class="site-search-label" for="site-search-input">Search LSL</label>
           <div class="site-search-controls">
             <input id="site-search-input" type="search" autocomplete="off" placeholder="Search players, teams, matches..." role="combobox" aria-autocomplete="list" aria-controls="site-search-results" aria-expanded="false">
-            <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="${darkTheme}" aria-label="Switch to ${darkTheme ? "light" : "dark"} mode" title="Switch to ${darkTheme ? "light" : "dark"} mode"><span data-theme-label>${darkTheme ? "Light" : "Dark"} mode</span></button>
+            ${renderThemeToggle()}
           </div>
           <div id="site-search-results" class="site-search-results" role="listbox" aria-label="Search results" hidden></div>
         </div>
@@ -166,13 +166,12 @@ function initStickyHeaderFade() {
 
 export function hydrateNavbar() {
   initStickyHeaderFade();
+  hydrateThemeToggle();
 
   const toggle = document.querySelector(".nav-toggle");
   const links = document.querySelector(".nav-links");
   const moreButton = document.querySelector(".nav-dropdown-button");
   const menu = document.querySelector(".nav-dropdown-menu");
-  const themeButton = document.querySelector("[data-theme-toggle]");
-  const themeLabel = themeButton?.querySelector("[data-theme-label]");
   const searchInput = document.getElementById("site-search-input");
   const searchResults = document.getElementById("site-search-results");
   let searchIndex = [];
@@ -198,29 +197,6 @@ export function hydrateNavbar() {
     searchResults.hidden = !open;
     searchInput.setAttribute("aria-expanded", String(open));
   };
-
-  const syncThemeControl = () => {
-    const isDark = document.documentElement.dataset.lslTheme === "dark";
-    const nextLabel = isDark ? "Light mode" : "Dark mode";
-    const nextAction = `Switch to ${isDark ? "light" : "dark"} mode`;
-    if (themeLabel) themeLabel.textContent = nextLabel;
-    themeButton?.setAttribute("aria-label", nextAction);
-    themeButton?.setAttribute("title", nextAction);
-    themeButton?.setAttribute("aria-pressed", String(isDark));
-  };
-
-  syncThemeControl();
-  themeButton?.addEventListener("click", () => {
-    const nextTheme = document.documentElement.dataset.lslTheme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.lslTheme = nextTheme;
-    try {
-      localStorage.setItem("lsl-theme", nextTheme);
-    } catch {
-      // The selected theme still applies for this page when storage is unavailable.
-    }
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", nextTheme === "dark" ? "#171a18" : "#e7edf3");
-    syncThemeControl();
-  });
 
   toggle?.addEventListener("click", () => {
     const isOpen = links?.classList.toggle("open") || false;

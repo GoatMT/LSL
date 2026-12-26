@@ -33,7 +33,10 @@ const footer = makeElement("site-footer");
 for (const item of [root, yearControl, navbar, footer]) elements.set(item.id, item);
 
 globalThis.document = {
+  documentElement: Object.assign(makeElement("html"), { dataset: {} }),
   body: { classList: { add() {} } },
+  addEventListener() {},
+  querySelectorAll() { return []; },
   getElementById(id) { return elements.get(id) || makeElement(id); },
   createElement() { return makeElement(); },
 };
