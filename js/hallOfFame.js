@@ -1,6 +1,6 @@
 import { buildPlayerCareer, computeCombinedPlayerStats, computePlayerStats, getAwards } from "./leagueEngine.js?v=3.24-playoff-threshold";
 import { loadAllSeasons } from "./dataLoader.js?v=20261206-data-availability1";
-import { setupLayout } from "./main.js?v=20261226-maihl1";
+import { setupLayout } from "./main.js?v=20261226-final2";
 import { bindModalDialog } from "../components/dialog.js?v=20261108-shared4";
 import { escapeHTML, setDocumentTitle, statusMessage, unique } from "./utils.js";
 
@@ -9,7 +9,7 @@ setDocumentTitle("Hall of Fame");
 
 const root = document.getElementById("page-root");
 
-const HALL_OF_FAME_CLASS = [
+const LEGACY_HOF_CANDIDATE_NOTES = [
   {
     id: "hafizullah",
     name: "Hafizullah",
@@ -154,6 +154,23 @@ const HALL_OF_FAME_CLASS = [
     impact: "Mohammad Ibrahim represents the players who make a league feel continuous. His scoring, leadership, and ability to matter for different clubs made him one of LSL's most reliable multi-season contributors.",
   },
 ];
+
+let HALL_OF_FAME_CLASS = [];
+
+function eligibleHallOfFameClass(allData) {
+  const latestCompletedSeason = allData.find((season) => String(season.year) === "2026");
+  const activePlayerIds = new Set(
+    computePlayerStats(latestCompletedSeason || {}, { stage: "all" })
+      .filter((player) => Number(player.gamesPlayed) > 0)
+      .map((player) => player.id)
+  );
+  const careerById = new Map(computeCombinedPlayerStats(allData, { stage: "all" }).map((player) => [player.id, player]));
+
+  return LEGACY_HOF_CANDIDATE_NOTES.filter((member) => {
+    const career = careerById.get(member.id);
+    return member.inducted === true && Number(career?.gamesPlayed) > 0 && !activePlayerIds.has(member.id);
+  });
+}
 
 function playerHref(id) {
   return `./player.html?id=${encodeURIComponent(id)}`;
@@ -348,6 +365,19 @@ function renderTrophyRoom(allData) {
 }
 
 function renderHallTools() {
+  if (HALL_OF_FAME_CLASS.length < 2) {
+    return `
+      <section class="section-panel hof-tools-panel hof-induction-policy">
+        <div class="section-head compact-head">
+          <div>
+            <span class="eyebrow">Induction Policy</span>
+            <h2>A place must be earned</h2>
+            <p>Only retired players can be inducted. Retirement alone is not enough: every case must meet an exceptional career standard and be formally selected.</p>
+          </div>
+        </div>
+      </section>
+    `;
+  }
   const options = HALL_OF_FAME_CLASS.map((member) => `<option value="${escapeHTML(member.id)}">${escapeHTML(member.name)}</option>`).join("");
   const secondOptions = HALL_OF_FAME_CLASS.map((member, index) => `<option value="${escapeHTML(member.id)}"${index === 1 ? " selected" : ""}>${escapeHTML(member.name)}</option>`).join("");
   return `
@@ -529,6 +559,7 @@ function launchHallOfFameEmbers() {
 function startHallOfFameReveal() {
   window.requestAnimationFrame(() => {
     document.body.classList.add("hof-is-ready");
+    if (!HALL_OF_FAME_CLASS.length) return;
     launchHallOfFameConfetti();
     launchHallOfFameEmbers();
   });
@@ -546,11 +577,11 @@ function render(allData) {
       <div class="hof-hero-copy">
         <span class="eyebrow">Lantern Soccer League</span>
         <h1>The LSL Hall of Fame</h1>
-        <p>Players whose records, championships, awards, and influence changed the story of the league.</p>
+          <p>Induction is reserved for retired players with exceptional, lasting influence on the league.</p>
         <div class="hof-hero-actions">
           <a class="button primary" href="./records.html">Explore LSL Records</a>
-          <button class="button secondary" type="button" data-hof-replay>Replay Ceremony</button>
-          <span class="hof-hero-note">Hall of Fame Class | ${HALL_OF_FAME_CLASS.length} players</span>
+          ${HALL_OF_FAME_CLASS.length ? '<button class="button secondary" type="button" data-hof-replay>Replay Ceremony</button>' : ""}
+          <span class="hof-hero-note">${HALL_OF_FAME_CLASS.length} inducted players</span>
         </div>
       </div>
       <div class="hof-hero-emblem" aria-hidden="true">
@@ -575,14 +606,14 @@ function render(allData) {
         <div>
           <span class="eyebrow">The Standard</span>
           <h2>What earns a place in the Hall?</h2>
-          <p>Hall of Fame recognition is reserved for players whose influence reaches beyond one match or one season.</p>
+          <p>Retirement is required, but induction is rare and never automatic.</p>
         </div>
       </div>
       <div class="hof-standard-grid">
-        <div><strong>Records</strong><span>Set or chased marks that define LSL history.</span></div>
-        <div><strong>Championships</strong><span>Delivered when the league's biggest games mattered most.</span></div>
-        <div><strong>Honors</strong><span>Won MVP, Golden Boot, goalkeeper, or division awards.</span></div>
-        <div><strong>Legacy</strong><span>Left a lasting impact on teammates, clubs, and the league.</span></div>
+        <div><strong>Retired</strong><span>Active players are not eligible.</span></div>
+        <div><strong>Exceptional career</strong><span>A single season or one award is not enough.</span></div>
+        <div><strong>Historic distinction</strong><span>Records, major honors, championships, or an exceptional lasting contribution.</span></div>
+        <div><strong>Formal selection</strong><span>Meeting a standard does not guarantee induction; each case must be selected.</span></div>
       </div>
     </section>
 
@@ -593,17 +624,17 @@ function render(allData) {
         <div>
           <span class="eyebrow">The Legends</span>
           <h2 id="hof-members-title">LSL Hall of Fame Class</h2>
-          <p>${HALL_OF_FAME_CLASS.length} players whose careers represent the records, moments, and character that make the LSL special.</p>
+          <p>${HALL_OF_FAME_CLASS.length} inducted players.</p>
         </div>
-        <label class="hof-search-control">
+        ${HALL_OF_FAME_CLASS.length ? `<label class="hof-search-control">
           <span>Find a legend</span>
           <input type="search" data-hof-search placeholder="Search by name, badge, or team">
-        </label>
+        </label>` : ""}
       </div>
       <div class="hof-member-grid">
         ${HALL_OF_FAME_CLASS.map((member, index) => `<div data-hof-card>${renderMember(member, statsById.get(member.id), index, allData)}</div>`).join("")}
       </div>
-      <p class="hof-search-empty" data-hof-search-empty hidden>No Hall of Fame players match that search.</p>
+      <p class="hof-search-empty" data-hof-search-empty${HALL_OF_FAME_CLASS.length ? " hidden" : ""}>No players are currently inducted. Only retired players who meet the exceptional standard can be formally selected.</p>
     </section>
 
     ${renderHallTools()}
@@ -623,7 +654,9 @@ function render(allData) {
 async function init() {
   root.innerHTML = statusMessage("loading", "Loading the LSL Hall of Fame...");
   try {
-    render(await loadAllSeasons());
+    const allData = await loadAllSeasons();
+    HALL_OF_FAME_CLASS = eligibleHallOfFameClass(allData);
+    render(allData);
   } catch (error) {
     console.error("Could not load the LSL Hall of Fame", error);
     root.innerHTML = statusMessage("error", "The Hall of Fame is temporarily unavailable. Please try again soon.");

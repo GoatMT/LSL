@@ -3,8 +3,8 @@ import { loadAllSeasons, loadJSON } from "./dataLoader.js?v=20261206-data-availa
 import { decorateCoachGrade } from "./coachRatings.js";
 import { calculateTeamRecord, computeCombinedPlayerStats, computePlayerStats, playersWithOVR } from "./leagueEngine.js?v=3.24-playoff-threshold";
 import { escapeHTML, formatPercent, setDocumentTitle, slugify, statusMessage, teamProfileHref, unique } from "./utils.js";
-import { setupLayout } from "./main.js?v=20261226-maihl1";
-import { buildTeamCodeMap, formatTeamLabel, teamCodeForTeam } from "./teamNames.js";
+import { setupLayout } from "./main.js?v=20261226-final2";
+import { buildTeamCodeMap, formatTeamLabel, teamCodeFor, teamCodeForTeam } from "./teamNames.js";
 
 setupLayout("all-time.html");
 setDocumentTitle("All Time Stats");
@@ -96,8 +96,8 @@ function yearsLabel(years = []) {
 }
 
 function teamsLabel(teams = []) {
-  const labels = unique(teams.filter(Boolean).map((team) => formatTeamLabel(teamCodeMap, null, team)));
-  return labels.length ? labels.join(" / ") : "Team TBA";
+  const labels = unique(teams.filter(Boolean).map((team) => teamCodeFor(teamCodeMap, null, team)));
+  return labels.length ? labels.join(" / ") : "TBA";
 }
 
 function defaultSortDirection(key) {
@@ -749,7 +749,6 @@ function render(allData, aliases) {
       </div>
       <div class="all-time-hero-actions">
         <img class="records-seal" src="${escapeHTML(SITE.logo)}" alt="Lantern Soccer League">
-        <a class="button primary" href="./records.html">Open LSL Records</a>
       </div>
     </section>
 

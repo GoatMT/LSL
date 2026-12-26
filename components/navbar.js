@@ -2,7 +2,7 @@ import { NAV_LINKS, SITE } from "../js/config.js?v=20261206-features1";
 import { loadAllSeasons } from "../js/dataLoader.js?v=20261206-data-availability1";
 import { computeCoachSummary, computeCombinedPlayerStats, regularSeasonGameLabel } from "../js/leagueEngine.js";
 import { escapeHTML } from "../js/utils.js";
-import { hydrateThemeToggle, renderThemeToggle } from "../js/theme.js?v=20261226-maihl1";
+import { hydrateThemeToggle, renderThemeToggle } from "../js/theme.js?v=20261226-final2";
 
 const MAIN_NAV_ORDER = ["index.html", "news.html", "lsl-pulse.html", "season-recap.html", "projected.html", "free-agents.html", "all-time.html"];
 const MAIN_NAV_HREFS = new Set(MAIN_NAV_ORDER);

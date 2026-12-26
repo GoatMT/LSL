@@ -1,4 +1,4 @@
-import { setupLayout } from "./main.js?v=20261226-maihl1";
+import { setupLayout } from "./main.js?v=20261226-final2";
 import { escapeHTML, setDocumentTitle, statusMessage } from "./utils.js";
 
 setupLayout("owners.html");

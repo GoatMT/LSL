@@ -24,7 +24,7 @@ export function renderThemeToggle() {
 export function applyTheme(theme) {
   const nextTheme = theme === "light" ? "light" : "dark";
   document.documentElement.dataset.lslTheme = nextTheme;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", nextTheme === "dark" ? "#0c1218" : "#f4f6f8");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", nextTheme === "dark" ? "#171a18" : "#e8ebe8");
   try {
     localStorage.setItem(THEME_KEY, nextTheme);
   } catch {

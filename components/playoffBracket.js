@@ -65,7 +65,7 @@ export function renderPlayoffBracket(playoffs = { rounds: [] }) {
                       <span class="pill">${escapeHTML(match.label || round.name)}</span>
                       ${renderTeamLine(match, "home", season)}
                       ${renderTeamLine(match, "away", season)}
-                      ${match.note ? `<p class="source-note">${escapeHTML(match.note)}</p>` : ""}
+                      ${match.note ? `<details class="bracket-details"><summary>Scorers &amp; match details</summary><p>${escapeHTML(match.note)}</p></details>` : ""}
                     </article>
                   `
                 )

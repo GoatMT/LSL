@@ -23,15 +23,15 @@ let imstPages = 0;
 for (const page of pages) {
   const html = await readFile(resolve(root, page), "utf8");
   const isImst = /class="[^"]*imt-blue-page/.test(html);
-  const hasRedesign = html.includes("./css/site-redesign.css?v=20261226-maihl1");
-  const hasDarkChrome = html.includes('name="theme-color" content="#0c1218"');
-  const themeBootstrapCount = [...html.matchAll(/themeBootstrap\.js\?v=20261226-maihl1/g)].length;
+  const hasRedesign = html.includes("./css/site-redesign.css?v=20261226-final2");
+  const hasDarkChrome = html.includes('name="theme-color" content="#171a18"');
+  const themeBootstrapCount = [...html.matchAll(/themeBootstrap\.js\?v=20261226-final2/g)].length;
 
   if (isImst) {
     imstPages += 1;
     assert.equal(hasRedesign, false, `${page} must remain outside the LSL design layer`);
     assert.equal(themeBootstrapCount, 1, "IMST uses the shared dark-first theme preference");
-    assert.match(html, /imt-microsite\.css\?v=20261226-maihl1/, "IMST keeps its independent mini-site styles");
+    assert.match(html, /imt-microsite\.css\?v=20261226-final2/, "IMST keeps its independent mini-site styles");
     assert.equal(hasDarkChrome, true, "IMST browser chrome follows the shared dark canvas");
   } else {
     themedPages += 1;
@@ -43,11 +43,11 @@ for (const page of pages) {
 
 assert.equal(imstPages, 1, "expected one independent IMST microsite");
 assert.ok(themedPages >= 40, "all active LSL pages are covered by the shared design layer");
-for (const token of ["--ls-canvas: #0c1218", "--ls-surface: #141d26", "--ls-card: #1a2631", "--ls-primary: #5ad1c7", "--ls-gold: #d7e86b"]) {
+for (const token of ["--ls-canvas: #171a18", "--ls-surface: #222623", "--ls-card: #2b302c", "--ls-primary: #14532d", "--ls-gold: #d5b56f"]) {
   assert.ok(redesign.includes(token), `shared palette includes ${token}`);
 }
 assert.match(redesign, /html\[data-lsl-theme="light"\] body:not\(\.imt-blue-page\)/);
-assert.match(redesign, /MAIHL-inspired desk: dark-first surfaces, teal controls, lime accents/);
+assert.match(redesign, /Shared LSL system: gray surfaces, dark-green controls, gold accents/);
 assert.match(redesign, /body:not\(\.imt-blue-page\) \.page-shell > \.section-panel\s*\{[\s\S]*?border:\s*1px solid var\(--ls-border\)[\s\S]*?background:\s*var\(--ls-surface\)/);
 assert.match(redesign, /body:not\(\.imt-blue-page\) \.site-footer\s*\{[\s\S]*?background:\s*var\(--ls-surface\)/);
 assert.match(redesign, /body:not\(\.imt-blue-page\) \.champion-banner\s*\{[\s\S]*?width:\s*100%[\s\S]*?padding:\s*14px 16px/);
@@ -60,7 +60,7 @@ assert.match(redesign, /@media \(max-width: 760px\)/);
 assert.match(redesign, /prefers-reduced-motion: reduce/);
 assert.match(redesign, /history-best-team/);
 assert.match(imstStyles, /body\.imt-blue-page/);
-assert.match(imstStyles, /--imt-canvas:\s*#0c1218/);
+assert.match(imstStyles, /--imt-canvas:\s*#171a18/);
 assert.match(imstStyles, /--ls-primary:\s*var\(--imt-cyan\)/);
 assert.match(imstStyles, /html\[data-lsl-theme="light"\] body\.imt-blue-page/);
 assert.match(imstStyles, /prefers-reduced-motion: reduce/);
@@ -68,16 +68,16 @@ assert.match(freeAgents, /\.free-agents-status-toggle\s*\{[\s\S]*?background:\s*
 assert.match(playerTiers, /\.player-tiers-metric-toggle\s*\{[\s\S]*?background:\s*var\(--ls-deep\)/);
 assert.match(players, /\.players-rank-table tbody tr,\s*\.players-rank-table tbody tr:nth-child\(even\)\s*\{[\s\S]*?background:\s*var\(--ls-surface\)/);
 assert.match(audio, /background:\s*linear-gradient\(105deg, var\(--ls-success-surface\), var\(--ls-deep\) 70%\)/);
-assert.equal(manifest.theme_color, "#0c1218");
-assert.equal(manifest.background_color, "#0c1218");
-assert.match(worker, /lsl-cache-v177/);
-assert.match(worker, /\.\/js\/theme\.js\?v=20261226-maihl1/);
-assert.match(worker, /\.\/css\/site-redesign\.css\?v=20261226-maihl1/);
-assert.match(worker, /\.\/css\/imt-microsite\.css\?v=20261226-maihl1/);
-assert.match(worker, /\.\/js\/main\.js\?v=20261226-maihl1/);
-assert.match(worker, /\.\/js\/themeBootstrap\.js\?v=20261226-maihl1/);
-assert.match(main, /navbar\.js\?v=20261226-maihl1/);
-assert.match(main, /service-worker\.js\?v=20261226-maihl1/);
+assert.equal(manifest.theme_color, "#171a18");
+assert.equal(manifest.background_color, "#171a18");
+assert.match(worker, /lsl-cache-v180/);
+assert.match(worker, /\.\/js\/theme\.js\?v=20261226-final2/);
+assert.match(worker, /\.\/css\/site-redesign\.css\?v=20261226-final2/);
+assert.match(worker, /\.\/css\/imt-microsite\.css\?v=20261226-final2/);
+assert.match(worker, /\.\/js\/main\.js\?v=20261226-final2/);
+assert.match(worker, /\.\/js\/themeBootstrap\.js\?v=20261226-final2/);
+assert.match(main, /navbar\.js\?v=20261226-final2/);
+assert.match(main, /service-worker\.js\?v=20261226-final2/);
 assert.match(navbar, /renderThemeToggle\(\)/);
 assert.match(theme, /localStorage\.setItem\(THEME_KEY/);
 assert.match(theme, /const THEME_KEY = "lsl-theme-v2"/);
@@ -87,4 +87,4 @@ assert.match(themeBootstrap, /let theme = "dark"/);
 assert.match(themeBootstrap, /getItem\("lsl-theme-v2"\) === "light" \? "light" : "dark"/);
 assert.match(home, /On This Week/);
 
-console.log(`Site design checks passed: ${themedPages} LSL pages, saved light/dark theme, compact champion banner, IMST isolation, section surfaces, responsive controls, and cache version verified.`);
+console.log(`Site design checks passed: ${themedPages} LSL pages, gray/green/gold palette, saved dark-first theme, IMST mini-site surfaces, responsive controls, and cache version verified.`);

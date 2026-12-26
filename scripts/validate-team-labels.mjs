@@ -40,13 +40,14 @@ const teamsPage = await readFile(resolve(root, "teams.html"), "utf8");
 const allTimePage = await readFile(resolve(root, "all-time.html"), "utf8");
 const recordsPage = await readFile(resolve(root, "records.html"), "utf8");
 assert.match(allTime, /formatTeamLabel\(teamCodeMap, team\.id, team\.name\)/);
+assert.match(allTime, /function teamsLabel\(teams = \[\]\)[\s\S]*?teamCodeFor\(teamCodeMap, null, team\)/);
 assert.match(records, /function teamDisplay[\s\S]*formatTeamLabel\(teamCodeMap/);
 assert.match(records, /function teamLink[\s\S]*formatTeamLabel\(teamCodeMap/);
 assert.match(records, /label: "Champion"[\s\S]*formatTeamLabel\(teamCodeMap/);
 assert.match(teamCard, /teamCodeForTeam\(team\)/);
 assert.match(teamsPage, /class="teams-page"/);
 assert.match(teamsPage, /teams\.js\?v=20261205-teamlabels1/);
-assert.match(allTimePage, /allTime\.js\?v=20261205-alltime1/);
+assert.match(allTimePage, /allTime\.js\?v=20261226-teamcodes1/);
 assert.match(recordsPage, /records\.js\?v=20261205-teamlabels1/);
 
 console.log(`Team labels passed: ${teamCount} real team rows use Full Name (ABC), including the Gangat Warriors legacy override.`);

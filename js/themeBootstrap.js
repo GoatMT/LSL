@@ -7,5 +7,5 @@
   }
 
   document.documentElement.dataset.lslTheme = theme;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#0c1218" : "#f4f6f8");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#171a18" : "#e8ebe8");
 })();

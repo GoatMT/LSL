@@ -3494,18 +3494,13 @@
     align-self: flex-start;
   }
 
-  .all-time-page .all-time-hero-actions,
-  .all-time-page .all-time-hero-actions .button {
+  .all-time-page .all-time-hero-actions {
     width: 100%;
   }
 
   .all-time-page .all-time-hero-actions {
     grid-template-columns: 1fr;
-    justify-items: stretch;
-  }
-
-  .all-time-page .all-time-hero-actions .button {
-    min-width: 0;
+    justify-items: start;
   }
 
   .brand-link,

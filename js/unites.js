@@ -1,5 +1,5 @@
 import { loadAllSeasons } from "./dataLoader.js?v=20261206-data-availability1";
-import { setupLayout } from "./main.js?v=20261226-maihl1";
+import { setupLayout } from "./main.js?v=20261226-final2";
 import { escapeHTML, setDocumentTitle, statusMessage } from "./utils.js";
 
 setupLayout("unites.html");

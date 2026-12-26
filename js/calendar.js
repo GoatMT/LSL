@@ -1,4 +1,4 @@
-import { setupLayout } from "./main.js?v=20261226-maihl1";
+import { setupLayout } from "./main.js?v=20261226-final2";
 import { loadAllSeasons, loadJSON } from "./dataLoader.js?v=20261206-data-availability1";
 import { matchToCalendarEvent, parseCalendarDateKey, renderCalendarDownloadButton } from "./calendarLinks.js";
 import { EXPECTED_LEAGUE_DATES } from "./seasonDates.js?v=20261206-features1";
@@ -190,7 +190,7 @@ function render(focusSelector = "") {
     date.setDate(start.getDate() + index);
     const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
     const count = eventDays.get(key) || 0;
-    days.push(`<button type="button" class="calendar-day${date.getMonth() !== month ? " is-outside" : ""}${selectedDate === key ? " is-selected" : ""}${key === todayKey ? " is-today" : ""}${count ? " has-events" : ""}" data-calendar-day="${key}" aria-label="${escapeHTML(formatDate(key))}${key === todayKey ? ", today" : ""}${count ? `, ${count} events` : ""}" aria-pressed="${selectedDate === key}"><span>${date.getDate()}</span>${count ? `<small>${count} ${count === 1 ? "event" : "events"}</small>` : ""}</button>`);
+    days.push(`<button type="button" class="calendar-day${date.getMonth() !== month ? " is-outside" : ""}${selectedDate === key ? " is-selected" : ""}${key === todayKey ? " is-today" : ""}${count ? " has-events" : ""}" data-calendar-day="${key}" aria-controls="calendar-selected-events" aria-label="${escapeHTML(formatDate(key))}${key === todayKey ? ", today" : ""}${count ? `, ${count} events` : ""}" aria-pressed="${selectedDate === key}"><span>${date.getDate()}</span>${count ? `<small>${count} ${count === 1 ? "event" : "events"}</small>` : ""}</button>`);
   }
   const dayEvents = selectedDate ? events.filter((event) => event.dateKey === selectedDate) : monthEvents;
   const download = renderCalendarDownloadButton(events, `lsl-calendar-${filters.year.toLowerCase()}-${filters.division.toLowerCase()}.ics`, "Download filtered calendar (.ics)");
@@ -213,9 +213,9 @@ function render(focusSelector = "") {
         ${days.join("")}
       </div>
     </section>
+    <section class="section-panel calendar-events-panel" id="calendar-selected-events" aria-live="polite"><div class="section-head compact-head"><div><span class="eyebrow">${selectedDate ? "Selected Day" : "This Month"}</span><h2 id="calendar-selected-day-title" tabindex="-1">${selectedDate ? escapeHTML(formatDate(selectedDate)) : "Events"}</h2><p>${dayEvents.length} published ${dayEvents.length === 1 ? "event" : "events"}</p></div>${selectedDate ? `<button type="button" class="button secondary" data-calendar-clear-day>Show Month</button>` : ""}</div>${eventRows(dayEvents)}</section>
+    <p class="source-note">Downloads include dated fixtures, activities, and expected planning events. Past season ranges remain source notes, not invented calendar events. The calendar does not infer kickoff times or unpublished fixtures.</p>
     ${renderSeasonDateNotes()}
-    <section class="section-panel calendar-events-panel"><div class="section-head compact-head"><div><span class="eyebrow">${selectedDate ? "Selected Day" : "This Month"}</span><h2>${selectedDate ? escapeHTML(formatDate(selectedDate)) : "Events"}</h2><p>${dayEvents.length} published ${dayEvents.length === 1 ? "event" : "events"}</p></div>${selectedDate ? `<button type="button" class="button secondary" data-calendar-clear-day>Show Month</button>` : ""}</div>${eventRows(dayEvents)}</section>
-    <p class="source-note">Downloads include dated fixtures, activities, and expected planning events. Past season ranges above remain source notes, not invented calendar events. The calendar does not infer kickoff times or unpublished fixtures.</p>
   `;
 
   root.querySelectorAll("[data-calendar-shift]").forEach((button) => button.addEventListener("click", () => {
@@ -227,12 +227,18 @@ function render(focusSelector = "") {
     selectedDate = button.dataset.calendarDay || "";
     const selected = new Date(`${selectedDate}T00:00:00`);
     currentMonth = new Date(selected.getFullYear(), selected.getMonth(), 1);
-    render(`[data-calendar-day="${selectedDate}"]`);
+    render("#calendar-selected-day-title");
   }));
   root.querySelector("[data-calendar-clear-day]")?.addEventListener("click", () => { selectedDate = ""; render("#calendar-month-title"); });
   root.querySelector("#calendar-year").addEventListener("change", (event) => { filters.year = event.target.value; selectedDate = ""; moveToFilteredSeason(); render("#calendar-year"); });
   root.querySelector("#calendar-division").addEventListener("change", (event) => { filters.division = event.target.value; selectedDate = ""; moveToFilteredSeason(); render("#calendar-division"); });
   root.querySelector("#calendar-type").addEventListener("change", (event) => { filters.type = event.target.value; selectedDate = ""; moveToFilteredSeason(); render("#calendar-type"); });
+
+  if (focusSelector) {
+    const focusTarget = root.querySelector(focusSelector);
+    focusTarget?.focus({ preventScroll: true });
+    focusTarget?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  }
 }
 
 async function init() {

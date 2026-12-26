@@ -4,13 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Lantern Soccer League pulse page with the latest champions, leaders, awards, and league notes.">
-    <meta name="theme-color" content="#0c1218">
+    <meta name="theme-color" content="#171a18">
     <title>Lantern Soccer League | LSL Pulse</title>
     <link rel="icon" href="./Logos/lsl-logo.png">
-    <script src="./js/themeBootstrap.js?v=20261226-maihl1"></script>
-    <link rel="stylesheet" href="./css/main.css?v=20261226-maihl1">
-    <link rel="stylesheet" href="./css/components.css?v=20261226-maihl1">
-    <link rel="stylesheet" href="./css/responsive.css?v=20261226-maihl1">
+    <script src="./js/themeBootstrap.js?v=20261226-final2"></script>
+    <link rel="stylesheet" href="./css/main.css?v=20261226-final2">
+    <link rel="stylesheet" href="./css/components.css?v=20261226-final2">
+    <link rel="stylesheet" href="./css/responsive.css?v=20261226-final2">
     <style>
       .pulse-tabs {
         display: grid;
@@ -81,6 +81,10 @@
       .pulse-account-panel {
         display: grid;
         gap: 16px;
+      }
+
+      .pulse-account-panel[hidden] {
+        display: none;
       }
 
       .pulse-account-top {
@@ -161,45 +165,6 @@
       .pulse-account-form small {
         color: rgba(255, 255, 255, 0.72);
         min-width: 180px;
-      }
-
-      .pulse-important-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 12px;
-      }
-
-      .pulse-important-card {
-        min-width: 0;
-        padding: 16px;
-        border: 1px solid var(--line);
-        border-top: 3px solid var(--gold);
-        border-radius: 12px;
-        background: rgba(255, 255, 255, 0.035);
-      }
-
-      .pulse-important-card > div {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 6px 12px;
-      }
-
-      .pulse-important-tag {
-        color: var(--gold);
-        font-size: 0.8rem;
-        font-weight: 850;
-      }
-
-      .pulse-important-card time {
-        color: var(--muted);
-        font-size: 0.78rem;
-      }
-
-      .pulse-important-card p {
-        margin: 12px 0 0;
-        line-height: 1.55;
       }
 
       .pulse-composer textarea {
@@ -557,10 +522,6 @@
           flex-wrap: wrap;
         }
 
-        .pulse-important-grid {
-          grid-template-columns: 1fr;
-        }
-
         .pulse-hero-badges {
           justify-content: flex-start;
         }
@@ -570,15 +531,15 @@
         }
       }
     </style>
-    <link rel="stylesheet" href="./css/modern-system.css?v=20261226-maihl1">
-    <link rel="stylesheet" href="./css/brand-colors.css?v=20261226-maihl1">
-    <link rel="stylesheet" href="./css/site-redesign.css?v=20261226-maihl1">
+    <link rel="stylesheet" href="./css/modern-system.css?v=20261226-final2">
+    <link rel="stylesheet" href="./css/brand-colors.css?v=20261226-final2">
+    <link rel="stylesheet" href="./css/site-redesign.css?v=20261226-final2">
 </head>
   <body data-disable-animations>
     <div id="site-navbar"></div>
     <main id="page-root" class="page-shell"></main>
     <div id="site-footer"></div>
-    <script type="module" src="./js/lslPulse.js?v=20261205-important1"></script>
+    <script type="module" src="./js/lslPulse.js?v=20261226-final2"></script>
   </body>
 </html>
 

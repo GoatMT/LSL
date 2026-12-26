@@ -1,7 +1,5 @@
-import { setupLayout } from "./main.js?v=20261226-maihl1";
-import { loadJSON } from "./dataLoader.js?v=20261206-data-availability1";
+import { setupLayout } from "./main.js?v=20261226-final2";
 import { createPulseCloudStore, fetchAllPulseAccounts } from "./pulseFirebase.js?v=1.2";
-import { initNotificationButton, renderNotificationButton } from "./pulseNotifications.js?v=20260913-1";
 import { avatarMarkup, compressImageToDataUrl, compressImageToSquareDataUrl, OFFICIAL_BASE_POSTS, normalizePost, pulseProfileHref, renderPostBody } from "./pulseShared.js";
 import { escapeHTML, setDocumentTitle, statusMessage } from "./utils.js?v=1.0";
 
@@ -25,7 +23,6 @@ let state = {
   posts: [],
   officialPosts: [],
   officialInteractions: {},
-  importantNews: [],
 };
 
 let cloudStore = null;
@@ -309,40 +306,16 @@ function renderHero() {
         <div>
           <span class="eyebrow">LSL Pulse</span>
           <h1>LSL Pulse</h1>
-          <p>Official league posts and user posts in one clean feed. Log in with a username and PIN to like, dislike, repost, or reply.</p>
+          <p>Official league posts and community updates in one clean feed.</p>
         </div>
         <div class="pulse-hero-badges">
           <span class="pill green">${state.tab === "league" ? "Official Feed" : "Community Feed"}</span>
           ${state.syncMessage ? `<span class="pill">${escapeHTML(state.syncMessage)}</span>` : ""}
           ${state.account?.id ? `<a class="pill" href="${escapeHTML(pulseProfileHref(state.account.id, state.account.username))}">My Profile</a>` : ""}
+          <button type="button" class="button secondary small" data-pulse-account-toggle aria-expanded="${state.accountPanelOpen}" aria-controls="pulse-account-content">${state.account?.id ? "Account" : "Log In"}</button>
         </div>
       </div>
       ${renderTabs()}
-      ${renderNotificationButton()}
-    </section>
-  `;
-}
-
-function renderImportantNews() {
-  if (!state.importantNews.length) return "";
-  return `
-    <section class="section-panel pulse-important-news">
-      <div class="section-head compact-head">
-        <div>
-          <span class="eyebrow">League Desk</span>
-          <h2>Important News</h2>
-          <p>Featured LSL updates, match results, and record alerts.</p>
-        </div>
-        <a class="button secondary small" href="./news.html">Open LSL News</a>
-      </div>
-      <div class="pulse-important-grid">
-        ${state.importantNews.map((item) => `
-          <article class="pulse-important-card">
-            <div><span class="pulse-important-tag">${escapeHTML(item.label || "LSL Update")}</span><time>${escapeHTML(item.date || "")}</time></div>
-            <p>${escapeHTML(item.message || "")}</p>
-          </article>
-        `).join("")}
-      </div>
     </section>
   `;
 }
@@ -353,15 +326,15 @@ function renderAccountCard() {
   const panelLabel = account ? "Account" : "Login";
   const toggleLabel = `${accountPanelOpen ? "Hide" : "Open"} ${panelLabel}`;
   return `
-    <section class="section-panel pulse-account-panel${accountPanelOpen ? " open" : ""}">
+    <section class="section-panel pulse-account-panel${accountPanelOpen ? " open" : ""}"${accountPanelOpen ? "" : " hidden"}>
       <div class="pulse-account-top">
         <button type="button" class="pulse-account-button" data-pulse-account-toggle aria-label="${escapeHTML(toggleLabel)}" aria-expanded="${accountPanelOpen}" aria-controls="pulse-account-content">
           <span>${avatarMarkup(account?.username, account?.avatarDataUrl)}</span>
         </button>
         <div class="pulse-account-copy">
           <span class="eyebrow">Account</span>
-          <h2>${account ? escapeHTML(account.username) : "Log In To Interact"}</h2>
-          <p>${account ? "You can like, dislike, repost, or reply as this account." : "Use a username and 4-digit PIN before liking or replying."}</p>
+          <h2>${account ? escapeHTML(account.username) : "Account"}</h2>
+          <p>${account ? "Your Pulse account is ready." : "Enter your username and PIN to join the conversation."}</p>
         </div>
         <div class="pulse-account-actions">
           <button type="button" class="button secondary small" data-pulse-account-toggle aria-expanded="${accountPanelOpen}" aria-controls="pulse-account-content">${escapeHTML(toggleLabel)}</button>
@@ -635,7 +608,6 @@ function render() {
     <div class="pulse-page-layout">
       <div class="pulse-main-column">
         ${renderHero()}
-        ${renderImportantNews()}
         ${renderAccountCard()}
         ${renderComposer()}
         ${renderFeed()}
@@ -644,7 +616,6 @@ function render() {
   `;
   pendingAction = null;
   bindEvents();
-  initNotificationButton(root);
 }
 
 function bindEvents() {
@@ -904,17 +875,6 @@ async function init() {
   state.officialInteractions = readOfficialInteractions();
   state.officialPosts = officialFeedItems();
   render();
-
-  loadJSON("./data/shared/news.json", { items: [] })
-    .then((data) => {
-      state.importantNews = (Array.isArray(data.items) ? data.items : [])
-        .filter((item) => item.homeFeatured === true && item.message)
-        .sort((a, b) => (Date.parse(b.date || "") || 0) - (Date.parse(a.date || "") || 0)
-          || String(a.label || "").localeCompare(String(b.label || "")))
-        .slice(0, 3);
-      render();
-    })
-    .catch((error) => console.warn("Could not load featured LSL news", error));
 
   cloudStore = await createPulseCloudStore({
     onStatus(message) {

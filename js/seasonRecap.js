@@ -1,9 +1,9 @@
-import { renderPlayoffBracket } from "../components/playoffBracket.js";
+import { renderPlayoffBracket } from "../components/playoffBracket.js?v=20261226-bracket2";
 import { renderStandingsTable } from "../components/standingsTable.js";
 import { SITE } from "./config.js";
 import { loadAllSeasons, loadSeasonData } from "./dataLoader.js?v=20261206-data-availability1";
 import { calculateStandings, computePlayerStats } from "./leagueEngine.js?v=3.24-playoff-threshold";
-import { setupLayout } from "./main.js?v=20261226-maihl1";
+import { setupLayout } from "./main.js?v=20261226-final2";
 import { controlSelect, escapeHTML, setDocumentTitle, statusMessage } from "./utils.js";
 
 setupLayout("season-recap.html");
@@ -76,7 +76,6 @@ function renderDivisionRecap(data, division) {
 
   const awardSlots = [
     { lookup: "Champion Team", label: "Champion Team" },
-    { lookup: "2nd Place Team", label: "2nd Place Team" },
     thirdSlot,
     { lookup: "MVP", label: "MVP" },
     { lookup: "Golden Boot", label: "Golden Boot" },

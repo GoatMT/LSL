@@ -1,10 +1,86 @@
 /* Compact shared playoff bracket for Playoffs, Standings, and Season Recap. */
 .bracket {
+  display: grid;
   width: min(100%, 1040px);
   max-width: 1040px;
   margin: 16px auto 0;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
+}
+
+.bracket-round {
+  min-width: 0;
+  align-content: start;
+}
+
+.bracket-round > h3 {
+  margin: 0 0 2px;
+  color: var(--gold);
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+
+.bracket-match {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+}
+
+.bracket-match > .pill {
+  margin-bottom: 5px;
+}
+
+.bracket-details {
+  margin-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.bracket-details summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding-top: 7px;
+  color: var(--gold-soft);
+  font-size: 0.8rem;
+  font-weight: 750;
+  cursor: pointer;
+  list-style: none;
+}
+
+.bracket-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.bracket-details summary::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 150ms ease;
+}
+
+.bracket-details[open] summary::before {
+  transform: rotate(45deg);
+}
+
+.bracket-details summary:hover,
+.bracket-details summary:focus-visible {
+  color: var(--gold);
+}
+
+.bracket-details p {
+  margin: 0;
+  padding: 2px 0 3px 15px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .bracket-wide {
@@ -140,5 +216,11 @@
 
   .bracket-wide .bracket-match {
     padding: 10px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bracket-details summary::before {
+    transition: none;
   }
 }

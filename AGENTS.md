@@ -26,7 +26,7 @@ This repository is the static Lantern Soccer League website deployed through Git
 
 ## Design Direction
 
-Shared design tokens live in `css/modern-system.css`, with the site-wide MAIHL-inspired visual system in `css/site-redesign.css`. Dark mode is primary: midnight navy canvas, compact navy section surfaces, blue-gray borders, cyan controls, lime highlights, Inter-first system typography, and restrained 8px corners. A saved light theme remains available through the shared header toggle. The Inter-Madrasah mini-site keeps its independent navigation and content structure while using the same palette, surfaces, and theme preference through `css/imt-microsite.css`. Preserve team/championship-specific colors.
+Shared design tokens live in `css/modern-system.css`, with the site-wide visual system in `css/site-redesign.css`. Dark mode is primary: gray-charcoal canvas and section surfaces, dark-green controls, gold highlights, white/gray text, Inter-first system typography, and restrained 8px corners. A saved light theme remains available through the shared header toggle. The Inter-Madrasah mini-site keeps its independent navigation and content structure while using the same palette, surfaces, and theme preference through `css/imt-microsite.css`. Preserve team/championship-specific colors.
 
 Use the existing system font stack until a proposed font is approved and bundled or otherwise made reliably available. Use consistent, compact radii, clear typography, numerical alignment, keyboard focus, readable contrast, and responsive layouts. Respect reduced motion. Avoid unnecessary frameworks and animation workload.
 
