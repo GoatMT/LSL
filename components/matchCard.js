@@ -1,6 +1,6 @@
-import { getMatchTeams, isCompletedMatch, playerMap, playerTeamForMatch, regularSeasonGameLabel, winnerTeamId } from "../js/core/leagueEngine.js?v=202701011440";
-import { matchToCalendarEvent, renderCalendarButtons } from "../js/features/calendarLinks.js?v=202701011440";
-import { escapeHTML, initials, teamProfileHref } from "../js/core/utils.js?v=202701011440";
+import { getMatchTeams, isCompletedMatch, playerMap, playerTeamForMatch, regularSeasonGameLabel, winnerTeamId } from "../js/core/leagueEngine.js?v=202701011535";
+import { matchToCalendarEvent, renderCalendarButtons } from "../js/features/calendarLinks.js?v=202701011535";
+import { escapeHTML, initials, teamProfileHref } from "../js/core/utils.js?v=202701011535";
 
 // Result and fixture card used on Standings (playoffs) and the game page.
 // Styles: css/pages/match-card.css.
@@ -42,6 +42,24 @@ export function bySide(events, match, players) {
   return sides;
 }
 
+// The goals, with one more step: a scorer whose team is not written down goes on a side
+// only when the final score leaves exactly one way to place those goals.
+export function goalsBySide(match, players) {
+  const sides = bySide(match.scorers, match, players);
+  const { unknown } = sides;
+  if (!unknown.length || unknown.length > 8 || !Number.isFinite(match.homeScore) || !Number.isFinite(match.awayScore)) return sides;
+  const total = (events) => events.reduce((sum, event) => sum + (Number(event.goals) || 0), 0);
+  const homeMissing = match.homeScore - total(sides.home);
+  const awayMissing = match.awayScore - total(sides.away);
+  const fits = [];
+  for (let choice = 0; choice < 2 ** unknown.length; choice += 1) {
+    const home = unknown.filter((_, index) => choice & (1 << index));
+    const away = unknown.filter((_, index) => !(choice & (1 << index)));
+    if (total(home) === homeMissing && total(away) === awayMissing) fits.push({ home, away });
+  }
+  return fits.length === 1 ? { home: [...sides.home, ...fits[0].home], away: [...sides.away, ...fits[0].away], unknown: [] } : sides;
+}
+
 function eventList(events, players, key) {
   return events
     .map((event) => {
@@ -52,7 +70,7 @@ function eventList(events, players, key) {
 }
 
 function statGroup(title, events, key, match, players, names) {
-  const { home, away, unknown } = bySide(events, match, players);
+  const { home, away, unknown } = key === "goals" ? goalsBySide(match, players) : bySide(events, match, players);
   if (!home.length && !away.length && !unknown.length) return "";
   return `
     <section class="fixture-stat">

@@ -1,11 +1,11 @@
-import { setupLayout } from "../core/layout.js?v=202701011440";
-import { SITE } from "../core/config.js?v=202701011440";
-import { loadAllSeasons } from "../core/dataLoader.js?v=202701011440";
-import { calculateStandings, computePlayerStats, getAwards, isCompletedMatch } from "../core/leagueEngine.js?v=202701011440";
-import { controlSelect, escapeHTML, initials, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701011440";
-import { renderHomeOnThisWeek } from "../features/homeSpotlights.js?v=202701011440";
-import { EXPECTED_LEAGUE_DATES } from "../core/seasonDates.js?v=202701011440";
-import { renderCombineCountdown, startCountdown } from "../features/combineCountdown.js?v=202701011440";
+import { setupLayout } from "../core/layout.js?v=202701011535";
+import { SITE } from "../core/config.js?v=202701011535";
+import { loadAllSeasons } from "../core/dataLoader.js?v=202701011535";
+import { calculateStandings, computePlayerStats, getAwards, isCompletedMatch } from "../core/leagueEngine.js?v=202701011535";
+import { controlSelect, escapeHTML, initials, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701011535";
+import { renderHomeOnThisWeek } from "../features/homeSpotlights.js?v=202701011535";
+import { EXPECTED_LEAGUE_DATES } from "../core/seasonDates.js?v=202701011535";
+import { renderCombineCountdown, startCountdown } from "../features/combineCountdown.js?v=202701011535";
 
 function playerHref(playerId = "") {
   return playerId ? `./player.html?id=${encodeURIComponent(playerId)}` : "./players.html";
@@ -353,25 +353,51 @@ function hydrateHomeLeaders(allData = []) {
   });
 }
 
-// ---------- Live score / upcoming game ticker ----------
+// ---------- Champions ticker ----------
 
-function renderChampionBanner(data, allData = []) {
-  const bannerData = allData.find((item) => String(item.year) === "2026") || data;
-  const team = (bannerData.teams || []).find((item) => item.id === "em-haulers-fc");
-  if (!team) return "";
-  const bannerSeason = String(bannerData.year || "2026");
-  const logoStyle = team.logoBg ? ` style="--logo-bg: ${escapeHTML(team.logoBg)}"` : "";
+// A thin strip of scrolling text. Every fact comes from the recorded final.
+function renderChampionTicker(data, allData = []) {
+  const season = allData.find((item) => String(item.year) === "2026") || data;
+  const team = (season.teams || []).find((item) => item.id === "em-haulers-fc");
+  const final = (season.matches || []).find((match) => match.id === "2026-seniors-playoffs-final" && match.winnerId === team?.id);
+  if (!team || !final) return "";
 
+  const home = final.homeTeamId === team.id;
+  const rival = home ? final.awayTeamName : final.homeTeamName;
+  const score = home ? `${final.homeScore}-${final.awayScore}` : `${final.awayScore}-${final.homeScore}`;
+  const extraTime = /extra time/i.test(final.status || "");
+  const date = new Date(`${final.date}T12:00:00`).toLocaleDateString("en-CA", { month: "short", day: "numeric", year: "numeric" }).replace(".", "");
+  const scorers = (final.scorers || []).filter((goal) => goal.teamId === team.id).map((goal) => goal.name);
+
+  const items = [
+    `<b>EM Truck wins the ${escapeHTML(season.year)} LSL title</b>`,
+    `${escapeHTML(team.name)} ${escapeHTML(score)} ${escapeHTML(rival)}`,
+    extraTime ? "Won in extra time" : "",
+    scorers.length ? `Goals: ${escapeHTML(scorers.join(" + "))}` : "",
+    "Captain Haroon Ahmadi",
+    escapeHTML(date),
+  ].filter(Boolean);
+  const run = items.map((item) => `<span>${item}</span>`).join("");
+  const label = `${season.year} LSL champions: ${team.name}, sponsored by EM Truck Repair. They beat ${rival} ${score}${extraTime ? " in extra time" : ""} on ${date}. Open the team page.`;
+
+  // The same text runs twice side by side, so the loop has no gap.
   return `
-    <section class="champion-banner" aria-label="${escapeHTML(bannerSeason)} LSL champions">
-      <img class="champion-banner-logo" src="${escapeHTML(team.logo)}" alt="${escapeHTML(team.name)} logo"${logoStyle}>
-      <div class="champion-banner-copy">
-        <span class="champion-banner-kicker">🏆 ${escapeHTML(bannerSeason)} LSL Champions</span>
-        <h2><a href="${escapeHTML(teamProfileHref(team.id, bannerData.year))}">Congratulations, EM Haulers FC!</a></h2>
-        <p>Captain <a href="${escapeHTML(playerHref("haroon-ahmadi"))}">Haroon Ahmadi</a> and <a href="${escapeHTML(playerHref("muzamil-kharooti"))}">Muzamil Kharooti</a> lead the club to the title.</p>
-      </div>
+    <section class="champion-ticker" aria-label="${escapeHTML(season.year)} LSL champions">
+      <a href="${escapeHTML(teamProfileHref(team.id, season.year))}" aria-label="${escapeHTML(label)}">
+        <div class="champion-ticker-track" aria-hidden="true"><div>${run}${run}</div><div>${run}${run}</div></div>
+      </a>
+      <button type="button" data-ticker-pause aria-label="Pause the moving text" title="Pause"></button>
     </section>
   `;
+}
+
+function hydrateChampionTicker() {
+  const button = document.querySelector("[data-ticker-pause]");
+  button?.addEventListener("click", () => {
+    const paused = button.closest(".champion-ticker").classList.toggle("is-paused");
+    button.title = paused ? "Play" : "Pause";
+    button.setAttribute("aria-label", paused ? "Start the moving text" : "Pause the moving text");
+  });
 }
 
 // Picks the single most notable record tied to either team in a matchup: an outright
@@ -484,7 +510,7 @@ export function renderHomeContent(data, allData) {
 
   return `
     <h1 class="lsl-sr-only">Lantern Soccer League</h1>
-    ${renderChampionBanner(data, allData)}
+    ${renderChampionTicker(data, allData)}
 
     ${renderSignUp()}
 
@@ -545,6 +571,7 @@ async function renderHome() {
     const allData = await loadAllSeasons(["2024", "2025", "2026"], ["teams", "players", "matches", "standings", "playoffs", "awards"]);
     const data = allData.find((season) => String(season.year) === "2026") || allData.at(-1) || {};
     root.innerHTML = renderHomeContent(data, allData);
+    hydrateChampionTicker();
     hydrateHomeLeaders(allData);
     startCountdown(root);
   } catch (error) {

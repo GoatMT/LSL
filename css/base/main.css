@@ -193,7 +193,6 @@ button {
 
 /* ---------- Live score / upcoming game ticker ---------- */
 
-
 .section-panel {
   min-width: 0;
   margin-top: 22px;
@@ -791,29 +790,6 @@ button {
   border: 0;
 }
 
-.imt-media-card video {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  display: block;
-  background: #001a3a;
-}
-
-.imt-media-card.imt-media-tournament-mvp img,
-.imt-media-card.imt-media-tournament-mvp video {
-  aspect-ratio: 1170 / 2080;
-  object-fit: contain;
-  background: #001a3a;
-}
-
-.imt-media-card.imt-media-champion-team img {
-  object-position: center 25%;
-}
-
-.imt-media-card.imt-media-khairul-ummah-team img {
-  object-position: center 25%;
-}
-
 #player-overview,
 #player-career,
 #player-matchups,
@@ -827,22 +803,15 @@ button {
 
 /* ================= Animations ================= */
 
-
-
-
-
 @keyframes lsl-pulse-soft {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.55; }
 }
 
-
 @keyframes lsl-shell-drift {
   from { transform: translate3d(-1.5%, -0.5%, 0) scale(1); opacity: 0.42; }
   to { transform: translate3d(1.5%, 0.8%, 0) scale(1.04); opacity: 0.74; }
 }
-
-
 
 /* Page + nav entrance */
 

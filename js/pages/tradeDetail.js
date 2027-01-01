@@ -1,7 +1,7 @@
-import { SITE } from "../core/config.js?v=202701011440";
-import { loadJSON, loadSeasonData } from "../core/dataLoader.js?v=202701011440";
-import { setupLayout } from "../core/layout.js?v=202701011440";
-import { escapeHTML, getQueryParam, initials, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701011440";
+import { SITE } from "../core/config.js?v=202701011535";
+import { loadJSON, loadSeasonData } from "../core/dataLoader.js?v=202701011535";
+import { setupLayout } from "../core/layout.js?v=202701011535";
+import { escapeHTML, getQueryParam, initials, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701011535";
 
 setupLayout("transactions.html");
 setDocumentTitle("Trade Details");

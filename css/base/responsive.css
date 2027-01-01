@@ -219,57 +219,8 @@
   }
 }
 
-@media (max-width: 1040px) {
-  .rules-hero-layout {
-    grid-template-columns: auto minmax(0, 1fr);
-  }
-
-  .rules-hero-meta {
-    grid-column: 1 / -1;
-    grid-template-columns: auto 1fr;
-    align-items: center;
-    text-align: left;
-  }
-
-  .rules-summary-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .rules-tabs {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 760px) {
-  .rules-hero-panel {
-    padding: 14px;
-  }
 
-  .rules-hero-layout {
-    grid-template-columns: 1fr;
-    gap: 20px;
-    padding: 22px;
-  }
-
-  .rules-hero-icons {
-    grid-template-columns: repeat(3, 48px);
-  }
-
-  .rules-hero-icons span,
-  .rules-hero-icons span:first-child {
-    width: 48px;
-    height: 48px;
-    grid-row: auto;
-    font-size: 1.25rem;
-  }
-
-  .rules-hero-meta {
-    grid-column: auto;
-    grid-template-columns: 1fr;
-  }
-
-  .rules-summary-grid,
-  .rules-prep-layout,
   .trade-detail-team-grid {
     grid-template-columns: 1fr;
   }
@@ -297,81 +248,6 @@
     justify-content: flex-end;
   }
 
-  .rule-summary-card {
-    min-height: 0;
-    grid-template-columns: 46px minmax(0, 1fr);
-    grid-template-rows: auto;
-  }
-
-  .rules-tabs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .rules-search {
-    width: 100%;
-  }
-
-  .rules-spotlight,
-  .weather-card {
-    grid-template-columns: 1fr;
-  }
-
-  .weather-card .button {
-    width: 100%;
-  }
-}
-
-@media (max-width: 520px) {
-  .rules-tabs,
-  .rules-summary-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .rules-tab {
-    justify-content: space-between;
-    padding-inline: 14px;
-  }
-
-  .rule-update-card,
-  .rule-summary-card,
-  .rules-toolbar {
-    padding: 16px;
-  }
-
-  .rules-accordion {
-    gap: 16px;
-    margin-top: 20px;
-  }
-
-  .rule-toggle {
-    grid-template-columns: 46px minmax(0, 1fr) 34px;
-    gap: 10px;
-    min-height: 88px;
-    padding: 14px;
-  }
-
-  .rule-number {
-    width: 46px;
-    height: 46px;
-  }
-
-  .rule-toggle-icon {
-    width: 32px;
-    height: 32px;
-  }
-
-  .rule-heading-meta {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .rule-body-inner {
-    padding-inline: 16px;
-  }
-
-  .rules-spotlight {
-    padding: 18px;
-  }
 }
 
 @media (max-width: 760px) {
@@ -1342,8 +1218,7 @@
 
   .award-card-top,
   .award-meta-row,
-  .owner-row,
-  .media-video-actions {
+  .owner-row {
     grid-template-columns: 1fr;
   }
 
@@ -1371,19 +1246,6 @@
 
   .media-video-grid {
     gap: 14px;
-  }
-
-  .media-video-actions [data-video-action="stop"] {
-    min-width: 0;
-  }
-
-  .video-card .video-thumb {
-    width: 100%;
-    max-height: 68vh;
-  }
-
-  .photo-grid .photo-thumb {
-    min-height: 200px;
   }
 
   .projected-hero-panel,
@@ -1639,15 +1501,6 @@
 
   .formation-player strong {
     font-size: 0.7rem;
-  }
-
-  .video-card .video-thumb {
-    width: min(100%, 360px);
-    max-width: 100%;
-  }
-
-  .photo-grid .photo-thumb {
-    min-height: 220px;
   }
 
   .season-info-list {
@@ -2019,14 +1872,6 @@
 
   .form-badges {
     justify-content: flex-start;
-  }
-
-  .photo-grid .photo-thumb {
-    min-height: 170px;
-  }
-
-  .video-card .video-thumb {
-    max-height: 60vh;
   }
 
   .nav-group {
@@ -2726,7 +2571,6 @@
   .card,
   .summary-tile,
   .award-card,
-  .rule-card,
   .form-list-card,
   .trade-row {
     border-radius: 16px;
@@ -3004,16 +2848,6 @@
   .text-link,
   select,
   input {
-    max-width: 100%;
-  }
-
-  .media-card video,
-  .media-card img,
-  .video-card video,
-  .game-media-grid img,
-  .game-media-grid video {
-    width: 100%;
-    height: auto;
     max-width: 100%;
   }
 

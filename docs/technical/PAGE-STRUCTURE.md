@@ -16,7 +16,7 @@ The active root pages below are current entry points. Pages are grouped by user-
 
 ## Operations, Accounts, and Other
 
-`forms.html`; `rules.html`; `transactions.html`; `trade.html`; `signup.html` season sign-up and Combine Day countdown; `admin.html` league tools; `score-entry.html` result entry; `pulse-user.html`; `voting.html`; `404.html`.
+`forms.html`; `rules.html` rules in matchday order from `data/shared/rules.json` (each rule's `when` and `who` place it; `css/pages/rules.css`); `transactions.html`; `trade.html`; `signup.html` season sign-up and Combine Day countdown; `admin.html` league tools; `score-entry.html` result entry; `pulse-user.html`; `voting.html`; `404.html`.
 
 ## Set aside for deletion
 
@@ -26,7 +26,7 @@ The LSL logo is `Logos/lsl-mark.webp` (menus), `Logos/lsl-mark-large.webp` (pict
 
 ## Shared Implementation
 
-- Components: `navbar.js`, `footer.js`, `teamCard.js`, `coachCard.js`, `matchCard.js`, `playoffBracket.js`, `standingsTable.js`, `careerTable.js`, `photoCard.js`, `videoCard.js`, `formStrip.js`.
+- Components: `navbar.js`, `footer.js`, `teamCard.js`, `coachCard.js`, `matchCard.js`, `playoffBracket.js`, `standingsTable.js`, `careerTable.js`, `photoCard.js`, `videoCard.js`, `mediaFrame.js` (whole photos and videos, play and pause), `formStrip.js`.
 - `js/core/`: `config.js`, `dataLoader.js`, `leagueEngine.js`, `utils.js`, `layout.js` (page shell and PWA registration), `animations.js`, `theme.js`.
 - `js/pages/`: one controller per page. `js/models/`: calculations with no page code, such as `playerHistory.js` and `scoreEdits.js`. `js/features/`: pieces shared by several pages.
 - CSS: `css/base/` for shared styles, `css/pages/` for one page or feature each.
@@ -43,4 +43,4 @@ The shared LSL design uses open section layouts with thin separators. Keep table
 
 The Hall of Fame double-scroll report needs browser reproduction at desktop and mobile viewport sizes. Existing HOF layout does not intentionally define its own vertical scroll container; there are other intentionally scrollable tables, menus, and lists site-wide. Identify the actual scrollable ancestors and computed overflow before changing CSS.
 
-`functions/site/` is a copy of the fun fact code for the alert sender (`functions/funFactAlerts.js`). Never edit it: `node scripts/copy-to-functions.mjs` rebuilds it, and `bump-version.mjs` and the Firebase deploy both run that.
+`functions/site/` is a copy of the fun fact code for the alert sender (`functions/funFactAlerts.js`, used by `scripts/send-alerts.mjs`, which GitHub runs every few minutes through `.github/workflows/notifications.yml`). Never edit it: `node scripts/copy-to-functions.mjs` rebuilds it, and `bump-version.mjs` and the Firebase deploy both run that.

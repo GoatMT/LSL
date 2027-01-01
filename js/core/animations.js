@@ -9,22 +9,15 @@ const REVEAL_SELECTOR = [
   ".person-card",
   ".award-card",
   ".record-card",
-  ".rule-card",
+  ".rulebook-rule",
   ".history-card",
   ".home-expected-card",
   ".home-season-date-card",
   ".home-leader-row",
   ".data-table tbody tr",
-  ".imt-division-card",
-  ".imt-media-card",
-  ".imt-news-card",
-  ".imt-institution-chip",
-  ".imt-schedule-row",
-  ".imt-standings-row",
-  ".imt-bracket-match",
 ].join(", ");
 
-const PANEL_SELECTOR = "#page-root > *, #page-root > .imt-page-shell > *";
+const PANEL_SELECTOR = "#page-root > :not(.imt-page-shell)";
 const COUNT_SELECTOR = ".stat-box strong, .summary-tile strong, .players-summary-row strong";
 const GLOW_SELECTOR = [
   ".button",
@@ -38,7 +31,6 @@ const GLOW_SELECTOR = [
   ".award-card",
   ".record-card",
   ".history-card",
-  ".champion-banner",
   ".home-expected-card",
   ".home-season-date-card",
   ".home-lantern-rush",
@@ -125,7 +117,7 @@ function initReveals(pageRoot) {
     if (!entrance || reducedMotion()) return;
 
     document.querySelectorAll(PANEL_SELECTOR).forEach((panel) => {
-      if (seen.has(panel) || panel.matches(".loading-state, .imt-page-shell")) return;
+      if (seen.has(panel) || panel.matches(".loading-state")) return;
       seen.add(panel);
       panel.classList.add("lsl-reveal", "lsl-reveal-block");
       viewer.observe(panel);

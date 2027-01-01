@@ -1,0 +1,101 @@
+/* Rules page (rules.html): a Saturday in order, from leaving home to the final whistle. */
+
+.rulebook-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 440px); align-items: end; gap: 28px 48px; padding-block: 20px 6px; }
+.rulebook-intro h1 { margin: 0; font-size: clamp(3.4rem, 11vw, 7.5rem); font-weight: 800; line-height: 0.88; letter-spacing: -0.055em; }
+.rulebook-intro p { max-width: 34ch; margin: 22px 0 0; color: var(--ls-text); font-size: 1.2rem; line-height: 1.5; }
+.rulebook-intro small { display: block; margin-top: 8px; color: var(--ls-muted); font-size: 0.9rem; }
+
+.rulebook-clock { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 14px 18px; padding: 24px; border: 1px solid #2b6c42; border-radius: 8px; color: #ffffff; background: var(--ls-primary); }
+.rulebook-clock :is(label, span) { color: #e3ece5; font-size: 1rem; font-weight: 600; }
+body:not(#lsl) .rulebook-clock input { width: auto; min-height: 46px; padding: 0 12px; border: 1px solid #5f9a74; border-radius: 8px; color: #ffffff; background: #0d3a1f; font-size: 1.15rem; font-weight: 700; color-scheme: dark; }
+.rulebook-clock output { color: #ead7a7; font-size: clamp(2.1rem, 5vw, 2.9rem); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
+.rulebook-clock p { grid-column: 1 / -1; margin: 0; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.2); color: #e3ece5; line-height: 1.5; }
+
+.rulebook-short { border-block: 1px solid var(--ls-border); }
+.rulebook-short dl { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; }
+.rulebook-short dl > div { padding: 18px 16px; border-left: 1px solid var(--ls-border); }
+.rulebook-short dl > div:first-child { padding-left: 0; border-left: 0; }
+.rulebook-short dt { color: var(--ls-muted); font-size: 0.88rem; }
+.rulebook-short dd { margin: 4px 0 0; font-size: 1.05rem; font-weight: 750; line-height: 1.3; }
+
+/* ---------- Who is reading ---------- */
+
+.rulebook-readers { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+body:not(#lsl) .rulebook-readers button { display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 18px; border: 1px solid var(--ls-border); border-radius: 8px; color: var(--ls-text); background: var(--ls-surface); box-shadow: none; font-size: 1rem; font-weight: 700; transition: background-color 160ms ease, border-color 160ms ease; }
+body:not(#lsl) .rulebook-readers button:hover { border-color: var(--ls-gold); background: var(--ls-hover); }
+body:not(#lsl) .rulebook-readers button[aria-pressed="true"] { border-color: #2b6c42; color: #ffffff; background: var(--ls-primary); }
+body:not(#lsl) .rulebook-readers button small { color: inherit; font-size: 0.9rem; font-weight: 500; opacity: 0.85; }
+
+/* ---------- The day ---------- */
+
+.rulebook-day { display: grid; gap: 18px; }
+.rulebook-phase { display: grid; grid-template-columns: minmax(200px, 300px) minmax(0, 1fr); gap: 20px 48px; padding: 32px; border: 1px solid var(--ls-border); border-radius: 8px; background: var(--ls-surface); }
+.rulebook-phase[hidden], .rulebook-rule[hidden] { display: none; }
+.rulebook-phase > h2 { position: sticky; top: 24px; align-self: start; margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.12; letter-spacing: -0.025em; text-wrap: balance; }
+.rulebook-list { display: grid; min-width: 0; }
+.rulebook-rule { padding-block: 22px; border-top: 1px solid var(--ls-border); }
+.rulebook-list > .rulebook-rule:first-child { padding-top: 4px; border-top: 0; }
+.rulebook-rule:last-child { padding-bottom: 0; }
+.rulebook-rule h3 { margin: 0; color: var(--ls-text); font-size: 1.2rem; line-height: 1.3; }
+.rulebook-rule p { max-width: 66ch; margin: 8px 0 0; color: var(--ls-muted); font-size: 1rem; line-height: 1.6; }
+.rulebook-rule .button { margin-top: 14px; }
+.rulebook-rule .rulebook-penalty { display: flex; align-items: center; gap: 12px; margin-top: 16px; color: var(--ls-text); font-weight: 700; }
+/* A bench, or the referee's red card held up. */
+.rulebook-penalty::before { flex: none; width: 28px; height: 15px; border: solid var(--ls-gold); border-width: 4px 3px 0; content: ""; }
+.rulebook-penalty.is-red::before { width: 20px; height: 28px; border: 0; border-radius: 3px; background: #d63a34; rotate: 8deg; }
+
+/* ---------- Grass map ---------- */
+
+.grass-map { display: grid; margin: 4px 0 26px; overflow: hidden; border: 1px solid var(--ls-border-strong); border-radius: 8px; background: var(--ls-deep); }
+.grass-map strong { font-size: 1.05rem; }
+.grass-map ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.grass-map li { padding: 7px 12px; border-radius: 8px; font-size: 0.95rem; font-weight: 600; line-height: 1.3; }
+.grass-map-off { padding: 18px 20px; }
+.grass-map-off li { border: 1px solid var(--ls-border-strong); color: var(--ls-text); background: var(--ls-surface); }
+.grass-map-on { position: relative; margin-inline: 20px; padding: 26px 24px 30px; border: 2px solid #ffffff; color: #ffffff; background: repeating-linear-gradient(90deg, #1d6838 0 12.5%, #185a30 12.5% 25%); }
+.grass-map-on :is(strong, ul) { position: relative; color: #ffffff; }
+.grass-map-on li { color: #14321f; background: #ffffff; }
+.grass-map svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: rgba(255, 255, 255, 0.34); stroke-width: 2; }
+.grass-map svg * { vector-effect: non-scaling-stroke; }
+.grass-map figcaption { padding: 14px 20px 16px; color: var(--ls-muted); font-size: 0.92rem; }
+
+/* ---------- Suspensions ---------- */
+
+.rulebook-suspensions { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 24px 48px; margin-top: 14px; padding: 28px 32px; border-top: 1px solid var(--ls-border); }
+.rulebook-suspensions h2 { margin: 0; font-size: 1.35rem; }
+.rulebook-suspensions h3 { margin: 0; font-size: 1.1rem; }
+.rulebook-suspensions p { margin: 8px 0 0; color: var(--ls-muted); line-height: 1.55; }
+.rulebook-suspensions article > strong { display: block; margin-top: 4px; color: var(--ls-error); font-size: 0.95rem; }
+
+/* ---------- Motion ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .rulebook-penalty.is-red::before { transform-origin: 50% 130%; }
+  .rulebook-rule.is-in .rulebook-penalty.is-red::before { animation: rulebook-card 620ms 260ms var(--lsl-spring) backwards; }
+  @supports (animation-timeline: view()) {
+    .grass-map svg * { stroke-dasharray: 1; animation: rulebook-draw linear both; animation-timeline: view(); animation-range: entry 30% cover 45%; }
+  }
+}
+@keyframes rulebook-card { from { opacity: 0; transform: translateY(16px) rotate(-70deg); } }
+@keyframes rulebook-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+@media (max-width: 900px) {
+  .rulebook-top { grid-template-columns: minmax(0, 1fr); }
+  .rulebook-short dl { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-block: 8px; }
+  .rulebook-short dl > div, .rulebook-short dl > div:first-child { padding: 9px 12px 9px 0; border-left: 0; }
+  .rulebook-phase { grid-template-columns: minmax(0, 1fr); padding: 24px; }
+  .rulebook-phase > h2 { position: static; }
+}
+@media (max-width: 560px) {
+  .rulebook-phase { padding: 20px 16px; }
+  .rulebook-clock { padding: 18px 16px; }
+  .rulebook-readers button { flex: 1; justify-content: center; }
+  body:not(#lsl) .rulebook-readers button { padding-inline: 8px; }
+  .grass-map-on { margin-inline: 12px; padding-inline: 14px; }
+  .grass-map-off { padding-inline: 14px; }
+  .rulebook-suspensions { padding-inline: 4px; }
+}
+@media print {
+  .rulebook-clock, .rulebook-readers, .rulebook-suspensions { display: none; }
+  .rulebook-phase { display: block; border: 0; padding: 12px 0; }
+}

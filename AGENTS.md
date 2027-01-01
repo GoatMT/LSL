@@ -11,10 +11,11 @@ This repository is the static Lantern Soccer League website deployed through Git
 - `components/` contains shared renderers such as cards, tables, navigation, footer, media, and playoff brackets.
 - `js/core/` holds shared logic and the page shell, `js/pages/` one controller per page, `js/models/` calculations, `js/features/` shared pieces, and `js/pulse/` everything that talks to Firebase.
 - `css/base/main.css`, `css/base/components.css`, and `css/base/responsive.css` provide the established base; page-specific styles live in `css/pages/`. `css/base/modern-system.css` currently layers shared interface polish across most pages.
-- `data/2024/`, `data/2025/`, and `data/2026/` separate `seniors/`, `juniors/`, and `inter-madrasah-soccer-tournament/`, each with the same ten standard JSON files. Shared global data and season-level metadata/media live under `data/shared/`. The original flat source files are preserved in `.phase3-backup/20261108/`.
+- `data/2024/`, `data/2025/`, and `data/2026/` separate `seniors/`, `juniors/`, and `inter-madrasah-soccer-tournament/`, each with the same ten standard JSON files. Shared global data and season-level metadata/media live under `data/shared/`. The original flat source files were kept in `.phase3-backup/20261108/` until the owner removed that folder on 2027-01-01; the original site folder still has a copy.
 - `data/2027/` remains in its legacy season-level layout, including `projected.json`; projected/future data must not be mistaken for completed historical data.
 - `media/` and `Logos/` hold local assets referenced by relative paths.
 - `functions/`, `firebase.json`, `firestore.rules`, `js/pulse/firebaseConfig.js`, and the Pulse modules implement the current Firebase integrations.
+- `.github/workflows/notifications.yml` runs `scripts/send-alerts.mjs`, the free notification sender. The owner does not want Firebase's paid plan, so alerts must keep working without Cloud Functions.
 - `service-worker.js` and `manifest.json` implement PWA caching and offline behavior.
 - `scripts/bump-version.mjs` refreshes file versions; `scripts/checks/` holds the site checks. `docs/guides/` is for the league owner, `docs/technical/` for developers.
 - `TObeDELETED/` holds unused files waiting for the owner to delete. Never load anything from it.
@@ -29,7 +30,7 @@ This repository is the static Lantern Soccer League website deployed through Git
 
 ## Design Direction
 
-Shared design tokens live in `css/base/modern-system.css`, with the site-wide visual system in `css/base/site-redesign.css`. Dark mode is primary: gray-charcoal canvas and section surfaces, dark-green controls, gold highlights, white/gray text, Inter-first system typography, and restrained 8px corners. A saved light theme remains available through the shared header toggle. The Inter-Madrasah mini-site keeps its independent navigation and content structure while using the same palette, surfaces, and theme preference through `css/pages/imt-microsite.css`. Preserve team/championship-specific colors.
+Shared design tokens live in `css/base/modern-system.css`, with the site-wide visual system in `css/base/site-redesign.css`. Dark mode is primary: gray-charcoal canvas and section surfaces, dark-green controls, gold highlights, white/gray text, Inter-first system typography, and restrained 8px corners. A saved light theme remains available through the shared header toggle. The Inter-Madrasah mini-site keeps its independent navigation and content structure, and has its own blue, gray and white palette (dark and light) in `css/pages/imt-microsite.css`; do not use the league green and gold there. Preserve team/championship-specific colors.
 
 Use the existing system font stack until a proposed font is approved and bundled or otherwise made reliably available. Use consistent, compact radii, clear typography, numerical alignment, keyboard focus, readable contrast, and responsive layouts. Respect reduced motion. Avoid unnecessary frameworks and animation workload.
 

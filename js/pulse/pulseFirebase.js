@@ -1,5 +1,5 @@
-import { firebaseConfigured, firebaseService } from "./firebaseClient.js?v=202701011440";
-import { loginEmail, usernameKey, visitorError } from "./pulseAccounts.js?v=202701011440";
+import { firebaseConfigured, firebaseService } from "./firebaseClient.js?v=202701011535";
+import { loginEmail, usernameKey, visitorError } from "./pulseAccounts.js?v=202701011535";
 
 // Data layer for LSL Pulse. Sign-in is Firebase Authentication; who may write
 // what is decided by firestore.rules, not by this file.

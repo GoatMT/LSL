@@ -6,7 +6,7 @@ The 2024-2026 seasons use competition-scoped data. Each year has `seniors/`, `ju
 
 Shared global JSON files live in `data/shared/`. Shared season event/standings metadata and media marked `division: "All"` live in `data/shared/seasons/<year>/`. The loader recombines Seniors and Juniors for existing league pages and exposes IMST through `seasonData.tournament` only.
 
-2027 intentionally retains its season-level layout, including `projected.json`. Original flat 2024-2026 data and shared global files are preserved byte-for-byte in `.phase3-backup/20261108/` for rollback/reference.
+2027 intentionally retains its season-level layout, including `projected.json`. Original flat 2024-2026 data and shared global files were preserved byte-for-byte in `.phase3-backup/20261108/`. The owner removed that folder from this copy on 2027-01-01; the original site folder still has it. If it is put back, `validate-competition-data.mjs` compares with it again.
 
 `js/core/dataLoader.js` reads scoped files for 2024-2026 and legacy files for 2027, normalizes object-or-array variants, canonicalizes player aliases, reads rosters from team data, merges `players.json`, and normalizes playoff rounds.
 

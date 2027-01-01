@@ -1,5 +1,5 @@
-import { SITE } from "../js/core/config.js?v=202701011440";
-import { escapeHTML } from "../js/core/utils.js?v=202701011440";
+import { SITE } from "../js/core/config.js?v=202701011535";
+import { escapeHTML } from "../js/core/utils.js?v=202701011535";
 
 export function renderFooter() {
   const year = new Date().getFullYear();

@@ -34,3 +34,70 @@
     min-height: 0;
   }
 }
+
+/* ---------- Champions ticker ---------- */
+
+body:not(#lsl) .champion-ticker {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  border-block: 1px solid var(--ls-border);
+  background: var(--ls-deep);
+}
+body:not(#lsl) .champion-ticker a {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ls-muted);
+  text-decoration: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 32px calc(100% - 32px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 32px calc(100% - 32px), transparent);
+}
+.champion-ticker-track { display: flex; width: max-content; }
+.champion-ticker-track > div { display: flex; flex: none; }
+.champion-ticker-track span {
+  display: flex;
+  align-items: center;
+  padding-block: 12px;
+  font-family: "Bahnschrift", "Avenir Next Condensed", "HelveticaNeue-CondensedBold", "Roboto Condensed", "sans-serif-condensed", "Arial Narrow", sans-serif;
+  font-size: 1rem;
+  font-stretch: 75%;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 20px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.champion-ticker-track span::after { margin-inline: 14px; content: "\00b7"; }
+.champion-ticker-track b { color: #43d675; font-weight: inherit; }
+html[data-lsl-theme="light"] .champion-ticker-track b { color: #14702f; }
+
+body:not(#lsl) .champion-ticker button {
+  display: grid;
+  flex: none;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-left: 1px solid var(--ls-border);
+  border-radius: 0;
+  color: var(--ls-muted);
+  background: transparent;
+  box-shadow: none;
+}
+body:not(#lsl) .champion-ticker button:hover { color: var(--ls-text); background: var(--ls-hover); }
+body:not(#lsl) .champion-ticker :is(a, button):focus-visible { outline: 3px solid var(--ls-gold); outline-offset: -3px; }
+.champion-ticker button::before { width: 10px; height: 12px; border-inline: 3px solid currentColor; content: ""; }
+.champion-ticker.is-paused button::before { width: 0; height: 0; border-block: 7px solid transparent; border-right: 0; border-left: 11px solid currentColor; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .champion-ticker-track { animation: champion-ticker 60s linear infinite; }
+  .champion-ticker:is(.is-paused, :hover, :focus-within) .champion-ticker-track { animation-play-state: paused; }
+}
+@keyframes champion-ticker { to { transform: translateX(-50%); } }
+/* With reduced motion the strip stays still, so there is nothing to pause. */
+@media (prefers-reduced-motion: reduce) {
+  body:not(#lsl) .champion-ticker button { display: none; }
+  body:not(#lsl) .champion-ticker a { padding-left: 14px; -webkit-mask-image: none; mask-image: none; }
+}

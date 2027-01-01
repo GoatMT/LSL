@@ -1,11 +1,12 @@
-import { renderBracketTree } from "../../components/bracketTree.js?v=202701011440";
-import { loadSeasonData } from "../core/dataLoader.js?v=202701011440";
-import { renderFooter } from "../../components/footer.js?v=202701011440";
-import { initGlobalAudioDock } from "../../components/liveAudioDock.js?v=202701011440";
-import { hydrateThemeToggle, renderThemeToggle } from "../core/theme.js?v=202701011440";
-import { controlSelect, escapeHTML, initials, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011440";
-import { initPageAnimations } from "../core/animations.js?v=202701011440";
-import { asList, normalizeTournamentArchive, playoffRounds, scheduleMatches, tournamentScore, tournamentWinner } from "../models/tournamentData.js?v=202701011440";
+import { initMedia, renderPhoto, renderVideo } from "../../components/mediaFrame.js?v=202701011535";
+import { renderBracketTree } from "../../components/bracketTree.js?v=202701011535";
+import { loadSeasonData } from "../core/dataLoader.js?v=202701011535";
+import { renderFooter } from "../../components/footer.js?v=202701011535";
+import { initGlobalAudioDock } from "../../components/liveAudioDock.js?v=202701011535";
+import { hydrateThemeToggle, renderThemeToggle } from "../core/theme.js?v=202701011535";
+import { controlSelect, escapeHTML, initials, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011535";
+import { initPageAnimations } from "../core/animations.js?v=202701011535";
+import { asList, normalizeTournamentArchive, playoffRounds, scheduleMatches, tournamentScore, tournamentWinner } from "../models/tournamentData.js?v=202701011535";
 
 document.getElementById("site-navbar").innerHTML = "";
 document.getElementById("site-footer").innerHTML = renderFooter();
@@ -29,6 +30,8 @@ const VIEWS = [
   { id: "media", label: "Photos" },
 ];
 
+let drawn = false; // the hero only makes its entrance once
+let latestMove = null;
 let state = {
   season: YEARS.includes(requestedSeason) ? requestedSeason : "2027",
   view: window.location.hash?.replace("#", "") || "home",
@@ -109,6 +112,12 @@ function renderPageChrome(tournament) {
     ${tournamentNav}
 
     <section class="imt-blue-hero">
+      <svg class="imt-pitch" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path class="line" pathLength="1" d="M600 0V320"/><circle class="line" pathLength="1" cx="600" cy="160" r="92"/>
+        <path class="line" pathLength="1" d="M0 50H150V270H0"/><path class="line" pathLength="1" d="M0 105H58V215H0"/>
+        <path class="line" pathLength="1" d="M1200 50H1050V270H1200"/><path class="line" pathLength="1" d="M1200 105H1142V215H1200"/>
+        <circle class="ball" cx="600" cy="160" r="9"/>
+      </svg>
       <div class="imt-blue-hero-copy">
         <span class="imt-blue-kicker">${escapeHTML(event.edition || "Inter-Madrasah")}</span>
         <h1>${escapeHTML(event.name || "Inter-Madrasah Soccer Tournament")}</h1>
@@ -199,8 +208,8 @@ function renderDivisionCards(tournament) {
   return `
     <section class="imt-section">
       <div class="imt-section-head">
-        <span class="imt-blue-kicker">Two Conferences</span>
-        <h2>Western And Eastern Division</h2>
+        <span class="imt-blue-kicker">Divisions</span>
+        <h2>${escapeHTML(divisions.map((division) => division.name).join(" and "))}</h2>
       </div>
       <div class="imt-division-card-grid">
         ${divisions
@@ -272,13 +281,6 @@ function isVideoSrc(src = "") {
   return /\.(mp4|webm|mov|m4v)$/i.test(String(src).split(/[?#]/)[0]);
 }
 
-function videoMimeType(src = "") {
-  const extension = String(src).split("?")[0].split(".").at(-1)?.toLowerCase();
-  if (extension === "webm") return "video/webm";
-  if (extension === "mov") return "video/quicktime";
-  return "video/mp4";
-}
-
 function renderMediaStrip(tournament) {
   const media = asList(tournament.media);
   if (!media.length) return "";
@@ -293,16 +295,7 @@ function renderMediaStrip(tournament) {
           .map(
             (item) => `
               <article class="imt-media-card imt-media-${escapeHTML(item.key || mediaKey(item.title || ""))}">
-                <div class="imt-media-frame media-frame">
-                  ${
-                    isVideoSrc(item.src)
-                      ? `<video controls playsinline preload="metadata" data-media-title="${escapeHTML(item.title || "Tournament video")}">
-                          <source src="${escapeHTML(item.src)}" type="${videoMimeType(item.src)}">
-                          Your browser cannot play this video.
-                        </video>`
-                      : `<img src="${escapeHTML(item.src)}" alt="${escapeHTML(item.title)}" loading="lazy" decoding="async">`
-                  }
-                </div>
+                ${isVideoSrc(item.src) ? renderVideo(item.src, item.title || "Tournament video") : renderPhoto(item.src, item.title || "Tournament photo")}
                 <div>
                   <strong>${escapeHTML(item.title)}</strong>
                   <p>${escapeHTML(item.caption || "Tournament photo.")}</p>
@@ -527,7 +520,7 @@ function renderStandings(tournament) {
       <div class="imt-section-head">
         <span class="imt-blue-kicker">Standings</span>
         <h2>Division Tables</h2>
-        <p>Round robin standings only (no playoff results). Western teams use red accents. Eastern teams use blue accents.</p>
+        <p>Round robin standings only (no playoff results).</p>
       </div>
       <div class="imt-choice-row" role="tablist" aria-label="Tournament standings view">
         ${options
@@ -736,21 +729,23 @@ function renderView(tournament) {
   }
 }
 
-function hydrate(tournament) {
-  if (!root.dataset.imtMediaFallbacks) {
-    root.dataset.imtMediaFallbacks = "true";
-    root.addEventListener("error", (event) => {
-      const media = event.target;
-      if (!(media instanceof HTMLImageElement) && !(media instanceof HTMLVideoElement)) return;
-      const frame = media.closest(".imt-media-frame");
-      if (!frame || frame.querySelector(".media-load-fallback")) return;
-      const fallback = document.createElement("span");
-      fallback.className = "media-load-fallback";
-      fallback.setAttribute("role", "status");
-      fallback.textContent = media instanceof HTMLVideoElement ? "This tournament video could not be played." : "This tournament photo could not be loaded.";
-      frame.appendChild(fallback);
-    }, true);
+// Slides to the new view: way is 1 for a tab further right, -1 further left, 0 for a fade.
+function move(update, way = 0) {
+  const page = document.documentElement;
+  if (!document.startViewTransition || window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) {
+    update();
+    return;
   }
+  page.style.setProperty("--imt-way", way);
+  page.classList.add("imt-moving");
+  const change = document.startViewTransition(update);
+  latestMove = change;
+  change.ready.catch(() => {}); // a newer tab press cuts the last slide short
+  change.finished.catch(() => {}).finally(() => { if (latestMove === change) page.classList.remove("imt-moving"); });
+}
+
+function hydrate(tournament) {
+  initMedia();
 
   document.getElementById("imt-year")?.addEventListener("change", async (event) => {
     const previousSeason = state.season;
@@ -759,7 +754,8 @@ function hydrate(tournament) {
     state.standingsView = "";
     window.history.replaceState(null, "", tournamentUrl());
     try {
-      render(await loadSeasonData(state.season));
+      const next = await loadSeasonData(state.season);
+      move(() => render(next));
     } catch (error) {
       console.error("Could not load the Inter-Madrasah season", error);
       state.season = previousSeason;
@@ -770,18 +766,25 @@ function hydrate(tournament) {
 
   root.querySelectorAll("[data-imt-view]").forEach((button) => {
     button.addEventListener("click", () => {
-      state.view = button.dataset.imtView || "home";
-      window.history.replaceState(null, "", tournamentUrl(state.view));
-      render({ tournament });
-      root.querySelector(`[data-imt-view="${state.view}"]`)?.focus();
+      const place = (id) => VIEWS.findIndex((view) => view.id === id);
+      const next = button.dataset.imtView || "home";
+      const way = Math.sign(place(next) - place(state.view));
+      state.view = next;
+      window.history.replaceState(null, "", tournamentUrl(next));
+      move(() => {
+        render({ tournament });
+        root.querySelector(`[data-imt-view="${next}"]`)?.focus({ preventScroll: true });
+      }, way);
     });
   });
 
   root.querySelectorAll("[data-imt-standings]").forEach((button) => {
     button.addEventListener("click", () => {
       state.standingsView = button.dataset.imtStandings || "combined";
-      render({ tournament });
-      root.querySelector(`[data-imt-standings="${state.standingsView}"]`)?.focus();
+      move(() => {
+        render({ tournament });
+        root.querySelector(`[data-imt-standings="${state.standingsView}"]`)?.focus({ preventScroll: true });
+      });
     });
   });
 
@@ -805,11 +808,12 @@ function render(data) {
   }
 
   root.innerHTML = `
-    <div class="imt-page-shell">
+    <div class="imt-page-shell${drawn ? "" : " imt-first"}">
       ${renderPageChrome(tournament)}
-      ${renderView(tournament)}
+      <div class="imt-view">${renderView(tournament)}</div>
     </div>
   `;
+  drawn = true;
   hydrate(tournament);
 }
 

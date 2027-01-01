@@ -24,7 +24,7 @@ for (const page of pages) {
   const html = await readFile(resolve(root, page), "utf8");
   const isImst = /class="[^"]*imt-blue-page/.test(html);
   const hasRedesign = /\.\/css\/base\/site-redesign\.css\?v=[\w.-]+/.test(html);
-  const hasDarkChrome = html.includes('name="theme-color" content="#171a18"');
+  const hasDarkChrome = html.includes(`name="theme-color" content="${isImst ? "#12161d" : "#171a18"}"`);
   const themeBootstrapCount = [...html.matchAll(/themeBootstrap\.js\?v=[\w.-]+/g)].length;
 
   if (isImst) {
@@ -32,7 +32,7 @@ for (const page of pages) {
     assert.equal(hasRedesign, false, `${page} must remain outside the LSL design layer`);
     assert.equal(themeBootstrapCount, 1, "IMST uses the shared dark-first theme preference");
     assert.match(html, /imt-microsite\.css\?v=[\w.-]+/, "IMST keeps its independent mini-site styles");
-    assert.equal(hasDarkChrome, true, "IMST browser chrome follows the shared dark canvas");
+    assert.equal(hasDarkChrome, true, "IMST browser chrome follows its own dark canvas");
   } else {
     themedPages += 1;
     assert.equal(hasRedesign, true, `${page} is missing the shared LSL design layer`);
@@ -50,8 +50,6 @@ assert.match(redesign, /html\[data-lsl-theme="light"\] body:not\(\.imt-blue-page
 assert.match(redesign, /Shared LSL system: gray surfaces, dark-green controls, gold accents/);
 assert.match(redesign, /body:not\(\.imt-blue-page\) \.page-shell > \.section-panel\s*\{[\s\S]*?border:\s*1px solid var\(--ls-border\)[\s\S]*?background:\s*var\(--ls-surface\)/);
 assert.match(redesign, /body:not\(\.imt-blue-page\) \.site-footer\s*\{[\s\S]*?background:\s*var\(--ls-surface\)/);
-assert.match(redesign, /body:not\(\.imt-blue-page\) \.champion-banner\s*\{[\s\S]*?width:\s*100%[\s\S]*?padding:\s*14px 16px/);
-assert.doesNotMatch(redesign, /body:not\(\.imt-blue-page\) \.champion-banner\s*\{[\s\S]*?width:\s*100vw/);
 assert.match(redesign, /body:not\(\.imt-blue-page\) \.controls\s*\{[\s\S]*?border:\s*1px solid var\(--ls-border\)/);
 assert.match(redesign, /standings-table tbody tr\s*\{[\s\S]*?grid-template-columns:\s*repeat\(4, minmax\(0, 1fr\)\)/);
 assert.match(redesign, /standings-table \.standings-team-cell\s*\{[\s\S]*?grid-column:\s*2 \/ -1/);
@@ -63,7 +61,9 @@ assert.match(redesign, /@media \(max-width: 760px\)/);
 assert.match(redesign, /prefers-reduced-motion: reduce/);
 assert.match(redesign, /history-best-team/);
 assert.match(imstStyles, /body\.imt-blue-page/);
-assert.match(imstStyles, /--imt-canvas:\s*#171a18/);
+assert.match(imstStyles, /--imt-canvas:\s*#12161d/);
+assert.match(imstStyles, /--imt-cyan:\s*#1d4ed8/);
+assert.doesNotMatch(imstStyles, /#14532d|#1d6838|#d5b56f|#ead7a7/i, "the IMST pages use blue, gray and white, not the league green and gold");
 assert.match(imstStyles, /--ls-primary:\s*var\(--imt-cyan\)/);
 assert.match(imstStyles, /html\[data-lsl-theme="light"\] body\.imt-blue-page/);
 assert.match(imstStyles, /prefers-reduced-motion: reduce/);

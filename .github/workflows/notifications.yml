@@ -1,0 +1,40 @@
+# Sends LSL notifications for free, without Firebase's paid plan.
+# Setup steps: docs/guides/PULSE-SETUP.md, Part B.
+name: LSL notifications
+
+on:
+  schedule:
+    # Every 5 minutes, a little off the hour because GitHub is busiest then.
+    # Each fact, post and story is still only sent once.
+    - cron: "2-57/5 * * * *"
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Send the current fun fact now, as a test"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+# Never two at once.
+concurrency:
+  group: lsl-notifications
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            functions
+            scripts
+      - run: node scripts/send-alerts.mjs
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          MANUAL_RUN: ${{ github.event_name == 'workflow_dispatch' }}
+          SEND_TEST: ${{ inputs.test == true }}

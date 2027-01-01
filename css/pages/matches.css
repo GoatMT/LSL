@@ -22,6 +22,10 @@
 #page-root .week-bar h2 { margin: 0; font-size: clamp(1.2rem, 3.4vw, 1.6rem); line-height: 1.2; }
 .week-bar p { margin: 3px 0 0; color: var(--ls-muted); }
 
+#page-root .week-sponsor { display: flex; width: fit-content; max-width: 100%; margin: 0 auto 18px; align-items: center; gap: 12px; padding: 6px 18px 6px 6px; border: 1px solid var(--ls-gold-line); border-radius: 8px; color: var(--ls-text); background: var(--ls-surface); text-decoration: none; }
+#page-root .week-sponsor:hover { border-color: var(--ls-gold); background: var(--ls-hover); }
+.week-sponsor img { width: 48px; height: 48px; border-radius: 6px; }
+
 .score-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
 #page-root .score-row { position: relative; display: grid; grid-template-columns: 150px minmax(0, 1fr) 150px 24px; align-items: center; gap: 20px; padding: 14px 18px; border: 1px solid var(--ls-border); border-radius: 8px; background: var(--ls-surface); transition: border-color 180ms ease, background-color 180ms ease; }
 #page-root .score-row:not(.is-activity):hover { border-color: var(--ls-gold-line); background: var(--ls-hover); }

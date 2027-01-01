@@ -32,7 +32,7 @@ Page entry HTML files mount `#site-navbar`, `#page-root`, and `#site-footer`. Ea
 - 2024-2026 are split into Seniors, Juniors, and IMST folders with ten standard JSON files per folder. Shared global data and season metadata/media are under `data/shared/`.
 - IMST's original nested source model is preserved inside its competition folder's `tournament.json`; the shared loader keeps it isolated from LSL league statistics.
 - 2027 remains in the legacy season-level layout, including its projected data.
-- Original 2024-2026 flat data and shared global files are recoverable from `.phase3-backup/20261108/`.
+- Original 2024-2026 flat data and shared global files are recoverable from `.phase3-backup/20261108/` in the original site folder (removed from this copy on 2027-01-01).
 
 ## Current Known Constraints
 

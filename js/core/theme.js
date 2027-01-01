@@ -1,5 +1,11 @@
 const THEME_KEY = "lsl-theme-v2";
 
+// The phone's browser bar matches the page; the Inter-Madrasah pages are blue and gray.
+function barColor(theme) {
+  if (document.body?.classList.contains("imt-blue-page")) return theme === "dark" ? "#12161d" : "#e8ecf1";
+  return theme === "dark" ? "#171a18" : "#e8ebe8";
+}
+
 function selectedTheme() {
   return globalThis.document?.documentElement?.dataset?.lslTheme === "light" ? "light" : "dark";
 }
@@ -24,7 +30,7 @@ export function renderThemeToggle() {
 export function applyTheme(theme) {
   const nextTheme = theme === "light" ? "light" : "dark";
   document.documentElement.dataset.lslTheme = nextTheme;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", nextTheme === "dark" ? "#171a18" : "#e8ebe8");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", barColor(nextTheme));
   try {
     localStorage.setItem(THEME_KEY, nextTheme);
   } catch {
@@ -57,5 +63,6 @@ export function hydrateThemeToggle() {
     const transition = document.startViewTransition(() => applyTheme(next));
     transition.finished.catch(() => {}).finally(() => root.classList.remove("lsl-theme-switch"));
   });
+  document.querySelector?.('meta[name="theme-color"]')?.setAttribute("content", barColor(selectedTheme()));
   syncButtons();
 }

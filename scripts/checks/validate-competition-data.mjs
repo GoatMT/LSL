@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const dataRoot = path.join(root, "data");
 const sourceRoot = path.join(root, ".phase3-backup", "20261108", "data");
+const hasSnapshot = fs.existsSync(sourceRoot);
 const years = ["2024", "2025", "2026"];
 const divisions = ["Seniors", "Juniors"];
 const competitions = ["seniors", "juniors", "inter-madrasah-soccer-tournament"];
@@ -56,8 +57,25 @@ function assertFolderFiles(folder) {
 // The snapshot is the league's data as it was before the folders were split. Owner
 // approved corrections made since then are listed in approved-corrections.json and
 // applied to the snapshot here; any other difference still fails.
+//
+// The owner removed the snapshot from this folder on 2027-01-01. Without it, today's
+// files stand in for it: IDs, team links, media and the loader are still checked, but
+// nothing is compared with the old data.
+function currentData(year, name) {
+  const key = name.replace(".json", "");
+  const scoped = (competition, file = name) => readJSON(path.join(dataRoot, year, competition, file));
+  const shared = (file) => readJSON(path.join(dataRoot, "shared", "seasons", year, file));
+  if (key === "tournament") return scoped("inter-madrasah-soccer-tournament");
+  const both = divisions.map((division) => scoped(division.toLowerCase()));
+  if (key === "playoffs") return { divisions: both };
+  if (key === "standings") return { ...shared("season-meta.json").standings, divisions: both.flatMap((data) => list(data.divisions)) };
+  const extra = key === "photos" || key === "videos" ? rows(shared(name), key) : [];
+  return { [key]: [...both.flatMap((data) => rows(data, key)), ...extra], ...(key === "teams" && { event: shared("season-meta.json").event }) };
+}
+
 const corrections = readJSON(path.join(root, "scripts", "checks", "approved-corrections.json")).corrections;
 function readSource(...parts) {
+  if (!hasSnapshot) return currentData(...parts);
   const data = readJSON(path.join(sourceRoot, ...parts));
   for (const { file, at, from, to } of corrections.filter((item) => item.file === parts.join("/"))) {
     const keys = at.split("/").slice(1);
@@ -132,7 +150,8 @@ for (const year of years) {
 }
 
 for (const name of sharedGlobals) {
-  assert.deepEqual(readJSON(path.join(dataRoot, "shared", name)), readSource(name), `shared/${name} changed`);
+  const shared = readJSON(path.join(dataRoot, "shared", name));
+  if (hasSnapshot) assert.deepEqual(shared, readSource(name), `shared/${name} changed`);
 }
 
 for (const year of ["2026", "2027"]) {
@@ -171,8 +190,8 @@ if (process.argv.includes("--runtime")) {
         if (key === "players") continue;
         assert.equal(loaded.length, expected[key], `${year}: loader ${key} count mismatch`);
       }
-      const source = readJSON(path.join(sourceRoot, year, "teams.json"));
-      const sourcePlayers = readJSON(path.join(sourceRoot, year, "players.json"));
+      const source = readSource(year, "teams.json");
+      const sourcePlayers = readSource(year, "players.json");
       const expectedPlayerIds = new Set();
       const canonicalId = (player) => {
         const raw = player.id || slugify(player.name || "Unnamed Player");
@@ -191,4 +210,4 @@ if (process.argv.includes("--runtime")) {
   report.push({ runtimeLoader: "2024-2027 passed" });
 }
 
-console.log(JSON.stringify({ valid: true, report }, null, 2));
+console.log(JSON.stringify({ valid: true, comparedWithSnapshot: hasSnapshot, report }, null, 2));

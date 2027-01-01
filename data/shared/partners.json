@@ -31,9 +31,9 @@
     {
       "id": "silver-suits",
       "name": "Silver Suits",
-      "about": null,
-      "logo": "./Logos/2024 Teams/silver-suits-strikers.png",
-      "logoBg": "#ffffff",
+      "about": "Wedding suits, tuxedos, office suits, shalwar kameez, sherwanis, shirts, vests and ties",
+      "logo": "./Logos/Sponsors/silver-suits.webp",
+      "logoBg": "#0b0b0b",
       "supported": [
         {
           "season": "2025",
@@ -44,12 +44,15 @@
           "season": "2024",
           "teamId": "silver-suits-strikers"
         }
-      ]
+      ],
+      "photo": "./Logos/Sponsors/silver-suits-photo.webp",
+      "website": "https://silversuits.co/",
+      "instagram": "https://www.instagram.com/silver.suits/"
     },
     {
       "id": "halal-tooth-fairy",
       "name": "Halal Tooth Fairy",
-      "about": null,
+      "about": "Halal gummies",
       "logo": "./Logos/Sponsors/halal-tooth-fairy.webp",
       "logoBg": "#e9a3cf",
       "instagram": "https://www.instagram.com/halaltoothfairy/",
@@ -60,12 +63,13 @@
           "href": "./tournament.html"
         }
       ],
-      "logoRound": true
+      "logoRound": true,
+      "photo": "./Logos/Sponsors/halal-tooth-fairy-photo.webp"
     },
     {
       "id": "revent-crew",
       "name": "Revent Crew",
-      "about": "Event rentals and decor",
+      "about": "Tent, table and chair rentals across the GTA",
       "logo": "./Logos/Sponsors/revent-crew.webp",
       "logoBg": "#e4e5ef",
       "supported": [
@@ -75,14 +79,33 @@
           "href": "./tournament.html"
         }
       ],
-      "logoRound": true
+      "logoRound": true,
+      "photo": "./Logos/Sponsors/revent-crew-photo.webp",
+      "instagram": "https://www.instagram.com/reventcrew/"
+    },
+    {
+      "id": "backyard-smash",
+      "name": "Backyard Smash",
+      "about": "The GTA's halal smash burger. Pop-ups, events and catering",
+      "logo": "./Logos/Sponsors/backyard-smash.webp",
+      "logoBg": "#141414",
+      "photo": "./Logos/Sponsors/backyard-smash-photo.webp",
+      "instagram": "https://www.instagram.com/backyardsmash.to/",
+      "supported": [
+        {
+          "season": "2026",
+          "event": "Week 6 games",
+          "date": "2026-07-25",
+          "href": "./matches.html?season=2026&division=Seniors&date=2026-07-25"
+        }
+      ]
     },
     {
       "id": "asif-gangat",
       "name": "Asif Gangat",
-      "about": "Real estate broker",
-      "logo": "./Logos/2026 Teams/Gangat Warriors.jpg",
-      "logoBg": "#070708",
+      "about": "Real estate broker, RE/MAX Metropolis",
+      "logo": "./Logos/Sponsors/asif-gangat.webp",
+      "logoBg": "#ffffff",
       "phone": "647-707-8007",
       "supported": [
         {
@@ -97,14 +120,16 @@
           "season": "2024",
           "teamId": "asif-gangat-united"
         }
-      ]
+      ],
+      "photo": "./Logos/Sponsors/asif-gangat-photo.webp",
+      "instagram": "https://www.instagram.com/asif_gangat_real_estate/"
     },
     {
       "id": "refuel-juicery",
       "name": "Refuel Juicery",
       "about": "Organic, raw, local juice",
-      "logo": "./Logos/2026 Teams/Refuel Rovers.jpg",
-      "logoBg": "#f8f8f8",
+      "logo": "./Logos/Sponsors/refuel-juicery.webp",
+      "logoBg": "#000000",
       "website": "https://www.refueljuicery.ca/",
       "supported": [
         {
@@ -119,12 +144,13 @@
           "season": "2024",
           "teamId": "refuel-juicery-kickers"
         }
-      ]
+      ],
+      "photo": "./Logos/Sponsors/refuel-juicery-photo.webp"
     },
     {
       "id": "umer-memon",
       "name": "Umer Memon",
-      "about": "Real estate sales representative",
+      "about": "Real estate agent. Selling and buying dreams, serving the community since 2013",
       "logo": "./Logos/2026 Teams/Memon Mavericks.jpg",
       "logoBg": "#ececec",
       "phone": "416-731-4075",
@@ -141,7 +167,11 @@
           "season": "2024",
           "teamId": "umer-memon-fc"
         }
-      ]
+      ],
+      "photo": "./Logos/Sponsors/umer-memon-photo.webp",
+      "photoWhole": "#f6f1e8",
+      "instagram": "https://www.instagram.com/umermemonrealty/",
+      "address": "3119 Sheppard Ave East, Unit 101, Toronto"
     },
     {
       "id": "amax-optical",

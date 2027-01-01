@@ -1,4 +1,4 @@
-import { escapeHTML } from "../js/core/utils.js?v=202701011440";
+import { escapeHTML } from "../js/core/utils.js?v=202701011535";
 
 function resultClass(result = "") {
   const value = String(result).toUpperCase();

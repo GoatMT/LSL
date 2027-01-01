@@ -1,13 +1,14 @@
-import { renderFormStrip } from "../../components/formStrip.js?v=202701011440";
-import { renderMatchCard } from "../../components/matchCard.js?v=202701011440";
-import { renderMatchLineupsAndRatings } from "../../components/matchLineupRatings.js?v=202701011440";
-import { SITE } from "../core/config.js?v=202701011440";
-import { loadAllSeasons } from "../core/dataLoader.js?v=202701011440";
-import { calculateTeamForm, calculateTeamRecord, computePlayerStats, getMatchTeams, matchGameNumberForWeek, regularSeasonGameLabel, scoreText, winnerTeamId } from "../core/leagueEngine.js?v=202701011440";
-import { setupLayout } from "../core/layout.js?v=202701011440";
-import { initShareButtons, renderShareButtons } from "../features/shareLinks.js?v=202701011440";
-import { escapeHTML, formatDate, getQueryParam, initials, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701011440";
-import { initializeMatchSummaryImage, renderMatchSummarySection } from "../features/matchSummaryImage.js?v=202701011440";
+import { cleanTitle, initMedia, renderPhoto, renderVideo } from "../../components/mediaFrame.js?v=202701011535";
+import { renderFormStrip } from "../../components/formStrip.js?v=202701011535";
+import { renderMatchCard } from "../../components/matchCard.js?v=202701011535";
+import { renderMatchLineupsAndRatings } from "../../components/matchLineupRatings.js?v=202701011535";
+import { SITE } from "../core/config.js?v=202701011535";
+import { loadAllSeasons } from "../core/dataLoader.js?v=202701011535";
+import { calculateTeamForm, calculateTeamRecord, computePlayerStats, getMatchTeams, matchGameNumberForWeek, regularSeasonGameLabel, scoreText, winnerTeamId } from "../core/leagueEngine.js?v=202701011535";
+import { setupLayout } from "../core/layout.js?v=202701011535";
+import { initShareButtons, renderShareButtons } from "../features/shareLinks.js?v=202701011535";
+import { escapeHTML, formatDate, getQueryParam, initials, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701011535";
+import { initializeMatchSummaryImage, renderMatchSummarySection } from "../features/matchSummaryImage.js?v=202701011535";
 
 setupLayout("matches.html");
 
@@ -174,19 +175,14 @@ function mediaBelongsToMatch(item, match, matches) {
 function renderGameMediaCard(item, type) {
   const isPhoto = type === "photo";
   const source = isPhoto ? item.imageUrl : item.videoUrl;
-  const title = item.title || (isPhoto ? "Match photo" : "Match video");
+  const title = cleanTitle(item.title) || (isPhoto ? "Match photo" : "Match video");
   const media = source
-    ? isPhoto
-      ? `<img src="${escapeHTML(source)}" alt="${escapeHTML(title)}" loading="lazy" decoding="async">`
-      : `<video controls playsinline preload="metadata" data-media-title="${escapeHTML(title)}">
-          <source src="${escapeHTML(source)}" type="video/mp4">
-          Your browser cannot play this video.
-        </video>`
-    : `<span>${escapeHTML(isPhoto ? "Photo coming soon" : "Video coming soon")}</span>`;
+    ? isPhoto ? renderPhoto(source, title) : renderVideo(source, title)
+    : `<div class="media-empty">${escapeHTML(isPhoto ? "Photo coming soon" : "Video coming soon")}</div>`;
 
   return `
     <article class="card media-card game-media-card">
-      <div class="game-media-thumb media-frame ${isPhoto ? "photo-thumb" : "video-thumb"}">${media}</div>
+      ${media}
       <span class="pill">${escapeHTML(item.category || (isPhoto ? "Photo" : "Video"))}</span>
       <h3>${escapeHTML(title)}</h3>
       <p>${escapeHTML(item.description || `${isPhoto ? "Photo" : "Video"} details will be posted soon.`)}</p>
@@ -374,6 +370,7 @@ async function init() {
   `;
 
   initShareButtons(root);
+  initMedia();
   initializeMatchSummaryImage(root, match, data, homeName, awayName);
 }
 

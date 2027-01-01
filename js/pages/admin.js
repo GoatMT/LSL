@@ -1,6 +1,6 @@
-import { setupLayout } from "../core/layout.js?v=202701011440";
-import { escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011440";
-import { createLeagueAdminClient } from "../pulse/leagueAdmin.js?v=202701011440";
+import { setupLayout } from "../core/layout.js?v=202701011535";
+import { escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011535";
+import { createLeagueAdminClient } from "../pulse/leagueAdmin.js?v=202701011535";
 
 // League tools. Entering scores works for anyone running the site's files;
 // Pulse account tools need a real admin sign-in, checked again by the

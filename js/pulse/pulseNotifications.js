@@ -1,11 +1,11 @@
-import { firebaseConfigured, firebaseService } from "./firebaseClient.js?v=202701011440";
-import { FIREBASE_VAPID_KEY } from "./firebaseConfig.js?v=202701011440";
+import { firebaseConfigured, firebaseService } from "./firebaseClient.js?v=202701011535";
+import { FIREBASE_VAPID_KEY } from "./firebaseConfig.js?v=202701011535";
 
 // Turns push notifications on or off for this browser.
 //
 //   1. setAlert() asks permission, gets a device token from Firebase and saves it
 //      with this device's choices in pushTokens (write-only for browsers).
-//   2. Cloud Functions send to the tokens that asked for that kind of alert.
+//   2. scripts/send-alerts.mjs (run by GitHub) sends to the tokens that asked for that kind of alert.
 //   3. service-worker.js shows the message and opens the right page when tapped.
 //
 // iPhone and iPad only allow this after LSL is added to the Home Screen.
@@ -16,7 +16,7 @@ const CHOICES_KEY = "lsl-push-choices";
 // "news" and "funFacts" are also the field names in pushTokens.
 export const ALERT_KINDS = {
   news: { label: "Posts and news", about: "Official posts, community posts and League News." },
-  funFacts: { label: "Fun facts", about: "One every 15 minutes, day and night. That is 96 a day." },
+  funFacts: { label: "Fun facts", about: "About one every 15 minutes, day and night. That is up to 96 a day." },
 };
 
 function isIOS() {

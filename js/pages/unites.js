@@ -1,9 +1,10 @@
-import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701011440";
-import { setupLayout } from "../core/layout.js?v=202701011440";
-import { emptyPage, escapeHTML, initials, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701011440";
+import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701011535";
+import { setupLayout } from "../core/layout.js?v=202701011535";
+import { emptyPage, escapeHTML, initials, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701011535";
 
 // Sponsors page, from data/shared/partners.json. Each sponsor lists what it
-// supported: a league team (teamId) or an event such as the Inter-Madrasah team.
+// supported: a league team (teamId), a game day (date) or an event such as the
+// Inter-Madrasah team. photo is a real picture from the sponsor; logo sits on top of it.
 // A link only shows when it is in that file.
 setupLayout("unites.html");
 setDocumentTitle("Sponsors");
@@ -15,12 +16,23 @@ let sponsors = [];
 let partners = [];
 let teams = new Map();
 
-const isEventSponsor = (sponsor) => sponsor.supported.some((item) => item.event);
+const isEventSponsor = (sponsor) => sponsor.supported.some((item) => item.event && !item.date);
+const isGameDaySponsor = (sponsor) => sponsor.supported.some((item) => item.date);
 
 function logo(sponsor) {
   return sponsor.logo
     ? `<img${sponsor.logoRound ? ' class="is-round"' : ""} src="${escapeHTML(sponsor.logo)}" alt="${escapeHTML(sponsor.name)} logo" loading="lazy" decoding="async">`
     : `<span aria-hidden="true">${escapeHTML(initials(sponsor.name))}</span>`;
+}
+
+function renderPicture(sponsor) {
+  const background = sponsor.logoBg ? ` style="background-color:${escapeHTML(sponsor.logoBg)}"` : "";
+  if (!sponsor.photo) return `<div class="sponsor-picture is-logo"${background}>${logo(sponsor)}</div>`;
+  return `
+      <div class="sponsor-picture">
+        <img class="sponsor-photo${sponsor.photoWhole ? " is-whole" : ""}" src="${escapeHTML(sponsor.photo)}" alt=""${sponsor.photoWhole ? ` style="background-color:${escapeHTML(sponsor.photoWhole)}"` : ""} loading="lazy" decoding="async">
+        <div class="sponsor-badge"${background}>${logo(sponsor)}</div>
+      </div>`;
 }
 
 function renderLinks(sponsor) {
@@ -44,7 +56,7 @@ function supportedLine(item) {
 function renderCard(sponsor) {
   return `
     <article class="sponsor-card">
-      <div class="sponsor-logo"${sponsor.logoBg ? ` style="background-color:${escapeHTML(sponsor.logoBg)}"` : ""}>${logo(sponsor)}</div>
+      ${renderPicture(sponsor)}
       <div class="sponsor-copy">
         <h3>${escapeHTML(sponsor.name)}</h3>
         ${sponsor.about ? `<p>${escapeHTML(sponsor.about)}</p>` : ""}
@@ -76,6 +88,12 @@ function render() {
       <h2 id="event-title">2025 Inter-Madrasah team sponsors</h2>
       <p>These businesses sponsored Lantern's 2025 Inter-Madrasah Soccer Tournament team.</p>
       <div class="sponsor-grid">${sponsors.filter(isEventSponsor).map(renderCard).join("")}</div>
+    </section>
+
+    <section class="event-sponsors" aria-labelledby="gameday-title">
+      <h2 id="gameday-title">2026 game day sponsor</h2>
+      <p>Backyard Smash sponsored the Week 6 games on July 25, 2026.</p>
+      <div class="sponsor-grid">${sponsors.filter(isGameDaySponsor).map(renderCard).join("")}</div>
     </section>
 
     <section aria-labelledby="teams-title">

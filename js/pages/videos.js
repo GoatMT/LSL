@@ -1,9 +1,10 @@
-import { renderPhotoCard } from "../../components/photoCard.js?v=202701011440";
-import { renderVideoCard } from "../../components/videoCard.js?v=202701011440";
-import { SITE } from "../core/config.js?v=202701011440";
-import { loadSeasonData } from "../core/dataLoader.js?v=202701011440";
-import { setupLayout } from "../core/layout.js?v=202701011440";
-import { controlSelect, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011440";
+import { initMedia } from "../../components/mediaFrame.js?v=202701011535";
+import { renderPhotoCard } from "../../components/photoCard.js?v=202701011535";
+import { renderVideoCard } from "../../components/videoCard.js?v=202701011535";
+import { SITE } from "../core/config.js?v=202701011535";
+import { loadSeasonData } from "../core/dataLoader.js?v=202701011535";
+import { setupLayout } from "../core/layout.js?v=202701011535";
+import { controlSelect, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011535";
 
 setupLayout("videos.html");
 setDocumentTitle("Photos and Videos");
@@ -58,8 +59,13 @@ function renderPhotoGroups(photos = []) {
     .join("");
 }
 
+let latestRender = 0;
+
 async function render() {
+  const thisRender = (latestRender += 1);
   const [photoData, videoData] = await Promise.all([loadSeasonData(state.photoSeason), loadSeasonData(state.videoSeason)]);
+  // A newer choice was made while this one was loading.
+  if (thisRender !== latestRender) return;
   const photos = byDivision(photoData.photos || [], state.photoDivision);
   const videos = byDivision(videoData.videos || [], state.videoDivision);
 
@@ -108,34 +114,6 @@ async function render() {
       </div>
     </section>
   `;
-
-  hydrateVideoControls();
-}
-
-function updateVideoButton(card) {
-  const video = card?.querySelector("video");
-  const button = card?.querySelector('[data-video-action="toggle"]');
-  if (!video || !button) return;
-  button.textContent = video.paused || video.ended ? "Play" : "Pause";
-}
-
-function pauseOtherVideos(activeVideo) {
-  root.querySelectorAll(".video-card video").forEach((video) => {
-    if (video === activeVideo || video.paused) return;
-    video.pause();
-    updateVideoButton(video.closest(".video-card"));
-  });
-}
-
-function hydrateVideoControls() {
-  root.querySelectorAll(".video-card").forEach((card) => {
-    const video = card.querySelector("video");
-    if (!video) return;
-    ["play", "pause", "ended"].forEach((eventName) => {
-      video.addEventListener(eventName, () => updateVideoButton(card));
-    });
-    updateVideoButton(card);
-  });
 }
 
 root.addEventListener("change", (event) => {
@@ -144,31 +122,8 @@ root.addEventListener("change", (event) => {
   render();
 });
 
-root.addEventListener("click", (event) => {
-  const control = event.target.closest("[data-video-action]");
-  if (!control) return;
-  const card = control.closest(".video-card");
-  const video = card?.querySelector("video");
-  if (!video) return;
-
-  if (control.dataset.videoAction === "toggle") {
-    if (video.paused || video.ended) {
-      pauseOtherVideos(video);
-      video.play().catch(() => updateVideoButton(card));
-    } else {
-      video.pause();
-    }
-  }
-
-  if (control.dataset.videoAction === "stop") {
-    video.pause();
-    video.currentTime = 0;
-  }
-
-  updateVideoButton(card);
-});
-
 async function init() {
+  initMedia();
   root.innerHTML = statusMessage("loading", "Loading photos and videos...");
   render();
 }

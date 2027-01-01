@@ -1,4 +1,4 @@
-import { escapeHTML } from "../core/utils.js?v=202701011440";
+import { escapeHTML } from "../core/utils.js?v=202701011535";
 
 // Fan MVP / Golden Boot voting.
 // Candidates come straight from data/shared/award-watch.json's "MVP Watch" and

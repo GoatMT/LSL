@@ -1,4 +1,5 @@
-import { escapeHTML, formatDate } from "../js/core/utils.js?v=202701011440";
+import { cleanTitle, renderPhoto } from "./mediaFrame.js?v=202701011535";
+import { escapeHTML, formatDate } from "../js/core/utils.js?v=202701011535";
 
 function detailRows(photo) {
   return [
@@ -12,11 +13,9 @@ export function renderPhotoCard(photo) {
 
   return `
     <article class="card media-card">
-      <div class="photo-thumb media-frame">
-        ${photo.imageUrl ? `<img src="${escapeHTML(photo.imageUrl)}" alt="${escapeHTML(photo.title || "LSL photo")}" loading="lazy" decoding="async">` : `<span>${escapeHTML(photo.category || "Photo")}</span>`}
-      </div>
+      ${photo.imageUrl ? renderPhoto(photo.imageUrl, photo.title || "LSL photo") : `<div class="media-empty">${escapeHTML(photo.category || "Photo")}</div>`}
       <span class="pill">${escapeHTML(photo.category || "Photo")}</span>
-      <h3>${escapeHTML(photo.title || "Photo")}</h3>
+      <h3>${escapeHTML(cleanTitle(photo.title) || "Photo")}</h3>
       <p>${escapeHTML(photo.description || "Photo details will be posted soon.")}</p>
       <ul class="detail-list">
         ${rows.map(([label, value]) => `<li><strong>${escapeHTML(label)}</strong><span>${escapeHTML(value)}</span></li>`).join("")}

@@ -1,7 +1,8 @@
-import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701011440";
-import { setupLayout } from "../core/layout.js?v=202701011440";
-import { initShareButtons, renderShareButtons } from "../features/shareLinks.js?v=202701011440";
-import { emptyPage, escapeHTML, getQueryParam, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011440";
+import { initMedia, renderVideo } from "../../components/mediaFrame.js?v=202701011535";
+import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701011535";
+import { setupLayout } from "../core/layout.js?v=202701011535";
+import { initShareButtons, renderShareButtons } from "../features/shareLinks.js?v=202701011535";
+import { emptyPage, escapeHTML, getQueryParam, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011535";
 
 // news.html shows the front page; news.html?id=<article> shows one story.
 setupLayout("news.html");
@@ -49,7 +50,7 @@ function picture(article, { lead = false } = {}) {
   if (name) return `<div class="story-picture is-name"><strong>${escapeHTML(name)}</strong></div>`;
   const src = (lead && article.heroImage) || article.thumbnail || article.heroImage || LOGO;
   return `
-    <div class="story-picture${article.mediaFit === "cover" ? " is-photo" : ""}">
+    <div class="story-picture">
       <img src="${escapeHTML(src)}" alt="" ${lead ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
     </div>`;
 }
@@ -177,12 +178,13 @@ function relatedStories(article) {
 
 function renderHero(article) {
   if (article.heroVideo) {
-    return `<video controls preload="metadata" poster="${escapeHTML(article.heroImage || article.thumbnail || "")}"><source src="${escapeHTML(article.heroVideo)}"></video>`;
+    return renderVideo(article.heroVideo, article.headline, article.heroImage || article.thumbnail || "");
   }
   return picture(article, { lead: true });
 }
 
 function drawArticle(article) {
+  initMedia();
   setDocumentTitle(`${article.headline} | News`);
   const when = [article.date, article.time].filter(Boolean).join(", ");
   root.innerHTML = `

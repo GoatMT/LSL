@@ -3,6 +3,7 @@
   "label": "League Information",
   "subtitle": "Clear game-day rules and player reminders.",
   "updated": "July 25, 2026",
+  "arrivalMinutes": 20,
   "summary": [
     {
       "label": "Arrival",
@@ -38,7 +39,8 @@
       "body": [
         "Muzamil Kharooti (EM Haulers FC) is serving a 2 game suspension.",
         "He did not play in Week 6 against Gangat Warriors and will not play in Week 7."
-      ]
+      ],
+      "playerId": "muzamil-kharooti"
     },
     {
       "status": "1 Game Suspension (Reduced)",
@@ -49,14 +51,23 @@
       ]
     }
   ],
+  "suspensionsNote": "Posted July 25, 2026, during the 2026 season. That season has finished.",
   "sections": [
     {
       "title": "Arrive Before Your Game",
+      "when": "arrive",
+      "who": [
+        "players"
+      ],
       "tag": "Arrival",
       "body": "All players are required to arrive 20 minutes before their game so they can meet their coach and teammates, receive their jersey, and be ready for game time."
     },
     {
       "title": "Games Start On Time",
+      "when": "arrive",
+      "who": [
+        "players"
+      ],
       "tag": "Schedule",
       "body": [
         "Game start times are strictly followed. Referees will not wait for late players.",
@@ -65,19 +76,33 @@
     },
     {
       "title": "Indoor Footwear Only",
+      "when": "before",
+      "who": [
+        "players"
+      ],
       "tag": "Equipment",
       "body": "Pointed cleats, metal blades, studs, and outdoor cleats are not allowed. Players may only use appropriate indoor soccer footwear."
     },
     {
       "title": "Respect The Game",
+      "when": "game",
+      "who": [
+        "players"
+      ],
       "tag": "Sportsmanship",
       "body": [
         "All players must show good sportsmanship. LSL is here to play, have fun, and create brotherhood.",
         "Swearing and violence are not tolerated. Serious behaviour may result in an automatic red card."
-      ]
+      ],
+      "penalty": "Serious behaviour may mean an automatic red card"
     },
     {
       "title": "Snacks, Garbage, and Field Care",
+      "when": "after",
+      "who": [
+        "players",
+        "parents"
+      ],
       "tag": "Field Care",
       "body": [
         "Juice and granola bars may be given to players after their game.",
@@ -86,11 +111,20 @@
     },
     {
       "title": "Bring Your Own Water",
+      "when": "before",
+      "who": [
+        "players"
+      ],
       "tag": "Player Prep",
       "body": "Players are responsible for bringing their own water to every matchday."
     },
     {
       "title": "Grass Access During Games",
+      "when": "game",
+      "who": [
+        "players",
+        "parents"
+      ],
       "tag": "Sidelines",
       "category": "Matchday",
       "severity": "Required",
@@ -101,6 +135,10 @@
     },
     {
       "title": "Parents And Sideline Concerns",
+      "when": "game",
+      "who": [
+        "parents"
+      ],
       "tag": "Sidelines",
       "category": "Discipline",
       "severity": "Required",
@@ -112,6 +150,10 @@
     },
     {
       "title": "Goalie Crowding And Player Comments",
+      "when": "game",
+      "who": [
+        "players"
+      ],
       "tag": "Respect",
       "category": "Discipline",
       "severity": "Reminder",
@@ -122,16 +164,25 @@
     },
     {
       "title": "Parent Grass Rule Consequence",
+      "when": "game",
+      "who": [
+        "parents"
+      ],
       "tag": "Sidelines",
       "category": "Discipline",
       "severity": "Required",
       "body": [
         "If a parent comes onto the grass during a game, their child may be benched.",
         "This is not meant to target anyone. It is meant to keep the same standard for everyone and keep games organized."
-      ]
+      ],
+      "penalty": "Parent on the grass: their child may be benched"
     },
     {
       "title": "Mandatory Handshakes",
+      "when": "after",
+      "who": [
+        "players"
+      ],
       "tag": "Sportsmanship",
       "category": "Discipline",
       "severity": "Required",
@@ -142,6 +193,11 @@
     },
     {
       "title": "Official Rule Book",
+      "when": "arrive",
+      "who": [
+        "players",
+        "parents"
+      ],
       "tag": "Rule Book",
       "category": "Matchday",
       "severity": "Reminder",
@@ -149,11 +205,20 @@
     },
     {
       "title": "Rain and Weather Updates",
+      "when": "before",
+      "who": [
+        "players",
+        "parents"
+      ],
       "tag": "Weather",
       "body": [
         "Light rain does not automatically cancel games.",
         "LSL will send a message on the morning of matchday if weather changes the schedule. Check the latest league update before travelling."
-      ]
+      ],
+      "link": {
+        "href": "./matchday.html",
+        "label": "Open Matchday"
+      }
     }
   ]
 }

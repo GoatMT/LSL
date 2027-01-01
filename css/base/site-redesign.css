@@ -514,7 +514,7 @@ body:not(.imt-blue-page) .data-table tbody tr:hover {
   background: var(--ls-gold-wash);
 }
 
-body:not(.imt-blue-page) :is(.card, .person-card, .match-card, .team-card, .award-card, .rule-card, .record-card, .summary-tile) {
+body:not(.imt-blue-page) :is(.card, .person-card, .match-card, .team-card, .award-card, .record-card, .summary-tile) {
   min-width: 0;
   border: 1px solid var(--ls-border);
   border-radius: 8px;
@@ -690,38 +690,6 @@ body:not(.imt-blue-page).records-page .records-search-field {
   grid-column: 1 / -1;
 }
 
-body:not(.imt-blue-page) .champion-banner {
-  display: flex;
-  width: 100%;
-  min-height: 0;
-  align-items: center;
-  gap: 14px;
-  margin: 0;
-  padding: 14px 16px;
-  border: 1px solid var(--ls-border);
-  border-top: 4px solid var(--ls-primary);
-  border-radius: 8px;
-  background: var(--ls-surface);
-  box-shadow: 0 5px 16px var(--ls-shadow);
-}
-
-body:not(.imt-blue-page) .champion-banner-logo {
-  flex: 0 0 48px;
-  width: 48px;
-  height: 48px;
-  border: 1px solid var(--ls-border);
-  border-radius: 6px;
-}
-
-body:not(.imt-blue-page) .champion-banner-copy {
-  gap: 5px;
-}
-
-body:not(.imt-blue-page) .champion-banner-copy h2 {
-  margin: 0;
-  font-size: 1.12rem;
-}
-
 body:not(.imt-blue-page) :is(.players-scope-pill, .players-ovr-badge) {
   color: #ffffff;
   background: var(--ls-primary);
@@ -738,14 +706,6 @@ body:not(.imt-blue-page) .players-title-count {
   color: var(--ls-gold-soft);
   background: var(--ls-gold-surface);
   border-color: var(--ls-gold-line);
-}
-
-body:not(.imt-blue-page) .champion-banner-copy p {
-  max-width: 75ch;
-  margin: 0;
-  color: var(--ls-muted);
-  font-size: 0.88rem;
-  line-height: 1.45;
 }
 
 body:not(.imt-blue-page) .home-expected-dates {
@@ -1043,7 +1003,6 @@ body:not(.imt-blue-page) :where(a, button, .button, .text-link, summary, input, 
   outline-offset: 2px;
 }
 
-
 @media (max-width: 1180px) {
   body:not(.imt-blue-page) .nav-inner {
     grid-template-columns: minmax(0, 1fr) auto;
@@ -1140,15 +1099,6 @@ body:not(.imt-blue-page) :where(a, button, .button, .text-link, summary, input, 
     align-items: start;
     flex-direction: column;
     gap: 10px;
-  }
-
-  body:not(.imt-blue-page) .champion-banner {
-    align-items: flex-start;
-    padding: 12px;
-  }
-
-  body:not(.imt-blue-page) .champion-banner-copy h2 {
-    font-size: 1rem;
   }
 
   body:not(.imt-blue-page) .section-head h1 {

@@ -1,5 +1,5 @@
-import { SITE } from "../core/config.js?v=202701011440";
-import { loadAllSeasons } from "../core/dataLoader.js?v=202701011440";
+import { SITE } from "../core/config.js?v=202701011535";
+import { loadAllSeasons } from "../core/dataLoader.js?v=202701011535";
 import {
   computeCombinedPlayerStats,
   computePlayerStats,
@@ -7,8 +7,8 @@ import {
   playerOVR,
   playerTeamForMatch,
   winnerTeamId,
-} from "../core/leagueEngine.js?v=202701011440";
-import { setupLayout } from "../core/layout.js?v=202701011440";
+} from "../core/leagueEngine.js?v=202701011535";
+import { setupLayout } from "../core/layout.js?v=202701011535";
 import {
   controlSelect,
   escapeHTML,
@@ -17,7 +17,7 @@ import {
   setDocumentTitle,
   statusMessage,
   teamProfileHref,
-} from "../core/utils.js?v=202701011440";
+} from "../core/utils.js?v=202701011535";
 
 setupLayout("player-vs-player.html");
 setDocumentTitle("Player vs Player");

@@ -1,8 +1,8 @@
-import { NAV_GROUPS, NAV_LINKS, SITE } from "../js/core/config.js?v=202701011440";
-import { loadAllSeasons } from "../js/core/dataLoader.js?v=202701011440";
-import { computeCoachSummary, computeCombinedPlayerStats, getMatchTeams, regularSeasonGameLabel } from "../js/core/leagueEngine.js?v=202701011440";
-import { escapeHTML, formatDate, matchesPageHref } from "../js/core/utils.js?v=202701011440";
-import { hydrateThemeToggle, renderThemeToggle } from "../js/core/theme.js?v=202701011440";
+import { NAV_GROUPS, NAV_LINKS, SITE } from "../js/core/config.js?v=202701011535";
+import { loadAllSeasons } from "../js/core/dataLoader.js?v=202701011535";
+import { computeCoachSummary, computeCombinedPlayerStats, getMatchTeams, regularSeasonGameLabel } from "../js/core/leagueEngine.js?v=202701011535";
+import { escapeHTML, formatDate, matchesPageHref } from "../js/core/utils.js?v=202701011535";
+import { hydrateThemeToggle, renderThemeToggle } from "../js/core/theme.js?v=202701011535";
 
 const MAIN_NAV_ORDER = ["index.html", "news.html", "lsl-pulse.html", "season-recap.html", "projected.html", "free-agents.html", "all-time.html"];
 const MAIN_NAV_HREFS = new Set(MAIN_NAV_ORDER);

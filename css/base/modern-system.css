@@ -238,8 +238,7 @@ body:not(.imt-blue-page) .stat-box,
 body:not(.imt-blue-page) .match-card,
 body:not(.imt-blue-page) .team-card,
 body:not(.imt-blue-page) .person-card,
-body:not(.imt-blue-page) .award-card,
-body:not(.imt-blue-page) .rule-card {
+body:not(.imt-blue-page) .award-card {
   border-radius: var(--radius-md);
 }
 
@@ -528,7 +527,7 @@ body:not(.imt-blue-page) .nav-dropdown-menu a {
   border-color: var(--line);
 }
 
-body:not(.imt-blue-page) :where(.section-panel, .section-head, .controls, .table-wrap, .card, .match-card, .team-card, .person-card, .award-card, .rule-card, .record-card, .stat-box, .summary-tile, .player-detail-card, .player-profile-panel, .pvp-controls-panel, .pvp-main-panel, .pvp-games-panel, .pvp-note-panel) {
+body:not(.imt-blue-page) :where(.section-panel, .section-head, .controls, .table-wrap, .card, .match-card, .team-card, .person-card, .award-card, .record-card, .stat-box, .summary-tile, .player-detail-card, .player-profile-panel, .pvp-controls-panel, .pvp-main-panel, .pvp-games-panel, .pvp-note-panel) {
   color: var(--ink);
   background-color: var(--panel);
   border-color: var(--line);
@@ -626,12 +625,6 @@ body:not(.imt-blue-page) .awards-hero-copy {
   border-color: var(--line);
 }
 
-body:not(.imt-blue-page) .champion-banner {
-  color: var(--ink);
-  background: linear-gradient(120deg, var(--panel), var(--card-2));
-  border-color: var(--border-interactive);
-}
-
 body:not(.imt-blue-page) .data-table thead th,
 body:not(.imt-blue-page) [class*="-table"] thead th {
   color: var(--gold-soft);
@@ -689,7 +682,7 @@ body:not(.imt-blue-page) .controls {
   border-color: rgba(213, 181, 111, 0.24);
 }
 
-body:not(.imt-blue-page) :where(.card, .match-card, .team-card, .person-card, .award-card, .rule-card, .record-card, .table-wrap, .summary-tile) {
+body:not(.imt-blue-page) :where(.card, .match-card, .team-card, .person-card, .award-card, .record-card, .table-wrap, .summary-tile) {
   border-radius: 8px;
 }
 
@@ -840,11 +833,11 @@ body:not(.imt-blue-page) .data-table thead th {
   color: var(--gold-soft);
 }
 
-body:not(.imt-blue-page) :where(.card, .match-card, .team-card, .person-card, .award-card, .rule-card, .record-card, .stat-box, .summary-tile) {
+body:not(.imt-blue-page) :where(.card, .match-card, .team-card, .person-card, .award-card, .record-card, .stat-box, .summary-tile) {
   border-color: color-mix(in srgb, var(--line) 82%, var(--brand-gold));
 }
 
-body:not(.imt-blue-page) :where(.card, .match-card, .team-card, .person-card, .award-card, .rule-card, .record-card):hover {
+body:not(.imt-blue-page) :where(.card, .match-card, .team-card, .person-card, .award-card, .record-card):hover {
   border-color: var(--border-interactive);
 }
 
@@ -970,12 +963,6 @@ body:not(.imt-blue-page) .awards-hero-copy {
   background-color: var(--card-2);
   background-image: none;
   border-color: var(--line);
-}
-
-body:not(.imt-blue-page) .champion-banner {
-  color: var(--ink);
-  background: linear-gradient(120deg, var(--panel), var(--card-2));
-  border-color: var(--border-interactive);
 }
 
 body:not(.imt-blue-page) .data-table thead th,

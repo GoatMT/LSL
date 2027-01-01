@@ -10,8 +10,8 @@ rules_version = '2';
 //   * League admins are the logins listed in pulseAdmins/{uid}, which can only
 //     be edited in the Firebase console.
 //
-// `firebase deploy --only firestore:rules` replaces the active rules. Publish
-// these together with the matching website files and Cloud Functions.
+// Publishing these replaces the active rules. Publish them together with the
+// matching website files. The fan vote has its own Firebase project and rules.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -238,6 +238,7 @@ service cloud.firestore {
     }
 
     // Notification device tokens. Browsers can register a token but never read any.
+    // The alert sender on GitHub reads them with its own key, which skips these rules.
     match /pushTokens/{token} {
       allow read, delete: if false;
       allow create, update: if token.size() <= 1000

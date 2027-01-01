@@ -43,7 +43,7 @@ const serviceWorker = await readFile(resolve(siteRoot, "service-worker.js"), "ut
 const leaderCategories = [...home.matchAll(/data-home-leader-stat="([^"]+)"/g)].map((match) => match[1]);
 assert.deepEqual(leaderCategories, ["goals", "goalies", "rookies"]);
 const homeOrder = [
-  home.indexOf('class="champion-banner"'),
+  home.indexOf('class="champion-ticker"'),
   home.indexOf("2027 Expected Dates"),
   home.indexOf("home-leaders-panel"),
   home.indexOf("On This Week"),
@@ -52,6 +52,9 @@ const homeOrder = [
 ];
 assert.ok(homeOrder.every((position) => position >= 0), "homepage contains the approved content sequence");
 assert.deepEqual(homeOrder, [...homeOrder].sort((a, b) => a - b), "homepage sections follow the requested order");
+assert.match(home, /EM Truck wins the 2026 LSL title/, "the ticker names the champions");
+assert.match(home, /EM Haulers FC 2-1 Leeward Lions/, "the ticker shows the recorded final score");
+assert.doesNotMatch(home, /champion-banner/, "the large champion banner is gone");
 assert.doesNotMatch(home, /class="hero"|hero-logo-card/, "the duplicate home hero and logo are removed");
 assert.match(home, /Best regular-season team/, "history includes the regular-season table leader");
 for (const season of seasons) {

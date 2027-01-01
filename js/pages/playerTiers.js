@@ -1,8 +1,8 @@
-import { loadAllSeasons } from "../core/dataLoader.js?v=202701011440";
-import { computeCombinedPlayerStats, computePlayerStats, playersWithOVR, playerTeamForMatch } from "../core/leagueEngine.js?v=202701011440";
-import { setupLayout } from "../core/layout.js?v=202701011440";
-import { SITE } from "../core/config.js?v=202701011440";
-import { controlSelect, escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011440";
+import { loadAllSeasons } from "../core/dataLoader.js?v=202701011535";
+import { computeCombinedPlayerStats, computePlayerStats, playersWithOVR, playerTeamForMatch } from "../core/leagueEngine.js?v=202701011535";
+import { setupLayout } from "../core/layout.js?v=202701011535";
+import { SITE } from "../core/config.js?v=202701011535";
+import { controlSelect, escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011535";
 
 setupLayout("player-tiers.html");
 

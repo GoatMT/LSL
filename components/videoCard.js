@@ -1,4 +1,5 @@
-import { escapeHTML, formatDate } from "../js/core/utils.js?v=202701011440";
+import { cleanTitle, renderVideo } from "./mediaFrame.js?v=202701011535";
+import { escapeHTML, formatDate } from "../js/core/utils.js?v=202701011535";
 
 function detailRows(video) {
   return [
@@ -10,27 +11,16 @@ function detailRows(video) {
 
 export function renderVideoCard(video) {
   const media = video.videoUrl
-    ? `<video controls playsinline preload="metadata" data-media-title="${escapeHTML(video.title || "LSL video")}">
-        <source src="${escapeHTML(video.videoUrl)}" type="video/mp4">
-        Your browser cannot play this video.
-      </video>`
+    ? renderVideo(video.videoUrl, video.title || "LSL video")
     : video.thumbnail
-      ? `<img src="${escapeHTML(video.thumbnail)}" alt="">`
-      : escapeHTML(video.category || "LSL Clip");
+      ? `<div class="media-empty"><img src="${escapeHTML(video.thumbnail)}" alt=""></div>`
+      : `<div class="media-empty">${escapeHTML(video.category || "LSL Clip")}</div>`;
 
   return `
     <article class="card media-card video-card">
-      ${
-        video.videoUrl
-          ? `<div class="media-video-actions" aria-label="Video controls">
-              <button class="button primary" type="button" data-video-action="toggle">Play</button>
-              <button class="button" type="button" data-video-action="stop">Stop</button>
-            </div>`
-          : ""
-      }
-      <div class="video-thumb media-frame">${media}</div>
+      ${media}
       <span class="pill">${escapeHTML(video.category || "Video")}</span>
-      <h3>${escapeHTML(video.title)}</h3>
+      <h3>${escapeHTML(cleanTitle(video.title))}</h3>
       <p>${escapeHTML(video.description || "Video details will be posted soon.")}</p>
       <ul class="detail-list">
         ${detailRows(video).map(([label, value]) => `<li><strong>${escapeHTML(label)}</strong><span>${escapeHTML(value)}</span></li>`).join("")}

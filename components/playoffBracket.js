@@ -1,5 +1,5 @@
-import { renderBracketTree } from "./bracketTree.js?v=202701011440";
-import { escapeHTML, teamProfileHref } from "../js/core/utils.js?v=202701011440";
+import { renderBracketTree } from "./bracketTree.js?v=202701011535";
+import { escapeHTML, teamProfileHref } from "../js/core/utils.js?v=202701011535";
 
 function list(value) {
   return Array.isArray(value) ? value : value && typeof value === "object" ? [value] : [];

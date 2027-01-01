@@ -1,4 +1,4 @@
-import { ADMIN_APP_NAME, firebaseConfigured, firebaseService } from "./firebaseClient.js?v=202701011440";
+import { ADMIN_APP_NAME, firebaseConfigured, firebaseService } from "./firebaseClient.js?v=202701011535";
 
 // League admin sign-in, shared by admin.html and the Live Match Centre.
 // A login is an admin only when the project owner has created

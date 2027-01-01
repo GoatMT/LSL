@@ -33,7 +33,8 @@ const sponsoredTeams = [];
 assert.equal(new Set(partners.sponsors.map((sponsor) => sponsor.id)).size, partners.sponsors.length, "sponsor ids are unique");
 for (const sponsor of partners.sponsors) {
   assert.ok(sponsor.name && sponsor.supported.length, `${sponsor.id} has a name and something it sponsored`);
-  if (sponsor.logo) await access(resolve(siteRoot, sponsor.logo.replace(/^\.\//, "")));
+  for (const image of [sponsor.logo, sponsor.photo].filter(Boolean)) await access(resolve(siteRoot, image.replace(/^\.\//, "")));
+  for (const day of sponsor.supported.filter((item) => item.date)) assert.match(day.date, /^\d{4}-\d{2}-\d{2}$/);
   for (const link of [sponsor.website, sponsor.instagram].filter(Boolean)) assert.match(link, /^https:\/\//);
   if (sponsor.phone) assert.match(sponsor.phone, /^\d{3}-\d{3}-\d{4}$/);
   sponsoredTeams.push(...sponsor.supported.filter((item) => item.teamId).map((item) => `${item.season}|${item.teamId}`));

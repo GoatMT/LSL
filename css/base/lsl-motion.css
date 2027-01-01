@@ -20,12 +20,6 @@ html[data-lsl-theme="light"] body:not(.imt-blue-page) {
   --ls-warning: #75540d;
 }
 
-html[data-lsl-theme="light"] body.imt-blue-page {
-  --imt-lime: #7a5a12;
-  --ls-gold-soft: #674c0f;
-  --gold-soft: #674c0f;
-}
-
 html[data-lsl-theme="light"] {
   --lsl-light: rgba(196, 150, 44, 0.16);
   --lsl-light-strong: rgba(255, 232, 170, 0.34);
@@ -319,10 +313,9 @@ body :is(input, select, textarea) { transition: border-color 160ms ease, box-sha
     box-shadow: 0 14px 34px var(--ls-shadow);
     transform: translateY(-3px);
   }
-  body :is(.team-card, .person-card, .match-card, .champion-banner) :is(.team-logo, .person-photo, .champion-banner-logo) { transition: transform 420ms var(--lsl-spring); }
-  body :is(.team-card, .person-card, .champion-banner):hover :is(.team-logo, .person-photo, .champion-banner-logo) { transform: scale(1.07); }
-  body .media-card img { transition: transform 700ms var(--lsl-out); }
-  body .media-card:hover img { transform: scale(1.03); }
+  body :is(.team-card, .person-card, .match-card) :is(.team-logo, .person-photo) { transition: transform 420ms var(--lsl-spring); }
+  body :is(.team-card, .person-card):hover :is(.team-logo, .person-photo) { transform: scale(1.07); }
+
 }
 
 body:not(.imt-blue-page) .page-shell > .section-panel:hover { border-color: var(--ls-border); box-shadow: 0 14px 34px var(--ls-shadow); }
@@ -340,52 +333,6 @@ body:not(.imt-blue-page) .page-shell > .section-panel > .section-head::after {
 }
 
 /* ---------- Homepage ---------- */
-
-body.home-page .champion-banner {
-  position: relative;
-  overflow: hidden;
-  gap: clamp(16px, 3vw, 32px);
-  padding: clamp(22px, 4vw, 44px);
-  border-top: 1px solid var(--ls-gold-line);
-  border-color: var(--ls-gold-line);
-  background:
-    radial-gradient(420px circle at var(--lx, 12%) var(--ly, 40%), rgba(234, 215, 167, 0.2), transparent 70%),
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.028) 0 90px, transparent 90px 180px),
-    linear-gradient(115deg, #17603a, #0f3d22 60%, #0b2c19);
-}
-/* Centre circle and halfway line: the banner reads as a pitch. */
-body.home-page .champion-banner::after {
-  position: absolute;
-  top: 50%;
-  right: clamp(-90px, 4vw, 70px);
-  width: 260px;
-  aspect-ratio: 1;
-  border: 2px solid rgba(255, 255, 255, 0.13);
-  border-radius: 50%;
-  background: linear-gradient(90deg, transparent calc(50% - 1px), rgba(255, 255, 255, 0.13) 0 calc(50% + 1px), transparent 0) center / 100% 400% no-repeat;
-  content: "";
-  pointer-events: none;
-  transform: translateY(-50%);
-}
-body.home-page .champion-banner > * { position: relative; z-index: 1; }
-body.home-page .champion-banner .champion-banner-logo {
-  flex: 0 0 clamp(72px, 11vw, 128px);
-  width: clamp(72px, 11vw, 128px);
-  height: clamp(72px, 11vw, 128px);
-  border-color: rgba(234, 215, 167, 0.5);
-  border-radius: 12px;
-  box-shadow: 0 0 46px rgba(234, 215, 167, 0.28);
-}
-body.home-page .champion-banner :is(h2, h2 a) { color: #ffffff; font-size: clamp(1.5rem, 4vw, 2.7rem); line-height: 1.08; text-wrap: balance; }
-body.home-page .champion-banner-kicker { color: #ead7a7; }
-body.home-page .champion-banner-copy p { color: #dbe7de; font-size: 1rem; }
-body.home-page .champion-banner-copy p a { color: #ead7a7; }
-
-@media (prefers-reduced-motion: no-preference) {
-  body.home-page .champion-banner-logo { animation: lsl-pop 700ms 160ms var(--lsl-spring) backwards; }
-  body.home-page .champion-banner::after { animation: lsl-circle 1100ms 120ms var(--lsl-out) backwards; }
-}
-@keyframes lsl-circle { from { opacity: 0; transform: translateY(-50%) scale(0.6) rotate(-40deg); } }
 
 .lsl-sr-only {
   position: absolute;
@@ -458,15 +405,6 @@ body.home-page .home-expected-dates .home-season-history-grid .home-season-date-
 }
 
 /* ---------- Page-specific repairs ---------- */
-
-/* Tournament buttons used near-black text on dark green. */
-body.imt-blue-page :is(.imt-blue-button, .imt-lsl-home, .imt-quick-actions button, .imt-choice-row button) { color: #ffffff; }
-body.imt-blue-page :is(.imt-blue-button, .imt-quick-actions button, .imt-choice-row button):hover:not(:disabled) {
-  color: #ffffff;
-  background-color: var(--ls-primary-hover);
-  border-color: var(--ls-gold);
-}
-body.imt-blue-page .imt-subnav button.active { box-shadow: inset 0 -2px 0 var(--ls-gold); }
 
 html[data-lsl-theme="light"] body:not(.imt-blue-page) :is(.data-table, [class*="-table"]) thead th { color: #f5e6bd; }
 
@@ -558,12 +496,11 @@ html[data-lsl-theme="light"] body:not(#lsl) :is(
   .game-win-prob-fill.home,
   .coach-grade-stat,
   .all-time-current-row b,
-  .imt-status-main,
   button.active:not(.nav-dropdown-button),
   .button.primary,
   button[aria-pressed="true"]:not(.theme-toggle),
   [role="tab"][aria-selected="true"]
-):not(.imt-subnav button) {
+):not(.imt-blue-page button) {
   --ls-text: #f4f7f2;
   --ls-muted: #d3dad3;
   --ls-gold: #e4c987;
@@ -589,18 +526,14 @@ html[data-lsl-theme="light"] body:not(#lsl) :is(.awards-cup-coach-list li, .game
 html[data-lsl-theme="light"] body:not(#lsl) :is(.unites-team-initials, .match-centre-detail-link, .match-centre-live-tag, .pvp-card-stat-grid strong) { color: var(--ls-gold); }
 html[data-lsl-theme="light"] body:not(#lsl) :is(.footer-copyright) { color: var(--ls-muted); }
 html[data-lsl-theme="light"] body:not(#lsl) .team-mvp-winner a { color: var(--ls-success); }
-html[data-lsl-theme="light"] body:not(#lsl) :is(.pill.red, .suspension-status, .rule-badge.not-allowed, .rule-badge.warning) { color: #7c211c; background-color: #f7dfdc; border-color: #d99b95; }
+html[data-lsl-theme="light"] body:not(#lsl) :is(.pill.red) { color: #7c211c; background-color: #f7dfdc; border-color: #d99b95; }
 html[data-lsl-theme="light"] body:not(#lsl) .matchday-status-overview.clear { color: #14532d; background-color: #dcecdf; border-color: #8fbd9a; }
-html[data-lsl-theme="light"] body.imt-blue-page:not(#lsl) :is(.imt-blue-hero-copy h1, .imt-section h2, .imt-section h3) { color: var(--imt-ink); }
-html[data-lsl-theme="light"] body.imt-blue-page:not(#lsl) :is(.imt-blue-hero-copy > p, .imt-blue-kicker, .imt-site-actions label) { color: var(--imt-muted); }
-html[data-lsl-theme="light"] body.imt-blue-page:not(#lsl) .imt-live-card > span { color: #ffffff; }
 html[data-lsl-theme="light"] body:not(#lsl) :is(.button.primary, button.primary):not(:disabled),
 html[data-lsl-theme="light"] body:not(#lsl) .home-leader-tabs button.active { background-color: var(--ls-primary); }
 html[data-lsl-theme="light"] body:not(#lsl) .free-agent-status.status-retired { color: var(--ls-muted); }
 html[data-lsl-theme="light"] body:not(#lsl) .free-agent-status.status-waiting { color: var(--ls-gold); }
 html[data-lsl-theme="light"] body:not(#lsl) .award-latest-item small { color: var(--ls-muted); }
 html[data-lsl-theme="light"] body:not(#lsl) :is(.player-tier-row, .player-tier-column-head, .player-tier-stat, .player-tier-secondary .pill, .player-tier-column-actions .pill, .player-tiers-scope, .award-latest-item) { background-color: var(--ls-surface); background-image: none; }
-html[data-lsl-theme="light"] body.imt-blue-page:not(#lsl) .imt-status-main .imt-blue-kicker { color: #ead7a7; }
 body:not(#lsl) .game-win-prob-fill.away { color: var(--ls-text); }
 body:not(#lsl) button.active > small { color: #ead7a7; }
 body:not(#lsl) .hof-trophy-card :is(h3, p, .eyebrow, .hof-trophy-count) { color: #ffffff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75); }

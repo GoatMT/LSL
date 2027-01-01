@@ -1,9 +1,9 @@
-import { SITE } from "../core/config.js?v=202701011440";
-import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701011440";
-import { computePlayerStats } from "../core/leagueEngine.js?v=202701011440";
-import { setupLayout } from "../core/layout.js?v=202701011440";
-import { teamCodeForTeam } from "../core/teamNames.js?v=202701011440";
-import { escapeHTML, getQueryParam, initials, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701011440";
+import { SITE } from "../core/config.js?v=202701011535";
+import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701011535";
+import { computePlayerStats } from "../core/leagueEngine.js?v=202701011535";
+import { setupLayout } from "../core/layout.js?v=202701011535";
+import { teamCodeForTeam } from "../core/teamNames.js?v=202701011535";
+import { escapeHTML, getQueryParam, initials, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701011535";
 
 // Trades & Signings, from data/shared/transactions.json. A move with type "Trade"
 // goes under Trades. Everything else (waiver pickups, team adjustments, signings)

@@ -1,11 +1,11 @@
-import { renderFormStrip } from "../../components/formStrip.js?v=202701011440";
-import { SITE } from "../core/config.js?v=202701011440";
-import { loadAllSeasons } from "../core/dataLoader.js?v=202701011440";
-import { renderStartingSevenPanel, setupStartingSevenGraphic } from "../features/teamStartingSeven.js?v=202701011440";
-import { calculateStandings, calculateTeamForm, calculateTeamRecord, computeCombinedPlayerStats, computePlayerStats, getAwards, getNextTeamMatch, isCompletedMatch, playersWithOVR, regularSeasonGameLabel, scoreText, teamOVR, winnerTeamId } from "../core/leagueEngine.js?v=202701011440";
-import { setupLayout } from "../core/layout.js?v=202701011440";
-import { emptyPage, escapeHTML, formatDate, getQueryParam, initials, leadershipRoleLabel, leadershipRoleShort, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011440";
-import { bindUserCollectionControls, recordRecentlyViewed, renderFollowButton } from "../features/userCollections.js?v=202701011440";
+import { renderFormStrip } from "../../components/formStrip.js?v=202701011535";
+import { SITE } from "../core/config.js?v=202701011535";
+import { loadAllSeasons } from "../core/dataLoader.js?v=202701011535";
+import { renderStartingSevenPanel, setupStartingSevenGraphic } from "../features/teamStartingSeven.js?v=202701011535";
+import { calculateStandings, calculateTeamForm, calculateTeamRecord, computeCombinedPlayerStats, computePlayerStats, getAwards, getNextTeamMatch, isCompletedMatch, playersWithOVR, regularSeasonGameLabel, scoreText, teamOVR, winnerTeamId } from "../core/leagueEngine.js?v=202701011535";
+import { setupLayout } from "../core/layout.js?v=202701011535";
+import { emptyPage, escapeHTML, formatDate, getQueryParam, initials, leadershipRoleLabel, leadershipRoleShort, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011535";
+import { bindUserCollectionControls, recordRecentlyViewed, renderFollowButton } from "../features/userCollections.js?v=202701011535";
 
 setupLayout("teams.html");
 

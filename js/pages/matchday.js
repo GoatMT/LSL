@@ -1,9 +1,9 @@
-import { SITE } from "../core/config.js?v=202701011440";
-import { matchToCalendarEvent, renderCalendarDownloadButton } from "../features/calendarLinks.js?v=202701011440";
-import { loadSeasonData } from "../core/dataLoader.js?v=202701011440";
-import { filterMatches, getMatchTeams, isCompletedMatch, regularSeasonGameLabel, scoreText, winnerTeamId } from "../core/leagueEngine.js?v=202701011440";
-import { setupLayout } from "../core/layout.js?v=202701011440";
-import { controlSelect, escapeHTML, formatDate, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701011440";
+import { SITE } from "../core/config.js?v=202701011535";
+import { matchToCalendarEvent, renderCalendarDownloadButton } from "../features/calendarLinks.js?v=202701011535";
+import { loadSeasonData } from "../core/dataLoader.js?v=202701011535";
+import { filterMatches, getMatchTeams, isCompletedMatch, regularSeasonGameLabel, scoreText, winnerTeamId } from "../core/leagueEngine.js?v=202701011535";
+import { setupLayout } from "../core/layout.js?v=202701011535";
+import { controlSelect, escapeHTML, formatDate, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701011535";
 
 setupLayout("matchday.html");
 setDocumentTitle("Matchday");

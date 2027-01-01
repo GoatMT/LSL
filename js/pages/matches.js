@@ -1,10 +1,10 @@
-import { bySide, gameHref, isUpcoming, renderShootout, statusLabel } from "../../components/matchCard.js?v=202701011440";
-import { matchToCalendarEvent, renderCalendarDownloadButton } from "../features/calendarLinks.js?v=202701011440";
-import { SITE } from "../core/config.js?v=202701011440";
-import { loadSeasonData } from "../core/dataLoader.js?v=202701011440";
-import { getMatchTeams, playerMap, regularSeasonGameLabel, winnerTeamId } from "../core/leagueEngine.js?v=202701011440";
-import { setupLayout } from "../core/layout.js?v=202701011440";
-import { escapeHTML, getQueryParam, initials, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011440";
+import { goalsBySide, gameHref, isUpcoming, renderShootout, statusLabel } from "../../components/matchCard.js?v=202701011535";
+import { matchToCalendarEvent, renderCalendarDownloadButton } from "../features/calendarLinks.js?v=202701011535";
+import { SITE } from "../core/config.js?v=202701011535";
+import { loadJSON, loadSeasonData } from "../core/dataLoader.js?v=202701011535";
+import { getMatchTeams, playerMap, regularSeasonGameLabel, winnerTeamId } from "../core/leagueEngine.js?v=202701011535";
+import { setupLayout } from "../core/layout.js?v=202701011535";
+import { escapeHTML, getQueryParam, initials, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011535";
 
 // Matches: one Saturday at a time. The arrows move a week, including Saturdays
 // without games. Reasons for those come from noGameDays in the season's season-meta.json.
@@ -19,6 +19,7 @@ const state = {
 };
 let data;
 let days = [];
+let sponsors = []; // from data/shared/partners.json; some sponsored one game day
 
 const STAGES = { regular: "Regular season", playoffs: "Playoffs", exhibition: "Exhibition" };
 const arrow = (path) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}" /></svg>`;
@@ -92,7 +93,7 @@ function renderRow(match) {
   const { home, away } = getMatchTeams(data, match);
   const names = { home: home?.name || match.homeTeamName || "Home team", away: away?.name || match.awayTeamName || "Away team" };
   const winner = winnerTeamId(match);
-  const goals = bySide(match.scorers, match, players);
+  const goals = goalsBySide(match, players);
   return `
     <li class="score-row">
       <header><h3><a href="${escapeHTML(gameHref(match, data.year))}" aria-label="${escapeHTML(`${label}: ${names.home} vs ${names.away}, full game page`)}">${escapeHTML(label)}</a></h3>${match.time ? `<span>${escapeHTML(match.time)}</span>` : ""}</header>
@@ -142,6 +143,12 @@ function calendarButton() {
   return events.length ? renderCalendarDownloadButton(events, `lsl-${state.division.toLowerCase()}-matches.ics`, `Add ${events.length} upcoming to calendar`) : "";
 }
 
+function renderDaySponsor() {
+  const sponsor = sponsors.find((item) => item.supported.some((day) => day.date === state.date));
+  if (!sponsor) return "";
+  return `<a class="week-sponsor" href="${escapeHTML(sponsor.instagram || sponsor.website || "./unites.html")}" target="_blank" rel="noopener noreferrer"><img src="${escapeHTML(sponsor.logo)}" alt=""><span>Sponsored by <strong>${escapeHTML(sponsor.name)}</strong></span></a>`;
+}
+
 function renderWeekBar() {
   const index = days.indexOf(state.date);
   const matches = matchesOn(state.date);
@@ -152,7 +159,8 @@ function renderWeekBar() {
       <button type="button" data-step="-1" aria-label="Previous week"${index <= 0 ? " disabled" : ""}>${arrow("m15 5-7 7 7 7")}</button>
       <div aria-live="polite"><h2>${escapeHTML(dayText(state.date, { weekday: "long", month: "long", day: "numeric" }))}</h2><p>${escapeHTML([name, STAGES[stage] !== name && STAGES[stage]].filter(Boolean).join(", ") || "No games")}</p></div>
       <button type="button" data-step="1" aria-label="Next week"${index >= days.length - 1 ? " disabled" : ""}>${arrow("m9 5 7 7-7 7")}</button>
-    </div>`;
+    </div>
+    ${renderDaySponsor()}`;
 }
 
 function draw(direction = 0) {
@@ -214,7 +222,10 @@ root.addEventListener("click", async (event) => {
 });
 
 root.innerHTML = statusMessage("loading", "Loading matches...");
-openSeason(state.season).catch((error) => {
+loadJSON("./data/shared/partners.json", { sponsors: [] }).then((file) => {
+  sponsors = file.sponsors || [];
+  return openSeason(state.season);
+}).catch((error) => {
   console.error("Could not load matches", error);
   root.innerHTML = `<section class="section-panel">${statusMessage("error", "Matches could not be loaded. Please try again.")}</section>`;
 });

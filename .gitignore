@@ -4,3 +4,7 @@ firebase-debug.log
 firebase-debug.*.log
 .firebase/
 TObeDELETED/
+
+# Service account keys are passwords: never upload them.
+*service-account*.json
+lsl-pulse1-*.json

@@ -1,0 +1,84 @@
+/* Photos and videos, always shown whole. Markup: components/mediaFrame.js. */
+
+body .media-player { display: grid; gap: 10px; width: 100%; min-width: 0; }
+
+/* The frame follows the video's shape (most are filmed upright on a phone) and never
+   grows taller than the screen; any space left over is black, not cut off. */
+body .media-screen {
+  position: relative;
+  width: 100%;
+  max-height: min(72vh, 680px);
+  overflow: hidden;
+  aspect-ratio: var(--shape, 9 / 16);
+  border-radius: 8px;
+  background: #000000;
+}
+body .media-screen video { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; object-fit: contain; background: #000000; }
+
+body:not(#lsl) .media-big-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 76px;
+  height: 76px;
+  padding: 0;
+  place-items: center;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  color: #ffffff;
+  background: rgba(20, 83, 45, 0.92);
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+body:not(#lsl) .media-big-play:hover { background: #1d6838; transform: translate(-50%, -50%) scale(1.07); }
+body .media-big-play svg { width: 38px; height: 38px; }
+/* Upright clips have the score written in the middle, so the button sits below it. */
+body:not(#lsl) .is-upright .media-big-play { top: 71%; }
+body:not(#lsl) .is-playing .media-big-play,
+body:not(#lsl) .media-load-failed ~ .media-big-play { display: none; }
+
+body .media-player svg { fill: currentColor; }
+body .media-player:not(.is-playing) .is-pause,
+body .media-player.is-playing .is-play { display: none; }
+
+body .media-bar { display: flex; gap: 10px; }
+body:not(#lsl) .media-button {
+  display: inline-flex;
+  flex: 1;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 16px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--ls-border-strong);
+  border-radius: 8px;
+  color: var(--ls-text);
+  background: var(--card);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+body:not(#lsl) .media-button:hover { border-color: var(--ls-gold); }
+body:not(#lsl) .media-button.is-main { border-color: #1d6838; color: #ffffff; background: #14532d; }
+body:not(#lsl) .media-button.is-main:hover { border-color: var(--ls-gold); background: #1d6838; }
+body:not(#lsl) .media-button svg { width: 22px; height: 22px; }
+
+body .media-photo { display: block; width: 100%; min-height: 120px; padding: 0; overflow: hidden; border: 1px solid var(--ls-border); border-radius: 8px; background: #000000; cursor: zoom-in; }
+body .media-photo:hover { border-color: var(--ls-gold); }
+body .media-photo img { display: block; width: 100%; height: auto; max-height: min(72vh, 680px); object-fit: contain; }
+body .media-empty { display: grid; min-height: 160px; padding: 20px; place-items: center; border-radius: 8px; color: #ffffff; background: #14532d; font-weight: 800; text-align: center; }
+
+body :is(.media-button, .media-photo, .media-big-play):focus-visible { outline: 3px solid var(--ls-gold); outline-offset: 3px; }
+
+body .media-viewer { position: fixed; z-index: 1000; inset: 0; display: grid; gap: 12px; grid-template-rows: minmax(0, 1fr) auto; padding: 16px 16px max(16px, env(safe-area-inset-bottom)); justify-items: center; background: rgba(0, 0, 0, 0.94); }
+body .media-viewer[hidden] { display: none; }
+body .media-viewer img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+body:not(#lsl) .media-viewer .media-button { min-width: 180px; color: #ffffff; background: #14532d; }
+body.media-viewer-open { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  body :is(.media-button, .media-big-play) { transition: none; }
+}
