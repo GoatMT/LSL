@@ -28,7 +28,7 @@ The LSL logo is `Logos/lsl-mark.webp` (menus), `Logos/lsl-mark-large.webp` (pict
 
 - Components: `navbar.js`, `footer.js`, `teamCard.js`, `coachCard.js`, `matchCard.js`, `playoffBracket.js`, `standingsTable.js`, `careerTable.js`, `photoCard.js`, `videoCard.js`, `mediaFrame.js` (whole photos and videos, play and pause), `formStrip.js`.
 - `js/core/`: `config.js`, `dataLoader.js`, `leagueEngine.js`, `utils.js`, `layout.js` (page shell and PWA registration), `animations.js`, `theme.js`.
-- `js/pages/`: one controller per page. `js/models/`: calculations with no page code, such as `playerHistory.js` and `scoreEdits.js`. `js/features/`: pieces shared by several pages.
+- `js/pages/`: one controller per page. `js/models/`: calculations with no page code, such as `playerHistory.js` and `scoreEdits.js`. `js/features/`: pieces shared by several pages. `statBook.js` holds the tabs, filters, shareable links and tie rules used by both `all-time.html` and `records.html`; their common look is in `css/pages/records.css`. Each record is one entry in the `RECORDS` list in `js/pages/records.js`, and each all-time column is one entry in `STATS` in `js/pages/allTime.js`.
 - CSS: `css/base/` for shared styles, `css/pages/` for one page or feature each.
 - Firebase/Pulse: `js/pulse/`: `firebaseConfig.js`, `firebaseClient.js`, `pulseAccounts.js`, `leagueAdmin.js`, `pulseFirebase.js`, `pulseShared.js`, `pulseNotifications.js`, `pulseUser.js`, `lslPulse.js`, `functions/`, `firestore.rules`.
 - PWA: `manifest.json`, `service-worker.js`, registration in `js/core/layout.js`.

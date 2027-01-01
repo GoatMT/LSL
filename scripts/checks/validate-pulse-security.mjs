@@ -51,6 +51,9 @@ assert.match(rules, /match \/accounts\/\{accountId\} \{\s*allow read, write: if 
 assert.match(rules, /match \/pulseAdmins\/\{uid\}[\s\S]*?allow list, write: if false;/);
 assert.match(rules, /match \/pulseReporters\/\{uid\}[\s\S]*?allow list, write: if false;/, "nobody can make themselves a reporter");
 assert.match(rules, /match \/officialPosts\/\{postId\} \{\s*allow read: if true;\s*allow create: if isReporter\(\)/, "only reporters publish official posts");
+assert.match(rules, /return signedIn\(\) && \(listedName\(\) != '' \|\| isOwner\(\)\);/, "besides the list, only GoatMT can publish official posts");
+assert.match(rules, /return listedName\(\) != '' \? listedName\(\) : 'GoatMT';/);
+assert.deepEqual(client.OWNER, { id: "goatmt", name: "GoatMT" }, "the page and the rules agree on the owner");
 assert.match(rules, /function isOwner\(\) \{\s*return signedIn\(\) && get\(pulsePath\('profiles', 'goatmt'\)\)\.data\.uid == request\.auth\.uid;/, "the owner is the login behind GoatMT");
 assert.match(rules, /match \/alertRequests\/\{requestId\} \{\s*allow read: if isOwner\(\);\s*allow create: if isOwner\(\)[\s\S]*?allow update, delete: if false;/, "only GoatMT can ask for an emergency alert");
 assert.match(rules, /hasOnly\(\['avatarDataUrl'\]\)/, "nobody can move a profile to another login");

@@ -1,4 +1,4 @@
-import { findOnThisWeekHighlight, renderOnThisWeekCallout } from "../models/onThisWeek.js?v=202701011559";
+import { findOnThisWeekHighlight, renderOnThisWeekCallout } from "../models/onThisWeek.js?v=202701011652";
 
 export function renderHomeOnThisWeek(allData = []) {
   const highlight = findOnThisWeekHighlight(allData);

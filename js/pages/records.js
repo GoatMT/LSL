@@ -1,63 +1,54 @@
-import { SITE } from "../core/config.js?v=202701011559";
-import { loadAllSeasons } from "../core/dataLoader.js?v=202701011559";
-import { calculateTeamRecord, computeCoachSummary, computeCombinedPlayerStats, computePlayerStats } from "../core/leagueEngine.js?v=202701011559";
-import { setupLayout } from "../core/layout.js?v=202701011559";
-import { escapeHTML, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701011559";
-import { buildTeamCodeMap, formatTeamLabel, teamCodeFor } from "../core/teamNames.js?v=202701011559";
+import { SITE } from "../core/config.js?v=202701011652";
+import { loadAllSeasons } from "../core/dataLoader.js?v=202701011652";
+import { calculateTeamRecord, computeCoachSummary, computeCombinedPlayerStats, computePlayerStats } from "../core/leagueEngine.js?v=202701011652";
+import { setupLayout } from "../core/layout.js?v=202701011652";
+import { escapeHTML, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701011652";
+import { buildTeamCodeMap, formatTeamLabel, teamCodeFor } from "../core/teamNames.js?v=202701011652";
+import { joinWords, pickField, plainText, plural, readView, saveView, searchField, sharePlaces, tabRow, teamCrest } from "../features/statBook.js?v=202701011652";
 
 setupLayout("records.html");
 setDocumentTitle("Records");
 
 const root = document.getElementById("page-root");
-let state = { division: "Seniors", category: "player", stage: "all", search: "" };
+const TOP = 10;
+const MATCHES_SHOWN = 5;
+const MIN_GAMES_FOR_RATE = 5;
+
+const TABS = [
+  { value: "player", label: "Players" },
+  { value: "team", label: "Teams" },
+  { value: "coach", label: "Coaches" },
+  { value: "cup", label: "LSL Cup" },
+];
+const DIVISIONS = [
+  { value: "Seniors", label: "Seniors" },
+  { value: "Juniors", label: "Juniors" },
+  { value: "All", label: "Both divisions" },
+];
+const STAGES = [
+  { value: "all", label: "Show both" },
+  { value: "regular", label: "Regular season" },
+  { value: "playoffs", label: "Playoffs" },
+];
+const STAGE_NAMES = { regular: "Regular season", playoffs: "Playoffs", whole: "" };
+
+const NORMAL = { category: "player", division: "Seniors", stage: "all", season: "All", type: "All", search: "" };
+let state = { ...NORMAL };
+let seasonsData = [];
 let teamCodeMap = new Map();
+let teamById = new Map();
+// The full ranking behind every record on screen, so a list is only drawn when someone opens it.
+let rankings = new Map();
+let openRecords = new Set();
 
 function recordList(value) {
   return Array.isArray(value) ? value : value && typeof value === "object" ? [value] : [];
 }
 
-const categoryOptions = [
-  { value: "player", label: "Player Records" },
-  { value: "team", label: "Team Records" },
-  { value: "coach", label: "Coach Records" },
-  { value: "cup", label: "LSL Cup" },
-];
-
-const divisionOptions = [
-  { value: "Seniors", label: "Seniors" },
-  { value: "Juniors", label: "Juniors" },
-];
-
-const stageOptions = [
-  { value: "all", label: "All" },
-  { value: "regular", label: "Regular Season" },
-  { value: "playoffs", label: "Playoffs" },
-];
-
-function teamDisplay(row = {}, nameKey = "teamName", idKey = "teamId") {
-  return formatTeamLabel(teamCodeMap, row[idKey], row[nameKey] || "Team TBA");
-}
-
-function teamListDisplay(names = []) {
-  return [...new Set(names.filter(Boolean).map((name) => formatTeamLabel(teamCodeMap, null, name)))].join(" / ") || "Team TBA";
-}
-
-function stageLabel() {
-  return stageLabelFor(state.stage);
-}
-
-function stageLabelFor(stage) {
-  return stageOptions.find((option) => option.value === stage)?.label || "All";
-}
+// ---------- Working out the records ----------
 
 function matchesStageValue(match, stage) {
   return stage === "all" || match.stage === stage;
-}
-
-function playerRecordScopeDescription(stage) {
-  if (stage === "regular") return "Regular Season player records only. Playoff matches are excluded.";
-  if (stage === "playoffs") return "Playoff player records only. Regular Season matches are excluded.";
-  return "Regular Season and Playoff player records shown together, with each stage kept separate.";
 }
 
 function matchesDivision(item) {
@@ -75,93 +66,7 @@ function combinedPlayerStatsForDivision(allData, options = {}) {
   return computeCombinedPlayerStats(scopedSeasons, options);
 }
 
-function playerLink(player) {
-  return `<a href="./player.html?id=${escapeHTML(player.id)}">${escapeHTML(player.name)}</a>`;
-}
-
-function coachLink(coach) {
-  return `<a href="./coach.html?id=${escapeHTML(coach.id)}">${escapeHTML(coach.name)}</a>`;
-}
-
-function teamLink(team, season) {
-  const fullName = team.teamName || team.name || "Team TBA";
-  const label = formatTeamLabel(teamCodeMap, team.teamId || team.id, fullName);
-  return `<a title="${escapeHTML(label)}" href="${escapeHTML(teamProfileHref(team.teamId || team.id, season))}">${escapeHTML(fullName)} <span class="team-name-code">(${escapeHTML(teamCodeFor(teamCodeMap, team.teamId || team.id, fullName))})</span></a>`;
-}
-
-function recordRows(items, columns) {
-  return items
-    .map(
-      (item, index) => `
-        <tr>
-          <td data-label="Rank">${index + 1}</td>
-          ${columns.map((column) => `<td class="${column.num ? "num" : ""}" data-label="${escapeHTML(column.label)}">${column.render(item)}</td>`).join("")}
-        </tr>
-      `
-    )
-    .join("");
-}
-
-function recordCountLabel(title, identityLabel) {
-  if (/back.to.back|multiple.time/i.test(title)) return identityLabel === "Player" ? "Players" : "Holders";
-  if (/champions/i.test(title)) return "Seasons";
-  return "Entries";
-}
-
-function recordTable(title, note, items, columns, tone = "good", options = {}) {
-  const leader = items[0];
-  const identity = columns.find(column => ["Player", "Coach", "Team", "Winner", "Champion"].includes(column.label)) || columns[0];
-  const metric = title === "Most Goals In A Single Postseason Run" ? columns.find(column => column.label === "Goals") : columns.find(column => column.num);
-  const tiedLeaders = leader && metric ? items.filter((item) => String(metric.render(item)) === String(metric.render(leader))) : leader ? [leader] : [];
-  const tied = tiedLeaders.length > 1;
-  const holderItems = metric ? tiedLeaders : items;
-  const context = columns.filter(column => column !== identity && !column.num && column.label !== "Runner-Up");
-  const spotlightContext = context.filter((column) => !tied || !/^(season|year|date|time|week)$/i.test(String(column.label || "").trim()));
-  const holder = options.tiebreaker && tied
-    ? `<strong class="record-tiebreaker-winner">${identity.render(leader)}</strong><span class="record-tiebreaker-label">Tiebreaker winner</span><span class="record-tied-note">Also tied: ${tiedLeaders.slice(1).map((item) => identity.render(item)).join('<span class="record-tied-separator" aria-hidden="true"> / </span>')}</span>`
-    : holderItems.map((item) => identity.render(item)).join('<span class="record-tied-separator" aria-hidden="true"> / </span>');
-  const recordMark = leader && metric
-    ? `<div class="record-mark"><strong>${metric.render(leader)}</strong><span>${escapeHTML(metric.label)}</span></div>`
-    : leader && holderItems.length > 1
-      ? `<div class="record-mark"><strong>${holderItems.length}</strong><span>${escapeHTML(recordCountLabel(title, identity.label))}</span></div>`
-      : "";
-  const contextItems = metric ? (leader ? [leader] : []) : holderItems;
-  return `
-    <article class="card record-card record-card--${escapeHTML(tone)}">
-      <div class="record-card-head">
-        <div>
-          <span class="eyebrow">${escapeHTML(state.division)} / Record Book</span>
-          <h3>${escapeHTML(title)}</h3>
-          <p>${escapeHTML(note)}</p>
-        </div>
-      </div>
-      ${leader ? `<div class="record-spotlight">
-        ${recordMark}
-        <div class="record-holder">
-          <span class="record-holder-label">${metric ? (tied ? "Joint leading mark" : "Leading mark") : "From the honours roll"}</span>
-          <div class="record-holder-name">${holder}</div>
-          <div class="record-holder-context">${contextItems.map((item) => `<span>${spotlightContext.map(column => column.render(item)).join(" | ")}</span>`).join("")}</div>
-        </div>
-      </div>` : `<p class="record-empty">A new chapter awaits. Records coming soon.</p>`}
-      ${items.length ? `<details class="record-rankings">
-        <summary><span class="record-open-label">View Rankings</span><span class="record-close-label">Hide Rankings</span><small>${items.length > 10 ? `Top 10 of ${items.length} entries` : `${items.length} ${items.length === 1 ? "entry" : "entries"}`}</small></summary>
-      <div class="table-wrap record-table-wrap">
-        <table class="data-table record-table">
-          <thead>
-            <tr>
-              <th>Rank</th>
-              ${columns.map((column) => `<th class="${column.num ? "num" : ""}">${escapeHTML(column.label)}</th>`).join("")}
-            </tr>
-          </thead>
-          <tbody>${recordRows(items.slice(0, 10), columns)}</tbody>
-        </table>
-      </div>
-      </details>` : ""}
-    </article>
-  `;
-}
-
-function playerSeasonRows(allData, stage = "all") {
+function playerSeasonRows(allData, stage) {
   return allData.flatMap((season) =>
     computePlayerStats(season, { stage })
       .filter(matchesDivision)
@@ -171,8 +76,6 @@ function playerSeasonRows(allData, stage = "all") {
       }))
   );
 }
-
-const MIN_GAMES_FOR_RATE = 5;
 
 function resolveScorerTeamId(season, match, scorer) {
   if (scorer.teamId) return scorer.teamId;
@@ -206,7 +109,7 @@ function scorerGoalsForMatch(season, match) {
   }));
 }
 
-function biggestSingleGameGoals(allData, stage = state.stage) {
+function biggestSingleGameGoals(allData, stage) {
   return allData
     .flatMap((season) =>
       (season.matches || [])
@@ -215,11 +118,10 @@ function biggestSingleGameGoals(allData, stage = state.stage) {
         .filter(matchesDivision)
         .flatMap((match) => scorerGoalsForMatch(season, match).filter((player) => player.goals > 0))
     )
-    .sort((a, b) => b.goals - a.goals || a.season.localeCompare(b.season) || a.name.localeCompare(b.name))
-    .slice(0, 10);
+    .sort((a, b) => b.goals - a.goals || a.season.localeCompare(b.season) || a.name.localeCompare(b.name));
 }
 
-function multiGoalGameCounts(allData, stage = state.stage) {
+function multiGoalGameCounts(allData, stage) {
   const rows = new Map();
   allData.forEach((season) => {
     (season.matches || []).filter((match) => matchesStageValue(match, stage)).filter(matchesDivision).forEach((match) => {
@@ -240,26 +142,23 @@ function multiGoalGameCounts(allData, stage = state.stage) {
     });
   });
   return [...rows.values()]
-    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
-    .slice(0, 10);
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 }
 
-function mostCareerGamesPlayed(allData, stage = state.stage) {
+function mostCareerGamesPlayed(allData, stage) {
   return combinedPlayerStatsForDivision(allData, { stage })
     .filter((player) => player.gamesPlayed > 0)
-    .sort((a, b) => b.gamesPlayed - a.gamesPlayed || a.name.localeCompare(b.name))
-    .slice(0, 10);
+    .sort((a, b) => b.gamesPlayed - a.gamesPlayed || a.name.localeCompare(b.name));
 }
 
-function bestGoalsPerGameRate(allData, stage = state.stage) {
+function bestGoalsPerGameRate(allData, stage) {
   return combinedPlayerStatsForDivision(allData, { stage })
     .filter((player) => player.gamesPlayed >= MIN_GAMES_FOR_RATE)
     .map((player) => ({ ...player, rate: player.goals / player.gamesPlayed }))
-    .sort((a, b) => b.rate - a.rate || b.goals - a.goals || a.name.localeCompare(b.name))
-    .slice(0, 10);
+    .sort((a, b) => b.rate - a.rate || b.goals - a.goals || a.name.localeCompare(b.name));
 }
 
-function mostHatTricksInSeason(allData, stage = state.stage) {
+function mostHatTricksInSeason(allData, stage) {
   const rows = new Map();
   allData.forEach((season) => {
     (season.matches || [])
@@ -282,11 +181,10 @@ function mostHatTricksInSeason(allData, stage = state.stage) {
       });
   });
   return [...rows.values()]
-    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
-    .slice(0, 10);
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 }
 
-function biggestWins(allData, stage = state.stage) {
+function biggestWins(allData, stage) {
   return allData
     .flatMap((season) =>
       (season.matches || [])
@@ -308,27 +206,20 @@ function biggestWins(allData, stage = state.stage) {
         })
     )
     .filter((row) => row.margin > 0)
-    .sort((a, b) => b.margin - a.margin || a.season.localeCompare(b.season))
-    .slice(0, 10);
+    .sort((a, b) => b.margin - a.margin || a.season.localeCompare(b.season));
 }
 
-function biggestLosses(allData, stage = state.stage) {
-  return biggestWins(allData, stage);
-}
-
-function bestTeams(allData, stage = state.stage) {
+function bestTeams(allData, stage) {
   return teamSeasonRows(allData, stage)
-    .sort((a, b) => b.pts - a.pts || b.w - a.w || b.gd - a.gd || a.teamName.localeCompare(b.teamName))
-    .slice(0, 10);
+    .sort((a, b) => b.pts - a.pts || b.w - a.w || b.gd - a.gd || a.teamName.localeCompare(b.teamName));
 }
 
 function bestPlayoffRuns(allData) {
   return teamSeasonRows(allData, "playoffs")
-    .sort((a, b) => b.w - a.w || b.gd - a.gd || b.gf - a.gf || a.teamName.localeCompare(b.teamName))
-    .slice(0, 10);
+    .sort((a, b) => b.w - a.w || b.gd - a.gd || b.gf - a.gf || a.teamName.localeCompare(b.teamName));
 }
 
-function teamSeasonRows(allData, stage = state.stage) {
+function teamSeasonRows(allData, stage) {
   const divisions = state.division === "All" ? SITE.divisions : [state.division];
   return allData.flatMap((season) =>
     divisions.flatMap((division) =>
@@ -349,49 +240,41 @@ function teamSeasonRows(allData, stage = state.stage) {
   );
 }
 
-function bestGoalsFor(allData, stage = state.stage) {
+function bestGoalsFor(allData, stage) {
   return teamSeasonRows(allData, stage)
-    .sort((a, b) => b.gf - a.gf || a.teamName.localeCompare(b.teamName))
-    .slice(0, 10);
+    .sort((a, b) => b.gf - a.gf || a.teamName.localeCompare(b.teamName));
 }
 
-function leastGoalsAgainst(allData, stage = state.stage) {
+function leastGoalsAgainst(allData, stage) {
   return teamSeasonRows(allData, stage)
-    .sort((a, b) => a.ga - b.ga || a.teamName.localeCompare(b.teamName))
-    .slice(0, 10);
+    .sort((a, b) => a.ga - b.ga || a.teamName.localeCompare(b.teamName));
 }
 
-function bestGoalDifferential(allData, stage = state.stage) {
+function bestGoalDifferential(allData, stage) {
   return teamSeasonRows(allData, stage)
-    .sort((a, b) => b.gd - a.gd || a.teamName.localeCompare(b.teamName))
-    .slice(0, 10);
+    .sort((a, b) => b.gd - a.gd || a.teamName.localeCompare(b.teamName));
 }
 
-const MIN_TEAM_GAMES_FOR_RATE = 5;
-
-function bestTeamPointsPerGame(allData, stage = state.stage) {
+function bestTeamPointsPerGame(allData, stage) {
   return teamSeasonRows(allData, stage)
-    .filter((row) => row.gp >= MIN_TEAM_GAMES_FOR_RATE)
+    .filter((row) => row.gp >= MIN_GAMES_FOR_RATE)
     .map((row) => ({ ...row, ppg: row.pts / row.gp }))
-    .sort((a, b) => b.ppg - a.ppg || b.pts - a.pts || a.teamName.localeCompare(b.teamName))
-    .slice(0, 10);
+    .sort((a, b) => b.ppg - a.ppg || b.pts - a.pts || a.teamName.localeCompare(b.teamName));
 }
 
-function mostTeamWins(allData, stage = state.stage) {
+function mostTeamWins(allData, stage) {
   return teamSeasonRows(allData, stage)
     .filter((row) => row.w > 0)
-    .sort((a, b) => b.w - a.w || b.gd - a.gd || a.teamName.localeCompare(b.teamName))
-    .slice(0, 10);
+    .sort((a, b) => b.w - a.w || b.gd - a.gd || a.teamName.localeCompare(b.teamName));
 }
 
-function mostTeamDraws(allData, stage = state.stage) {
+function mostTeamDraws(allData, stage) {
   return teamSeasonRows(allData, stage)
     .filter((row) => row.d > 0)
-    .sort((a, b) => b.d - a.d || b.gp - a.gp || a.teamName.localeCompare(b.teamName))
-    .slice(0, 10);
+    .sort((a, b) => b.d - a.d || b.gp - a.gp || a.teamName.localeCompare(b.teamName));
 }
 
-function mostTeamGoalsInOneMatch(allData, stage = state.stage) {
+function mostTeamGoalsInOneMatch(allData, stage) {
   const rows = [];
   allData.forEach((season) => {
     const teams = new Map((season.teams || []).map((team) => [team.id, team]));
@@ -405,10 +288,10 @@ function mostTeamGoalsInOneMatch(allData, stage = state.stage) {
         if (away) rows.push({ teamId: away.id, teamName: away.name, opponent: home?.name || "Team TBA", season: season.year, division: match.division, goals: match.awayScore, score: `${match.awayScore}-${match.homeScore}` });
       });
   });
-  return rows.sort((a, b) => b.goals - a.goals || a.season.localeCompare(b.season) || a.teamName.localeCompare(b.teamName)).slice(0, 10);
+  return rows.sort((a, b) => b.goals - a.goals || a.season.localeCompare(b.season) || a.teamName.localeCompare(b.teamName));
 }
 
-function mostCleanSheetsInSeason(allData, stage = state.stage) {
+function mostCleanSheetsInSeason(allData, stage) {
   const rows = new Map();
   allData.forEach((season) => {
     const teamsById = new Map((season.teams || []).map((team) => [team.id, team]));
@@ -429,10 +312,10 @@ function mostCleanSheetsInSeason(allData, stage = state.stage) {
         if (match.homeScore === 0) addCleanSheet(match.awayTeamId);
       });
   });
-  return [...rows.values()].sort((a, b) => b.count - a.count || a.teamName.localeCompare(b.teamName)).slice(0, 10);
+  return [...rows.values()].sort((a, b) => b.count - a.count || a.teamName.localeCompare(b.teamName));
 }
 
-function worstSingleGameDefense(allData, stage = state.stage) {
+function worstSingleGameDefense(allData, stage) {
   const rows = [];
   allData.forEach((season) => {
     const teamsById = new Map((season.teams || []).map((team) => [team.id, team]));
@@ -453,43 +336,36 @@ function worstSingleGameDefense(allData, stage = state.stage) {
   });
   return rows
     .filter((row) => row.conceded > 0)
-    .sort((a, b) => b.conceded - a.conceded || a.teamName.localeCompare(b.teamName))
-    .slice(0, 10);
+    .sort((a, b) => b.conceded - a.conceded || a.teamName.localeCompare(b.teamName));
 }
 
-const MIN_COACH_GAMES_FOR_RATE = 5;
-
-function bestCoachWinPct(allData, stage = state.stage) {
+function bestCoachWinPct(allData, stage) {
   return computeCoachSummary(allData, { stage })
     .filter(matchesDivision)
-    .filter((coach) => coach.gamesPlayed >= MIN_COACH_GAMES_FOR_RATE)
+    .filter((coach) => coach.gamesPlayed >= MIN_GAMES_FOR_RATE)
     .map((coach) => ({ ...coach, pct: coach.gamesPlayed ? coach.wins / coach.gamesPlayed : 0 }))
-    .sort((a, b) => b.pct - a.pct || b.wins - a.wins || a.name.localeCompare(b.name))
-    .slice(0, 10);
+    .sort((a, b) => b.pct - a.pct || b.wins - a.wins || a.name.localeCompare(b.name));
 }
 
-function mostCoachGames(allData, stage = state.stage) {
+function mostCoachGames(allData, stage) {
   return computeCoachSummary(allData, { stage })
     .filter(matchesDivision)
     .filter((coach) => coach.gamesPlayed > 0)
-    .sort((a, b) => b.gamesPlayed - a.gamesPlayed || b.wins - a.wins || a.name.localeCompare(b.name))
-    .slice(0, 10);
+    .sort((a, b) => b.gamesPlayed - a.gamesPlayed || b.wins - a.wins || a.name.localeCompare(b.name));
 }
 
-function mostCoachingSeasons(allData, stage = state.stage) {
+function mostCoachingSeasons(allData, stage) {
   return computeCoachSummary(allData, { stage })
     .filter(matchesDivision)
     .filter((coach) => coach.seasons > 0)
-    .sort((a, b) => b.seasons - a.seasons || b.gamesPlayed - a.gamesPlayed || a.name.localeCompare(b.name))
-    .slice(0, 10);
+    .sort((a, b) => b.seasons - a.seasons || b.gamesPlayed - a.gamesPlayed || a.name.localeCompare(b.name));
 }
 
-function mostFinalsAppearances(allData, stage = state.stage) {
+function mostFinalsAppearances(allData, stage) {
   return computeCoachSummary(allData, { stage })
     .filter(matchesDivision)
     .filter((coach) => coach.finals > 0)
-    .sort((a, b) => b.finals - a.finals || b.championships - a.championships || a.name.localeCompare(b.name))
-    .slice(0, 10);
+    .sort((a, b) => b.finals - a.finals || b.championships - a.championships || a.name.localeCompare(b.name));
 }
 
 function mostPostseasonGoals(allData) {
@@ -504,19 +380,17 @@ function mostPostseasonGoals(allData) {
         }
       });
   });
-  return rows.sort((a, b) => b.goals - a.goals || a.teamName.localeCompare(b.teamName)).slice(0, 10);
+  return rows.sort((a, b) => b.goals - a.goals || a.teamName.localeCompare(b.teamName));
 }
 
-function coachChampionships(allData, stage = state.stage) {
+function coachChampionships(allData, stage) {
   return computeCoachSummary(allData, { stage })
     .filter(matchesDivision)
     .filter((coach) => coach.championships > 0)
-    .sort((a, b) => b.championships - a.championships || b.wins - a.wins || a.name.localeCompare(b.name))
-    .slice(0, 10);
+    .sort((a, b) => b.championships - a.championships || b.wins - a.wins || a.name.localeCompare(b.name));
 }
 
 function cupChampions(allData) {
-  if (state.stage === "regular") return [];
   const rows = [];
   allData.forEach((season) => {
     const playoffs = season.playoffs;
@@ -598,8 +472,7 @@ function cupTeamTitleLeaders(champions) {
   });
   return [...rows.values()]
     .map((row) => ({ ...row, seasons: row.seasons.join(", ") }))
-    .sort((a, b) => b.titles - a.titles || a.teamName.localeCompare(b.teamName))
-    .slice(0, 10);
+    .sort((a, b) => b.titles - a.titles || a.teamName.localeCompare(b.teamName));
 }
 
 function cupTeamFinalists(champions) {
@@ -626,8 +499,7 @@ function cupTeamFinalists(champions) {
   });
   return [...rows.values()]
     .map((row) => ({ ...row, seasons: row.seasons.join(", ") }))
-    .sort((a, b) => b.finals - a.finals || a.teamName.localeCompare(b.teamName))
-    .slice(0, 10);
+    .sort((a, b) => b.finals - a.finals || a.teamName.localeCompare(b.teamName));
 }
 
 function matchDateValue(match) {
@@ -635,7 +507,7 @@ function matchDateValue(match) {
   return Number.isFinite(value) ? value : 0;
 }
 
-function seasonTeamResults(season, stage = state.stage) {
+function seasonTeamResults(season, stage) {
   const teamsById = new Map((season.teams || []).map((team) => [team.id, team]));
   const matches = (season.matches || [])
     .filter((match) => Number.isFinite(match.homeScore) && Number.isFinite(match.awayScore))
@@ -661,7 +533,7 @@ function seasonTeamResults(season, stage = state.stage) {
   return { teamsById, results };
 }
 
-function longestResultStreaks(allData, stage = state.stage) {
+function longestResultStreaks(allData, stage) {
   const winStreaks = [];
   const lossStreaks = [];
   allData.forEach((season) => {
@@ -684,12 +556,12 @@ function longestResultStreaks(allData, stage = state.stage) {
     });
   });
   return {
-    win: winStreaks.sort((a, b) => b.length - a.length || a.teamName.localeCompare(b.teamName)).slice(0, 10),
-    loss: lossStreaks.sort((a, b) => b.length - a.length || a.teamName.localeCompare(b.teamName)).slice(0, 10),
+    win: winStreaks.sort((a, b) => b.length - a.length || a.teamName.localeCompare(b.teamName)),
+    loss: lossStreaks.sort((a, b) => b.length - a.length || a.teamName.localeCompare(b.teamName)),
   };
 }
 
-function biggestScoringStreaks(allData, stage = state.stage) {
+function biggestScoringStreaks(allData, stage) {
   const hot = [];
   const cold = [];
   allData.forEach((season) => {
@@ -712,593 +584,398 @@ function biggestScoringStreaks(allData, stage = state.stage) {
     });
   });
   return {
-    hot: hot.sort((a, b) => b.length - a.length || a.teamName.localeCompare(b.teamName)).slice(0, 10),
-    cold: cold.sort((a, b) => b.length - a.length || a.teamName.localeCompare(b.teamName)).slice(0, 10),
+    hot: hot.sort((a, b) => b.length - a.length || a.teamName.localeCompare(b.teamName)),
+    cold: cold.sort((a, b) => b.length - a.length || a.teamName.localeCompare(b.teamName)),
   };
-}
-
-function renderFilters() {
-  return `
-    <div class="all-time-filter-bar records-filter-bar">
-      <div>
-        <span class="eyebrow">Category</span>
-        <div class="all-time-toggle four" role="group" aria-label="Records category filter">
-          ${categoryOptions
-            .map(
-              (option) =>
-                `<button class="${state.category === option.value ? "active" : ""}" type="button" data-category="${escapeHTML(option.value)}">${escapeHTML(option.label)}</button>`
-            )
-            .join("")}
-        </div>
-      </div>
-      <div>
-        <span class="eyebrow">Division</span>
-        <div class="all-time-toggle" role="group" aria-label="Records division filter">
-          ${divisionOptions
-            .map(
-              (option) =>
-                `<button class="${state.division === option.value ? "active" : ""}" type="button" data-division="${escapeHTML(option.value)}">${escapeHTML(option.label)}</button>`
-            )
-            .join("")}
-        </div>
-      </div>
-      <div>
-        <span class="eyebrow">Games From</span>
-        <div class="all-time-toggle wide" role="group" aria-label="Record game stage filter">
-          ${stageOptions
-            .map(
-              (option) =>
-                `<button class="${state.stage === option.value ? "active" : ""}" type="button" data-stage="${escapeHTML(option.value)}">${escapeHTML(option.label)}</button>`
-            )
-            .join("")}
-        </div>
-      </div>
-      <div class="records-search-field">
-        <label class="eyebrow" for="records-search">Search Records</label>
-        <input id="records-search" type="search" placeholder="Find a record, player, team, or coach" value="${escapeHTML(state.search)}" autocomplete="off" aria-describedby="records-search-status">
-      </div>
-    </div>
-  `;
-}
-
-function renderCupSection(allData) {
-  if (state.stage === "regular") {
-    return `
-      <section class="section-panel records-grid-panel">
-        <div class="section-head compact-head">
-          <div>
-            <span class="eyebrow">${escapeHTML(stageLabel())}</span>
-            <h3>LSL Cup Records</h3>
-            <p>LSL Cup titles are decided in the playoffs, not the regular season.</p>
-          </div>
-        </div>
-        <p class="record-empty">Choose Playoffs or All to view championship history.</p>
-      </section>
-    `;
-  }
-  const champions = cupChampions(allData);
-  const { multi, backToBack } = cupRepeatWinners(champions);
-  const teamTitles = cupTeamTitleLeaders(champions);
-  const teamFinals = cupTeamFinalists(champions);
-  const postseasonGoals = state.stage === "regular" ? [] : mostPostseasonGoals(allData);
-  const scopeDescription = state.stage === "all"
-    ? "Complete LSL Cup history across every championship season and division."
-    : "Playoff champion by season and division.";
-  return `
-    <section class="section-panel records-grid-panel">
-      <div class="section-head compact-head">
-        <div>
-          <span class="eyebrow">${escapeHTML(stageLabel())}</span>
-          <h3>${escapeHTML(state.stage === "all" ? "All LSL Cup Records" : "LSL Cup Records")}</h3>
-          <p>${escapeHTML(scopeDescription)}</p>
-        </div>
-      </div>
-      <div class="records-grid">
-        ${recordTable("LSL Cup Champions", scopeDescription, champions, [
-          { label: "Season", render: (row) => escapeHTML(row.season) },
-          { label: "Division", render: (row) => escapeHTML(row.division) },
-          { label: "Champion", render: (row) => (row.championId ? teamLink({ teamId: row.championId, teamName: row.champion }, row.season) : escapeHTML(formatTeamLabel(teamCodeMap, null, row.champion))) },
-          { label: "Runner-Up", render: (row) => escapeHTML(formatTeamLabel(teamCodeMap, null, row.runnerUp || "TBA")) },
-        ])}
-        ${recordTable("Most LSL Cup Titles By A Team", "Teams with the most recorded league championships.", teamTitles, [
-          { label: "Team", render: (row) => teamLink(row, row.latestSeason) },
-          { label: "Division", render: (row) => escapeHTML(row.division) },
-          { label: "Titles", num: true, render: (row) => row.titles },
-          { label: "Seasons", render: (row) => escapeHTML(row.seasons) },
-        ])}
-        ${recordTable("Most LSL Cup Final Appearances", "Final appearances counted from recorded championship and runner-up results.", teamFinals, [
-          { label: "Team", render: (row) => teamLink(row, row.latestSeason) },
-          { label: "Division", render: (row) => escapeHTML(row.division) },
-          { label: "Finals", num: true, render: (row) => row.finals },
-          { label: "Seasons", render: (row) => escapeHTML(row.seasons) },
-        ])}
-        ${recordTable("Multiple-Time Champions", "Players who were on 2 or more LSL Cup-winning rosters.", multi, [
-          { label: "Player", render: (row) => playerLink({ id: row.id, name: row.name }) },
-          { label: "Titles", num: true, render: (row) => row.count },
-          { label: "Seasons", render: (row) => escapeHTML(row.seasons) },
-        ])}
-        ${recordTable("Back-To-Back Champions", "Players on a title-winning roster in consecutive seasons.", backToBack, [
-          { label: "Player", render: (row) => playerLink({ id: row.id, name: row.name }) },
-          { label: "Seasons", render: (row) => escapeHTML(row.seasons) },
-        ])}
-        ${recordTable("Most Goals In A Single Postseason Run", "Most combined playoff goals scored by one team in one season.", postseasonGoals, [
-          { label: "Team", render: (row) => teamLink(row, row.season) },
-          { label: "Season", render: (row) => escapeHTML(row.season) },
-          { label: "Games", num: true, render: (row) => row.gp },
-          { label: "Goals", num: true, render: (row) => row.goals },
-        ])}
-      </div>
-      ${!multi.length ? `<p class="source-note">No player has won the LSL Cup more than once yet \u2014 each completed championship so far has gone to a different roster.</p>` : ""}
-    </section>
-  `;
-}
-
-function coachRecordScopeDescription(stage) {
-  if (stage === "regular") return "Regular Season coaching records only. Playoff results are excluded.";
-  if (stage === "playoffs") return "Playoff coaching records only. Regular Season results are excluded.";
-  return "Regular Season and Playoff coaching records shown separately.";
-}
-
-function renderCoachRecordSection(allData, stage) {
-  const label = stageLabelFor(stage);
-  const id = `coach-records-${stage}`;
-  const coachWins = computeCoachSummary(allData, { stage })
-    .filter(matchesDivision)
-    .filter((coach) => coach.wins > 0)
-    .sort((a, b) => b.wins - a.wins || b.championships - a.championships || a.name.localeCompare(b.name))
-    .slice(0, 10);
-
-  return `
-    <section class="section-panel records-grid-panel coach-record-stage" aria-labelledby="${escapeHTML(id)}">
-      <div class="section-head compact-head">
-        <div>
-          <span class="eyebrow">${escapeHTML(label)}</span>
-          <h3 id="${escapeHTML(id)}">${escapeHTML(label)} Coach Records</h3>
-          <p>${escapeHTML(coachRecordScopeDescription(stage))}</p>
-        </div>
-      </div>
-      <div class="records-grid">
-        ${recordTable("Coach Wins", `${label} coaching wins from listed team records.`, coachWins, [
-          { label: "Coach", render: coachLink },
-          { label: "Teams", render: (row) => escapeHTML(teamListDisplay(row.pastTeams || [row.teamName])) },
-          { label: "Wins", num: true, render: (row) => row.wins },
-          { label: "Titles", num: true, render: (row) => row.championships },
-        ])}
-        ${recordTable("Best Win Percentage", `${label} win percentage, minimum ${MIN_COACH_GAMES_FOR_RATE} games coached.`, bestCoachWinPct(allData, stage), [
-          { label: "Coach", render: coachLink },
-          { label: "Teams", render: (row) => escapeHTML(teamListDisplay(row.pastTeams || [row.teamName])) },
-          { label: "Win %", num: true, render: (row) => `${(row.pct * 100).toFixed(1)}%` },
-          { label: "Record", render: (row) => `${row.wins}-${row.ties}-${row.losses}` },
-        ])}
-        ${recordTable("Most Games Coached", `${label} coaching matches across all available seasons in the selected division.`, mostCoachGames(allData, stage), [
-          { label: "Coach", render: coachLink },
-          { label: "Teams", render: (row) => escapeHTML(teamListDisplay(row.pastTeams || [row.teamName])) },
-          { label: "Games", num: true, render: (row) => row.gamesPlayed },
-          { label: "Record", render: (row) => `${row.wins}-${row.ties}-${row.losses}` },
-        ])}
-        ${recordTable("Most Coaching Seasons", `${label} seasons with a coach listed in the league archive.`, mostCoachingSeasons(allData, stage), [
-          { label: "Coach", render: coachLink },
-          { label: "Division", render: (row) => escapeHTML(row.division || "") },
-          { label: "Seasons", num: true, render: (row) => row.seasons },
-          { label: "Teams", render: (row) => escapeHTML(teamListDisplay(row.pastTeams || [row.teamName])) },
-        ])}
-        ${stage === "playoffs" ? `
-          ${recordTable("Coach Championships", "Coaches with one or more LSL Cup titles on record.", coachChampionships(allData, stage), [
-            { label: "Coach", render: coachLink },
-            { label: "Teams", render: (row) => escapeHTML(teamListDisplay(row.pastTeams || [row.teamName])) },
-            { label: "Titles", num: true, render: (row) => row.championships },
-            { label: "Wins", num: true, render: (row) => row.wins },
-          ])}
-          ${recordTable("Most Finals Appearances", "Most LSL Cup Final appearances by one coach.", mostFinalsAppearances(allData, stage), [
-            { label: "Coach", render: coachLink },
-            { label: "Teams", render: (row) => escapeHTML(teamListDisplay(row.pastTeams || [row.teamName])) },
-            { label: "Finals", num: true, render: (row) => row.finals },
-            { label: "Titles", num: true, render: (row) => row.championships },
-          ])}
-        ` : ""}
-      </div>
-    </section>
-  `;
-}
-
-function playerRecordSet(allData, stage) {
-  const singleSeasonGoals = playerSeasonRows(allData, stage)
-    .filter((player) => player.goals > 0)
-    .sort((a, b) => b.goals - a.goals || b.gamesPlayed - a.gamesPlayed || a.name.localeCompare(b.name))
-    .slice(0, 10);
-  const careerGoals = combinedPlayerStatsForDivision(allData, { stage })
-    .filter((player) => player.goals > 0)
-    .sort((a, b) => b.goals - a.goals || b.gamesPlayed - a.gamesPlayed || a.name.localeCompare(b.name))
-    .slice(0, 10);
-
-  return {
-    singleSeasonGoals,
-    careerGoals,
-    hatTricks: mostHatTricksInSeason(allData, stage),
-    singleGameGoals: biggestSingleGameGoals(allData, stage),
-    multiGoalGames: multiGoalGameCounts(allData, stage),
-    careerGamesPlayed: mostCareerGamesPlayed(allData, stage),
-    goalsPerGameRate: bestGoalsPerGameRate(allData, stage),
-  };
-}
-
-function renderPlayerRecordSection(allData, stage) {
-  const label = stageLabelFor(stage);
-  const records = playerRecordSet(allData, stage);
-  const isPlayoffs = stage === "playoffs";
-  const id = `player-records-${stage}`;
-
-  return `
-    <section class="section-panel records-grid-panel player-record-stage" aria-labelledby="${escapeHTML(id)}">
-      <div class="section-head compact-head">
-        <div>
-          <span class="eyebrow">${escapeHTML(label)}</span>
-          <h3 id="${escapeHTML(id)}">${escapeHTML(label)} Player Records</h3>
-          <p>${escapeHTML(playerRecordScopeDescription(stage))}</p>
-        </div>
-      </div>
-      <div class="records-grid">
-        ${recordTable(
-          isPlayoffs ? "Most Goals In A Playoff Run" : "Most Goals In A Season",
-          isPlayoffs ? "Most goals scored by one player during one playoff run." : "Most goals scored by one player during one Regular Season.",
-          records.singleSeasonGoals,
-          [
-            { label: "Player", render: playerLink },
-            { label: "Season", render: (row) => escapeHTML(row.season) },
-            { label: "Team", render: (row) => teamLink(row, row.season) },
-            { label: "Goals", num: true, render: (row) => row.goals },
-          ]
-        )}
-        ${recordTable(
-          isPlayoffs ? "Career Goals In The Playoffs" : "Career Goals In The Regular Season",
-          isPlayoffs ? "Career goals scored across all listed playoff seasons in the selected division." : "Career goals scored across all listed Regular Season seasons in the selected division.",
-          records.careerGoals,
-          [
-            { label: "Player", render: playerLink },
-            { label: "Teams", render: (row) => escapeHTML(teamDisplay(row)) },
-            { label: "Goals", num: true, render: (row) => row.goals },
-            { label: "Games Played", num: true, render: (row) => row.gamesPlayed },
-          ]
-        )}
-        ${recordTable(
-          isPlayoffs ? "Most Goals In A Single Playoff Game" : "Most Goals In A Single Regular Season Game",
-          isPlayoffs ? "Most goals scored by one player in one playoff game." : "Most goals scored by one player in one Regular Season game.",
-          records.singleGameGoals,
-          [
-            { label: "Player", render: (row) => playerLink(row) },
-            { label: "Season", render: (row) => escapeHTML(row.season) },
-            { label: "Team", render: (row) => escapeHTML(teamDisplay(row)) },
-            { label: "vs", render: (row) => escapeHTML(formatTeamLabel(teamCodeMap, null, row.opponent)) },
-            { label: "Goals", num: true, render: (row) => row.goals },
-          ]
-        )}
-        ${recordTable(
-          isPlayoffs ? "Most Multi-Goal Games In A Playoff Season" : "Most Multi-Goal Games In A Season",
-          isPlayoffs ? "Most games with 2 or more goals by the same player in one playoff season." : "Most games with 2 or more goals by the same player in one Regular Season.",
-          records.multiGoalGames,
-          [
-            { label: "Player", render: (row) => playerLink(row) },
-            { label: "Season", render: (row) => escapeHTML(row.season) },
-            { label: "Team", render: (row) => escapeHTML(teamDisplay(row)) },
-            { label: "Multi-Goal Games", num: true, render: (row) => row.count },
-          ]
-        )}
-        ${recordTable(
-          isPlayoffs ? "Most Career Games Played In The Playoffs" : "Most Career Games Played In The Regular Season",
-          isPlayoffs ? "Most career games played across all listed playoff seasons in the selected division." : "Most career games played across all listed Regular Season seasons in the selected division.",
-          records.careerGamesPlayed,
-          [
-            { label: "Player", render: playerLink },
-            { label: "Teams", render: (row) => escapeHTML(teamDisplay(row)) },
-            { label: "Games Played", num: true, render: (row) => row.gamesPlayed },
-          ]
-        )}
-        ${recordTable(
-          isPlayoffs ? "Best Goals-Per-Game Rate In A Playoff Season" : "Best Goals-Per-Game Rate In The Regular Season",
-          isPlayoffs ? `Best playoff goals-per-game rate, minimum ${MIN_GAMES_FOR_RATE} games played.` : `Best Regular Season goals-per-game rate, minimum ${MIN_GAMES_FOR_RATE} games played.`,
-          records.goalsPerGameRate,
-          [
-            { label: "Player", render: playerLink },
-            { label: "Team", render: (row) => escapeHTML(teamDisplay(row)) },
-            { label: "Rate", num: true, render: (row) => row.rate.toFixed(2) },
-            { label: "Goals", num: true, render: (row) => row.goals },
-            { label: "Games", num: true, render: (row) => row.gamesPlayed },
-          ]
-        )}
-        ${recordTable(
-          isPlayoffs ? "Most Hat-Tricks In A Playoff Run" : "Most Hat-Tricks In A Regular Season",
-          "Hat-tricks counted from recorded scorer totals in completed matches.",
-          records.hatTricks,
-          [
-            { label: "Player", render: playerLink },
-            { label: "Season", render: (row) => escapeHTML(row.season) },
-            { label: "Team", render: (row) => teamLink(row, row.season) },
-            { label: "Hat-Tricks", num: true, render: (row) => row.count },
-          ]
-        )}
-      </div>
-    </section>
-  `;
 }
 
 function bestPlayoffWinRate(allData) {
   return teamSeasonRows(allData, "playoffs")
     .filter((row) => row.gp > 0)
     .map((row) => ({ ...row, winRate: row.w / row.gp }))
-    .sort((a, b) => b.winRate - a.winRate || b.w - a.w || b.gd - a.gd || a.teamName.localeCompare(b.teamName))
-    .slice(0, 10);
+    .sort((a, b) => b.winRate - a.winRate || b.w - a.w || b.gd - a.gd || a.teamName.localeCompare(b.teamName));
 }
 
-function teamRecordScopeDescription(stage) {
-  if (stage === "regular") return "Regular Season team records only. Points and points-per-game apply here.";
-  if (stage === "playoffs") return "Playoff team records only. Playoff records use wins, goal difference, and goals instead of points.";
-  return "Regular Season and Playoff team records shown separately. Playoff records do not use points.";
+// ---------- Names and facts ----------
+
+const personLink = (row, kind) => `<a href="./${kind}.html?id=${escapeHTML(encodeURIComponent(row.id))}">${escapeHTML(row.name)}</a>`;
+
+function teamDisplay(row = {}) {
+  return formatTeamLabel(teamCodeMap, row.teamId, row.teamName || "Team TBA");
 }
 
-function renderTeamRecordSection(allData, stage) {
-  const label = stageLabelFor(stage);
-  const isPlayoffs = stage === "playoffs";
-  const rows = {
-    bestTeam: isPlayoffs ? bestPlayoffRuns(allData) : bestTeams(allData, stage),
-    goalsFor: bestGoalsFor(allData, stage),
-    mostWins: mostTeamWins(allData, stage),
-    mostDraws: isPlayoffs ? [] : mostTeamDraws(allData, stage),
-    singleMatchGoals: mostTeamGoalsInOneMatch(allData, stage),
-    goalDifference: bestGoalDifferential(allData, stage),
-    goalsAgainst: leastGoalsAgainst(allData, stage),
-    cleanSheets: mostCleanSheetsInSeason(allData, stage),
-    pointsPerGame: isPlayoffs ? bestPlayoffWinRate(allData) : bestTeamPointsPerGame(allData, stage),
-    biggestWins: biggestWins(allData, stage),
-    biggestLosses: biggestLosses(allData, stage),
-    defensive: worstSingleGameDefense(allData, stage),
-    streaks: longestResultStreaks(allData, stage),
-    scoringStreaks: biggestScoringStreaks(allData, stage),
+function teamLink(row, season) {
+  const label = escapeHTML(formatTeamLabel(teamCodeMap, row.teamId, row.teamName || "Team TBA"));
+  return row.teamId ? `<a href="${escapeHTML(teamProfileHref(row.teamId, season))}">${label}</a>` : label;
+}
+
+// One name per team code, so "Umer Memon F.C." and "Umer Memon FC" do not both show.
+function teamsDisplay(names) {
+  const byCode = new Map(names.filter(Boolean).map((name) => [teamCodeFor(teamCodeMap, null, name), name]));
+  return [...byCode.values()].map((name) => formatTeamLabel(teamCodeMap, null, name)).join(", ") || "Team not recorded";
+}
+
+function playerTeams(playerId) {
+  return teamsDisplay(seasonsInView().flatMap((season) => recordList(season.players).filter((player) => player.id === playerId && matchesDivision(player)).flatMap((player) => [player.previousTeamName, teamNameOf(season, player)])));
+}
+const teamNameOf = (season, player) => player.teamName || recordList(season.teams).find((team) => team.id === player.teamId)?.name;
+
+const count = (number, one, many) => `${number} ${plural(number, one, many)}`;
+const percent = (share) => `${(share * 100).toFixed(1).replace(".0", "")}%`;
+const winsTiesLosses = (wins, ties, losses) => `${count(wins, "win")}, ${count(ties, "tie")}, ${count(losses, "loss", "losses")}`;
+const winnerFirst = (score) => score.split("-").map(Number).sort((a, b) => b - a);
+
+// A career can cover both divisions, so it does not name one.
+const career = { division: "" };
+
+// What a list row needs: the number to rank by, how to show it, who holds it, and the facts beside it.
+const player = (row, value, facts, extra = {}) => ({ value, who: personLink(row, "player"), teamId: row.teamId, facts, ...extra });
+const coach = (row, value, facts, extra = {}) => ({ value, who: personLink(row, "coach"), teamId: row.teamId, facts: [teamsDisplay(row.pastTeams || [row.teamName]), ...facts], division: row.division, ...extra });
+const team = (row, value, facts = [], extra = {}) => ({ value, who: teamLink(row, row.season || row.latestSeason), teamId: row.teamId, facts: [escapeHTML(row.season || row.seasons), ...facts], division: row.division, ...extra });
+
+const versus = (row) => `against ${escapeHTML(formatTeamLabel(teamCodeMap, null, row.opponent))}`;
+const inARow = (word, words) => [`${word} in a row`, `${words} in a row`];
+
+// ---------- The record book ----------
+
+// group: the heading it sits under. career: only makes sense across several seasons.
+// whole: one answer for the season, not one for each part of it.
+// rows(data, stage) gives the full ranking, best first.
+const RECORDS = {
+  player: [
+    { id: "season-goals", group: "Scoring", title: "Most goals in one season", note: "One player in one regular season or one playoff run.", unit: ["goal", "goals"],
+      rows: (data, stage) => playerSeasonRows(data, stage).filter((row) => row.goals > 0).sort((a, b) => b.goals - a.goals || b.gamesPlayed - a.gamesPlayed || a.name.localeCompare(b.name)).map((row) => player(row, row.goals, [row.season, teamLink(row, row.season)])) },
+    { id: "career-goals", group: "Scoring", career: true, title: "Most goals in a career", note: "Every season added together.", unit: ["goal", "goals"],
+      rows: (data, stage) => combinedPlayerStatsForDivision(data, { stage }).filter((row) => row.goals > 0).sort((a, b) => b.goals - a.goals || b.gamesPlayed - a.gamesPlayed || a.name.localeCompare(b.name)).map((row) => player(row, row.goals, [playerTeams(row.id), count(row.gamesPlayed, "game")], career)) },
+    { id: "game-goals", group: "Scoring", title: "Most goals in one game", note: "One player in a single game.", unit: ["goal", "goals"],
+      rows: (data, stage) => biggestSingleGameGoals(data, stage).map((row) => player(row, row.goals, [row.season, teamDisplay(row), versus(row)])) },
+    { id: "hat-tricks", group: "Scoring", title: "Most hat-tricks in one season", note: "A hat-trick is three or more goals in one game.", unit: ["hat-trick", "hat-tricks"],
+      rows: (data, stage) => mostHatTricksInSeason(data, stage).map((row) => player(row, row.count, [row.season, teamLink(row, row.season)])) },
+    { id: "multi-goals", group: "Scoring", title: "Most games with two or more goals", note: "Counted in one season.", unit: ["game", "games"],
+      rows: (data, stage) => multiGoalGameCounts(data, stage).map((row) => player(row, row.count, [row.season, teamDisplay(row)])) },
+    { id: "goals-per-game", group: "Scoring", title: "Best goals per game", note: `Goals divided by games. Needs at least ${MIN_GAMES_FOR_RATE} games.`, unit: ["goals a game", "goals a game"],
+      rows: (data, stage) => bestGoalsPerGameRate(data, stage).map((row) => player(row, row.rate, [playerTeams(row.id), `${count(row.goals, "goal")} in ${count(row.gamesPlayed, "game")}`], { show: row.rate.toFixed(2), ...career })) },
+    { id: "games", group: "Games played", title: "Most games played", note: "Every season added together.", unit: ["game", "games"],
+      rows: (data, stage) => mostCareerGamesPlayed(data, stage).map((row) => player(row, row.gamesPlayed, [playerTeams(row.id)], career)) },
+  ],
+  team: [
+    { id: "best-season", group: "Winning", title: "Best season", tiebreak: true,
+      note: { regular: "Most regular season points. Ties go to wins, then goal difference.", playoffs: "Most playoff wins. Ties go to goal difference, then goals scored.", both: "Most points in the regular season, or most wins in the playoffs. Goal difference helps split ties." },
+      unit: { regular: ["point", "points"], playoffs: ["win", "wins"] },
+      rows: (data, stage) => (stage === "playoffs" ? bestPlayoffRuns(data) : bestTeams(data, stage)).map((row) => team(row, stage === "playoffs" ? row.w : row.pts, [winsTiesLosses(row.w, row.d, row.l)])) },
+    { id: "average", group: "Winning", title: "Best results per game",
+      note: { regular: `Points divided by games. Needs at least ${MIN_GAMES_FOR_RATE} games.`, playoffs: "Share of playoff games won.", both: `Points per game in the regular season (at least ${MIN_GAMES_FOR_RATE} games), or share of playoff games won.` },
+      unit: { regular: ["points a game", "points a game"], playoffs: ["of games won", "of games won"] },
+      rows: (data, stage) => (stage === "playoffs"
+        ? bestPlayoffWinRate(data).map((row) => team(row, row.winRate, [`${count(row.w, "win")} in ${count(row.gp, "game")}`], { show: percent(row.winRate) }))
+        : bestTeamPointsPerGame(data, stage).map((row) => team(row, row.ppg, [`${count(row.pts, "point")} in ${count(row.gp, "game")}`], { show: row.ppg.toFixed(2) }))) },
+    { id: "wins", group: "Winning", only: "regular", title: "Most wins", note: "In one regular season.", unit: ["win", "wins"],
+      rows: (data, stage) => mostTeamWins(data, stage).map((row) => team(row, row.w, [winsTiesLosses(row.w, row.d, row.l)])) },
+    { id: "win-streak", group: "Winning", title: "Longest winning run", note: "Wins in a row in one season.", unit: inARow("win", "wins"),
+      rows: (data, stage) => longestResultStreaks(data, stage).win.map((row) => team(row, row.length)) },
+    { id: "biggest-win", group: "Winning", title: "Biggest win", note: "The largest gap between the two scores.", unit: null,
+      rows: (data, stage) => biggestWins(data, stage).map((row) => gameResult(row, row.winner, row.loser, true)) },
+    { id: "draws", group: "Winning", only: "regular", title: "Most ties", note: "Games that ended level in one regular season.", unit: ["tie", "ties"],
+      rows: (data, stage) => mostTeamDraws(data, stage).map((row) => team(row, row.d, [winsTiesLosses(row.w, row.d, row.l)])) },
+    { id: "goals-for", group: "Scoring", title: "Most goals in one season", note: "One team in one regular season or one playoff run.", unit: ["goal", "goals"],
+      rows: (data, stage) => bestGoalsFor(data, stage).map((row) => team(row, row.gf, [count(row.gp, "game")])) },
+    { id: "team-game-goals", group: "Scoring", title: "Most goals in one game", note: "One team in a single game.", unit: ["goal", "goals"],
+      rows: (data, stage) => mostTeamGoalsInOneMatch(data, stage).map((row) => team(row, row.goals, [`${escapeHTML(row.score)} ${versus(row)}`])) },
+    { id: "goal-difference", group: "Scoring", title: "Best goal difference", note: "Goals scored minus goals let in.", unit: ["goal difference", "goal difference"],
+      rows: (data, stage) => bestGoalDifferential(data, stage).map((row) => team(row, row.gd, [`${row.gf} scored, ${row.ga} let in`], { show: row.gd > 0 ? `+${row.gd}` : String(row.gd) })) },
+    { id: "scoring-streak", group: "Scoring", title: "Longest scoring run", note: "Games in a row with two or more goals.", unit: inARow("game", "games"),
+      rows: (data, stage) => biggestScoringStreaks(data, stage).hot.map((row) => team(row, row.length)) },
+    { id: "goals-against", group: "Defending", title: "Fewest goals let in", note: "One team in one regular season or one playoff run. Teams knocked out early play fewer games.", unit: ["goal let in", "goals let in"],
+      rows: (data, stage) => leastGoalsAgainst(data, stage).map((row) => team(row, row.ga, [count(row.gp, "game")])) },
+    { id: "clean-sheets", group: "Defending", title: "Most clean sheets", note: "Games where the other team scored nothing.", unit: ["clean sheet", "clean sheets"],
+      rows: (data, stage) => mostCleanSheetsInSeason(data, stage).map((row) => team(row, row.count)) },
+    { id: "biggest-loss", group: "Tough days", title: "Heaviest loss", note: "The same games as the biggest wins, from the other side.", unit: null,
+      rows: (data, stage) => biggestWins(data, stage).map((row) => gameResult(row, row.loser, row.winner, false)) },
+    { id: "conceded", group: "Tough days", title: "Most goals let in during one game", note: "One team in a single game.", unit: ["goal let in", "goals let in"],
+      rows: (data, stage) => worstSingleGameDefense(data, stage).map((row) => team(row, row.conceded, [versus(row)])) },
+    { id: "loss-streak", group: "Tough days", title: "Longest losing run", note: "Losses in a row in one season.", unit: inARow("loss", "losses"),
+      rows: (data, stage) => longestResultStreaks(data, stage).loss.map((row) => team(row, row.length)) },
+    { id: "cold-streak", group: "Tough days", title: "Longest quiet run", note: "Games in a row with one goal or none.", unit: inARow("game", "games"),
+      rows: (data, stage) => biggestScoringStreaks(data, stage).cold.map((row) => team(row, row.length)) },
+  ],
+  coach: [
+    { id: "coach-wins", group: "Winning", title: "Most wins", note: "Every season added together.", unit: ["win", "wins"],
+      rows: (data, stage) => mostCoachWins(data, stage).map((row) => coach(row, row.wins, [count(row.championships, "title")])) },
+    { id: "coach-rate", group: "Winning", title: "Best win rate", note: `Wins divided by games. Needs at least ${MIN_GAMES_FOR_RATE} games.`, unit: ["of games won", "of games won"],
+      rows: (data, stage) => bestCoachWinPct(data, stage).map((row) => coach(row, row.pct, [winsTiesLosses(row.wins, row.ties, row.losses)], { show: percent(row.pct) })) },
+    { id: "coach-games", group: "Games coached", title: "Most games coached", note: "Every season added together.", unit: ["game", "games"],
+      rows: (data, stage) => mostCoachGames(data, stage).map((row) => coach(row, row.gamesPlayed, [winsTiesLosses(row.wins, row.ties, row.losses)])) },
+    { id: "coach-seasons", group: "Games coached", whole: ["regular", "playoffs"], career: true, title: "Most seasons coached", note: "Seasons with this coach on record.", unit: ["season", "seasons"],
+      rows: (data, stage) => mostCoachingSeasons(data, stage).map((row) => coach(row, row.seasons, [])) },
+    { id: "coach-titles", group: "LSL Cup", whole: ["playoffs"], title: "Most LSL Cup titles", note: "Cups won as the coach.", unit: ["title", "titles"],
+      rows: (data, stage) => coachChampionships(data, stage).map((row) => coach(row, row.championships, [count(row.wins, "playoff win")])) },
+    { id: "coach-finals", group: "LSL Cup", whole: ["playoffs"], title: "Most LSL Cup Finals", note: "Finals reached, won or lost.", unit: ["final", "finals"],
+      rows: (data, stage) => mostFinalsAppearances(data, stage).map((row) => coach(row, row.finals, [count(row.championships, "title")])) },
+  ],
+  cup: [
+    { id: "cup-goals", group: "Teams", whole: ["playoffs"], title: "Most goals in one playoff run", note: "One team in one season's playoffs.", unit: ["goal", "goals"],
+      rows: (data) => mostPostseasonGoals(data).map((row) => team(row, row.goals, [count(row.gp, "game")])) },
+    { id: "cup-finals", group: "Teams", whole: ["playoffs"], career: true, title: "Most finals", note: "LSL Cup Finals played, won or lost.", unit: ["final", "finals"],
+      rows: (data) => cupTeamFinalists(cupChampions(data)).map((row) => team(row, row.finals)) },
+    { id: "cup-titles", group: "Teams", whole: ["playoffs"], career: true, title: "Most titles by a team", note: "LSL Cups won.", unit: ["title", "titles"],
+      rows: (data) => cupTeamTitleLeaders(cupChampions(data)).map((row) => team(row, row.titles)) },
+    { id: "cup-players", group: "Players", whole: ["playoffs"], career: true, title: "Most titles by a player", note: "Players on two or more winning rosters.", unit: ["title", "titles"],
+      rows: (data) => cupRepeatWinners(cupChampions(data)).multi.map((row) => player(row, row.count, [row.seasons])) },
+    { id: "cup-back-to-back", group: "Players", whole: ["playoffs"], career: true, title: "Back-to-back champions", note: "Players on the winning roster two seasons in a row.", unit: ["titles in a row", "titles in a row"],
+      rows: (data) => cupRepeatWinners(cupChampions(data)).backToBack.map((row) => player(row, 2, [row.seasons])) },
+  ],
+};
+
+function gameResult(row, side, other, won) {
+  const [high, low] = winnerFirst(row.score);
+  const entry = { teamId: side?.id, teamName: side?.name, season: row.season, division: row.division };
+  return team(entry, row.margin, [`against ${escapeHTML(formatTeamLabel(teamCodeMap, other?.id, other?.name || "Team TBA"))}`], { show: won ? `${high}-${low}` : `${low}-${high}`, unit: `${row.margin}-goal ${won ? "win" : "loss"}` });
+}
+
+function mostCoachWins(data, stage) {
+  return computeCoachSummary(data, { stage })
+    .filter(matchesDivision)
+    .filter((row) => row.wins > 0)
+    .sort((a, b) => b.wins - a.wins || b.championships - a.championships || a.name.localeCompare(b.name));
+}
+
+const seasonsInView = () => (state.season === "All" ? seasonsData : seasonsData.filter((season) => season.year === state.season));
+const stagesInView = () => (state.stage === "all" ? ["regular", "playoffs"] : [state.stage]);
+
+// The parts of a record to show: one for each stage, or a single one when the stage makes no difference.
+function partsOf(record) {
+  const stages = stagesInView();
+  if (record.career && state.season !== "All") return [];
+  if (!record.whole) return stages.includes(record.only || stages[0]) ? stages : [];
+  if (state.category === "cup") return ["whole"];
+  return record.whole.some((stage) => stages.includes(stage)) ? ["whole"] : [];
+}
+
+function rankingFor(record, part) {
+  if (record.only && part !== record.only) return null;
+  const stage = part === "whole" ? (record.whole.includes(state.stage) ? state.stage : record.whole.at(-1)) : part;
+  const unit = Array.isArray(record.unit) || !record.unit ? record.unit : record.unit[stage];
+  const division = (row) => {
+    const name = row.division ?? teamById.get(row.teamId)?.division;
+    return state.division === "All" && name ? [escapeHTML(name)] : [];
   };
-  const id = `team-records-${stage}`;
-  const seasonColumn = (row) => `${escapeHTML(row.season)} ${escapeHTML(row.division)}`;
-  const teamColumn = (row) => teamLink(row, row.season);
-  const tiedOptions = { tiebreaker: true };
+  const rows = record.rows(seasonsInView(), stage).map((row) => ({
+    unit: unit?.[row.value === 1 ? 0 : 1] || "",
+    show: String(row.value),
+    ...row,
+    facts: [...row.facts.filter(Boolean), ...division(row)],
+  }));
+  // A tiebreaker means the order is the ranking. Otherwise equal numbers share a place.
+  return record.tiebreak ? rows.map((row, index) => ({ ...row, place: index + 1 })) : sharePlaces(rows, (row) => row.value);
+}
 
+// ---------- Drawing ----------
+
+const withoutTags = (html) => html.replace(/<[^>]*>/g, " ");
+const factLine = (facts) => `<span class="record-facts">${facts.join(", ")}</span>`;
+const crest = (row) => teamCrest(teamById.get(row.teamId), teamById.get(row.teamId)?.name || withoutTags(row.who));
+
+function renderRow(row) {
+  return `<li><span class="record-place">${row.place}</span><p><strong>${row.who}</strong>${factLine(row.facts)}</p><b>${escapeHTML(row.show)}</b></li>`;
+}
+
+function renderLeader(rows, record) {
+  const [first] = rows;
+  const level = rows.filter((row) => row.value === first.value);
+  const leaders = record.tiebreak ? [first] : level;
+  const noun = state.category === "player" || record.group === "Players" ? "players" : state.category === "coach" ? "coaches" : "teams";
+  const behind = record.tiebreak && level.length > 1 ? `<p class="record-tie">${joinWords(level.slice(1, 4).map((row) => row.who))}${level.length > 4 ? ` and ${level.length - 4} more` : ""} also had ${escapeHTML(first.show)}, but ${level.length > 2 ? "lose" : "loses"} the tiebreaker.</p>` : "";
+  const shared = leaders.length > 1 ? `<p class="record-tie">${leaders.length === 2 ? "Shared by two" : `Shared by ${leaders.length} ${noun}`}</p>` : "";
   return `
-    <section class="section-panel records-grid-panel team-record-stage" aria-labelledby="${escapeHTML(id)}">
-      <div class="section-head compact-head">
-        <div>
-          <span class="eyebrow">${escapeHTML(label)}</span>
-          <h3 id="${escapeHTML(id)}">${escapeHTML(label)} Team Records</h3>
-          <p>${escapeHTML(teamRecordScopeDescription(stage))}</p>
-        </div>
-      </div>
-      <div class="records-grid">
-        ${isPlayoffs
-          ? recordTable("Best Team Playoff Run", "Most wins by one team in one playoff run; ties are ordered by goal difference, then goals scored.", rows.bestTeam, [
-              { label: "Team", render: teamColumn },
-              { label: "Season", render: seasonColumn },
-              { label: "Wins", num: true, render: (row) => row.w },
-              { label: "Record", render: (row) => `${row.w}-${row.d}-${row.l}` },
-            ], "good", tiedOptions)
-          : recordTable("Best Team Season In The Regular Season", "Highest Regular Season point total; ties are ordered by wins, then goal difference.", rows.bestTeam, [
-              { label: "Team", render: teamColumn },
-              { label: "Season", render: seasonColumn },
-              { label: "Points", num: true, render: (row) => row.pts },
-              { label: "Record", render: (row) => `${row.w}-${row.d}-${row.l}` },
-            ], "good", tiedOptions)}
-        ${recordTable(isPlayoffs ? "Best Goals For In The Playoffs" : "Best Goals For In The Regular Season", `Most goals scored by one team in one ${label.toLowerCase()}.`, rows.goalsFor, [
-          { label: "Team", render: teamColumn },
-          { label: "Season", render: seasonColumn },
-          { label: "GF", num: true, render: (row) => row.gf },
-        ], "good")}
-        ${recordTable(isPlayoffs ? "Best Goal Differential In The Playoffs" : "Best Goal Differential In The Regular Season", `Best goal difference by one team in one ${label.toLowerCase()}.`, rows.goalDifference, [
-          { label: "Team", render: teamColumn },
-          { label: "Season", render: seasonColumn },
-          { label: "GD", num: true, render: (row) => (row.gd > 0 ? `+${row.gd}` : row.gd) },
-        ], "good")}
-        ${recordTable(isPlayoffs ? "Least Goals Against In The Playoffs" : "Least Goals Against In The Regular Season", `Fewest goals conceded by one team in one ${label.toLowerCase()}.`, rows.goalsAgainst, [
-          { label: "Team", render: teamColumn },
-          { label: "Season", render: seasonColumn },
-          { label: "GA", num: true, render: (row) => row.ga },
-        ], "good")}
-        ${recordTable(isPlayoffs ? "Most Clean Sheets In A Playoff Run" : "Most Clean Sheets In A Regular Season", `Most games in one ${label.toLowerCase()} with the opponent held scoreless.`, rows.cleanSheets, [
-          { label: "Team", render: teamColumn },
-          { label: "Season", render: (row) => escapeHTML(row.season) },
-          { label: "Clean Sheets", num: true, render: (row) => row.count },
-        ], "good")}
-        ${isPlayoffs
-          ? recordTable("Best Win Rate In The Playoffs", "Best playoff win rate; ties are ordered by wins, then goal difference.", rows.pointsPerGame, [
-              { label: "Team", render: teamColumn },
-              { label: "Season", render: seasonColumn },
-              { label: "Win %", num: true, render: (row) => `${(row.winRate * 100).toFixed(1)}%` },
-              { label: "Wins", num: true, render: (row) => row.w },
-            ], "good", tiedOptions)
-          : recordTable("Best Points-Per-Game Rate In The Regular Season", "Best Regular Season points-per-game rate, minimum 5 games played.", rows.pointsPerGame, [
-              { label: "Team", render: teamColumn },
-              { label: "Season", render: seasonColumn },
-              { label: "PPG", num: true, render: (row) => row.ppg.toFixed(2) },
-              { label: "Points", num: true, render: (row) => row.pts },
-            ], "good")}
-        ${!isPlayoffs ? recordTable("Most Wins In A Regular Season", "Most league wins by a team in one Regular Season.", rows.mostWins, [
-          { label: "Team", render: teamColumn },
-          { label: "Season", render: seasonColumn },
-          { label: "Wins", num: true, render: (row) => row.w },
-          { label: "Record", render: (row) => `${row.w}-${row.d}-${row.l}` },
-        ]) : ""}
-        ${!isPlayoffs ? recordTable("Most Draws In A Regular Season", "Most tied matches by a team in one Regular Season.", rows.mostDraws, [
-          { label: "Team", render: teamColumn },
-          { label: "Season", render: seasonColumn },
-          { label: "Draws", num: true, render: (row) => row.d },
-          { label: "Record", render: (row) => `${row.w}-${row.d}-${row.l}` },
-        ]) : ""}
-        ${recordTable(isPlayoffs ? "Most Goals In A Single Playoff Game" : "Most Goals In A Single Regular Season Game", `Most goals scored by one team in a single ${label.toLowerCase()} match.`, rows.singleMatchGoals, [
-          { label: "Team", render: teamColumn },
-          { label: "Season", render: seasonColumn },
-          { label: "Opponent", render: (row) => escapeHTML(formatTeamLabel(teamCodeMap, null, row.opponent)) },
-          { label: "Score", render: (row) => escapeHTML(row.score) },
-          { label: "Goals", num: true, render: (row) => row.goals },
-        ])}
-        ${recordTable(isPlayoffs ? "Biggest Wins In The Playoffs" : "Biggest Wins In The Regular Season", `Largest listed ${label.toLowerCase()} score margins.`, rows.biggestWins, [
-          { label: "Winner", render: (row) => teamLink(row.winner || { name: "Team TBA" }, row.season) },
-          { label: "Opponent", render: (row) => escapeHTML(formatTeamLabel(teamCodeMap, row.loser?.id, row.loser?.name || "Team TBA")) },
-          { label: "Score", render: (row) => escapeHTML(row.score) },
-          { label: "Margin", num: true, render: (row) => row.margin },
-        ], "good")}
-        ${recordTable(isPlayoffs ? "Biggest Losses In The Playoffs" : "Biggest Losses In The Regular Season", `Largest listed ${label.toLowerCase()} losses by goal margin.`, rows.biggestLosses, [
-          { label: "Team", render: (row) => teamLink(row.loser || { name: "Team TBA" }, row.season) },
-          { label: "Opponent", render: (row) => escapeHTML(formatTeamLabel(teamCodeMap, row.winner?.id, row.winner?.name || "Team TBA")) },
-          { label: "Score", render: (row) => escapeHTML(row.score) },
-          { label: "Margin", num: true, render: (row) => row.margin },
-        ], "bad")}
-        ${recordTable(isPlayoffs ? "Worst Single-Game Defensive Performance In The Playoffs" : "Worst Single-Game Defensive Performance In The Regular Season", `Most goals conceded by one team in a single ${label.toLowerCase()} game.`, rows.defensive, [
-          { label: "Team", render: (row) => teamLink(row, row.season) },
-          { label: "Season", render: (row) => escapeHTML(row.season) },
-          { label: "vs", render: (row) => escapeHTML(formatTeamLabel(teamCodeMap, null, row.opponent)) },
-          { label: "Goals Conceded", num: true, render: (row) => row.conceded },
-        ], "bad")}
-      </div>
-    </section>
-
-    <section class="section-panel records-grid-panel team-streak-stage" aria-labelledby="${escapeHTML(`${id}-streaks`)}">
-      <div class="section-head compact-head">
-        <div>
-          <span class="eyebrow">On Record</span>
-          <h3 id="${escapeHTML(`${id}-streaks`)}">${escapeHTML(label)} Streaks &amp; Trends</h3>
-          <p>${escapeHTML(`Team streaks and scoring runs from ${label.toLowerCase()} matches.`)}</p>
-        </div>
-      </div>
-      <div class="records-grid">
-        ${recordTable(`Most Consecutive Wins In The ${label}`, `Longest winning streak by one team in one ${label.toLowerCase()}.`, rows.streaks.win, [
-          { label: "Team", render: teamColumn },
-          { label: "Season", render: (row) => escapeHTML(row.season) },
-          { label: "Streak", num: true, render: (row) => `${row.length} games` },
-        ], "good")}
-        ${recordTable(`Most Consecutive Losses In The ${label}`, `Longest losing streak by one team in one ${label.toLowerCase()}.`, rows.streaks.loss, [
-          { label: "Team", render: teamColumn },
-          { label: "Season", render: (row) => escapeHTML(row.season) },
-          { label: "Streak", num: true, render: (row) => `${row.length} games` },
-        ], "bad")}
-        ${recordTable(`${isPlayoffs ? "Hottest Scoring Streaks In The Playoffs" : "Hottest Scoring Streaks In The Regular Season"}`, `Most consecutive games scoring 2+ goals in the ${label.toLowerCase()}.`, rows.scoringStreaks.hot, [
-          { label: "Team", render: teamColumn },
-          { label: "Season", render: (row) => escapeHTML(row.season) },
-          { label: "Streak", num: true, render: (row) => `${row.length} games` },
-        ], "good")}
-        ${recordTable(`${isPlayoffs ? "Coldest Scoring Streaks In The Playoffs" : "Coldest Scoring Streaks In The Regular Season"}`, `Most consecutive games held to 1 goal or fewer in the ${label.toLowerCase()}.`, rows.scoringStreaks.cold, [
-          { label: "Team", render: teamColumn },
-          { label: "Season", render: (row) => escapeHTML(row.season) },
-          { label: "Streak", num: true, render: (row) => `${row.length} games` },
-        ], "bad")}
-      </div>
-    </section>
-  `;
+    <p class="record-mark"><strong>${escapeHTML(first.show)}</strong><span>${escapeHTML(first.unit)}</span></p>
+    <div class="record-holders">
+      ${shared}
+      ${leaders.slice(0, 3).map((row) => `<div class="record-holder">${crest(row)}<p><strong>${row.who}</strong>${factLine(row.facts)}</p></div>`).join("")}
+      ${leaders.length > 3 ? `<p class="record-tie">and ${leaders.length - 3} more</p>` : ""}
+      ${behind}
+    </div>`;
 }
 
-function applyRecordSearch() {
-  const query = state.search.trim().toLocaleLowerCase();
-  const status = root.querySelector("#records-search-status");
-  let visibleCount = 0;
-  root.querySelectorAll(".records-grid-panel").forEach((panel) => {
-    const cards = [...panel.querySelectorAll(".record-card")];
-    let panelCount = 0;
-    cards.forEach((card) => {
-      const visible = !query || card.textContent.toLocaleLowerCase().includes(query);
-      card.hidden = !visible;
-      if (visible) panelCount += 1;
-    });
-    visibleCount += panelCount;
-    panel.hidden = Boolean(query) && panelCount === 0;
-  });
-  if (!status) return;
-  status.hidden = !query;
-  status.textContent = !query
-    ? ""
-    : visibleCount
-      ? `${visibleCount} record${visibleCount === 1 ? "" : "s"} found in this view.`
-      : `No records matched "${state.search.trim()}" in this view.`;
+function renderList(key, all = false) {
+  const rows = rankings.get(key) || [];
+  return `
+    <ol class="record-list">${(all ? rows : rows.slice(0, TOP)).map(renderRow).join("")}</ol>
+    ${!all && rows.length > TOP ? `<button type="button" class="button record-all" data-all="${escapeHTML(key)}">Show all ${rows.length}</button>` : ""}`;
 }
 
-function render(allData) {
-  teamCodeMap = buildTeamCodeMap(allData);
-  const selectedCategoryLabel = categoryOptions.find((option) => option.value === state.category)?.label || "Records";
+function renderPart(record, part, rows, query) {
+  const key = `${record.id}:${part}`;
+  const label = part === "whole" ? "" : `<h4>${STAGE_NAMES[part]}</h4>`;
+  let body;
+  if (!rows) body = `<p class="record-none">Counted in the regular season only.</p>`;
+  else if (!rows.length) body = `<p class="record-none">None on record yet.</p>`;
+  else if (query) {
+    const found = rows.filter((row) => matchesSearch(row, query));
+    body = found.length
+      ? `<ol class="record-list">${found.slice(0, MATCHES_SHOWN).map(renderRow).join("")}</ol>${found.length > MATCHES_SHOWN ? `<p class="record-tie">and ${found.length - MATCHES_SHOWN} more</p>` : ""}`
+      : `<p class="record-none">Not on this list.</p>`;
+  } else body = `${renderLeader(rows, record)}${openRecords.has(record.id) ? renderList(key) : ""}`;
+  return `<div class="record-part${part === "whole" ? " is-whole" : ""}">${label}${body}</div>`;
+}
 
-  const archiveYears = allData
-    .filter((season) => (season.matches || []).some((match) => Number.isFinite(match.homeScore) && Number.isFinite(match.awayScore)))
-    .map((season) => season.year)
-    .sort((a, b) => Number(a) - Number(b));
+const matchesSearch = (row, query) => plainText(withoutTags(`${row.who} ${row.facts.join(" ")}`)).includes(query);
+
+function renderRecord(record) {
+  const parts = partsOf(record).map((part) => [part, rankingFor(record, part)]);
+  if (!parts.length || parts.every(([, rows]) => !rows)) return "";
+  parts.forEach(([part, rows]) => rankings.set(`${record.id}:${part}`, rows || []));
+
+  // Searching for a name shows where that name sits on each list. Searching for a record shows the record.
+  const query = plainText(state.search);
+  const byTitle = !query || plainText(`${record.title} ${record.group}`).includes(query);
+  if (!byTitle && !parts.some(([, rows]) => rows?.some((row) => matchesSearch(row, query)))) return "";
+
+  const note = typeof record.note === "string" ? record.note : record.note[state.stage === "all" ? "both" : state.stage];
+  const open = openRecords.has(record.id);
+  const longest = Math.max(...parts.map(([, rows]) => rows?.length || 0));
+  return `
+    <article class="record-row" data-record="${record.id}" style="--parts:${parts.length}">
+      <div class="record-name">
+        <h3>${escapeHTML(record.title)}</h3>
+        <p>${escapeHTML(note)}</p>
+      </div>
+      ${parts.map(([part, rows]) => renderPart(record, part, rows, byTitle ? "" : query)).join("")}
+      ${byTitle && longest > 1 ? `<button type="button" class="button record-open" data-open="${record.id}" aria-expanded="${open}">${open ? "Hide the list" : longest > TOP ? `See the top ${TOP}` : `See all ${longest}`}</button>` : ""}
+    </article>`;
+}
+
+// Every LSL Cup winner, newest first.
+function renderChampions() {
+  const query = plainText(state.search);
+  const columns = [
+    { label: "Season", render: (row) => `<b>${escapeHTML(row.season)}</b>` },
+    { label: "Champion", render: (row) => `${teamCrest(teamById.get(row.championId), row.champion)}<p><strong>${row.championId ? teamLink({ teamId: row.championId, teamName: row.champion }, row.season) : escapeHTML(formatTeamLabel(teamCodeMap, null, row.champion))}</strong><span>${escapeHTML(row.division)}. Beat ${escapeHTML(formatTeamLabel(teamCodeMap, null, row.runnerUp || "TBA"))} in the final.</span></p>` },
+  ];
+  const rows = cupChampions(seasonsInView()).reverse().filter((row) => !query || plainText(`${row.season} ${row.champion} ${row.runnerUp} champions`).includes(query));
+  if (!rows.length) return "";
+  return `
+    <section class="record-group" aria-labelledby="group-champions">
+      <h2 id="group-champions">Champions</h2>
+      <ol class="cup-roll">${rows.map((row) => `<li>${columns.map((column) => column.render(row)).join("")}</li>`).join("")}</ol>
+    </section>`;
+}
+
+const groupsIn = (category) => [...new Set(RECORDS[category].map((record) => record.group))];
+
+function renderFilters() {
+  const years = seasonsData.filter(hasResults).map((season) => season.year);
+  const groups = groupsIn(state.category);
+  return `
+    ${pickField({ name: "division", label: "Division", value: state.division, normal: NORMAL.division, options: DIVISIONS })}
+    ${state.category === "cup" ? "" : pickField({ name: "stage", label: "Games", value: state.stage, normal: NORMAL.stage, options: STAGES })}
+    ${pickField({ name: "season", label: "Season", value: state.season, normal: "All", options: [{ value: "All", label: "All seasons" }, ...years.map((year) => ({ value: year, label: `${year} only` }))] })}
+    ${pickField({ name: "type", label: "Kind of record", value: state.type, normal: "All", options: [{ value: "All", label: "Every kind" }, ...groups.map((group) => ({ value: group, label: group }))] })}`;
+}
+
+const hasResults = (season) => (season.matches || []).some((match) => Number.isFinite(match.homeScore) && Number.isFinite(match.awayScore));
+const isFiltered = () => Object.keys(NORMAL).some((key) => key !== "category" && state[key] !== NORMAL[key]);
+
+function update() {
+  if (state.type !== "All" && !groupsIn(state.category).includes(state.type)) state.type = "All";
+  rankings = new Map();
+  const query = state.search.trim();
+  const groups = groupsIn(state.category)
+    .filter((group) => state.type === "All" || state.type === group)
+    .map((group) => ({ group, records: RECORDS[state.category].filter((record) => record.group === group).map(renderRecord).filter(Boolean) }))
+    .filter((item) => item.records.length);
+  const total = groups.reduce((sum, item) => sum + item.records.length, 0);
+  const champions = state.category === "cup" && state.type === "All" ? renderChampions() : "";
+  const sheet = groups.map(({ group, records }, index) => `
+    <section class="record-group" aria-labelledby="group-${index}">
+      <h2 id="group-${index}">${escapeHTML(group)}</h2>
+      ${records.join("")}
+    </section>`).join("");
+
+  root.querySelectorAll("[data-tab]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.tab === state.category)));
+  root.querySelector("[data-fields]").innerHTML = renderFilters();
+  root.querySelector("[data-clear]").hidden = !isFiltered();
+  root.querySelector("[data-status]").textContent = query ? `${count(total, "record")} for "${query}"` : "";
+  root.querySelector("[data-results]").innerHTML = total || champions
+    ? `${champions}${sheet}`
+    : `<div class="book-empty"><h2>No records here</h2><p>${query ? `Nothing in this tab matches "${escapeHTML(query)}". Try another tab or a shorter name.` : "Nothing is on record for those choices yet."}</p><button type="button" class="button primary" data-clear>Clear filters</button></div>`;
+  saveView(state, NORMAL);
+}
+
+function updateAndFocus(selector) {
+  update();
+  root.querySelector(selector)?.focus({ preventScroll: true });
+}
+
+function renderShell() {
   root.innerHTML = `
-    <section class="section-panel records-hero">
-      <div class="records-hero-copy">
-        <span class="eyebrow">The League Record Book</span>
-        <h1>LSL Records</h1>
-        <p>The goals. The winning runs. The names that made league history.</p>
-        <div class="records-archive"><span>Season archives</span>${archiveYears.map(year => `<strong>${escapeHTML(year)}</strong>`).join("")}</div>
-        <div class="button-row records-hero-actions"><a class="button primary" href="./record-watch.html">Record Watch</a><a class="button" href="./lsl-timeline.html">LSL Timeline</a></div>
-      </div>
-      <img class="records-seal" src="${escapeHTML(SITE.logo)}" alt="Lantern Soccer League">
-    </section>
-    <section class="section-panel records-controls" aria-label="Record filters">
-      ${renderFilters()}
-    </section>
-    <p class="records-search-status" id="records-search-status" role="status" aria-live="polite" hidden></p>
-    <div class="records-collection-heading">
+    <header class="book-title">
+      <h1>Records</h1>
       <div>
-        <h2>${escapeHTML(selectedCategoryLabel)}</h2>
-        ${state.category === "player" ? `<p>${escapeHTML(playerRecordScopeDescription(state.stage))}</p>` : state.category === "team" ? `<p>${escapeHTML(teamRecordScopeDescription(state.stage))}</p>` : state.category === "coach" ? `<p>${escapeHTML(coachRecordScopeDescription(state.stage))}</p>` : state.category === "cup" ? `<p>${escapeHTML(state.stage === "all" ? "Complete LSL Cup history across every championship season and division." : "Playoff championship history by season and division.")}</p>` : ""}
+        <p>The best anyone has done in the LSL. The big number is the record. Open a list to see who is chasing it.</p>
+        <p class="book-links"><a href="./record-watch.html">Records close to falling</a><a href="./all-time.html">All-Time Stats</a><a href="./lsl-timeline.html">LSL Timeline</a></p>
       </div>
-      <span>${escapeHTML(state.division)} / ${escapeHTML(stageLabel())}</span>
-    </div>
-
-    ${state.stage === "all" ? `
-      <div class="records-all-note" role="status">
-        <span class="eyebrow">All Stages</span>
-        <strong>Regular Season + Playoffs</strong>
-        <span>Both record books are shown below in separate sections.</span>
+    </header>
+    <section class="book-controls" aria-label="Choose what to show">
+      ${tabRow("Show records for", TABS, state.category)}
+      <div class="book-choices">
+        ${searchField("Find", "Player, team, coach or record", state.search)}
+        <div class="book-fields" data-fields></div>
+        <button type="button" class="button book-clear" data-clear hidden>Clear filters</button>
       </div>
-    ` : ""}
+      <p class="book-status" role="status" data-status></p>
+    </section>
+    <div class="book-results" data-results></div>`;
 
-    ${state.category === "player" ? (state.stage === "all" ? `${renderPlayerRecordSection(allData, "regular")}${renderPlayerRecordSection(allData, "playoffs")}` : renderPlayerRecordSection(allData, state.stage)) : ""}
-
-    ${state.category === "team" ? (state.stage === "all" ? `${renderTeamRecordSection(allData, "regular")}${renderTeamRecordSection(allData, "playoffs")}` : renderTeamRecordSection(allData, state.stage)) : ""}
-
-    ${state.category === "coach" ? (state.stage === "all" ? `${renderCoachRecordSection(allData, "regular")}${renderCoachRecordSection(allData, "playoffs")}` : renderCoachRecordSection(allData, state.stage)) : ""}
-
-    ${state.category === "cup" ? renderCupSection(allData) : ""}
-  `;
-
-  root.querySelectorAll("[data-division]").forEach((button) => {
-    button.setAttribute("aria-pressed", String(button.dataset.division === state.division));
-    button.addEventListener("click", () => {
-      state.division = button.dataset.division;
-      render(allData);
-      root.querySelector("[data-division].active")?.focus({ preventScroll: true });
-    });
+  root.addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    const { tab, open, all } = button.dataset;
+    if (tab) {
+      state = { ...state, category: tab, type: "All" };
+      openRecords = new Set();
+      update();
+    } else if (open) {
+      if (!openRecords.delete(open)) openRecords.add(open);
+      const record = RECORDS[state.category].find((item) => item.id === open);
+      button.closest(".record-row").outerHTML = renderRecord(record);
+      root.querySelector(`[data-open="${open}"]`)?.focus({ preventScroll: true });
+    } else if (all) {
+      const part = button.closest(".record-part");
+      button.remove();
+      part.querySelector(".record-list").outerHTML = renderList(all, true);
+      part.querySelector(`.record-list li:nth-child(${TOP + 1}) a`)?.focus({ preventScroll: true });
+    } else if ("clear" in button.dataset) {
+      state = { ...NORMAL, category: state.category };
+      root.querySelector("[data-book-search]").value = "";
+      updateAndFocus("[data-book-search]");
+    }
   });
-
-  root.querySelectorAll("[data-category]").forEach((button) => {
-    button.setAttribute("aria-pressed", String(button.dataset.category === state.category));
-    button.addEventListener("click", () => {
-      state.category = button.dataset.category;
-      render(allData);
-      root.querySelector("[data-category].active")?.focus({ preventScroll: true });
-    });
+  root.addEventListener("change", (event) => {
+    const name = event.target.dataset.filter;
+    if (!name) return;
+    state[name] = event.target.value;
+    updateAndFocus(`[data-filter="${name}"]`);
   });
-
-  root.querySelectorAll("[data-stage]").forEach((button) => {
-    button.setAttribute("aria-pressed", String(button.dataset.stage === state.stage));
-    button.addEventListener("click", () => {
-      state.stage = button.dataset.stage;
-      render(allData);
-      root.querySelector("[data-stage].active")?.focus({ preventScroll: true });
-    });
+  root.querySelector("[data-book-search]").addEventListener("input", (event) => {
+    state.search = event.target.value;
+    update();
   });
-
-  root.querySelector("#records-search")?.addEventListener("input", (event) => {
-    state.search = event.currentTarget.value;
-    applyRecordSearch();
-  });
-  applyRecordSearch();
 }
 
 async function init() {
   root.innerHTML = statusMessage("loading", "Loading records...");
   try {
-    render(await loadAllSeasons());
+    seasonsData = await loadAllSeasons(SITE.seasons);
+    teamCodeMap = buildTeamCodeMap(seasonsData);
+    teamById = new Map(seasonsData.flatMap((season) => recordList(season.teams).map((item) => [item.id, item])));
+    state = readView(NORMAL, {
+      category: TABS.map((tab) => tab.value),
+      division: DIVISIONS.map((option) => option.value),
+      stage: STAGES.map((option) => option.value),
+      season: ["All", ...seasonsData.filter(hasResults).map((season) => season.year)],
+    });
+    renderShell();
+    update();
   } catch (error) {
     console.error("Could not load records", error);
     root.innerHTML = statusMessage("error", "Records are temporarily unavailable. Please try again soon.");
@@ -1306,5 +983,3 @@ async function init() {
 }
 
 init();
-
-

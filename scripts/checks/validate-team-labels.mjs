@@ -39,7 +39,7 @@ const teamCard = await readFile(resolve(root, "components/teamCard.js"), "utf8")
 const teamsPage = await readFile(resolve(root, "teams.html"), "utf8");
 const allTimePage = await readFile(resolve(root, "all-time.html"), "utf8");
 const recordsPage = await readFile(resolve(root, "records.html"), "utf8");
-assert.match(allTime, /formatTeamLabel\(teamCodeMap, team\.id, team\.name\)/);
+assert.match(allTime, /formatTeamLabel\(teamCodeMap, row\.id, row\.name\)/);
 assert.match(allTime, /function teamsLabel\(teams = \[\]\)[\s\S]*?teamCodeFor\(teamCodeMap, null, team\)/);
 assert.match(records, /function teamDisplay[\s\S]*formatTeamLabel\(teamCodeMap/);
 assert.match(records, /function teamLink[\s\S]*formatTeamLabel\(teamCodeMap/);

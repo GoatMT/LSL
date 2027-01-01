@@ -1,11 +1,12 @@
-import { renderFormStrip } from "../../components/formStrip.js?v=202701011559";
-import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701011559";
-import { buildPlayerCareer, computeCombinedPlayerStats, getAwards, getCurrentPlayer, playerOVR } from "../core/leagueEngine.js?v=202701011559";
-import { setupLayout } from "../core/layout.js?v=202701011559";
-import { emptyPage, escapeHTML, formatDate, getQueryParam, initials, setDocumentTitle, statusMessage, teamProfileHref, unique } from "../core/utils.js?v=202701011559";
-import { bindUserCollectionControls, recordRecentlyViewed, renderFollowButton } from "../features/userCollections.js?v=202701011559";
-import { buildInterMadrasahRows, buildPlayerGames, groupByOpponent } from "../models/playerHistory.js?v=202701011559";
-import { SCOUTING_PLAYSTYLES } from "../models/scoutingReports.js?v=202701011559";
+import { renderFormStrip } from "../../components/formStrip.js?v=202701011652";
+import { ratingText, renderRatingParts } from "../../components/ratingGuide.js?v=202701011652";
+import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701011652";
+import { buildPlayerCareer, computeCombinedPlayerStats, getAwards, getCurrentPlayer, ratingDetails } from "../core/leagueEngine.js?v=202701011652";
+import { setupLayout } from "../core/layout.js?v=202701011652";
+import { emptyPage, escapeHTML, formatDate, getQueryParam, initials, setDocumentTitle, statusMessage, teamProfileHref, unique } from "../core/utils.js?v=202701011652";
+import { bindUserCollectionControls, recordRecentlyViewed, renderFollowButton } from "../features/userCollections.js?v=202701011652";
+import { buildInterMadrasahRows, buildPlayerGames, groupByOpponent } from "../models/playerHistory.js?v=202701011652";
+import { SCOUTING_PLAYSTYLES } from "../models/scoutingReports.js?v=202701011652";
 
 setupLayout("players.html");
 
@@ -17,7 +18,7 @@ const STAGES = [
   ["playoffs", "Playoffs"],
 ];
 const RESULT_NAMES = { W: "Win", D: "Draw", L: "Loss" };
-const OVR_NOTE = "A league rating out of 99 based on goals, goals per game, wins, games played and awards. Goalkeepers are rated mostly on win rate and goals against.";
+const OVR_NOTE = "A rating out of 99 that compares this player with others in the same position and division, per game. 70 is average.";
 
 const number = (value) => Number(value) || 0;
 const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
@@ -57,7 +58,7 @@ function renderHeader(profile, current, ovr, seasons) {
           <div><dt>Seasons</dt><dd>${seasons.length || "Not recorded"}</dd></div>
         </dl>
       </div>
-      <div class="player-ovr" title="${escapeHTML(OVR_NOTE)}"><strong>${escapeHTML(ovr)}</strong><span>Overall rating</span></div>
+      <div class="player-ovr" title="${escapeHTML(OVR_NOTE)}"><strong>${escapeHTML(ratingText(ovr))}</strong><span>Overall rating</span></div>
       <div class="player-actions">
         ${renderFollowButton({ type: "player", id: profile.id, name: profile.name, href: `./player.html?id=${encodeURIComponent(profile.id)}` })}
         <a class="button primary" href="./player-card-studio.html?id=${encodeURIComponent(profile.id)}">Create Player Card</a>
@@ -244,14 +245,16 @@ async function init() {
   const seasons = seasonsFor("all");
   const games = buildPlayerGames(played, id, aliases);
   const style = SCOUTING_PLAYSTYLES[id];
+  const rating = ratingDetails(profile, combined);
   const awards = getAwards(allData, { season: "All", division: "All" }).filter((award) => award.playerId === id);
   let stage = "all";
   let showAll = false;
 
   root.innerHTML = `
     <article class="player-page">
-      ${renderHeader(profile, getCurrentPlayer(allData, id), playerOVR(profile, combined), seasons)}
+      ${renderHeader(profile, getCurrentPlayer(allData, id), rating?.overall, seasons)}
       ${renderNumbers(profile)}
+      ${renderRatingParts(rating)}
       ${style ? `<section class="player-style"><h2>${escapeHTML(style.label)}</h2><p>${escapeHTML(style.description)}</p></section>` : ""}
       <section class="section-panel" id="player-record"></section>
       <div class="player-columns">${renderHonours(unique(profile.achievements || []), awards)}${renderFirsts(games)}</div>

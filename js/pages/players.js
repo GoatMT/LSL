@@ -1,8 +1,8 @@
-import { SITE } from "../core/config.js?v=202701011559";
-import { loadAllSeasons } from "../core/dataLoader.js?v=202701011559";
-import { computePlayerStats, computeCombinedPlayerStats, playersWithOVR } from "../core/leagueEngine.js?v=202701011559";
-import { setupLayout } from "../core/layout.js?v=202701011559";
-import { escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011559";
+import { SITE } from "../core/config.js?v=202701011652";
+import { loadAllSeasons } from "../core/dataLoader.js?v=202701011652";
+import { computePlayerStats, computeCombinedPlayerStats, playersWithOVR } from "../core/leagueEngine.js?v=202701011652";
+import { setupLayout } from "../core/layout.js?v=202701011652";
+import { escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011652";
 
 setupLayout("players.html");
 setDocumentTitle("Players");
@@ -236,7 +236,7 @@ function filteredPlayers(allData) {
       const titleRecord = championships.get(player.id) || { count: 0, labels: [] };
       return {
         ...player,
-        ovr: ratings.get(player.id) || 50,
+        ovr: ratings.get(player.id) ?? null,
         championships: titleRecord.count,
         championshipLabels: titleRecord.labels,
       };
@@ -370,7 +370,7 @@ function metricCell(player, metric, label) {
   const displayValue = ["goalsPerGame", "winsPerGame"].includes(metric) ? numericValue.toFixed(2) : numericValue;
   const value =
     metric === "ovr"
-      ? `<span class="players-ovr-badge">${escapeHTML(player.ovr)}</span>`
+      ? `<span class="players-ovr-badge">${escapeHTML(player.ovr ?? "N/A")}</span>`
       : metric === "championships" && player.championships > 0
         ? `<span class="players-title-count" title="${escapeHTML(player.championshipLabels.join(" | "))}">${escapeHTML(player.championships)}</span>`
         : escapeHTML(displayValue);

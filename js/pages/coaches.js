@@ -1,11 +1,11 @@
-import { renderCoachCard } from "../../components/coachCard.js?v=202701011559";
-import { renderFormStrip } from "../../components/formStrip.js?v=202701011559";
-import { COACH_GRADE_SCALE, decorateCoachGrade } from "../models/coachRatings.js?v=202701011559";
-import { SITE } from "../core/config.js?v=202701011559";
-import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701011559";
-import { calculateCoachForm, computeCoachSummary } from "../core/leagueEngine.js?v=202701011559";
-import { setupLayout } from "../core/layout.js?v=202701011559";
-import { controlInput, controlSelect, escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011559";
+import { renderCoachCard } from "../../components/coachCard.js?v=202701011652";
+import { renderFormStrip } from "../../components/formStrip.js?v=202701011652";
+import { COACH_GRADE_SCALE, decorateCoachGrade } from "../models/coachRatings.js?v=202701011652";
+import { SITE } from "../core/config.js?v=202701011652";
+import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701011652";
+import { calculateCoachForm, computeCoachSummary } from "../core/leagueEngine.js?v=202701011652";
+import { setupLayout } from "../core/layout.js?v=202701011652";
+import { controlInput, controlSelect, escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011652";
 
 setupLayout("coaches.html");
 setDocumentTitle("Coaches");

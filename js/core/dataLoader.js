@@ -1,5 +1,5 @@
-import { DATA_FILES, SITE } from "./config.js?v=202701011559";
-import { slugify } from "./utils.js?v=202701011559";
+import { DATA_FILES, SITE } from "./config.js?v=202701011652";
+import { slugify } from "./utils.js?v=202701011652";
 
 let playerAliasCache;
 const DATA_CACHE_VERSION = "20261206-data-availability1";
@@ -244,7 +244,6 @@ function normalizeRosterPlayer(player, team, year, aliases = {}) {
     tradeNote: player.tradeNote || "",
     leadershipRole: player.leadershipRole || "",
     season: String(year),
-    ovrOverride: Number.isFinite(player.ovrOverride) ? player.ovrOverride : undefined,
     achievements: [...toList(player.achievements), ...(player.tradeNote ? [player.tradeNote] : [])],
   };
 }

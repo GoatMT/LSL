@@ -1,6 +1,6 @@
-import { SITE } from "../core/config.js?v=202701011559";
-import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701011559";
-import { arrangeFacts, buildFunFacts, factForSlot, slotStart } from "./funFacts.js?v=202701011559";
+import { SITE } from "../core/config.js?v=202701011652";
+import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701011652";
+import { arrangeFacts, buildFunFacts, factForSlot, slotStart } from "./funFacts.js?v=202701011652";
 
 // Used by the card on LSL Pulse and by the alert sender (functions/funFactAlerts.js),
 // so both always pick the same fact.

@@ -1,5 +1,5 @@
-import { escapeHTML, initials, teamProfileHref } from "../js/core/utils.js?v=202701011559";
-import { SITE } from "../js/core/config.js?v=202701011559";
+import { escapeHTML, initials, teamProfileHref } from "../js/core/utils.js?v=202701011652";
+import { SITE } from "../js/core/config.js?v=202701011652";
 
 function statusBadge(row, season = "") {
   if (row.notStarted) return `<span class="source-note">Not started yet</span>`;

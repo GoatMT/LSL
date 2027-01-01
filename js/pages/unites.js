@@ -1,6 +1,6 @@
-import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701011559";
-import { setupLayout } from "../core/layout.js?v=202701011559";
-import { emptyPage, escapeHTML, initials, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701011559";
+import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701011652";
+import { setupLayout } from "../core/layout.js?v=202701011652";
+import { emptyPage, escapeHTML, initials, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701011652";
 
 // Sponsors page, from data/shared/partners.json. Each sponsor lists what it
 // supported: a league team (teamId), a game day (date) or an event such as the

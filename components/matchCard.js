@@ -1,6 +1,6 @@
-import { getMatchTeams, isCompletedMatch, playerMap, playerTeamForMatch, regularSeasonGameLabel, winnerTeamId } from "../js/core/leagueEngine.js?v=202701011559";
-import { matchToCalendarEvent, renderCalendarButtons } from "../js/features/calendarLinks.js?v=202701011559";
-import { escapeHTML, initials, teamProfileHref } from "../js/core/utils.js?v=202701011559";
+import { getMatchTeams, isCompletedMatch, playerMap, playerTeamForMatch, regularSeasonGameLabel, winnerTeamId } from "../js/core/leagueEngine.js?v=202701011652";
+import { matchToCalendarEvent, renderCalendarButtons } from "../js/features/calendarLinks.js?v=202701011652";
+import { escapeHTML, initials, teamProfileHref } from "../js/core/utils.js?v=202701011652";
 
 // Result and fixture card used on Standings (playoffs) and the game page.
 // Styles: css/pages/match-card.css.

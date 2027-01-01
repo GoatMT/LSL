@@ -1,7 +1,7 @@
-import { setupLayout } from "../core/layout.js?v=202701011559";
-import { emptyPage, escapeHTML, getQueryParam, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011559";
-import { fetchAllPulseAccounts, fetchAllPulsePosts } from "./pulseFirebase.js?v=202701011559";
-import { accountDirectory, avatarMarkup, officialPosts, renderPostCard, renderReply } from "./pulseShared.js?v=202701011559";
+import { setupLayout } from "../core/layout.js?v=202701011652";
+import { emptyPage, escapeHTML, getQueryParam, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011652";
+import { fetchAllPulseAccounts, fetchAllPulsePosts } from "./pulseFirebase.js?v=202701011652";
+import { accountDirectory, avatarMarkup, officialPosts, renderPostCard, renderReply } from "./pulseShared.js?v=202701011652";
 
 // One Pulse account: what it posted, commented on and liked.
 setupLayout("lsl-pulse.html");
@@ -56,12 +56,18 @@ async function init() {
   }
   root.innerHTML = statusMessage("loading", "Loading account...");
   const [activity, accounts] = await Promise.all([fetchAllPulsePosts(), fetchAllPulseAccounts()]);
-  posts = [...officialPosts(activity.officialInteractions, activity.officialPosts), ...activity.userPosts];
+  // Newest first. Older league posts have no saved time, so they go last.
+  posts = [...officialPosts(activity.officialInteractions, activity.officialPosts), ...activity.userPosts]
+    .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
   directory = accountDirectory(accounts);
 
   const everything = [...posts, ...posts.flatMap((post) => post.replies)];
   const account = accounts.find((item) => item.id === accountId);
   const name = account?.username || everything.find((item) => item.accountId === accountId)?.author;
+  if (!name && activity.failed) {
+    root.innerHTML = emptyPage("Could not load this account", "Check your internet connection, then reload the page.", { href: location.href, label: "Try again" });
+    return;
+  }
   if (!name) {
     root.innerHTML = emptyPage("Account not found", "We could not find that Pulse account.", { href: "./lsl-pulse.html?tab=users", label: "Back to Pulse" });
     return;

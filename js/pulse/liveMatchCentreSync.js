@@ -1,4 +1,4 @@
-import { createLeagueAdminClient } from "./leagueAdmin.js?v=202701011559";
+import { createLeagueAdminClient } from "./leagueAdmin.js?v=202701011652";
 
 // Live score overlays. Anyone may read them; only the publishLiveMatchUpdate
 // Cloud Function writes them, after checking the signed-in account is a league

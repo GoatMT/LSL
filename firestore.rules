@@ -5,8 +5,8 @@ rules_version = '2';
 //   * People can only post, react, comment and delete as that account.
 //   * Old PIN accounts (accounts/) are closed to browsers. The
 //     claimPulseAccount Cloud Function checks the PIN and upgrades them.
-//   * Only the logins listed in pulseReporters/{uid} can publish on the Official
-//     side. That list can only be edited in the Firebase console.
+//   * GoatMT and the logins listed in pulseReporters/{uid} can publish on the
+//     Official side. That list can only be edited in the Firebase console.
 //   * Only the login behind the GoatMT account can ask for an emergency alert.
 //   * League admins are the logins listed in pulseAdmins/{uid}, which can only
 //     be edited in the Firebase console.
@@ -26,12 +26,10 @@ service cloud.firestore {
 
     // League reporters publish on the Official side of LSL Pulse. The document
     // holds one field, `name`, which is shown as "Reported by <name>".
-    function isReporter() {
-      return signedIn() && exists(/databases/$(database)/documents/pulseReporters/$(request.auth.uid));
-    }
-
-    function reporterName() {
-      return get(/databases/$(database)/documents/pulseReporters/$(request.auth.uid)).data.name;
+    function listedName() {
+      return exists(/databases/$(database)/documents/pulseReporters/$(request.auth.uid))
+        ? get(/databases/$(database)/documents/pulseReporters/$(request.auth.uid)).data.get('name', '')
+        : '';
     }
 
     function recentTime(ms) {
@@ -63,6 +61,20 @@ service cloud.firestore {
 
       function myName(accountId) {
         return get(pulsePath('profiles', accountId)).data.username;
+      }
+
+      // The login that made the GoatMT account.
+      function isOwner() {
+        return signedIn() && get(pulsePath('profiles', 'goatmt')).data.uid == request.auth.uid;
+      }
+
+      function isReporter() {
+        return signedIn() && (listedName() != '' || isOwner());
+      }
+
+      // GoatMT needs no entry in pulseReporters.
+      function reporterName() {
+        return listedName() != '' ? listedName() : 'GoatMT';
       }
 
       function photoOrEmpty(value, maxSize) {
@@ -231,10 +243,6 @@ service cloud.firestore {
 
       // Emergency alerts from the admin page. The request only says which countdown
       // to send. The alert sender on GitHub writes the words and marks it as sent.
-      function isOwner() {
-        return signedIn() && get(pulsePath('profiles', 'goatmt')).data.uid == request.auth.uid;
-      }
-
       match /alertRequests/{requestId} {
         allow read: if isOwner();
         allow create: if isOwner()

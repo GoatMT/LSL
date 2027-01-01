@@ -44,4 +44,4 @@ The current base tokens in `css/base/main.css` are:
 - `js/core/animations.js` adds scroll reveals, pointer light, press ripple, whole-number count-up and the back-to-top button. All of it is skipped under `prefers-reduced-motion`, and content that arrives more than six seconds into a visit appears without an entrance.
 - Use `var(--ink)` / `var(--muted)` for text, never fixed white, unless the same rule paints its own dark or green surface. Fixed white is what made light mode unreadable.
 - `js/core/dataLoader.js` shapes one-item lists from JSON into arrays (`toList`, `SHARED_FILE_SHAPES`). Add new list fields there instead of guarding each page.
-- `playerRatingScore` in `js/core/leagueEngine.js` reuses pool maximums within one synchronous pass. The rating formula is unchanged.
+- `js/models/overallRating.js` reuses one comparison of the whole pool within a synchronous pass. The formula is in `OVERALLS.md`.

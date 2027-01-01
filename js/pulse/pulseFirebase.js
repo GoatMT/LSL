@@ -1,5 +1,5 @@
-import { firebaseConfigured, firebaseService } from "./firebaseClient.js?v=202701011559";
-import { loginEmail, usernameKey, visitorError } from "./pulseAccounts.js?v=202701011559";
+import { firebaseConfigured, firebaseService } from "./firebaseClient.js?v=202701011652";
+import { loginEmail, OWNER, usernameKey, visitorError } from "./pulseAccounts.js?v=202701011652";
 
 // Data layer for LSL Pulse. Sign-in is Firebase Authentication; who may write
 // what is decided by firestore.rules, not by this file.
@@ -9,7 +9,7 @@ import { loginEmail, usernameKey, visitorError } from "./pulseAccounts.js?v=2027
 //   lslPulse/main/userPosts/{postId}     posts, reactions and comments
 //   lslPulse/main/officialPosts          league posts published by a reporter
 //   lslPulse/main/officialInteractions   likes and comments on league posts
-//   pulseReporters/{uid}                 who may publish league posts (set in the Firebase console)
+//   pulseReporters/{uid}                 who may publish league posts, besides GoatMT (set in the Firebase console)
 //   lslPulse/main/accounts               old PIN accounts, readable by the server only
 
 const list = (value) => (Array.isArray(value) ? value : []);
@@ -79,62 +79,96 @@ export async function createPulseCloudStore({ onUserPosts, onOfficialPosts, onOf
     const [pulse, { sdk: authSdk, service: auth }] = await Promise.all([openPulse(), firebaseService("auth")]);
     const { fs, db } = pulse;
     const reportSync = () => onStatus?.("Live updates paused. Reconnecting...");
+    const stops = [];
 
-    const stopPosts = fs.onSnapshot(
+    // Firestore ends a listener after an error, so it is started again after a
+    // pause that doubles each time, up to a minute.
+    function listen(source, onData, onProblem) {
+      let stop = () => {};
+      let timer = 0;
+      let wait = 5_000;
+      const start = () => {
+        stop = fs.onSnapshot(source, { includeMetadataChanges: true }, (snapshot) => {
+          wait = 5_000;
+          onData(snapshot);
+        }, (error) => {
+          onProblem(error);
+          timer = setTimeout(start, wait);
+          wait = Math.min(wait * 2, 60_000);
+        });
+      };
+      start();
+      stops.push(() => {
+        clearTimeout(timer);
+        stop();
+      });
+    }
+
+    // Without a connection Firestore answers with what it has, which may be nothing.
+    const isGuess = (snapshot) => snapshot.metadata.fromCache && !snapshot.docs.length;
+
+    listen(
       fs.query(pulse.posts, fs.orderBy("createdAtMs", "desc"), fs.limit(100)),
       (snapshot) => {
-        onStatus?.("");
-        onUserPosts?.(snapshot.docs.map(readPost));
+        if (snapshot.metadata.fromCache) reportSync();
+        else onStatus?.("");
+        if (!isGuess(snapshot)) onUserPosts?.(snapshot.docs.map(readPost));
       },
       reportSync
     );
-    const stopOfficial = fs.onSnapshot(
+    listen(
       pulse.official,
-      (snapshot) => onOfficialInteractions?.(Object.fromEntries(snapshot.docs.map((item) => [item.id, readInteraction(item)]))),
+      (snapshot) => isGuess(snapshot) || onOfficialInteractions?.(Object.fromEntries(snapshot.docs.map((item) => [item.id, readInteraction(item)]))),
       reportSync
     );
 
     // Stays quiet on failure: the older league posts still show.
-    const stopOfficialPosts = fs.onSnapshot(
+    listen(
       fs.query(pulse.officialPosts, fs.orderBy("createdAtMs", "desc"), fs.limit(50)),
-      (snapshot) => onOfficialPosts?.(snapshot.docs.map(readOfficialPost)),
+      (snapshot) => isGuess(snapshot) || onOfficialPosts?.(snapshot.docs.map(readOfficialPost)),
       (error) => console.warn("League posts could not be read", error)
     );
 
     // The name a league reporter publishes under, or "" for everyone else.
-    async function reporterName(user) {
-      try {
-        return (await fs.getDoc(fs.doc(db, "pulseReporters", user.uid))).data()?.name || "";
-      } catch {
-        return "";
-      }
+    async function reporterName(user, accountId) {
+      const listed = (await fs.getDoc(fs.doc(db, "pulseReporters", user.uid))).data()?.name;
+      return listed || (accountId === OWNER.id ? OWNER.name : "");
     }
 
     async function readAccount(user) {
       const member = await fs.getDoc(fs.doc(pulse.members, user.uid));
       if (!member.exists()) return null;
-      const [profile, reporter] = await Promise.all([fs.getDoc(fs.doc(pulse.profiles, member.data().accountId)), reporterName(user)]);
+      const { accountId } = member.data();
+      const [profile, reporter] = await Promise.all([fs.getDoc(fs.doc(pulse.profiles, accountId)), reporterName(user, accountId)]);
       return profile.exists() ? { ...readProfile(profile), reporter } : null;
     }
 
     // While an account is being created, the login exists a moment before its
     // profile does, so the listener waits for the form to finish.
     let busy = false;
-    const stopAuth = authSdk.onAuthStateChanged(auth, async (user) => {
+    let accountTimer = 0;
+    async function showAccount(user, wait = 3_000) {
+      clearTimeout(accountTimer);
       if (busy) return;
       if (!user) {
         onAccount?.(null);
         return;
       }
       try {
-        onAccount?.(await readAccount(user));
-      } catch {
-        reportSync();
+        const account = await readAccount(user);
+        if (auth.currentUser?.uid === user.uid) onAccount?.(account);
+      } catch (error) {
+        console.warn("Could not read the account yet", error);
+        accountTimer = setTimeout(() => {
+          if (auth.currentUser?.uid === user.uid) showAccount(user, Math.min(wait * 2, 60_000));
+        }, wait);
       }
-    });
+    }
+    stops.push(authSdk.onAuthStateChanged(auth, (user) => showAccount(user)), () => clearTimeout(accountTimer));
 
     async function finishSignIn(work) {
       busy = true;
+      clearTimeout(accountTimer);
       try {
         const account = await work();
         onAccount?.(account);
@@ -230,10 +264,7 @@ export async function createPulseCloudStore({ onUserPosts, onOfficialPosts, onOf
       deleteReply: (post, reply) => fs.updateDoc(fs.doc(collectionFor(post), post.id), { replies: fs.arrayRemove(reply) }),
       toggleReplyLike,
       unsubscribe() {
-        stopPosts();
-        stopOfficial();
-        stopOfficialPosts();
-        stopAuth();
+        stops.forEach((stop) => stop());
       },
     };
   } catch (error) {
@@ -245,7 +276,7 @@ export async function createPulseCloudStore({ onUserPosts, onOfficialPosts, onOf
 
 // One-time read of every post, for a single account's profile page.
 export async function fetchAllPulsePosts() {
-  const nothing = { userPosts: [], officialPosts: [], officialInteractions: {} };
+  const nothing = { failed: true, userPosts: [], officialPosts: [], officialInteractions: {} };
   if (!firebaseConfigured()) return nothing;
   try {
     const { fs, posts, officialPosts, official } = await openPulse();
@@ -255,6 +286,7 @@ export async function fetchAllPulsePosts() {
       fs.getDocs(officialPosts).catch(() => ({ docs: [] })),
     ]);
     return {
+      failed: postDocs.metadata.fromCache && !postDocs.docs.length, // no connection
       userPosts: postDocs.docs.map(readPost),
       officialPosts: leagueDocs.docs.map(readOfficialPost),
       officialInteractions: Object.fromEntries(officialDocs.docs.map((item) => [item.id, readInteraction(item)])),

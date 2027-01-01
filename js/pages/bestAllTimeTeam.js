@@ -1,6 +1,6 @@
-import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701011559";
-import { setupLayout } from "../core/layout.js?v=202701011559";
-import { emptyPage, escapeHTML, initials, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011559";
+import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701011652";
+import { setupLayout } from "../core/layout.js?v=202701011652";
+import { emptyPage, escapeHTML, initials, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011652";
 
 setupLayout("best-all-time-team.html");
 setDocumentTitle("Best All-Time Team");

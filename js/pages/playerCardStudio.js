@@ -1,7 +1,7 @@
-import { loadAllSeasons } from "../core/dataLoader.js?v=202701011559";
-import { computeCombinedPlayerStats, computePlayerStats, getAwards, playerOVR } from "../core/leagueEngine.js?v=202701011559";
-import { setupLayout } from "../core/layout.js?v=202701011559";
-import { emptyPage, escapeHTML, getQueryParam, initials, setDocumentTitle, statusMessage, unique } from "../core/utils.js?v=202701011559";
+import { loadAllSeasons } from "../core/dataLoader.js?v=202701011652";
+import { computeCombinedPlayerStats, computePlayerStats, getAwards, playerOVR } from "../core/leagueEngine.js?v=202701011652";
+import { setupLayout } from "../core/layout.js?v=202701011652";
+import { emptyPage, escapeHTML, getQueryParam, initials, setDocumentTitle, statusMessage, unique } from "../core/utils.js?v=202701011652";
 
 setupLayout("player-card-studio.html");
 
@@ -187,7 +187,7 @@ function renderCard(ctx, player, photo) {
   ctx.fillText("LSL OVR", 600, 632);
   ctx.fillStyle = "#f5f5f2";
   ctx.font = "900 92px system-ui, 'Segoe UI', sans-serif";
-  ctx.fillText(String(player.ovr), 598, 732);
+  ctx.fillText(String(player.ovr ?? "N/A"), 598, 732);
 
   ctx.fillStyle = "#d5b56f";
   ctx.font = "900 25px system-ui, 'Segoe UI', sans-serif";
@@ -251,7 +251,7 @@ function playerTranscript(player) {
   const stats = keeper
     ? "Goalie games: " + (player.goalkeeperGames || "Not recorded") + "; goals-against average: " + (Number.isFinite(player.goalsAgainstPerGame) ? player.goalsAgainstPerGame.toFixed(2) : "Not recorded") + "; clean sheets: " + (Number.isFinite(player.cleanSheets) ? player.cleanSheets : "Not recorded") + "."
     : "Games: " + (player.gamesPlayed || 0) + "; goals: " + (player.goals || 0) + "; goals per game: " + (player.gamesPlayed ? (player.goals / player.gamesPlayed).toFixed(2) : "Not recorded") + ".";
-  return player.name + ", " + clean(player.position, "position not recorded") + ". OVR " + player.ovr + ". Latest recorded club: " + clean(player.latestTeam) + " (" + clean(player.latestSeason) + "). " + stats + " Wins, ties, losses: " + (player.wins || 0) + "-" + (player.ties || 0) + "-" + (player.losses || 0) + ". Honors: " + (player.honors.join("; ") || "none recorded") + ".";
+  return player.name + ", " + clean(player.position, "position not recorded") + ". OVR " + (player.ovr ?? "not rated") + ". Latest recorded club: " + clean(player.latestTeam) + " (" + clean(player.latestSeason) + "). " + stats + " Wins, ties, losses: " + (player.wins || 0) + "-" + (player.ties || 0) + "-" + (player.losses || 0) + ". Honors: " + (player.honors.join("; ") || "none recorded") + ".";
 }
 
 async function init() {

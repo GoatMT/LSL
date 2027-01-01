@@ -1,12 +1,12 @@
-import { setupLayout } from "../core/layout.js?v=202701011559";
-import { escapeHTML, getQueryParam, setDocumentTitle } from "../core/utils.js?v=202701011559";
-import { startFunFacts } from "../features/funFactCard.js?v=202701011559";
-import { createPulseCloudStore, fetchAllPulseAccounts } from "./pulseFirebase.js?v=202701011559";
-import { accountErrorMessage, passwordProblem, signUpProblem, usernameKey } from "./pulseAccounts.js?v=202701011559";
-import { ALERT_KINDS, alertChoices, NOTIFICATION_TEXT, notificationState, refreshNotifications, setAlert } from "./pulseNotifications.js?v=202701011559";
+import { setupLayout } from "../core/layout.js?v=202701011652";
+import { escapeHTML, getQueryParam, setDocumentTitle } from "../core/utils.js?v=202701011652";
+import { startFunFacts } from "../features/funFactCard.js?v=202701011652";
+import { createPulseCloudStore, fetchAllPulseAccounts } from "./pulseFirebase.js?v=202701011652";
+import { accountErrorMessage, passwordProblem, signUpProblem, usernameKey } from "./pulseAccounts.js?v=202701011652";
+import { ALERT_KINDS, alertChoices, NOTIFICATION_TEXT, notificationState, refreshNotifications, setAlert } from "./pulseNotifications.js?v=202701011652";
 import {
   accountDirectory, avatarMarkup, compressImageToDataUrl, compressImageToSquareDataUrl, icon, officialPosts, pulseProfileHref, rankedReplies, renderPostCard, renderReply,
-} from "./pulseShared.js?v=202701011559";
+} from "./pulseShared.js?v=202701011652";
 
 setupLayout("lsl-pulse.html");
 setDocumentTitle("LSL Pulse");
@@ -54,7 +54,12 @@ function toast(message) {
 }
 
 // Runs one change and reports a failure in plain words.
-async function attempt(work, fallback) {
+async function attempt(work, fallback, { online = true } = {}) {
+  // Without this, Firebase waits silently until the internet is back.
+  if (online && navigator.onLine === false) {
+    toast("You are offline. Connect to the internet and try again.");
+    return false;
+  }
   try {
     await work();
     return true;
@@ -397,11 +402,18 @@ function drawComments() {
   drawnComments = html;
   const list = $("[data-comments-list]");
   const scroll = list.scrollTop;
+  const focused = list.contains(document.activeElement) && Object.entries(document.activeElement.dataset)[0];
   list.innerHTML = html;
   list.scrollTop = scroll;
+  if (focused) list.querySelector(`[data-${focused[0].replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}="${focused[1]}"]`)?.focus({ preventScroll: true });
 }
 
+let draftFor = "";
+
 function openComments(postId) {
+  // A half-written comment stays with its own post.
+  if (draftFor !== postId) $("#pulse-comment-text").value = "";
+  draftFor = postId;
   state.commentsFor = postId;
   drawnComments = "";
   drawComments();
@@ -523,11 +535,12 @@ async function publishPost(form) {
   }
 
   const shared = { id: newId(), accountId: account.id, date: nowLabel(), body, imageDataUrl: state.photos[form.dataset.composer], createdAtMs: Date.now() };
+  if (official) shared.alert = alert.checked;
   const button = form.querySelector("[type=submit]");
   button.disabled = true;
   const sent = await attempt(
     () => (official
-      ? store.createOfficialPost({ ...shared, title: title.value.trim(), reporter: `Reported by ${account.reporter}`, alert: alert.checked })
+      ? store.createOfficialPost({ ...shared, title: title.value.trim(), reporter: `Reported by ${account.reporter}` })
       : store.createPost({ ...shared, type: "user", author: account.username, badge: "User Pulse", title: "", likesBy: [], dislikesBy: [], repostsBy: [], replies: [] })),
     "Your post was not sent."
   );
@@ -536,7 +549,7 @@ async function publishPost(form) {
   form.reset();
   setPhoto(form, "");
   drawCount(form);
-  toast(official ? "Published to Official." : "Posted.");
+  toast(!official ? "Posted." : shared.alert ? "Published. The alert goes out in about 5 to 10 minutes." : "Published to Official.");
 }
 
 // ---------- Notifications ----------
@@ -584,7 +597,7 @@ const clicks = {
   "[data-open-comments]": (button) => openComments(button.closest("[data-post-id]").dataset.postId),
   "[data-logout]": () => {
     $("[data-account]").close();
-    attempt(() => store.signOut(), "Could not log out.");
+    attempt(() => store.signOut(), "Could not log out.", { online: false });
   },
   "[data-react]": (button) => {
     const account = requireAccount();
@@ -608,8 +621,14 @@ const clicks = {
 };
 
 function bindEvents() {
+  // A window closes on a press outside it, not when a text selection ends there.
+  let pressed = null;
+  root.addEventListener("pointerdown", (event) => {
+    pressed = event.target;
+  });
   root.addEventListener("click", (event) => {
     if (event.target.matches("dialog")) {
+      if (pressed !== event.target) return;
       event.target.close();
       return;
     }
@@ -634,8 +653,14 @@ function bindEvents() {
     if (event.target.matches("[data-avatar-input]")) changePhoto(file);
     if (event.target.matches("[data-photo-input]")) {
       const form = event.target.closest("form");
-      attempt(async () => setPhoto(form, await compressImageToDataUrl(file)), "That photo could not be added.");
+      attempt(async () => setPhoto(form, await compressImageToDataUrl(file)), "That photo could not be added.", { online: false });
     }
+  });
+  // Enter in the headline moves on to the text instead of publishing.
+  composer("league").elements.title.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" || event.isComposing) return;
+    event.preventDefault();
+    composer("league").elements.body.focus();
   });
   Object.keys(SIDES).forEach((side) => {
     const form = composer(side);
@@ -659,6 +684,12 @@ async function init() {
   beat();
   startFunFacts($("[data-fun-fact]"), { onNew: beat });
   refreshNotifications();
+  // Keeps "5 min ago" true while the page stays open.
+  setInterval(() => {
+    if (document.hidden) return;
+    drawFeeds();
+    drawComments();
+  }, 60_000);
 
   store = await createPulseCloudStore({
     onStatus(message) {

@@ -1,11 +1,11 @@
-import { renderFormStrip } from "../../components/formStrip.js?v=202701011559";
-import { SITE } from "../core/config.js?v=202701011559";
-import { loadAllSeasons } from "../core/dataLoader.js?v=202701011559";
-import { renderStartingSevenPanel, setupStartingSevenGraphic } from "../features/teamStartingSeven.js?v=202701011559";
-import { calculateStandings, calculateTeamForm, calculateTeamRecord, computeCombinedPlayerStats, computePlayerStats, getAwards, getNextTeamMatch, isCompletedMatch, playersWithOVR, regularSeasonGameLabel, scoreText, teamOVR, winnerTeamId } from "../core/leagueEngine.js?v=202701011559";
-import { setupLayout } from "../core/layout.js?v=202701011559";
-import { emptyPage, escapeHTML, formatDate, getQueryParam, initials, leadershipRoleLabel, leadershipRoleShort, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011559";
-import { bindUserCollectionControls, recordRecentlyViewed, renderFollowButton } from "../features/userCollections.js?v=202701011559";
+import { renderFormStrip } from "../../components/formStrip.js?v=202701011652";
+import { SITE } from "../core/config.js?v=202701011652";
+import { loadAllSeasons } from "../core/dataLoader.js?v=202701011652";
+import { renderStartingSevenPanel, setupStartingSevenGraphic } from "../features/teamStartingSeven.js?v=202701011652";
+import { calculateStandings, calculateTeamForm, calculateTeamRecord, computeCombinedPlayerStats, computePlayerStats, getAwards, getNextTeamMatch, isCompletedMatch, playersWithOVR, regularSeasonGameLabel, scoreText, teamOVR, winnerTeamId } from "../core/leagueEngine.js?v=202701011652";
+import { setupLayout } from "../core/layout.js?v=202701011652";
+import { emptyPage, escapeHTML, formatDate, getQueryParam, initials, leadershipRoleLabel, leadershipRoleShort, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011652";
+import { bindUserCollectionControls, recordRecentlyViewed, renderFollowButton } from "../features/userCollections.js?v=202701011652";
 
 setupLayout("teams.html");
 
@@ -548,7 +548,7 @@ function render(allData) {
   const standingRow = calculateStandings(data, { division: team.division }).find((row) => row.teamId === team.id);
   const nextMatch = getNextTeamMatch(allData, team.id);
   const ratings = playerRatingMap(allData);
-  const players = teamPlayers(data, team.id).map((player) => ({ ...player, ovr: ratings.get(player.id) || 60 }));
+  const players = teamPlayers(data, team.id).map((player) => ({ ...player, ovr: ratings.get(player.id) ?? null }));
   const matches = teamMatches(data, team.id);
 
   recordRecentlyViewed({ type: "team", id: team.id, name: team.name, href: `./team.html?id=${encodeURIComponent(team.id)}&season=${encodeURIComponent(data.year)}` });

@@ -1,5 +1,5 @@
-import { SITE } from "../core/config.js?v=202701011559";
-import { loadAllSeasons } from "../core/dataLoader.js?v=202701011559";
+import { SITE } from "../core/config.js?v=202701011652";
+import { loadAllSeasons } from "../core/dataLoader.js?v=202701011652";
 import {
   computeCombinedPlayerStats,
   computePlayerStats,
@@ -7,8 +7,8 @@ import {
   playerOVR,
   playerTeamForMatch,
   winnerTeamId,
-} from "../core/leagueEngine.js?v=202701011559";
-import { setupLayout } from "../core/layout.js?v=202701011559";
+} from "../core/leagueEngine.js?v=202701011652";
+import { setupLayout } from "../core/layout.js?v=202701011652";
 import {
   controlSelect,
   escapeHTML,
@@ -17,7 +17,7 @@ import {
   setDocumentTitle,
   statusMessage,
   teamProfileHref,
-} from "../core/utils.js?v=202701011559";
+} from "../core/utils.js?v=202701011652";
 
 setupLayout("player-vs-player.html");
 setDocumentTitle("Player vs Player");
@@ -521,6 +521,7 @@ function comparisonVerdict(leftStats, rightStats, leftEntry, rightEntry) {
   const rightReasons = [];
 
   verdictMetrics.forEach((metric) => {
+    if (leftStats[metric.key] === null || rightStats[metric.key] === null) return;
     const leftValue = Number(leftStats[metric.key]);
     const rightValue = Number(rightStats[metric.key]);
     if (!Number.isFinite(leftValue) || !Number.isFinite(rightValue) || leftValue === rightValue) return;

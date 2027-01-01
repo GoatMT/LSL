@@ -1,6 +1,10 @@
 // Copied by scripts/copy-to-functions.mjs. Edit js/core/leagueEngine.js instead.
 import { playoffRulesFor } from "./config.js";
 import { byId, formatPercent, unique } from "./utils.js";
+import { addResults, addTally, emptyTally, seasonTallies, tallyKey } from "../models/overallRating.js";
+
+// Ratings have their own file. Pages can keep asking the league engine for them.
+export { playerOVR, playersWithOVR, ratingDetails, teamOVR } from "../models/overallRating.js";
 
 function entries(value) {
   return Array.isArray(value) ? value : value && typeof value === "object" ? [value] : [];
@@ -474,13 +478,6 @@ function isGoalkeeperPosition(position = "") {
   return /goal|keeper|goalie|gk/i.test(String(position));
 }
 
-function playerRoleFlags(player = {}) {
-  const position = String(player.position || "");
-  const goalkeeper = isGoalkeeperPosition(position);
-  const field = !goalkeeper || /field|forward|defender|midfielder|striker|winger/i.test(position);
-  return { goalkeeper, field };
-}
-
 function goalkeeperMatchStats(data, players, allowedStages) {
   const matches = [];
   if (allowedStages.includes("regular")) {
@@ -528,27 +525,29 @@ function goalkeeperMatchStats(data, players, allowedStages) {
   return totals;
 }
 
+// The same games that count toward a player's record. Scorers are only in the match file, which
+// sometimes lists a playoff game with home and away the other way round from the bracket.
+function gamesForRatings(data, allowedStages) {
+  const recorded = entries(data.matches);
+  const teams = teamMap(data);
+  const sameTeams = (a, b) => a.homeTeamId && [a.homeTeamId, a.awayTeamId].sort().join() === [b.homeTeamId, b.awayTeamId].sort().join();
+  const regular = recorded.filter((match) => match.stage === "regular");
+  const inMatchFile = recorded.filter((match) => match.stage === "playoffs");
+  const bracket = playoffBracketMatches(data).map((match) => ({ ...match, scorers: inMatchFile.find((item) => sameTeams(item, match))?.scorers }));
+  return [...(allowedStages.includes("regular") ? regular : []), ...(allowedStages.includes("playoffs") ? (bracket.length ? bracket : inMatchFile) : [])]
+    .filter((match) => isCompletedMatch(match))
+    .map((match) => ({ ...match, division: match.division || teams.get(match.homeTeamId)?.division || "" }));
+}
+
 export function computePlayerStats(data, { stage = "all" } = {}) {
   const players = playerMap(data);
   const stats = new Map();
   const allowedStages = stage === "all" ? ["regular", "playoffs"] : [stage];
-  const standingsByDivision = new Map();
-  const championshipTeams = new Set(
-    (data.awards?.awards || [])
-      .filter((award) => award.category === "Champion Team" && award.teamId)
-      .map((award) => award.teamId)
-  );
-  const teamFinishScoreFor = (player) => {
-    if (!player.teamId || !player.division) return 0;
-    if (!standingsByDivision.has(player.division)) {
-      standingsByDivision.set(player.division, calculateStandings(data, { division: player.division }));
-    }
-    const standings = standingsByDivision.get(player.division);
-    const row = standings.find((standing) => standing.teamId === player.teamId);
-    if (!row || row.gp <= 0) return 0;
-    if (standings.length <= 1) return 1;
-    return Math.min(1, Math.max(0, (standings.length - row.rank) / (standings.length - 1)));
-  };
+  const tallies = seasonTallies({
+    players,
+    matches: gamesForRatings(data, allowedStages),
+    teamFor: playerTeamForMatch,
+  });
 
   players.forEach((player) => {
     stats.set(player.id, {
@@ -563,8 +562,6 @@ export function computePlayerStats(data, { stage = "all" } = {}) {
         wins: 0,
         ties: 0,
         losses: 0,
-        championshipWon: championshipTeams.has(player.teamId),
-        teamFinishScore: teamFinishScoreFor(player),
         achievements: unique([
           ...(player.achievements || []),
           ...teamAwardAchievements(data, player.teamId),
@@ -643,6 +640,7 @@ export function computePlayerStats(data, { stage = "all" } = {}) {
       const goalkeeperGames = goalie?.games || 0;
       return {
         ...row,
+        ratingTally: addResults(tallies.get(row.id) || emptyTally(), row),
         points: row.goals + row.assists,
         mvpScore: row.goals,
         goalsAgainst: goalie ? goalie.goalsAgainst : null,
@@ -652,18 +650,6 @@ export function computePlayerStats(data, { stage = "all" } = {}) {
       };
     })
     .sort((a, b) => b.points - a.points || b.goals - a.goals || b.shots - a.shots || a.name.localeCompare(b.name));
-}
-
-function ovrScoringTotals(stats = {}) {
-  const totalGoals = Number(stats.goals) || 0;
-  const totalGamesPlayed = Number(stats.gamesPlayed) || 0;
-  const playoffGoals = Number(stats.playoffGoals) || 0;
-  const playoffGamesPlayed = Number(stats.playoffGamesPlayed) || 0;
-  const playoffScoringQualifies = playoffGoals >= 2;
-  return {
-    goals: playoffScoringQualifies ? totalGoals : Math.max(0, totalGoals - playoffGoals),
-    gamesPlayed: playoffScoringQualifies ? totalGamesPlayed : Math.max(0, totalGamesPlayed - playoffGamesPlayed),
-  };
 }
 
 export function computeCombinedPlayerStats(seasons, options = {}) {
@@ -709,47 +695,10 @@ export function computeCombinedPlayerStats(seasons, options = {}) {
         goalsAgainst: 0,
         goalkeeperGames: 0,
         cleanSheets: 0,
-        ovrOverride: row.ovrOverride,
-        divisionStats: {},
+        ratingTallies: {},
       };
-      const divisionKey = row.division || "Unknown";
-      const divisionTotals = existing.divisionStats[divisionKey] || {
-        goals: 0,
-        gamesPlayed: 0,
-        wins: 0,
-        ties: 0,
-        losses: 0,
-        goalsAgainst: 0,
-        goalkeeperGames: 0,
-        cleanSheets: 0,
-        championshipScore: 0,
-        teamFinishTotal: 0,
-        teamFinishSamples: 0,
-        achievements: [],
-        regularGoals: 0,
-        playoffGoals: 0,
-        regularGamesPlayed: 0,
-        playoffGamesPlayed: 0,
-      };
-      divisionTotals.goals += row.goals;
-      divisionTotals.gamesPlayed += row.gamesPlayed;
-      divisionTotals.wins += row.wins;
-      divisionTotals.ties += row.ties;
-      divisionTotals.losses += row.losses;
-      divisionTotals.regularGoals += Number(regularRow?.goals) || 0;
-      divisionTotals.playoffGoals += Number(playoffRow?.goals) || 0;
-      divisionTotals.regularGamesPlayed += Number(regularRow?.gamesPlayed) || 0;
-      divisionTotals.playoffGamesPlayed += Number(playoffRow?.gamesPlayed) || 0;
-      if (Number.isFinite(row.goalsAgainst)) divisionTotals.goalsAgainst += row.goalsAgainst;
-      if (Number.isFinite(row.goalkeeperGames)) divisionTotals.goalkeeperGames += row.goalkeeperGames;
-      if (Number.isFinite(row.cleanSheets)) divisionTotals.cleanSheets += row.cleanSheets;
-      divisionTotals.championshipScore = Math.max(divisionTotals.championshipScore, row.championshipWon ? 1 : 0);
-      if (row.gamesPlayed > 0) {
-        divisionTotals.teamFinishTotal += Number(row.teamFinishScore) || 0;
-        divisionTotals.teamFinishSamples += 1;
-      }
-      divisionTotals.achievements = unique([...(divisionTotals.achievements || []), ...(row.achievements || [])]);
-      existing.divisionStats[divisionKey] = divisionTotals;
+      const ratingKey = tallyKey(row.division, row.position);
+      existing.ratingTallies[ratingKey] = addTally(existing.ratingTallies[ratingKey] || emptyTally(), row.ratingTally);
       existing.goals += row.goals;
       existing.assists += row.assists;
       existing.shots += row.shots;
@@ -767,7 +716,6 @@ export function computeCombinedPlayerStats(seasons, options = {}) {
       if (Number.isFinite(row.goalsAgainst)) existing.goalsAgainst += row.goalsAgainst;
       if (Number.isFinite(row.goalkeeperGames)) existing.goalkeeperGames += row.goalkeeperGames;
       if (Number.isFinite(row.cleanSheets)) existing.cleanSheets += row.cleanSheets;
-      if (Number.isFinite(row.ovrOverride)) existing.ovrOverride = row.ovrOverride;
       existing.achievements = unique([...(existing.achievements || []), ...(row.achievements || [])]);
       existing.name = row.name || existing.name;
       existing.teamId = row.teamId || existing.teamId;
@@ -783,272 +731,14 @@ export function computeCombinedPlayerStats(seasons, options = {}) {
   });
   return [...map.values()]
     .map((row) => {
-      const divisionStats = Object.fromEntries(
-        Object.entries(row.divisionStats).map(([division, stats]) => [
-          division,
-          (() => {
-            const scoring = ovrScoringTotals(stats);
-            return {
-              ...stats,
-              scoringGoals: scoring.goals,
-              scoringGamesPlayed: scoring.gamesPlayed,
-              teamFinishScore: stats.teamFinishSamples ? stats.teamFinishTotal / stats.teamFinishSamples : 0,
-            };
-          })(),
-        ])
-      );
-      const divisionValues = Object.values(divisionStats);
-      const finishSamples = divisionValues.reduce((sum, stats) => sum + (Number(stats.teamFinishSamples) || 0), 0);
-      const scoring = ovrScoringTotals(row);
       return {
         ...row,
-        divisionStats,
-        scoringGoals: scoring.goals,
-        scoringGamesPlayed: scoring.gamesPlayed,
-        championshipWon: divisionValues.some((stats) => Number(stats.championshipScore) > 0),
-        teamFinishScore: finishSamples
-          ? divisionValues.reduce((sum, stats) => sum + (Number(stats.teamFinishScore) || 0) * (Number(stats.teamFinishSamples) || 0), 0) / finishSamples
-          : 0,
         goalsAgainst: row.goalkeeperGames ? row.goalsAgainst : null,
         cleanSheets: row.goalkeeperGames ? row.cleanSheets : null,
         goalsAgainstPerGame: row.goalkeeperGames ? row.goalsAgainst / row.goalkeeperGames : null,
       };
     })
     .sort((a, b) => b.points - a.points || b.goals - a.goals || b.shots - a.shots || a.name.localeCompare(b.name));
-}
-
-const OVR_SENIOR_WEIGHT = 0.9;
-const OVR_JUNIOR_WEIGHT = 0.1;
-const OVR_FIELD_WEIGHTS = {
-  goals: 30,
-  awards: 10,
-  gamesPlayed: 5,
-  wins: 25,
-  goalsPerGame: 30,
-};
-const OVR_GOALKEEPER_WEIGHTS = {
-  goals: 5,
-  winRate: 40,
-  gamesPlayed: 15,
-  goalsAgainst: 20,
-  goalsAgainstPerGame: 35,
-};
-const OVR_GOALKEEPER_REDUCTION = 0.97;
-
-function countOvrAchievements(achievements = [], pattern) {
-  return achievements.filter((achievement) => pattern.test(String(achievement)) && !/Team MVP/i.test(String(achievement))).length;
-}
-
-function ovrDivisionProfile(player = {}) {
-  const divisionStats = player.divisionStats || {};
-  const seniors = divisionStats.Seniors;
-  const juniors = divisionStats.Juniors;
-  const hasSeniors = Number(seniors?.gamesPlayed) > 0;
-  const hasJuniors = Number(juniors?.gamesPlayed) > 0;
-  const fallbackAchievements = player.achievements || [];
-
-  if (!hasSeniors && !hasJuniors) {
-    const scoringGoals = Number(player.scoringGoals ?? player.goals) || 0;
-    const scoringGamesPlayed = Number(player.scoringGamesPlayed ?? player.gamesPlayed) || 0;
-    return {
-      goals: scoringGoals,
-      gamesPlayed: Number(player.gamesPlayed) || 0,
-      wins: Number(player.wins) || 0,
-      ties: Number(player.ties) || 0,
-      losses: Number(player.losses) || 0,
-        goalsAgainst: Number(player.goalsAgainst) || 0,
-        goalkeeperGames: Number(player.goalkeeperGames) || 0,
-        goalsPerGame: scoringGamesPlayed > 0 ? scoringGoals / scoringGamesPlayed : 0,
-        goalsAgainstPerGame: Number(player.goalsAgainstPerGame) || 0,
-      championshipScore: player.championshipWon ? 1 : 0,
-      teamFinishScore: Number(player.teamFinishScore) || 0,
-      mvpCount: countOvrAchievements(fallbackAchievements, /\bMVP\b/i),
-      awardCount: countOvrAchievements(fallbackAchievements, /(?:\bMVP\b|Golden Boot)/i),
-      juniorOnly: /juniors?/i.test(String(player.division || "")),
-    };
-  }
-
-  const blend = (key) => {
-    const seniorValue = Number(seniors?.[key]) || 0;
-    const juniorValue = Number(juniors?.[key]) || 0;
-    if (hasSeniors && hasJuniors) return seniorValue * OVR_SENIOR_WEIGHT + juniorValue * OVR_JUNIOR_WEIGHT;
-    return hasSeniors ? seniorValue : juniorValue;
-  };
-  const blendAchievements = (pattern) => {
-    const seniorValue = countOvrAchievements(seniors?.achievements || [], pattern);
-    const juniorValue = countOvrAchievements(juniors?.achievements || [], pattern);
-    if (hasSeniors && hasJuniors) return seniorValue * OVR_SENIOR_WEIGHT + juniorValue * OVR_JUNIOR_WEIGHT;
-    return hasSeniors ? seniorValue : juniorValue;
-  };
-  const goalsAgainst = blend("goalsAgainst");
-  const goalkeeperGames = blend("goalkeeperGames");
-  const seniorScoringGoals = Number(seniors?.scoringGoals ?? seniors?.goals) || 0;
-  const juniorScoringGoals = Number(juniors?.scoringGoals ?? juniors?.goals) || 0;
-  const seniorScoringGamesPlayed = Number(seniors?.scoringGamesPlayed ?? seniors?.gamesPlayed) || 0;
-  const juniorScoringGamesPlayed = Number(juniors?.scoringGamesPlayed ?? juniors?.gamesPlayed) || 0;
-  const seniorGoalsPerGame = hasSeniors && seniorScoringGamesPlayed > 0
-    ? seniorScoringGoals / seniorScoringGamesPlayed
-    : 0;
-  const juniorGoalsPerGame = hasJuniors && juniorScoringGamesPlayed > 0
-    ? juniorScoringGoals / juniorScoringGamesPlayed
-    : 0;
-  const seniorGoalsAgainstPerGame = hasSeniors && Number(seniors.goalkeeperGames) > 0
-    ? (Number(seniors.goalsAgainst) || 0) / Number(seniors.goalkeeperGames)
-    : 0;
-  const juniorGoalsAgainstPerGame = hasJuniors && Number(juniors.goalkeeperGames) > 0
-    ? (Number(juniors.goalsAgainst) || 0) / Number(juniors.goalkeeperGames)
-    : 0;
-
-  return {
-      goals: blend("scoringGoals"),
-      goalsPerGame: hasSeniors && hasJuniors
-        ? seniorGoalsPerGame * OVR_SENIOR_WEIGHT + juniorGoalsPerGame * OVR_JUNIOR_WEIGHT
-        : hasSeniors ? seniorGoalsPerGame : juniorGoalsPerGame,
-      gamesPlayed: blend("gamesPlayed"),
-    wins: blend("wins"),
-    ties: blend("ties"),
-    losses: blend("losses"),
-    goalsAgainst,
-    goalkeeperGames,
-    championshipScore: blend("championshipScore"),
-    teamFinishScore: blend("teamFinishScore"),
-      goalsAgainstPerGame: hasSeniors && hasJuniors
-        ? seniorGoalsAgainstPerGame * OVR_SENIOR_WEIGHT + juniorGoalsAgainstPerGame * OVR_JUNIOR_WEIGHT
-        : hasSeniors ? seniorGoalsAgainstPerGame : juniorGoalsAgainstPerGame,
-    mvpCount: blendAchievements(/\bMVP\b/i),
-    awardCount: blendAchievements(/(?:\bMVP\b|Golden Boot)/i),
-    juniorOnly: !hasSeniors && hasJuniors,
-  };
-}
-
-// Rating one player compares them with the whole pool, and rating the pool does
-// that for everybody. Keep the pool's maximums and scores while one synchronous
-// pass runs, then drop them so later data changes are always picked up.
-let ratingPools = null;
-
-function ratingPool(pool) {
-  if (!ratingPools) {
-    ratingPools = new WeakMap();
-    queueMicrotask(() => {
-      ratingPools = null;
-    });
-  }
-  let entry = ratingPools.get(pool);
-  if (!entry || entry.size !== pool.length) {
-    entry = { size: pool.length, scores: null, field: null, goalkeeper: null };
-    const field = pool.filter((item) => playerRoleFlags(item).field);
-    const goalkeepers = pool.filter((item) => playerRoleFlags(item).goalkeeper);
-    if (field.length) entry.field = fieldMaximums(field);
-    if (goalkeepers.length) entry.goalkeeper = goalkeeperMaximums(goalkeepers);
-    ratingPools.set(pool, entry);
-  }
-  return entry;
-}
-
-function highest(profiles, key) {
-  return profiles.reduce((best, item) => Math.max(best, Number(item[key]) || 0), 1);
-}
-
-function fieldMaximums(players) {
-  const profiles = players.map(ovrDivisionProfile);
-  return {
-    goals: highest(profiles, "goals"),
-    awardCount: highest(profiles, "awardCount"),
-    gamesPlayed: highest(profiles, "gamesPlayed"),
-    wins: highest(profiles, "wins"),
-    goalsPerGame: highest(profiles, "goalsPerGame"),
-  };
-}
-
-function goalkeeperMaximums(players) {
-  const profiles = players.map(ovrDivisionProfile).filter((item) => item.goalkeeperGames > 0);
-  return {
-    goals: highest(profiles, "goals"),
-    gamesPlayed: highest(profiles, "gamesPlayed"),
-    goalsAgainst: highest(profiles, "goalsAgainst"),
-    goalsAgainstPerGame: highest(profiles, "goalsAgainstPerGame"),
-  };
-}
-
-export function playerRatingScore(player = {}, comparisonPlayers = []) {
-  const pool = comparisonPlayers.length ? comparisonPlayers : [player];
-  const roles = playerRoleFlags(player);
-  const profile = ovrDivisionProfile(player);
-  const shared = ratingPool(pool);
-  const fieldMax = shared.field || fieldMaximums([player]);
-  const goalkeeperMax = shared.goalkeeper || goalkeeperMaximums([player]);
-  const normalize = (value, maximum) => Math.min(1, Math.max(0, (Number(value) || 0) / maximum));
-  const fieldScore = roles.field
-    ? (
-        normalize(profile.goals, fieldMax.goals) * OVR_FIELD_WEIGHTS.goals +
-        normalize(profile.awardCount, fieldMax.awardCount) * OVR_FIELD_WEIGHTS.awards +
-        normalize(profile.gamesPlayed, fieldMax.gamesPlayed) * OVR_FIELD_WEIGHTS.gamesPlayed +
-        normalize(profile.wins, fieldMax.wins) * OVR_FIELD_WEIGHTS.wins +
-        normalize(profile.goalsPerGame, fieldMax.goalsPerGame) * OVR_FIELD_WEIGHTS.goalsPerGame
-      )
-    : 0;
-  const goalkeeperGames = Math.max(0, Number(profile.gamesPlayed) || 0);
-  const goalkeeperWinRate = goalkeeperGames > 0
-    ? Math.min(1, Math.max(0, (Number(profile.wins) || 0) / goalkeeperGames))
-    : 0;
-  const goalkeeperGoalsAgainstScore = goalkeeperGames > 0
-    ? 1 - normalize(profile.goalsAgainst, goalkeeperMax.goalsAgainst)
-    : 0;
-  const goalkeeperGaaScore = goalkeeperGames > 0
-    ? 1 - normalize(profile.goalsAgainstPerGame, goalkeeperMax.goalsAgainstPerGame)
-    : 0;
-  const goalkeeperScore = roles.goalkeeper
-    ? Math.min(99,
-        normalize(profile.goals, goalkeeperMax.goals) * OVR_GOALKEEPER_WEIGHTS.goals +
-        goalkeeperWinRate * OVR_GOALKEEPER_WEIGHTS.winRate +
-        normalize(goalkeeperGames, goalkeeperMax.gamesPlayed) * OVR_GOALKEEPER_WEIGHTS.gamesPlayed +
-        goalkeeperGoalsAgainstScore * OVR_GOALKEEPER_WEIGHTS.goalsAgainst +
-        goalkeeperGaaScore * OVR_GOALKEEPER_WEIGHTS.goalsAgainstPerGame
-      )
-    : 0;
-
-  if (roles.field && roles.goalkeeper) return fieldScore * 0.5 + goalkeeperScore * 0.5;
-  return roles.goalkeeper ? goalkeeperScore : fieldScore;
-}
-
-function ratingFromScore(score, scores, juniorOnly) {
-  const uniqueScores = [...new Set(scores)].sort((a, b) => a - b);
-  if (uniqueScores.length === 1) return juniorOnly ? Math.round(50 * 0.9) : 50;
-  const rank = uniqueScores.indexOf(score);
-  const percentile = rank < 0 ? 0 : rank / (uniqueScores.length - 1);
-  const rating = Math.round(50 + percentile * 49);
-  return juniorOnly ? Math.round(rating * 0.9) : rating;
-}
-
-export function playerOVR(player = {}, comparisonPlayers = []) {
-  const pool = comparisonPlayers.length ? comparisonPlayers : [player];
-  const score = playerRatingScore(player, pool);
-  const profile = ovrDivisionProfile(player);
-  const roles = playerRoleFlags(player);
-  if (roles.goalkeeper && !roles.field) {
-    const calibratedRating = Math.round(50 + Math.min(99, Math.max(0, score)) * 0.4);
-    const loweredRating = Math.round(calibratedRating * OVR_GOALKEEPER_REDUCTION);
-    return profile.juniorOnly ? Math.round(loweredRating * 0.9) : loweredRating;
-  }
-  const shared = ratingPool(pool);
-  shared.scores ??= pool.map((item) => playerRatingScore(item, pool));
-  return ratingFromScore(score, shared.scores, profile.juniorOnly);
-}
-
-export function playersWithOVR(players = [], comparisonPlayers = players) {
-  const pool = comparisonPlayers.length ? comparisonPlayers : players;
-  return players.map((player) => ({
-    ...player,
-    ovr: playerOVR(player, pool),
-  }));
-}
-
-export function teamOVR(team = {}, playerRatings = new Map()) {
-  const ratings = (team.roster || [])
-    .map((player) => Number(playerRatings.get(player.id)))
-    .filter(Number.isFinite);
-  if (!ratings.length) return null;
-  return Math.round(ratings.reduce((sum, rating) => sum + rating, 0) / ratings.length);
 }
 
 export function buildPlayerCareer(seasons, playerId, options = {}) {

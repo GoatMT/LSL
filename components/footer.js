@@ -1,5 +1,5 @@
-import { SITE } from "../js/core/config.js?v=202701011559";
-import { escapeHTML } from "../js/core/utils.js?v=202701011559";
+import { SITE } from "../js/core/config.js?v=202701011652";
+import { escapeHTML } from "../js/core/utils.js?v=202701011652";
 
 export function renderFooter() {
   const year = new Date().getFullYear();
@@ -9,7 +9,6 @@ export function renderFooter() {
         <div class="footer-copy">
           <strong>${escapeHTML(SITE.name)}</strong>
           <span class="footer-tagline">Built with the speed and skill of our players.</span>
-          <span class="footer-shoutout">Shoutout: Abdul Ghiyas Solyman, Taaha Nakhuda &amp; Ishaaq Ali.</span>
           <small class="footer-copyright">&copy; ${year} Lantern Soccer League</small>
         </div>
         <div class="footer-partners" aria-label="League partners and games">

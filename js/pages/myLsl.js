@@ -1,6 +1,6 @@
-import { setupLayout } from "../core/layout.js?v=202701011559";
-import { escapeHTML, setDocumentTitle } from "../core/utils.js?v=202701011559";
-import { bindUserCollectionControls, getUserCollections, renderCollectionLink } from "../features/userCollections.js?v=202701011559";
+import { setupLayout } from "../core/layout.js?v=202701011652";
+import { escapeHTML, setDocumentTitle } from "../core/utils.js?v=202701011652";
+import { bindUserCollectionControls, getUserCollections, renderCollectionLink } from "../features/userCollections.js?v=202701011652";
 
 setupLayout("my-lsl.html");
 

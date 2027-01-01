@@ -1,5 +1,5 @@
-import { loginEmail, usernameKey } from "./pulseAccounts.js?v=202701011559";
-import { ADMIN_APP_NAME, firebaseConfigured, firebaseService } from "./firebaseClient.js?v=202701011559";
+import { loginEmail, OWNER, usernameKey } from "./pulseAccounts.js?v=202701011652";
+import { ADMIN_APP_NAME, firebaseConfigured, firebaseService } from "./firebaseClient.js?v=202701011652";
 
 // League admin sign-in, shared by admin.html and the Live Match Centre.
 // A login is an admin only when the project owner has created
@@ -9,7 +9,6 @@ import { ADMIN_APP_NAME, firebaseConfigured, firebaseService } from "./firebaseC
 //
 // The owner is the login behind the GoatMT Pulse account. firestore.rules checks the
 // same profile (isOwner), so only that login can ask for an emergency alert.
-const OWNER_ACCOUNT = "goatmt";
 
 export async function createLeagueAdminClient({ onAuthChange, ownerMayEnter = false } = {}) {
   if (!firebaseConfigured()) return null;
@@ -25,7 +24,7 @@ export async function createLeagueAdminClient({ onAuthChange, ownerMayEnter = fa
     return (await fs.getDoc(fs.doc(db, "pulseAdmins", user.uid))).exists();
   }
 
-  const isOwner = async (user) => (await fs.getDoc(fs.doc(db, "lslPulse", "main", "profiles", OWNER_ACCOUNT))).data()?.uid === user.uid;
+  const isOwner = async (user) => (await fs.getDoc(fs.doc(db, "lslPulse", "main", "profiles", OWNER.id))).data()?.uid === user.uid;
 
   const stopAuth = authSdk.onAuthStateChanged(auth, async (user) => {
     if (!user) {
@@ -35,7 +34,7 @@ export async function createLeagueAdminClient({ onAuthChange, ownerMayEnter = fa
     try {
       const [admin, owner] = await Promise.all([isAdmin(user), ownerMayEnter ? isOwner(user) : false]);
       if (admin || owner) {
-        onAuthChange?.({ user: { email: owner ? "GoatMT" : user.email || "Admin account" }, isAdmin: admin, isOwner: owner });
+        onAuthChange?.({ user: { email: owner ? OWNER.name : user.email || "Admin account" }, isAdmin: admin, isOwner: owner });
         return;
       }
       await authSdk.signOut(auth);

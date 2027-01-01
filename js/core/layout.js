@@ -1,8 +1,8 @@
-import { renderFooter } from "../../components/footer.js?v=202701011559";
-import { hydrateNavbar, renderNavbar } from "../../components/navbar.js?v=202701011559";
-import { initGlobalAudioDock } from "../../components/liveAudioDock.js?v=202701011559";
-import { hydrateTabs } from "../../components/tabs.js?v=202701011559";
-import { initPageAnimations } from "./animations.js?v=202701011559";
+import { renderFooter } from "../../components/footer.js?v=202701011652";
+import { hydrateNavbar, renderNavbar } from "../../components/navbar.js?v=202701011652";
+import { initGlobalAudioDock } from "../../components/liveAudioDock.js?v=202701011652";
+import { hydrateTabs } from "../../components/tabs.js?v=202701011652";
+import { initPageAnimations } from "./animations.js?v=202701011652";
 
 // Shared page shell: navigation, footer, audio dock, animations and PWA registration.
 // Every page controller in js/pages/ calls setupLayout("<its page>.html") first.

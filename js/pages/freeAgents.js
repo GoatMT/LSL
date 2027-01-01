@@ -1,8 +1,8 @@
-import { SITE } from "../core/config.js?v=202701011559";
-import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701011559";
-import { computeCombinedPlayerStats, computePlayerStats, playersWithOVR } from "../core/leagueEngine.js?v=202701011559";
-import { escapeHTML, initials, setDocumentTitle, slugify, statusMessage, unique } from "../core/utils.js?v=202701011559";
-import { setupLayout } from "../core/layout.js?v=202701011559";
+import { SITE } from "../core/config.js?v=202701011652";
+import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701011652";
+import { computeCombinedPlayerStats, computePlayerStats, playersWithOVR } from "../core/leagueEngine.js?v=202701011652";
+import { escapeHTML, initials, setDocumentTitle, slugify, statusMessage, unique } from "../core/utils.js?v=202701011652";
+import { setupLayout } from "../core/layout.js?v=202701011652";
 
 setupLayout("free-agents.html");
 setDocumentTitle("Free Agents");
@@ -221,7 +221,7 @@ function buildFreeAgents(allData, news, articles) {
         losses,
         goalsPerGame: games ? goals / games : 0,
         winRate: games ? wins / games : 0,
-        ovr: ratings.get(record.id) || 50,
+        ovr: ratings.get(record.id) ?? null,
         championships: champions.get(record.id) || 0,
       };
     })
@@ -356,7 +356,7 @@ function renderRows(players, allPlayers) {
               <td class="free-agent-chart-cell">${bar(player.goals, maxGoals)}</td>
               <td class="free-agent-number">${escapeHTML(player.gamesPlayed)}</td>
               <td><span class="free-agent-record">${escapeHTML(player.wins)}<span>W</span> - ${escapeHTML(player.ties)}<span>D</span> - ${escapeHTML(player.losses)}<span>L</span></span></td>
-              <td><span class="free-agent-ovr">${escapeHTML(player.ovr)}</span></td>
+              <td><span class="free-agent-ovr">${escapeHTML(player.ovr ?? "N/A")}</span></td>
               <td><a class="button secondary free-agent-profile-link" href="./player.html?id=${encodeURIComponent(player.id)}">View Profile</a></td>
             </tr>
           `).join("")}

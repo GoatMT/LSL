@@ -1,208 +1,98 @@
-import { SITE } from "../core/config.js?v=202701011559";
-import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701011559";
-import { decorateCoachGrade } from "../models/coachRatings.js?v=202701011559";
-import { calculateTeamRecord, computeCombinedPlayerStats, computePlayerStats, playersWithOVR } from "../core/leagueEngine.js?v=202701011559";
-import { escapeHTML, formatPercent, setDocumentTitle, slugify, statusMessage, teamProfileHref, unique } from "../core/utils.js?v=202701011559";
-import { setupLayout } from "../core/layout.js?v=202701011559";
-import { buildTeamCodeMap, formatTeamLabel, teamCodeFor, teamCodeForTeam } from "../core/teamNames.js?v=202701011559";
+import { SITE } from "../core/config.js?v=202701011652";
+import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701011652";
+import { decorateCoachGrade } from "../models/coachRatings.js?v=202701011652";
+import { calculateTeamRecord, computeCombinedPlayerStats, computePlayerStats, playersWithOVR } from "../core/leagueEngine.js?v=202701011652";
+import { escapeHTML, formatPercent, setDocumentTitle, slugify, statusMessage, teamProfileHref, unique } from "../core/utils.js?v=202701011652";
+import { setupLayout } from "../core/layout.js?v=202701011652";
+import { buildTeamCodeMap, formatTeamLabel, teamCodeFor } from "../core/teamNames.js?v=202701011652";
+import { joinWords, ordinal, pickField, plainText, plural, readView, saveView, searchField, sharePlaces, tabRow, teamCrest } from "../features/statBook.js?v=202701011652";
 
 setupLayout("all-time.html");
-setDocumentTitle("All Time Stats");
+setDocumentTitle("All-Time Stats");
 
 const root = document.getElementById("page-root");
 const ALL_TIME_DATA_FILES = ["teams", "players", "coaches", "matches", "playoffs", "awards"];
-let globalPlayerRatings = new Map();
-let coachRatings = {};
-let teamCodeMap = new Map();
-const state = {
-  view: "players",
-  stage: "regular",
-  division: "All",
-  season: "All",
-  week: "All",
-  playersExpanded: false,
-  coachesExpanded: false,
-  teamsExpanded: false,
-  playerSort: "rank",
-  playerDir: "asc",
-  coachSort: "rank",
-  coachDir: "asc",
-  teamSort: "rank",
-  teamDir: "asc",
-};
+const FIRST_ROWS = 10;
+// A goals-per-game rate means little after one or two games.
+const RATE_GAMES = 5;
 
-const stageOptions = [
-  { value: "all", label: "All" },
-  { value: "regular", label: "Regular Season" },
-  { value: "playoffs", label: "Playoffs" },
+const VIEWS = [
+  { value: "players", label: "Players", one: "player", sort: "goals" },
+  { value: "teams", label: "Teams", one: "team", sort: "points" },
+  { value: "coaches", label: "Coaches", one: "coach", many: "coaches", sort: "championships" },
 ];
-
-const divisionOptions = [
-  { value: "All", label: "All" },
+const GAMES = [
+  { value: "regular", label: "Regular season" },
+  { value: "playoffs", label: "Playoffs" },
+  { value: "all", label: "Both together" },
+];
+const DIVISIONS = [
+  { value: "All", label: "Both divisions" },
   { value: "Seniors", label: "Seniors" },
   { value: "Juniors", label: "Juniors" },
 ];
+const MINIMUMS = ["0", "3", "5", "10"];
 
-const playerColumns = [
-  { key: "rank", label: "Rank", sortable: false },
-  { key: "name", label: "Player", sortable: false },
-  { key: "teams", label: "Team" },
-  { key: "seasons", label: "Seasons" },
-  { key: "games", label: "GP", numeric: true },
-  { key: "goals", label: "Goals", numeric: true },
-  { key: "wins", label: "Wins", numeric: true },
-  { key: "ovr", label: "OVR", numeric: true },
-  { key: "championships", label: "Championships", numeric: true },
-];
+const TITLES_NOTE = "LSL Cup wins in the seasons you picked. They count even when you show regular season games only.";
+// Every column: what it is called, the word after the number, and what it means.
+const STATS = {
+  players: [
+    { key: "goals", label: "Goals", one: "goal", about: "Goals with this player written down as the scorer." },
+    { key: "games", label: "Games", one: "game", about: "Finished games the player's team played while they were on the roster." },
+    { key: "perGame", label: "Goals per game", many: "goals a game", show: (value) => value.toFixed(2), about: "Goals divided by games." },
+    { key: "wins", label: "Wins", one: "win", about: "Games the player's team won while they were on the roster." },
+    { key: "championships", label: "Titles", one: "title", about: TITLES_NOTE },
+    { key: "ovr", label: "Rating", many: "rating", about: "An overall score out of 99 for the player's whole LSL career. It compares each player with others in the same position and division, per game, and 70 is average. Filters do not change it." },
+    { key: "seasons", label: "Seasons", one: "season", value: (row) => row.seasons.length, cell: (row) => row.seasons.join(", "), about: "Seasons the player was on a roster." },
+  ],
+  teams: [
+    { key: "points", label: "Points", one: "point", about: "3 for a win, 1 for a tie, 0 for a loss." },
+    { key: "games", label: "Games", one: "game", about: "Finished games." },
+    { key: "wins", label: "Wins", one: "win", about: "Games won." },
+    { key: "ties", label: "Ties", one: "tie", about: "Games that ended level." },
+    { key: "losses", label: "Losses", one: "loss", many: "losses", about: "Games lost." },
+    { key: "gf", label: "Goals for", many: "goals scored", one: "goal scored", about: "Goals the team scored." },
+    { key: "ga", label: "Goals against", many: "goals let in", one: "goal let in", lowest: true, about: "Goals the team let in. Fewer is better, so the lowest number ranks first." },
+    { key: "gd", label: "Goal difference", many: "goal difference", show: (value) => `${value > 0 ? "+" : ""}${value}`, about: "Goals for minus goals against." },
+    { key: "championships", label: "Titles", one: "title", about: TITLES_NOTE },
+  ],
+  coaches: [
+    { key: "championships", label: "Titles", one: "title", about: TITLES_NOTE },
+    { key: "finals", label: "Finals", one: "final", about: "LSL Cup Finals reached, won or lost." },
+    { key: "games", label: "Games", one: "game", about: "Finished games coached." },
+    { key: "wins", label: "Wins", one: "win", about: "Games won." },
+    { key: "ties", label: "Ties", one: "tie", about: "Games that ended level." },
+    { key: "losses", label: "Losses", one: "loss", many: "losses", about: "Games lost." },
+    { key: "winPctValue", label: "Win rate", many: "of games won", show: (value) => formatPercent(value), about: "Wins divided by all games coached. Ties count as games." },
+    { key: "gradeValue", label: "Grade", many: "grade", show: (value, row) => row.overallGrade, about: "The coach grade on record, from D (lowest) to S (highest). Filters do not change it." },
+    { key: "seasons", label: "Seasons", one: "season", value: (row) => row.seasons.length, cell: (row) => row.seasons.join(", "), about: "Seasons with this coach on record." },
+  ],
+};
+const CUP_KEYS = ["championships", "finals"];
 
-const coachColumns = [
-  { key: "rank", label: "Rank", sortable: false },
-  { key: "name", label: "Coach", sortable: false },
-  { key: "teams", label: "Teams" },
-  { key: "seasons", label: "Seasons" },
-  { key: "gradeValue", label: "Grade", numeric: true },
-  { key: "wins", label: "Wins", numeric: true },
-  { key: "ties", label: "Ties", numeric: true },
-  { key: "losses", label: "Losses", numeric: true },
-  { key: "championships", label: "Championships", numeric: true },
-  { key: "winPctValue", label: "Win %", numeric: true },
-];
+const NORMAL = { view: "players", games: "regular", season: "All", week: "All", division: "All", team: "All", min: "0", sort: "", order: "best", search: "" };
+let state = { ...NORMAL };
+let expanded = false;
+let seasonsData = [];
+let aliases = {};
+let coachRatings = {};
+let playerRatings = new Map();
+let teamCodeMap = new Map();
+let teamById = new Map();
 
-const teamColumns = [
-  { key: "rank", label: "Rank", sortable: false },
-  { key: "name", label: "Team", sortable: false },
-  { key: "seasons", label: "Seasons" },
-  { key: "games", label: "GP", numeric: true },
-  { key: "wins", label: "Wins", numeric: true },
-  { key: "ties", label: "Ties", numeric: true },
-  { key: "losses", label: "Losses", numeric: true },
-  { key: "points", label: "PTS", numeric: true },
-  { key: "gf", label: "GF", numeric: true },
-  { key: "ga", label: "GA", numeric: true },
-  { key: "gd", label: "GD", numeric: true },
-];
+// ---------- Adding up the seasons ----------
 
-function canonicalKey(item, aliases = {}) {
+const matchesDivision = (item) => state.division === "All" || item.division === state.division;
+const viewInfo = () => VIEWS.find((view) => view.value === state.view);
+const nouns = (count) => plural(count, viewInfo().one, viewInfo().many);
+
+function canonicalKey(item) {
   const id = item.id || slugify(item.name);
   return aliases[id] || id || slugify(item.name);
 }
 
 function addNumber(target, key, value) {
   target[key] += Number(value) || 0;
-}
-
-function yearsLabel(years = []) {
-  return years.length ? [...years].sort((a, b) => Number(a) - Number(b)).join(", ") : "Not listed";
-}
-
-function teamsLabel(teams = []) {
-  const labels = unique(teams.filter(Boolean).map((team) => teamCodeFor(teamCodeMap, null, team)));
-  return labels.length ? labels.join(" / ") : "TBA";
-}
-
-function defaultSortDirection(key) {
-  if (key === "rank" || key === "name") return "asc";
-  return "desc";
-}
-
-function sortValue(row, key) {
-  if (key === "rank") return row.defaultRank || 0;
-  if (key === "teams") return row.teams?.length || 0;
-  if (key === "seasons") return row.seasons?.length || 0;
-  if (key === "name") return row.name || "";
-  return Number(row[key]) || 0;
-}
-
-function compareRows(a, b, key, direction) {
-  const aValue = sortValue(a, key);
-  const bValue = sortValue(b, key);
-  const modifier = direction === "asc" ? 1 : -1;
-  let result = 0;
-
-  if (typeof aValue === "string" || typeof bValue === "string") {
-    result = String(aValue).localeCompare(String(bValue));
-  } else {
-    result = aValue - bValue;
-  }
-
-  if (result !== 0) return result * modifier;
-  if (result === 0 && key === "teams") result = teamsLabel(a.teams).localeCompare(teamsLabel(b.teams));
-  if (result === 0 && key === "seasons") result = yearsLabel(a.seasons).localeCompare(yearsLabel(b.seasons));
-  if (result === 0) result = (a.defaultRank || 0) - (b.defaultRank || 0);
-  if (result === 0) result = a.name.localeCompare(b.name);
-  return result;
-}
-
-function sortStateKeys(table) {
-  if (table === "players") return ["playerSort", "playerDir"];
-  if (table === "coaches") return ["coachSort", "coachDir"];
-  return ["teamSort", "teamDir"];
-}
-
-function prepareRows(rows, table) {
-  const [sortKeyName, dirKeyName] = sortStateKeys(table);
-  const sortKey = state[sortKeyName];
-  const sortDir = state[dirKeyName];
-  return rows
-    .map((row, index) => ({ ...row, defaultRank: index + 1 }))
-    .sort((a, b) => compareRows(a, b, sortKey, sortDir));
-}
-
-function renderSortableHeaders(columns, table) {
-  const [sortKeyName, dirKeyName] = sortStateKeys(table);
-  const sortKey = state[sortKeyName];
-  const sortDir = state[dirKeyName];
-  return columns
-    .map((column) => {
-      if (column.sortable === false) {
-        return `<th class="${column.numeric ? "num" : ""}"><span class="table-static-heading">${escapeHTML(column.label)}</span></th>`;
-      }
-      const active = column.key === sortKey;
-      const ariaSort = active ? (sortDir === "asc" ? "ascending" : "descending") : "none";
-      const sortText = active ? `Sorted ${sortDir === "asc" ? "ascending" : "descending"}` : "Sort column";
-      return `
-        <th class="${column.numeric ? "num" : ""}" aria-sort="${ariaSort}">
-          <button class="table-sort-button ${active ? "active" : ""}" type="button" data-sort-table="${table}" data-sort-key="${escapeHTML(column.key)}">
-            <span class="sort-label">${escapeHTML(column.label)}</span>
-            <span class="sort-indicator ${active ? `is-${sortDir}` : ""}" aria-hidden="true"></span>
-            <span class="sr-only">${escapeHTML(sortText)}</span>
-          </button>
-        </th>
-      `;
-    })
-    .join("");
-}
-
-function updateSort(table, key) {
-  const [sortKeyName, dirKeyName] = sortStateKeys(table);
-  if (state[sortKeyName] === key) {
-    state[dirKeyName] = state[dirKeyName] === "asc" ? "desc" : "asc";
-    return;
-  }
-  state[sortKeyName] = key;
-  state[dirKeyName] = defaultSortDirection(key);
-}
-
-function stageLabel() {
-  return stageOptions.find((option) => option.value === state.stage)?.label || "All";
-}
-
-function divisionLabel() {
-  return divisionOptions.find((option) => option.value === state.division)?.label || "All";
-}
-
-function seasonLabel() {
-  return state.season === "All" ? "All Seasons" : state.season;
-}
-
-function weekLabel() {
-  if (state.stage === "playoffs") return "";
-  if (state.season === "All") return "";
-  return state.week === "All" ? "All Weeks" : `Week ${state.week}`;
-}
-
-function matchesDivision(item) {
-  return state.division === "All" || item.division === state.division;
 }
 
 function championTeamIds(season) {
@@ -213,21 +103,6 @@ function championTeamIds(season) {
       .map((award) => award.teamId)
       .filter(Boolean)
   );
-}
-
-function selectedSeasonData(allData) {
-  return state.season === "All" ? allData : allData.filter((season) => season.year === state.season);
-}
-
-function availableWeeks(allData) {
-  if (state.season === "All" || state.stage === "playoffs") return [];
-  return unique(
-    selectedSeasonData(allData)
-      .flatMap((season) => season.matches || [])
-      .filter((match) => match.stage === "regular")
-      .map((match) => Number(match.week))
-      .filter(Number.isFinite)
-  ).sort((a, b) => a - b);
 }
 
 function emptyPlayoffs(playoffs) {
@@ -242,35 +117,29 @@ function emptyPlayoffs(playoffs) {
   return playoffs;
 }
 
-function scopedSeasonData(allData) {
-  const seasons = selectedSeasonData(allData);
+function weeksIn(year) {
+  const season = seasonsData.find((item) => item.year === year);
+  return unique((season?.matches || []).filter((match) => match.stage === "regular").map((match) => Number(match.week)).filter(Number.isFinite)).sort((a, b) => a - b).map(String);
+}
+
+function seasonsInView() {
+  const seasons = state.season === "All" ? seasonsData : seasonsData.filter((season) => season.year === state.season);
   if (state.week === "All") return seasons;
-  const week = Number(state.week);
   return seasons.map((season) => ({
     ...season,
-    matches: (season.matches || []).filter((match) => match.stage === "regular" && Number(match.week) === week),
+    matches: (season.matches || []).filter((match) => match.stage === "regular" && Number(match.week) === Number(state.week)),
     playoffs: emptyPlayoffs(season.playoffs),
   }));
 }
 
-function normalizeScope(allData) {
-  if (state.season === "All" || state.stage === "playoffs") {
-    state.week = "All";
-    return;
-  }
-  const weeks = availableWeeks(allData).map(String);
-  if (state.week !== "All" && !weeks.includes(String(state.week))) state.week = "All";
-  if (state.week !== "All" && state.stage !== "regular") state.stage = "regular";
-}
-
-function buildAllTimePlayers(seasons, aliases, stage = "all") {
+function buildAllTimePlayers(seasons, stage) {
   const rows = new Map();
   const includeChampionshipHonors = state.week === "All";
 
   seasons.forEach((season) => {
     const championTeams = championTeamIds(season);
     computePlayerStats(season, { stage }).filter(matchesDivision).forEach((player) => {
-      const key = canonicalKey(player, aliases);
+      const key = canonicalKey(player);
       const row = rows.get(key) || {
         id: key,
         name: player.name || "Unknown Player",
@@ -291,6 +160,7 @@ function buildAllTimePlayers(seasons, aliases, stage = "all") {
       };
 
       row.name = player.name || row.name;
+      row.teamId = player.teamId || row.teamId;
       row.teams = unique([...row.teams, player.previousTeamName, player.teamName]);
       row.seasons = unique([...row.seasons, season.year]).sort((a, b) => Number(a) - Number(b));
       addNumber(row, "games", player.gamesPlayed);
@@ -314,45 +184,25 @@ function buildAllTimePlayers(seasons, aliases, stage = "all") {
     });
   });
 
-  return [...rows.values()].sort(
+  return [...rows.values()].map((row) => ({ ...row, perGame: row.games ? row.goals / row.games : 0 })).sort(
     (a, b) =>
       b.goals - a.goals ||
       b.wins - a.wins ||
       b.championships - a.championships ||
-      b.ovr - a.ovr ||
       a.name.localeCompare(b.name)
   );
 }
 
-function ratePlayerRows(players) {
-  const ratingPool = players.map((player) => ({
-    ...player,
-    gamesPlayed: player.games,
-  }));
-  return playersWithOVR(ratingPool).map((player) => ({
-    ...player,
-    games: player.gamesPlayed,
-  }));
-}
-
-function buildGlobalPlayerRatingMap(allData, aliases) {
+function buildPlayerRatings(allData) {
   const ratedPlayers = playersWithOVR(computeCombinedPlayerStats(allData, { stage: "all" }));
   const ratings = new Map(ratedPlayers.map((player) => [player.id, player.ovr]));
-  Object.entries(aliases || {}).forEach(([aliasId, canonicalId]) => {
+  Object.entries(aliases).forEach(([aliasId, canonicalId]) => {
     if (!ratings.has(canonicalId) && ratings.has(aliasId)) ratings.set(canonicalId, ratings.get(aliasId));
   });
   return ratings;
 }
 
-function addPlayerOVR(players) {
-  if (!globalPlayerRatings.size) return ratePlayerRows(players);
-  return players.map((player) => ({
-    ...player,
-    ovr: globalPlayerRatings.get(player.id) ?? "N/A",
-  }));
-}
-
-function buildAllTimeCoaches(seasons, stage = "all") {
+function buildAllTimeCoaches(seasons, stage) {
   const rows = new Map();
   const includePostseasonHonors = state.week === "All";
 
@@ -381,6 +231,7 @@ function buildAllTimeCoaches(seasons, stage = "all") {
       };
 
       row.name = coach.name || row.name;
+      row.teamId = coach.teamId || row.teamId;
       row.teams = unique([...row.teams, coach.teamName]);
       row.seasons = unique([...row.seasons, season.year]).sort((a, b) => Number(a) - Number(b));
       addNumber(row, "games", teamStats.gp);
@@ -412,24 +263,26 @@ function buildAllTimeTeams(seasons) {
   const rows = new Map();
 
   seasons.forEach((season) => {
+    const champions = championTeamIds(season);
     (season.teams || []).filter(matchesDivision).forEach((team) => {
-      const record = calculateTeamRecord(season, team.id, { stage: state.stage }) || {};
+      const record = calculateTeamRecord(season, team.id, { stage: state.games }) || {};
       const row = rows.get(team.id) || {
         id: team.id,
         name: team.name || "Unknown Team",
-        teamCode: teamCodeForTeam(team),
         seasons: [],
         games: 0,
         wins: 0,
         ties: 0,
         losses: 0,
         points: 0,
+        championships: 0,
         gf: 0,
         ga: 0,
       };
 
       row.name = team.name || row.name;
-      row.teamCode = teamCodeForTeam(team);
+      row.teamId = team.id;
+      row.teams = [team.name];
       row.seasons = unique([...row.seasons, season.year]).sort((a, b) => Number(a) - Number(b));
       addNumber(row, "games", record.gp);
       addNumber(row, "wins", record.w);
@@ -438,6 +291,7 @@ function buildAllTimeTeams(seasons) {
       addNumber(row, "points", record.pts);
       addNumber(row, "gf", record.gf);
       addNumber(row, "ga", record.ga);
+      if (state.week === "All" && champions.has(team.id)) row.championships += 1;
       rows.set(team.id, row);
     });
   });
@@ -447,400 +301,311 @@ function buildAllTimeTeams(seasons) {
     .sort((a, b) => b.points - a.points || b.wins - a.wins || b.gd - a.gd || a.name.localeCompare(b.name));
 }
 
-function summaryTile(label, value, note = "") {
+// ---------- Ranking ----------
+
+const statsInView = () => STATS[state.view].filter((stat) => state.week === "All" || !CUP_KEYS.includes(stat.key));
+// Titles do not exist inside a single week, so coaches fall back to wins there.
+const activeStat = () => [state.sort, viewInfo().sort, "wins"].map((key) => statsInView().find((stat) => stat.key === key)).find(Boolean);
+const valueOf = (row, stat) => (stat.value ? stat.value(row) : Number(row[stat.key]) || 0);
+const showValue = (row, stat) => {
+  if (stat.key === "ovr" && !Number.isFinite(row.ovr)) return "N/A";
+  return stat.show ? stat.show(valueOf(row, stat), row) : String(valueOf(row, stat));
+};
+const unitOf = (value, stat) => (value === 1 && stat.one ? stat.one : stat.many || `${stat.one}s`);
+
+function rowsFor(view, seasons) {
+  if (view === "teams") return buildAllTimeTeams(seasons);
+  if (view === "coaches") return buildAllTimeCoaches(seasons, state.games).map((coach) => decorateCoachGrade(coach, coachRatings));
+  return buildAllTimePlayers(seasons, state.games).map((player) => ({ ...player, ovr: playerRatings.get(player.id) ?? "N/A" }));
+}
+
+// Best first. Equal numbers share a place and keep the page's usual order (goals, then wins, then titles for players).
+function rankRows(rows, stat) {
+  const notPlayed = (row) => (stat.lowest && !row.games ? 1 : 0);
+  const sorted = rows
+    .map((row, index) => ({ ...row, usual: index }))
+    .sort((a, b) => notPlayed(a) - notPlayed(b) || (stat.lowest ? 1 : -1) * (valueOf(a, stat) - valueOf(b, stat)) || a.usual - b.usual);
+  return sharePlaces(sorted, (row) => (notPlayed(row) ? "none" : valueOf(row, stat)));
+}
+
+const codesOf = (row) => row.teams.filter(Boolean).map((team) => teamCodeFor(teamCodeMap, null, team));
+
+// One name per team code, so "Umer Memon F.C." and "Umer Memon FC" do not both show.
+function teamsLabel(teams = []) {
+  const names = new Map(teams.filter(Boolean).map((team) => [teamCodeFor(teamCodeMap, null, team), team]));
+  return names.size ? [...names.values()].join(", ") : "Team not recorded";
+}
+
+function rowLink(row) {
+  if (state.view === "teams") return `<a href="${escapeHTML(teamProfileHref(row.id, row.seasons.at(-1) || ""))}">${escapeHTML(formatTeamLabel(teamCodeMap, row.id, row.name))}</a>`;
+  return `<a href="./${state.view === "coaches" ? "coach" : "player"}.html?id=${escapeHTML(encodeURIComponent(row.id))}">${escapeHTML(row.name)}</a>`;
+}
+
+function rowNote(row) {
+  return escapeHTML(state.view === "teams" ? row.seasons.join(", ") || "Season not recorded" : teamsLabel(row.teams));
+}
+
+// ---------- Drawing ----------
+
+function renderFilters(teamOptions) {
+  const years = seasonsData.filter(hasResults).map((season) => season.year);
+  const weeks = state.season === "All" || state.games === "playoffs" ? [] : weeksIn(state.season);
+  const sorts = statsInView();
   return `
-    <div class="summary-tile">
-      <span>${escapeHTML(label)}</span>
-      <strong>${escapeHTML(value)}</strong>
-      ${note ? `<p>${escapeHTML(note)}</p>` : ""}
-    </div>
-  `;
+    ${pickField({ name: "sort", label: "Rank by", value: activeStat().key, normal: viewInfo().sort, options: sorts.map((stat) => ({ value: stat.key, label: stat.label })) })}
+    ${pickField({ name: "season", label: "Season", value: state.season, normal: "All", options: [{ value: "All", label: "All seasons" }, ...years.map((year) => ({ value: year, label: year }))] })}
+    ${weeks.length ? pickField({ name: "week", label: "Week", value: state.week, normal: "All", options: [{ value: "All", label: "All weeks" }, ...weeks.map((week) => ({ value: week, label: `Week ${week}` }))] }) : ""}
+    ${pickField({ name: "games", label: "Games", value: state.games, normal: NORMAL.games, options: GAMES })}
+    ${pickField({ name: "division", label: "Division", value: state.division, normal: "All", options: DIVISIONS })}
+    ${state.view === "teams" ? "" : pickField({ name: "team", label: "Team", value: state.team, normal: "All", options: [{ value: "All", label: "All teams" }, ...teamOptions] })}
+    ${pickField({ name: "min", label: "Minimum games", value: state.min, normal: "0", options: MINIMUMS.map((count) => ({ value: count, label: count === "0" ? "Any" : `${count} or more` })) })}`;
 }
 
-function renderSummary(players, coaches) {
-  const totalGames = players.reduce((sum, player) => sum + player.games, 0);
-  const totalWins = players.reduce((sum, player) => sum + player.wins, 0);
-  const playerTitles = players.reduce((sum, player) => sum + player.championships, 0);
-  const coachTitles = coaches.reduce((sum, coach) => sum + coach.championships, 0);
-  const allTeams = unique([
-    ...players.flatMap((player) => player.teams || []),
-    ...coaches.flatMap((coach) => coach.teams || []),
-  ]);
+const hasResults = (season) => (season.matches || []).some((match) => Number.isFinite(match.homeScore) && Number.isFinite(match.awayScore));
+
+function scopeWords() {
+  const games = state.games === "regular" ? "regular season games" : state.games === "playoffs" ? "playoff games" : "games";
+  const when = state.week !== "All" ? `Week ${state.week} of ${state.season}` : state.season === "All" ? "every season" : state.season;
+  return `${state.division === "All" ? "" : `${state.division} `}${games}, ${when}`;
+}
+
+// Team scores are complete, but older games do not always say who scored.
+function renderTotals(teams, players) {
+  const games = teams.reduce((sum, team) => sum + team.games, 0) / 2;
+  const goals = teams.reduce((sum, team) => sum + team.gf, 0);
+  const named = players.reduce((sum, player) => sum + player.goals, 0);
+  const missing = goals - named;
+  if (!games) return "";
+  return `<p class="stat-totals"><b>${goals}</b> ${plural(goals, "goal")} in <b>${games}</b> ${plural(games, "game")}.${state.view === "players" && missing > 0 ? ` ${missing} of those goals ${plural(missing, "has", "have")} no scorer on record, so some players may have more than the list shows.` : ""}</p>`;
+}
+
+function headline(leaders, stat) {
+  const top = leaders[0];
+  const amount = `${showValue(top, stat)} ${unitOf(valueOf(top, stat), stat)}`;
+  const name = (row) => escapeHTML(row.name);
+  if (leaders.length === 1) return `${name(top)} ${stat.lowest ? "has the fewest" : "leads"} with ${amount}`;
+  if (leaders.length < 4) return `${joinWords(leaders.map(name))} are tied on ${amount}`;
+  return `${leaders.length} ${nouns(leaders.length)} are tied on ${amount}`;
+}
+
+function renderPodium(ranked, stat) {
+  const counted = ranked.filter((row) => (stat.lowest ? row.games > 0 : valueOf(row, stat) > 0));
+  if (counted.length < 2) return "";
+  const shared = (row) => counted.filter((item) => item.place === row.place).length > 1;
   return `
-    <div class="people-summary-grid all-time-summary-grid">
-      ${summaryTile("Players", players.length)}
-      ${summaryTile("Coaches", coaches.length)}
-      ${summaryTile("Goals", players.reduce((sum, player) => sum + player.goals, 0))}
-      ${summaryTile("Games", totalGames)}
-      ${summaryTile("Wins", totalWins)}
-      ${summaryTile("Championships", `${playerTitles} / ${coachTitles}`, "players / coaches")}
-      ${summaryTile("Teams", allTeams.length)}
-    </div>
-  `;
+    <section class="stat-podium" aria-labelledby="stat-headline">
+      <h2 id="stat-headline">${headline(counted.filter((row) => row.place === 1), stat)}</h2>
+      <ol>
+        ${counted.slice(0, 3).map((row) => `
+          <li class="${row.place === 1 ? "is-first" : ""}">
+            <span class="stat-place">${shared(row) ? "Tied " : ""}${ordinal(row.place)}</span>
+            <strong>${escapeHTML(showValue(row, stat))}<small>${escapeHTML(unitOf(valueOf(row, stat), stat))}</small></strong>
+            <div>${teamCrest(teamById.get(row.teamId), teamById.get(row.teamId)?.name || row.name)}<p>${rowLink(row)}<span>${rowNote(row)}</span></p></div>
+          </li>`).join("")}
+      </ol>
+    </section>`;
 }
 
-function currentFilterPills() {
-  const pills = [
-    { label: "View", value: state.view === "players" ? "Players" : state.view === "coaches" ? "Coaches" : "Teams" },
-    { label: "Season", value: seasonLabel() },
-    { label: "Type", value: stageLabel() },
-    { label: "Division", value: divisionLabel() },
-  ];
-  const week = weekLabel();
-  if (week) pills.push({ label: "Week", value: week });
+function renderHead(stats, active) {
+  const lowFirst = (state.order === "best") === Boolean(active.lowest);
   return `
-    <div class="all-time-current-row">
-      <span class="current-label">Showing</span>
-      ${pills.map((pill) => `<b><small>${escapeHTML(pill.label)}</small>${escapeHTML(pill.value)}</b>`).join("")}
-    </div>
-  `;
+    <tr role="row">
+      <th role="columnheader" scope="col" class="stat-rank">Place</th>
+      <th role="columnheader" scope="col">${escapeHTML(viewInfo().label.replace(/(es|s)$/, ""))}</th>
+      ${stats.map((stat) => `
+        <th role="columnheader" scope="col" class="num" aria-sort="${stat === active ? (lowFirst ? "ascending" : "descending") : "none"}">
+          <button type="button" data-sort="${stat.key}" title="${escapeHTML(stat.about)}">${escapeHTML(stat.label)}</button>
+        </th>`).join("")}
+    </tr>`;
 }
 
-function renderWeekSelect(allData) {
-  if (state.stage === "playoffs") return "";
-  if (state.season === "All") {
-    return `
-      <select id="all-time-week" class="all-time-select" aria-label="All time week filter" disabled>
-        <option>Select a season first</option>
-      </select>
-    `;
-  }
-
-  const weeks = availableWeeks(allData);
-  if (!weeks.length) {
-    return `
-      <select id="all-time-week" class="all-time-select" aria-label="All time week filter" disabled>
-        <option>No weeks listed</option>
-      </select>
-    `;
-  }
-
-  const options = [{ value: "All", label: "All Weeks" }, ...weeks.map((week) => ({ value: String(week), label: `Week ${week}` }))];
+function renderRow(row, stats, active, best) {
+  const share = best > 0 && !active.lowest ? Math.max(0, valueOf(row, active) / best) : 0;
   return `
-    <select id="all-time-week" class="all-time-select" aria-label="All time week filter">
-      ${options
-        .map((option) => `<option value="${escapeHTML(option.value)}"${String(option.value) === String(state.week) ? " selected" : ""}>${escapeHTML(option.label)}</option>`)
-        .join("")}
-    </select>
-  `;
+    <tr role="row">
+      <td role="cell" class="stat-rank">${row.place}</td>
+      <th role="rowheader" scope="row">${rowLink(row)}<span>${rowNote(row)}</span></th>
+      ${stats.map((stat) => `<td role="cell" class="num${stat === active ? " is-active" : ""}" data-label="${escapeHTML(stat.label)}">${escapeHTML(stat.cell ? stat.cell(row) : showValue(row, stat))}${stat === active ? `<i style="--share:${share.toFixed(3)}" aria-hidden="true"></i>` : ""}</td>`).join("")}
+    </tr>`;
 }
 
-function renderToggle(allData) {
+function renderTable(ranked, shown, stats, active) {
+  const query = state.search.trim();
+  const list = expanded || query ? shown : shown.slice(0, FIRST_ROWS);
+  const best = Math.max(0, ...ranked.map((row) => valueOf(row, active)));
+  const count = query ? `${shown.length} ${nouns(shown.length)} ${plural(shown.length, "matches", "match")} "${query}"` : `${shown.length} ${nouns(shown.length)}`;
   return `
-    <div class="all-time-filter-bar records-filter-bar">
-      <div class="all-time-filter-full">
-        <span class="eyebrow">View</span>
-        <div class="all-time-toggle" role="group" aria-label="All time stats view">
-          <button class="${state.view === "players" ? "active" : ""}" type="button" data-view="players">Players</button>
-          <button class="${state.view === "coaches" ? "active" : ""}" type="button" data-view="coaches">Coaches</button>
-          <button class="${state.view === "teams" ? "active" : ""}" type="button" data-view="teams">Teams</button>
-        </div>
-      </div>
-      <div class="all-time-filter-full">
-        <span class="eyebrow">Season</span>
-        <div class="all-time-toggle season" role="group" aria-label="All time season filter">
-          ${[{ value: "All", label: "All" }, ...SITE.seasons.map((season) => ({ value: season, label: season }))]
-            .map(
-              (option) =>
-                `<button class="${state.season === option.value ? "active" : ""}" type="button" data-season="${escapeHTML(option.value)}">${escapeHTML(option.label)}</button>`
-            )
-            .join("")}
-        </div>
-      </div>
-      <div>
-        <span class="eyebrow">Division</span>
-        <div class="all-time-toggle" role="group" aria-label="All time division filter">
-          ${divisionOptions
-            .map(
-              (option) =>
-                `<button class="${state.division === option.value ? "active" : ""}" type="button" data-division="${escapeHTML(option.value)}">${escapeHTML(option.label)}</button>`
-            )
-            .join("")}
-        </div>
-      </div>
-      <div class="all-time-filter-stage">
-        <span class="eyebrow">Stats Type</span>
-        <div class="all-time-toggle wide" role="group" aria-label="All time stats type">
-          ${stageOptions
-            .map(
-              (option) =>
-                `<button class="${state.stage === option.value ? "active" : ""}" type="button" data-stage="${escapeHTML(option.value)}">${escapeHTML(option.label)}</button>`
-            )
-            .join("")}
-        </div>
-      </div>
-      ${state.stage === "playoffs" ? "" : `<div class="all-time-filter-full">
-        <span class="eyebrow">Week</span>
-        ${renderWeekSelect(allData)}
-      </div>`}
-      ${currentFilterPills()}
-    </div>
-  `;
-}
-
-function renderPlayerRows(players) {
-  return players
-    .map(
-      (player, index) => `
-        <tr>
-          <td data-label="Rank">${index + 1}</td>
-          <td data-label="Player"><a href="./player.html?id=${escapeHTML(player.id)}">${escapeHTML(player.name)}</a></td>
-          <td data-label="Team">${escapeHTML(teamsLabel(player.teams))}</td>
-          <td data-label="Seasons">${escapeHTML(yearsLabel(player.seasons))}</td>
-          <td class="num" data-label="GP">${player.games}</td>
-          <td class="num" data-label="Goals">${player.goals}</td>
-          <td class="num" data-label="Wins">${player.wins}</td>
-          <td class="num" data-label="OVR">${player.ovr}</td>
-          <td class="num" data-label="Championships">${player.championships}</td>
-        </tr>
-      `
-    )
-    .join("");
-}
-
-function renderCoachRows(coaches) {
-  return coaches
-    .map(
-      (coach, index) => `
-        <tr>
-          <td data-label="Rank">${index + 1}</td>
-          <td data-label="Coach"><a href="./coach.html?id=${escapeHTML(coach.id)}">${escapeHTML(coach.name)}</a></td>
-          <td data-label="Teams">${escapeHTML(teamsLabel(coach.teams))}</td>
-          <td data-label="Seasons">${escapeHTML(yearsLabel(coach.seasons))}</td>
-          <td class="num" data-label="Grade">${escapeHTML(coach.overallGrade || "Not Rated")}</td>
-          <td class="num" data-label="Wins">${coach.wins}</td>
-          <td class="num" data-label="Ties">${coach.ties}</td>
-          <td class="num" data-label="Losses">${coach.losses}</td>
-          <td class="num" data-label="Championships">${coach.championships}</td>
-          <td class="num" data-label="Win %">${formatPercent(coach.winPctValue)}</td>
-        </tr>
-      `
-    )
-    .join("");
-}
-
-function renderTeamRows(teams) {
-  return teams
-    .map(
-      (team, index) => `
-        <tr>
-          <td data-label="Rank">${index + 1}</td>
-          <td data-label="Team"><a title="${escapeHTML(team.name)}" href="${escapeHTML(teamProfileHref(team.id, team.seasons?.at(-1) || ""))}">${escapeHTML(formatTeamLabel(teamCodeMap, team.id, team.name))}</a></td>
-          <td data-label="Seasons">${escapeHTML(yearsLabel(team.seasons))}</td>
-          <td class="num" data-label="GP">${team.games}</td>
-          <td class="num" data-label="Wins">${team.wins}</td>
-          <td class="num" data-label="Ties">${team.ties}</td>
-          <td class="num" data-label="Losses">${team.losses}</td>
-          <td class="num" data-label="PTS">${team.points}</td>
-          <td class="num" data-label="GF">${team.gf}</td>
-          <td class="num" data-label="GA">${team.ga}</td>
-          <td class="num" data-label="GD">${team.gd > 0 ? "+" : ""}${team.gd}</td>
-        </tr>
-      `
-    )
-    .join("");
-}
-
-function renderPlayersSection(players) {
-  const visible = state.playersExpanded ? players : players.slice(0, 10);
-  const sortColumn = playerColumns.find((column) => column.key === state.playerSort)?.label || "Rank";
-  return `
-    <div class="all-time-section ${state.view === "players" ? "" : "is-hidden"}" data-panel="players">
-      <div class="all-time-leaderboard-head">
+    <section class="stat-board" aria-labelledby="stat-board-title">
+      <header>
         <div>
-          <span class="eyebrow">Players</span>
-          <h2>Top 10 Players</h2>
+          <h2 id="stat-board-title">${escapeHTML(active.label)}${state.order === "best" ? "" : ", last place first"}</h2>
+          <p role="status">${escapeHTML(count)}, ${escapeHTML(scopeWords())}.</p>
         </div>
-        <p>Sorted by ${escapeHTML(sortColumn)} ${state.playerDir === "asc" ? "ascending" : "descending"}.</p>
-      </div>
-      <div class="table-wrap all-time-table-wrap">
-        <table class="data-table all-time-table all-time-player-table">
-          <thead>
-            <tr>
-              ${renderSortableHeaders(playerColumns, "players")}
-            </tr>
-          </thead>
-          <tbody>${visible.length ? renderPlayerRows(visible) : `<tr><td colspan="9">No player records found.</td></tr>`}</tbody>
+        <button type="button" class="button" data-flip>${state.order === "best" ? "Start from last place" : "Start from first place"}</button>
+      </header>
+      <p class="stat-about">${escapeHTML(active.about)}${state.team !== "All" && state.view !== "teams" ? " Totals include games for other teams too." : ""}${state.view === "teams" ? " Each team is listed once for every season it played." : ""}</p>
+      <div class="stat-scroll">
+        <table class="stat-rows" role="table" aria-labelledby="stat-board-title">
+          <thead role="rowgroup">${renderHead(stats, active)}</thead>
+          <tbody role="rowgroup">${list.map((row) => renderRow(row, stats, active, best)).join("")}</tbody>
         </table>
       </div>
-      <div class="all-time-actions">
-        <button class="button primary" type="button" data-expand="players">${state.playersExpanded ? "Show Less" : "View More"}</button>
-      </div>
-    </div>
-  `;
+      ${!query && shown.length > FIRST_ROWS ? `<button type="button" class="button stat-more" data-more>${expanded ? `Show the top ${FIRST_ROWS} only` : `Show all ${shown.length} ${nouns(shown.length)}`}</button>` : ""}
+    </section>`;
 }
 
-function renderCoachesSection(coaches) {
-  const visible = state.coachesExpanded ? coaches : coaches.slice(0, 10);
-  const sortColumn = coachColumns.find((column) => column.key === state.coachSort)?.label || "Rank";
+function renderMeanings(stats) {
   return `
-    <div class="all-time-section ${state.view === "coaches" ? "" : "is-hidden"}" data-panel="coaches">
-      <div class="all-time-leaderboard-head">
-        <div>
-          <span class="eyebrow">Coaches</span>
-          <h2>Top 10 Coaches</h2>
-        </div>
-        <p>Sorted by ${escapeHTML(sortColumn)} ${state.coachDir === "asc" ? "ascending" : "descending"}.</p>
-      </div>
-      <div class="table-wrap all-time-table-wrap">
-        <table class="data-table all-time-table all-time-coach-table">
-          <thead>
-            <tr>
-              ${renderSortableHeaders(coachColumns, "coaches")}
-            </tr>
-          </thead>
-          <tbody>${visible.length ? renderCoachRows(visible) : `<tr><td colspan="10">No coach records found.</td></tr>`}</tbody>
-        </table>
-      </div>
-      <div class="all-time-actions">
-        <button class="button primary" type="button" data-expand="coaches">${state.coachesExpanded ? "Show Less" : "View More"}</button>
-      </div>
-    </div>
-  `;
+    <section class="stat-meanings" aria-labelledby="stat-meanings-title">
+      <h2 id="stat-meanings-title">What the numbers mean</h2>
+      <dl>${stats.map((stat) => `<div><dt>${escapeHTML(stat.label)}</dt><dd>${escapeHTML(stat.about)}</dd></div>`).join("")}</dl>
+    </section>`;
 }
 
-function renderTeamsSection(teams) {
-  const visible = state.teamsExpanded ? teams : teams.slice(0, 10);
-  const sortColumn = teamColumns.find((column) => column.key === state.teamSort)?.label || "Rank";
-  return `
-    <div class="all-time-section ${state.view === "teams" ? "" : "is-hidden"}" data-panel="teams">
-      <div class="all-time-leaderboard-head">
-        <div>
-          <span class="eyebrow">Teams</span>
-          <h2>Top 10 Teams</h2>
-        </div>
-        <p>Sorted by ${escapeHTML(sortColumn)} ${state.teamDir === "asc" ? "ascending" : "descending"}.</p>
-      </div>
-      <div class="table-wrap all-time-table-wrap">
-        <table class="data-table all-time-table all-time-team-table">
-          <thead>
-            <tr>
-              ${renderSortableHeaders(teamColumns, "teams")}
-            </tr>
-          </thead>
-          <tbody>${visible.length ? renderTeamRows(visible) : `<tr><td colspan="11">No team records found.</td></tr>`}</tbody>
-        </table>
-      </div>
-      <div class="all-time-actions">
-        <button class="button primary" type="button" data-expand="teams">${state.teamsExpanded ? "Show Less" : "View More"}</button>
-      </div>
-    </div>
-  `;
+const isFiltered = () => Object.keys(NORMAL).some((key) => !["view", "sort", "order"].includes(key) && state[key] !== NORMAL[key]);
+
+function tidyState() {
+  if (state.season === "All" || state.games === "playoffs" || !weeksIn(state.season).includes(state.week)) state.week = "All";
+  if (state.week !== "All") state.games = "regular";
+  if (state.view === "teams") state.team = "All";
+  state.sort = activeStat().key;
 }
 
-function render(allData, aliases) {
-  teamCodeMap = buildTeamCodeMap(allData);
-  normalizeScope(allData);
-  const scopedData = scopedSeasonData(allData);
-  const basePlayers = addPlayerOVR(buildAllTimePlayers(scopedData, aliases, state.stage));
-  const baseCoaches = buildAllTimeCoaches(scopedData, state.stage).map((coach) => decorateCoachGrade(coach, coachRatings));
-  const baseTeams = buildAllTimeTeams(scopedData);
-  const players = prepareRows(basePlayers, "players");
-  const coaches = prepareRows(baseCoaches, "coaches");
-  const teams = prepareRows(baseTeams, "teams");
+function update() {
+  tidyState();
+  const seasons = seasonsInView();
+  const teams = rowsFor("teams", seasons);
+  const players = rowsFor("players", seasons);
+  const everyone = state.view === "teams" ? teams : state.view === "players" ? players : rowsFor("coaches", seasons);
+  // A minimum nobody can reach, such as 5 games inside one week, would only ever show an empty list.
+  if (!everyone.some((row) => row.games >= Number(state.min))) state.min = "0";
+  const teamNames = new Map(everyone.flatMap((row) => row.teams.filter(Boolean).map((team) => [teamCodeFor(teamCodeMap, null, team), team])));
+  if (state.team !== "All" && !teamNames.has(state.team)) teamNames.set(state.team, [...teamById.values()].find((team) => teamCodeFor(teamCodeMap, team.id, team.name) === state.team)?.name || state.team);
+  const teamOptions = [...teamNames].map(([value, label]) => ({ value, label })).sort((a, b) => a.label.localeCompare(b.label));
 
+  const stats = statsInView();
+  const active = activeStat();
+  const pool = everyone.filter((row) => row.games >= Number(state.min) && (state.team === "All" || codesOf(row).includes(state.team)));
+  const ranked = rankRows(pool, active);
+  const query = plainText(state.search);
+  const found = query ? ranked.filter((row) => plainText(`${row.name} ${row.teams.join(" ")} ${codesOf(row).join(" ")}`).includes(query)) : ranked;
+  const shown = state.order === "best" ? found : [...found].reverse();
+
+  root.querySelectorAll("[data-tab]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.tab === state.view)));
+  root.querySelector("[data-fields]").innerHTML = renderFilters(teamOptions);
+  root.querySelector("[data-clear]").hidden = !isFiltered();
+  root.querySelector("[data-totals]").innerHTML = renderTotals(teams, players);
+  root.querySelector("[data-results]").innerHTML = shown.length
+    ? `${query ? "" : renderPodium(ranked, active)}${renderTable(ranked, shown, stats, active)}${renderMeanings(stats)}`
+    : `<div class="book-empty"><h2>Nothing matches those choices</h2><p>No ${nouns(2)} found for ${escapeHTML(scopeWords())}${query ? `, searching for "${escapeHTML(state.search.trim())}"` : ""}.</p><button type="button" class="button primary" data-clear-all>Clear filters</button></div>`;
+  saveView({ ...state, sort: state.sort === viewInfo().sort ? "" : state.sort }, NORMAL);
+}
+
+// Drawing replaces the buttons, so put the keyboard back on the one just used.
+function updateAndFocus(selector) {
+  update();
+  root.querySelector(selector)?.focus({ preventScroll: true });
+}
+
+function sortBy(key) {
+  state.order = state.sort === key && state.order === "best" ? "last" : "best";
+  state.sort = key;
+  if (key !== "perGame" || state.min !== "0") return;
+  const most = Math.max(0, ...rowsFor("players", seasonsInView()).map((row) => row.games));
+  if (most >= RATE_GAMES) state.min = String(RATE_GAMES);
+}
+
+function clearFilters() {
+  state = { ...NORMAL, view: state.view, sort: state.sort };
+  root.querySelector("[data-book-search]").value = "";
+}
+
+function renderShell() {
   root.innerHTML = `
-    <section class="section-panel records-hero all-time-hero">
-      <div class="records-hero-copy">
-        <span class="eyebrow">LSL Archive</span>
-        <h1>All Time Stats</h1>
-        <p>Career leaders, team history, and season totals from every LSL campaign.</p>
-        <div class="records-archive"><span>Season archive</span>${[...new Set(allData.map((season) => season.year))].sort((a, b) => Number(a) - Number(b)).map((year) => `<strong>${escapeHTML(year)}</strong>`).join("")}</div>
+    <header class="book-title">
+      <h1>All-Time Stats</h1>
+      <div>
+        <p>Every LSL season added together. Pick a number to rank by, then narrow it down.</p>
+        <div data-totals></div>
       </div>
-      <div class="all-time-hero-actions">
-        <img class="records-seal" src="${escapeHTML(SITE.logo)}" alt="Lantern Soccer League">
+    </header>
+    <section class="book-controls" aria-label="Choose what to show">
+      ${tabRow("Show", VIEWS, state.view)}
+      <div class="book-choices">
+        ${searchField("Find", "Player, team or coach name", state.search)}
+        <div class="book-fields" data-fields></div>
+        <button type="button" class="button book-clear" data-clear hidden>Clear filters</button>
       </div>
     </section>
+    <div class="book-results" data-results></div>`;
 
-    <section class="section-panel records-controls all-time-filter-card">
-      <div class="section-head compact-head">
-        <div>
-          <span class="eyebrow">Archive Filters</span>
-          <h2>Filter the leaderboard</h2>
-          <p>Choose the people, teams, season, division, and games you want to compare.</p>
-        </div>
-      </div>
-      ${renderToggle(allData)}
-    </section>
-
-    <section class="section-panel all-time-results-card records-results-panel">
-      ${renderSummary(basePlayers, baseCoaches)}
-      ${renderPlayersSection(players)}
-      ${renderCoachesSection(coaches)}
-      ${renderTeamsSection(teams)}
-    </section>
-  `;
-
-  root.querySelectorAll("[data-view]").forEach((button) => {
-    button.addEventListener("click", () => {
-      state.view = button.dataset.view;
-      render(allData, aliases);
-    });
+  root.addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    const { tab, sort } = button.dataset;
+    if (tab) {
+      state = { ...state, view: tab, sort: "", order: "best" };
+      expanded = false;
+      update();
+    } else if (sort) {
+      sortBy(sort);
+      updateAndFocus(`[data-sort="${sort}"]`);
+    } else if ("flip" in button.dataset) {
+      state.order = state.order === "best" ? "last" : "best";
+      updateAndFocus("[data-flip]");
+    } else if ("more" in button.dataset) {
+      expanded = !expanded;
+      updateAndFocus("[data-more]");
+      if (!expanded) root.querySelector(".stat-board").scrollIntoView({ block: "start" });
+    } else if ("clear" in button.dataset || "clearAll" in button.dataset) {
+      clearFilters();
+      updateAndFocus("[data-book-search]");
+    }
   });
-
-  root.querySelectorAll("[data-season]").forEach((button) => {
-    button.addEventListener("click", () => {
-      state.season = button.dataset.season;
-      const weeks = availableWeeks(allData).map(String);
-      if (state.week !== "All" && !weeks.includes(String(state.week))) state.week = "All";
-      render(allData, aliases);
-    });
+  root.addEventListener("change", (event) => {
+    const name = event.target.dataset.filter;
+    if (!name) return;
+    if (name === "sort") {
+      state.sort = "";
+      sortBy(event.target.value);
+    } else {
+      state[name] = event.target.value;
+      if (name === "games" && state.games !== "regular") state.week = "All";
+    }
+    updateAndFocus(`[data-filter="${name}"]`);
   });
-
-  root.querySelector("#all-time-week")?.addEventListener("change", (event) => {
-    state.week = event.target.value;
-    if (state.week !== "All") state.stage = "regular";
-    render(allData, aliases);
-  });
-
-  root.querySelectorAll("[data-stage]").forEach((button) => {
-    button.addEventListener("click", () => {
-      state.stage = button.dataset.stage;
-      if (state.stage !== "regular") state.week = "All";
-      render(allData, aliases);
-    });
-  });
-
-  root.querySelectorAll("[data-division]").forEach((button) => {
-    button.addEventListener("click", () => {
-      state.division = button.dataset.division;
-      render(allData, aliases);
-    });
-  });
-
-  root.querySelectorAll("[data-expand]").forEach((button) => {
-    button.addEventListener("click", () => {
-      const target = button.dataset.expand;
-      if (target === "players") state.playersExpanded = !state.playersExpanded;
-      if (target === "coaches") state.coachesExpanded = !state.coachesExpanded;
-      if (target === "teams") state.teamsExpanded = !state.teamsExpanded;
-      render(allData, aliases);
-    });
-  });
-
-  root.querySelectorAll("[data-sort-key]").forEach((button) => {
-    button.addEventListener("click", () => {
-      updateSort(button.dataset.sortTable, button.dataset.sortKey);
-      render(allData, aliases);
-    });
+  root.querySelector("[data-book-search]").addEventListener("input", (event) => {
+    state.search = event.target.value;
+    update();
   });
 }
 
 async function init() {
   root.innerHTML = statusMessage("loading", "Loading all-time stats...");
-  const [allData, aliases, ratings] = await Promise.all([
+  const [allData, knownAliases, ratings] = await Promise.all([
     loadAllSeasons(SITE.seasons, ALL_TIME_DATA_FILES),
     loadJSON("./data/shared/player-aliases.json", {}),
     loadJSON("./data/shared/coach-ratings.json", { coaches: {} }),
   ]);
+  seasonsData = allData;
+  aliases = knownAliases || {};
   coachRatings = ratings;
-  globalPlayerRatings = buildGlobalPlayerRatingMap(allData, aliases);
-  render(allData, aliases);
+  teamCodeMap = buildTeamCodeMap(allData);
+  teamById = new Map(allData.flatMap((season) => (Array.isArray(season.teams) ? season.teams : []).map((team) => [team.id, team])));
+  playerRatings = buildPlayerRatings(allData);
+  state = readView(NORMAL, {
+    view: VIEWS.map((view) => view.value),
+    games: GAMES.map((option) => option.value),
+    division: DIVISIONS.map((option) => option.value),
+    season: ["All", ...allData.filter(hasResults).map((season) => season.year)],
+    min: MINIMUMS,
+    order: ["best", "last"],
+  });
+  renderShell();
+  update();
 }
 
 init().catch((error) => {
   console.error("Could not load all-time stats", error);
   root.innerHTML = `<section class="section-panel">${statusMessage("error", "All-Time stats could not be loaded. Please try again.")}</section>`;
 });
-
-

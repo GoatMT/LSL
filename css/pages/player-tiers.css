@@ -500,3 +500,25 @@
   border-radius: 50%;
   line-height: 1;
 }
+
+/* ---------- How overalls work ---------- */
+
+#page-root .rating-guide { display: block; scroll-margin-top: 110px; }
+.rating-guide > summary { display: grid; gap: 4px; min-height: 48px; align-content: center; cursor: pointer; }
+.rating-guide > summary h2 { margin: 0; font-size: 1.3rem; }
+.rating-guide > summary h2::after { content: "+"; float: right; color: var(--ls-gold-soft); }
+.rating-guide[open] > summary h2::after { content: "\2212"; }
+.rating-guide > summary span { color: var(--ls-muted); }
+.rating-guide h3 { margin: 22px 0 8px; font-size: 1.05rem; }
+.rating-guide > :is(p, ul) { max-width: 76ch; line-height: 1.6; }
+.rating-guide ul { display: grid; gap: 8px; margin: 0; padding-left: 20px; }
+#page-root .rating-guide .table-wrap { max-width: 76ch; margin: 14px 0; }
+#page-root .rating-guide .data-table { width: 100%; min-width: 0; }
+#page-root .rating-guide .data-table :is(th, td) { white-space: normal; overflow-wrap: normal; }
+.rating-guide .data-table tbody th { background: transparent; text-align: left; }
+.rating-guide .data-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 620px) {
+  #page-root .rating-guide .data-table :is(th, td) { min-width: 0; padding: 10px 7px; }
+  .rating-guide .data-table thead th { font-size: 0.72rem; letter-spacing: 0; }
+}

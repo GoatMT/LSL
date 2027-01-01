@@ -1,10 +1,10 @@
-import { setupLayout } from "../core/layout.js?v=202701011559";
-import { SITE } from "../core/config.js?v=202701011559";
-import { loadJSON } from "../core/dataLoader.js?v=202701011559";
-import { COMBINE_DAY, EXPECTED_LEAGUE_DATES } from "../core/seasonDates.js?v=202701011559";
-import { escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011559";
-import { matchToCalendarEvent, renderCalendarButtons } from "../features/calendarLinks.js?v=202701011559";
-import { renderCombineCountdown, startCountdown } from "../features/combineCountdown.js?v=202701011559";
+import { setupLayout } from "../core/layout.js?v=202701011652";
+import { SITE } from "../core/config.js?v=202701011652";
+import { loadJSON } from "../core/dataLoader.js?v=202701011652";
+import { COMBINE_DAY, EXPECTED_LEAGUE_DATES } from "../core/seasonDates.js?v=202701011652";
+import { escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011652";
+import { matchToCalendarEvent, renderCalendarButtons } from "../features/calendarLinks.js?v=202701011652";
+import { renderCombineCountdown, startCountdown } from "../features/combineCountdown.js?v=202701011652";
 
 // Sign-up opens by itself when the 2027 form in data/shared/forms.json gets
 // status "Open" and a link.

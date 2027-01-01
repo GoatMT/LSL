@@ -1,8 +1,9 @@
-import { loadAllSeasons } from "../core/dataLoader.js?v=202701011559";
-import { computeCombinedPlayerStats, computePlayerStats, playersWithOVR, playerTeamForMatch } from "../core/leagueEngine.js?v=202701011559";
-import { setupLayout } from "../core/layout.js?v=202701011559";
-import { SITE } from "../core/config.js?v=202701011559";
-import { controlSelect, escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011559";
+import { renderRatingGuide } from "../../components/ratingGuide.js?v=202701011652";
+import { loadAllSeasons } from "../core/dataLoader.js?v=202701011652";
+import { computeCombinedPlayerStats, computePlayerStats, playersWithOVR, playerTeamForMatch } from "../core/leagueEngine.js?v=202701011652";
+import { setupLayout } from "../core/layout.js?v=202701011652";
+import { SITE } from "../core/config.js?v=202701011652";
+import { controlSelect, escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011652";
 
 setupLayout("player-tiers.html");
 
@@ -16,6 +17,7 @@ const state = {
   minGames: "0",
   search: "",
   collapsedTiers: new Set(),
+  guideOpen: typeof window !== "undefined" && window.location.hash === "#how-overalls-work",
   filtersOpen: typeof window === "undefined" || window.innerWidth > 680,
 };
 
@@ -64,11 +66,11 @@ const tierOrder = ["S", "A", "B", "C", "D", "F"];
 function metricTier(value, metric) {
   if (!Number.isFinite(value)) return "F";
   if (metric === "ovr") {
-    if (value >= 95) return "S";
-    if (value >= 85) return "A";
-    if (value >= 75) return "B";
-    if (value >= 65) return "C";
-    if (value >= 55) return "D";
+    if (value >= 85) return "S";
+    if (value >= 80) return "A";
+    if (value >= 74) return "B";
+    if (value >= 67) return "C";
+    if (value >= 60) return "D";
     return "F";
   }
   if (metric === "losses") {
@@ -190,7 +192,7 @@ function tierRange(tier, metric) {
     goals: { S: "10+", A: "7–9", B: "5–6", C: "3–4", D: "1–2", F: "0" },
     goalsPerGame: { S: "1.40+", A: "1.00–1.39", B: "0.65–0.99", C: "0.40–0.64", D: "0.20–0.39", F: "<0.20" },
     championships: { S: "3+", A: "2", B: "1", C: "0", D: "0", F: "0" },
-    ovr: { S: "95–99", A: "85–94", B: "75–84", C: "65–74", D: "55–64", F: "45–54" },
+    ovr: { S: "85–99", A: "80–84", B: "74–79", C: "67–73", D: "60–66", F: "45–59" },
     gamesPlayed: { S: "20+", A: "15–19", B: "10–14", C: "7–9", D: "3–6", F: "0–2" },
     wins: { S: "10+", A: "7–9", B: "5–6", C: "3–4", D: "1–2", F: "0" },
     winsPerGame: { S: "0.75+", A: "0.60–0.74", B: "0.45–0.59", C: "0.33–0.44", D: ">0–0.32", F: "0" },
@@ -288,7 +290,9 @@ function championshipMap(seasons) {
 }
 
 function tierRows(allData) {
-  let rows = seasonRows(allData);
+  // Ratings compare with everyone in the chosen season and games, so the other filters never change them.
+  const everyone = seasonRows(allData);
+  let rows = everyone;
   if (state.division !== "All") rows = rows.filter((player) => player.division === state.division);
   if (state.position !== "All") rows = rows.filter((player) => positionGroup(player.position) === state.position);
   const minGames = Math.max(0, Number(state.minGames) || 0);
@@ -301,8 +305,9 @@ function tierRows(allData) {
     championships: championships.get(player.id)?.count || 0,
     goalsAgainstPerGame: goalkeeperRates.get(player.id)?.goalsAgainstPerGame ?? null,
     cleanSheets: goalkeeperRates.get(player.id)?.cleanSheets ?? null,
-  })), rows);
+  })), everyone);
   return enrichedRows
+    .filter((player) => state.metric !== "ovr" || Number.isFinite(player.ovr))
     .filter((player) => !search || `${player.name} ${player.teamName} ${player.position}`.toLowerCase().includes(search))
     .map((player) => {
       const value = metricValue(player, state.metric, player.ovr);
@@ -364,7 +369,7 @@ function renderPlayerRow(player, metric) {
       </div>
       <div class="player-tier-secondary">
         <span class="pill">${player.gamesPlayed || 0} GP</span>
-        <span class="pill">${player.ovr} OVR</span>
+        <span class="pill">${Number.isFinite(player.ovr) ? `${player.ovr} OVR` : "Not rated"}</span>
         <span class="pill tier-stage-pill">${escapeHTML(selectedStageLabel())}</span>
       </div>
       <a class="player-tier-open text-link" href="${escapeHTML(href)}">View profile</a>
@@ -424,6 +429,8 @@ function render(allData) {
       <p>See every player grouped by the selected performance tier, with the exact stat behind the grade.</p>
     </section>
 
+    ${renderRatingGuide(state.guideOpen)}
+
     <section class="section-panel player-tiers-filter-card">
       <div class="section-head compact-head">
         <div>
@@ -475,6 +482,9 @@ function render(allData) {
     </section>
   `;
 
+  root.querySelector("#how-overalls-work")?.addEventListener("toggle", (event) => {
+    state.guideOpen = event.target.open;
+  });
   root.querySelector("#tier-filter-drawer")?.addEventListener("toggle", (event) => {
     state.filtersOpen = event.target.open;
   });
@@ -547,6 +557,7 @@ async function init() {
       return;
     }
     render(allData);
+    if (state.guideOpen) document.getElementById("how-overalls-work")?.scrollIntoView();
   } catch (error) {
     console.error(error);
     root.innerHTML = statusMessage("error", "Could not load player tiers right now.");

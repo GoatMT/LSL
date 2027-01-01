@@ -281,13 +281,8 @@ body:not(.imt-blue-page) .footer-copy > strong {
 }
 
 body:not(.imt-blue-page) .footer-tagline,
-body:not(.imt-blue-page) .footer-shoutout,
 body:not(.imt-blue-page) .footer-copyright {
   line-height: 1.45;
-}
-
-body:not(.imt-blue-page) .footer-shoutout {
-  font-size: 0.84rem;
 }
 
 body:not(.imt-blue-page) .footer-copyright {

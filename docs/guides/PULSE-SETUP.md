@@ -48,19 +48,24 @@ Upload this folder's files to GitHub the way you normally do. Then test on the l
 - [ ] Delete the post.
 - [ ] Open `admin.html` and sign in with your admin email.
 
-### 5. Let MT post on the Official side
+### 5. Post on the Official side
 
-Only people you list here can publish official posts. Do this after step 4.
+GoatMT can post there without any extra setup, once the newest rules are published (step 3).
 
-1. On the live site, open LSL Pulse and press **Sign up**. Usernames need at least 3 characters, so "MT" alone is too short. Use something like `GoatMT`, with a strong password you use nowhere else.
-2. In Firebase, go to **Authentication > Users**. Find the made-up address that starts with that username, such as `goatmt@lsl-pulse1.firebaseapp.com`, and copy its **User UID**.
-3. Go to **Firestore Database > Data** and press **Start collection**.
-4. Collection ID: `pulseReporters`
-5. Document ID: paste the User UID.
-6. Add one field: name `name`, type `string`, value `MT`. Press **Save**.
-7. Reload LSL Pulse. A box for official posts now shows at the top of **Official**. Posts say "Reported by MT".
+1. Open LSL Pulse and log in as `GoatMT`.
+2. Under **Official**, fill in the headline and the text. Add a photo if you want.
+3. Leave the alert box ticked to notify everyone who turned alerts on, then press **Publish**. The post says "Reported by GoatMT".
 
-Add another reporter the same way. To remove one, delete their document.
+To let someone else post there too:
+
+1. They press **Sign up** on LSL Pulse and make an account.
+2. In Firebase, go to **Authentication > Users**. Find the made-up address that starts with their username and copy its **User UID**.
+3. Go to **Firestore Database > Data** and open the collection `pulseReporters`, or press **Start collection** and name it that.
+4. Document ID: paste the User UID.
+5. Add one field: name `name`, type `string`, value the name to show after "Reported by". Press **Save**.
+6. They reload LSL Pulse.
+
+To remove someone, delete their document. An entry for GoatMT is optional: it only changes the name that is shown.
 
 Until Part B is done, notifications do not arrive. Without Part C, old PIN accounts cannot be upgraded and the account tools on the admin page stay off. People with an old PIN account can make a new account instead.
 
@@ -200,7 +205,7 @@ The first time can take several minutes. This command leaves out the alert progr
 | "That login cannot use this page" | Sign in as GoatMT. For another admin, check that the `pulseAdmins` document ID is exactly their User UID. |
 | The emergency alert says Firebase did not allow that | The new rules are not published. Part A, step 3. |
 | Someone forgot their password | Admin page, **Reset password**, then send them the new one. Needs Part C. |
-| The official post box does not show | The `pulseReporters` document ID is not exactly the User UID, or the page needs a reload. |
+| The official post box does not show | Log in as GoatMT. For someone else, check that the `pulseReporters` document ID is exactly their User UID and that `name` is filled in, then reload. |
 | Publishing says Pulse did not allow that | The new rules are not published, or the `name` field is missing. |
 | Alerts only arrive when you press **Run workflow** | Set up the automatic timer. Part B, step 5. |
 | The timer script shows an error | The message says what to fix. Then run **start** again. |

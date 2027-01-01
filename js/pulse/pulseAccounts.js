@@ -3,6 +3,10 @@
 export const USERNAME_PATTERN = /^[a-z0-9][a-z0-9_-]{2,23}$/;
 export const MIN_PASSWORD_LENGTH = 8;
 
+// The league owner's Pulse account. firestore.rules checks the login behind it
+// (isOwner), so this only decides what the page shows.
+export const OWNER = { id: "goatmt", name: "GoatMT" };
+
 const LOGIN_DOMAIN = "lsl-pulse1.firebaseapp.com";
 
 export function usernameKey(username = "") {
@@ -47,7 +51,7 @@ const ACCOUNT_ERRORS = {
   "functions/not-found": "PIN upgrades are not switched on yet. Please check back soon.",
   "functions/internal": "PIN upgrades are not available right now. Please try again later.",
   "functions/unavailable": "Could not reach LSL Pulse. Check your connection and try again.",
-  "permission-denied": "Pulse did not allow that. Log in again and retry.",
+  "permission-denied": "Pulse did not allow that. Check that this device's clock is right, then log in again and retry.",
 };
 
 export function accountErrorMessage(error, fallback = "That did not work. Please try again.") {

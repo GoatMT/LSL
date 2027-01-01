@@ -1,8 +1,8 @@
-import { SITE } from "../core/config.js?v=202701011559";
-import { loadSeasonData } from "../core/dataLoader.js?v=202701011559";
-import { calculateStandings, getWeeks, isCompletedMatch, winnerTeamId } from "../core/leagueEngine.js?v=202701011559";
-import { setupLayout } from "../core/layout.js?v=202701011559";
-import { controlSelect, escapeHTML, formatPercent, initials, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701011559";
+import { SITE } from "../core/config.js?v=202701011652";
+import { loadSeasonData } from "../core/dataLoader.js?v=202701011652";
+import { calculateStandings, getWeeks, isCompletedMatch, winnerTeamId } from "../core/leagueEngine.js?v=202701011652";
+import { setupLayout } from "../core/layout.js?v=202701011652";
+import { controlSelect, escapeHTML, formatPercent, initials, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701011652";
 
 setupLayout("team-vs-team.html");
 setDocumentTitle("Team vs Team");
