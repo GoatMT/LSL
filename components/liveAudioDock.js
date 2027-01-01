@@ -2,10 +2,10 @@ const MINI_PLAYER_URL = "https://emasjidlive.co.uk/miniplayer/flemindonmusalla?t
 
 const DOCK_KEY = "lsl-audio-dock";
 
-// Remember a visitor who hid the player so it does not reopen on every page.
-function dockWasHidden() {
+// The player starts closed. It only opens by itself for a visitor who opened it before.
+function dockWasOpened() {
   try {
-    return localStorage.getItem(DOCK_KEY) === "hidden";
+    return localStorage.getItem(DOCK_KEY) === "open";
   } catch {
     return false;
   }
@@ -20,7 +20,7 @@ function rememberDock(open) {
 }
 
 function ensureStylesheet() {
-  const href = "./css/live-audio.css?v=20261226-final2";
+  const href = "./css/pages/live-audio.css?v=202701010436";
   if (document.querySelector(`link[href="${href}"]`)) return;
   const link = document.createElement("link");
   link.rel = "stylesheet";
@@ -77,7 +77,7 @@ export function initGlobalAudioDock() {
       </div>
       <div class="lsl-audio-dock-actions">
         <a class="lsl-audio-full-link" href="./live-audio.html" target="_blank" rel="noopener noreferrer">Full player</a>
-        <button class="lsl-audio-toggle" type="button" aria-label="Hide live audio player" aria-expanded="false" aria-controls="lsl-audio-dock-panel" data-audio-toggle>Hide</button>
+        <button class="lsl-audio-toggle" type="button" aria-label="Show live audio player" aria-expanded="false" aria-controls="lsl-audio-dock-panel" data-audio-toggle>Live audio</button>
       </div>
     </div>
     <div class="lsl-audio-dock-panel" id="lsl-audio-dock-panel" data-audio-panel hidden>
@@ -96,7 +96,7 @@ export function initGlobalAudioDock() {
     document.body.classList.toggle?.("lsl-audio-expanded", open);
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "Hide live audio player" : "Show live audio player");
-    toggle.textContent = open ? "Hide" : "Listen";
+    toggle.textContent = open ? "Hide" : "Live audio";
     if (open && !frameSlot.firstElementChild) frameSlot.append(makePlayerFrame());
     if (!open) frameSlot.replaceChildren();
   };
@@ -112,6 +112,5 @@ export function initGlobalAudioDock() {
       toggle.focus();
     }
   });
-  if (dockWasHidden()) setOpen(false);
-  else setOpen(true);
+  setOpen(dockWasOpened());
 }

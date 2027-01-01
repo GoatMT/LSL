@@ -28,7 +28,7 @@
       -> Automatically deleted on activation
    ========================================================= */
 
-const CACHE_NAME = "lsl-cache-v186";
+const CACHE_NAME = "lsl-cache-v206";
 const NETWORK_TIMEOUT_MS = 6_000;
 
 /*
@@ -58,105 +58,119 @@ const APP_SHELL = [
   "./live-match-centre.html",
   "./season-comparison.html",
   "./calendar.html",
-  "./stats-verification.html",
   "./my-lsl.html",
+  "./signup.html",
+  "./matches.html",
+  "./standings.html",
+  "./news.html",
   "./live-audio.html",
   "./manifest.json",
   "./data/shared/partners.json",
   "./data/shared/news.json",
-  "./data/shared/stat-corrections.json",
 
   /* Main CSS */
-  "./css/main.css?v=20261231-modern1",
-  "./css/components.css?v=20261231-modern1",
-  "./css/responsive.css",
-  "./css/modern-system.css?v=20261231-modern1",
-  "./css/brand-colors.css?v=20261226-final2",
-  "./css/site-redesign.css?v=20261231-modern1",
-  "./css/lsl-motion.css?v=20261231-modern1",
-  "./css/all-time.css?v=20261226-final3",
-  "./css/projected.css?v=20261226-final2",
-  "./css/homepage.css?v=20261226-final2",
-  "./css/imt-microsite.css?v=20261226-final2",
-  "./css/playoff-bracket.css?v=20261226-bracket2",
-  "./css/players.css?v=20261226-final2",
-  "./css/player-profile.css?v=20261226-final2",
-  "./css/player-card-studio.css?v=20261226-final2",
-  "./css/team-starting-seven.css?v=20261226-final2",
-  "./css/unites.css?v=20261226-final2",
-  "./css/live-match-centre.css?v=20261226-final2",
-  "./css/live-audio.css?v=20261226-final2",
-  "./css/player-tiers.css?v=20261231-modern1",
-  "./css/home-facts.css?v=20261226-final2",
-  "./css/records.css?v=20261231-modern1",
-  "./css/hall-of-fame.css?v=20261231-modern1",
-  "./css/free-agents.css?v=20261226-final2",
-  "./css/archive-pages.css",
-  "./css/game-enhancements.css?v=2027-lineup-ratings1",
-  "./css/feature-tools.css?v=20261226-final2",
-  "./js/homeFacts.js",
+  "./css/base/main.css?v=202701010436",
+  "./css/base/components.css?v=202701010436",
+  "./css/base/responsive.css?v=202701010436",
+  "./css/base/modern-system.css?v=202701010436",
+  "./css/base/brand-colors.css?v=202701010436",
+  "./css/base/site-redesign.css?v=202701010436",
+  "./css/base/lsl-motion.css?v=202701010436",
+  "./css/pages/all-time.css?v=202701010436",
+  "./css/pages/projected.css?v=202701010436",
+  "./css/pages/homepage.css?v=202701010436",
+  "./css/pages/imt-microsite.css?v=202701010436",
+  "./css/pages/playoff-bracket.css?v=202701010436",
+  "./components/bracketTree.js?v=202701010436",
+  "./css/pages/players.css?v=202701010436",
+  "./css/pages/player-profile.css?v=202701010436",
+  "./css/pages/match-card.css?v=202701010436",
+  "./css/pages/matches.css?v=202701010436",
+  "./css/pages/transactions.css?v=202701010436",
+  "./css/pages/signup.css?v=202701010436",
+  "./css/pages/news.css?v=202701010436",
+  "./css/pages/player-card-studio.css?v=202701010436",
+  "./css/pages/team-starting-seven.css?v=202701010436",
+  "./css/pages/unites.css?v=202701010436",
+  "./css/pages/live-match-centre.css?v=202701010436",
+  "./css/pages/live-audio.css?v=202701010436",
+  "./css/pages/player-tiers.css?v=202701010436",
+  "./css/pages/home-facts.css?v=202701010436",
+  "./css/pages/records.css?v=202701010436",
+  "./css/pages/hall-of-fame.css?v=202701010436",
+  "./css/pages/free-agents.css?v=202701010436",
+  "./css/pages/archive-pages.css?v=202701010436",
+  "./css/pages/game-enhancements.css?v=202701010436",
+  "./css/pages/feature-tools.css?v=202701010436",
 
   /* Core JS */
-  "./js/main.js?v=20261231-modern1",
-  "./js/seasonRecap.js?v=20261231-modern1",
-  "./js/teams.js?v=20261231-modern1",
-  "./js/allTime.js?v=20261231-modern1",
-  "./js/records.js?v=20261231-modern1",
-  "./js/teamNames.js",
-  "./components/teamCard.js?v=20261231-modern1",
-  "./js/tournament.js?v=20261231-modern1",
-  "./js/tournamentData.js",
-  "./js/config.js",
-  "./js/config.js?v=20261206-features1",
-  "./js/dataLoader.js?v=20261231-modern1",
-  "./js/utils.js",
-  "./js/dataLoader.js",
-  "./js/leagueEngine.js",
-  "./js/playerVsPlayer.js",
-  "./js/playerTiers.js",
-  "./js/playerProfile.js?v=20261231-modern1",
-  "./js/playerCardStudio.js?v=20261231-modern1",
-  "./js/teamProfile.js?v=20261231-modern1",
-  "./js/game.js?v=20261231-modern1",
-  "./components/matchLineupRatings.js?v=2027-lineup-ratings1",
-  "./js/teamStartingSeven.js?v=20261207-cleanup1",
-  "./js/unites.js?v=20261231-modern1",
-  "./js/liveMatchCentre.js?v=20261231-modern1",
-  "./js/liveMatchCentreModel.js?v=20261121-matchcentre3",
-  "./js/liveMatchCentreSync.js?v=20261121-matchcentre3",
-  "./js/projected.js?v=20261231-modern1",
-  "./js/playerProjectionModel.js?v=20261109-playerproj1",
-  "./js/animations.js?v=20261231-modern1",
-  "./js/hallOfFame.js?v=20261231-modern1",
-  "./js/freeAgents.js?v=20261231-modern1",
-  "./js/recordWatch.js",
-  "./js/captaincy.js",
-  "./js/lslTimeline.js",
-  "./js/calendarLinks.js",
-  "./js/seasonDates.js?v=2027-season-order1",
-  "./js/userCollections.js?v=20261206-features1",
-  "./js/statsVerificationModel.js",
-  "./js/seasonComparisonModel.js",
-  "./js/matchSummaryImage.js?v=20261207-cleanup1",
-  "./js/myLsl.js?v=20261231-modern1",
-  "./js/seasonComparison.js?v=20261231-modern1",
-  "./js/calendar.js?v=20261231-modern1",
-  "./js/statsVerification.js?v=20261231-modern1",
+  "./js/pages/home.js?v=202701010436",
+  "./js/pages/signup.js?v=202701010436",
+  "./js/pages/matches.js?v=202701010436",
+  "./js/pages/standings.js?v=202701010436",
+  "./js/pages/news.js?v=202701010436",
+  "./js/pages/seasonRecap.js?v=202701010436",
+  "./js/pages/teams.js?v=202701010436",
+  "./js/pages/allTime.js?v=202701010436",
+  "./js/pages/records.js?v=202701010436",
+  "./js/core/teamNames.js?v=202701010436",
+  "./components/teamCard.js?v=202701010436",
+  "./components/matchCard.js?v=202701010436",
+  "./components/formStrip.js?v=202701010436",
+  "./js/pages/tournament.js?v=202701010436",
+  "./js/models/tournamentData.js?v=202701010436",
+  "./js/models/playerHistory.js?v=202701010436",
+  "./js/models/scoutingReports.js?v=202701010436",
+  "./js/core/config.js?v=202701010436",
+  "./js/core/dataLoader.js?v=202701010436",
+  "./js/core/utils.js?v=202701010436",
+  "./js/core/layout.js?v=202701010436",
+  "./js/core/leagueEngine.js?v=202701010436",
+  "./js/pages/playerVsPlayer.js?v=202701010436",
+  "./js/pages/playerTiers.js?v=202701010436",
+  "./js/pages/playerProfile.js?v=202701010436",
+  "./js/pages/playerCardStudio.js?v=202701010436",
+  "./js/pages/teamProfile.js?v=202701010436",
+  "./js/pages/game.js?v=202701010436",
+  "./components/matchLineupRatings.js?v=202701010436",
+  "./js/features/teamStartingSeven.js?v=202701010436",
+  "./js/pages/unites.js?v=202701010436",
+  "./js/pages/liveMatchCentre.js?v=202701010436",
+  "./js/models/liveMatchCentreModel.js?v=202701010436",
+  "./js/pulse/liveMatchCentreSync.js?v=202701010436",
+  "./js/pages/projected.js?v=202701010436",
+  "./js/models/playerProjectionModel.js?v=202701010436",
+  "./js/core/animations.js?v=202701010436",
+  "./js/pages/hallOfFame.js?v=202701010436",
+  "./js/pages/freeAgents.js?v=202701010436",
+  "./js/pages/recordWatch.js?v=202701010436",
+  "./js/pages/captaincy.js?v=202701010436",
+  "./js/pages/lslTimeline.js?v=202701010436",
+  "./js/features/calendarLinks.js?v=202701010436",
+  "./js/features/combineCountdown.js?v=202701010436",
+  "./js/core/seasonDates.js?v=202701010436",
+  "./js/features/userCollections.js?v=202701010436",
+  "./js/models/seasonComparisonModel.js?v=202701010436",
+  "./js/features/matchSummaryImage.js?v=202701010436",
+  "./js/pages/myLsl.js?v=202701010436",
+  "./js/pages/seasonComparison.js?v=202701010436",
+  "./js/pages/calendar.js?v=202701010436",
 
   /* Components */
-  "./components/navbar.js?v=20261231-modern1",
-  "./js/themeBootstrap.js?v=20261226-final2",
-  "./js/theme.js?v=20261231-modern1",
-  "./components/liveAudioDock.js?v=20261231-modern1",
-  "./components/footer.js",
-  "./components/tabs.js",
-  "./components/dialog.js",
-  "./js/liveAudioPage.js?v=20261231-modern1",
-  "./js/homeSpotlights.js?v=20261231-modern1",
-  "./js/onThisWeek.js?v=20261231-modern1",
+  "./components/navbar.js?v=202701010436",
+  "./js/core/themeBootstrap.js?v=202701010436",
+  "./js/core/theme.js?v=202701010436",
+  "./components/liveAudioDock.js?v=202701010436",
+  "./components/footer.js?v=202701010436",
+  "./components/tabs.js?v=202701010436",
+  "./components/dialog.js?v=202701010436",
+  "./js/pages/liveAudioPage.js?v=202701010436",
+  "./js/features/homeSpotlights.js?v=202701010436",
+  "./js/models/onThisWeek.js?v=202701010436",
 
   /* Logo */
   "./Logos/lsl-logo.png",
+  "./Logos/lsl-logo-small.webp",
   "./Logos/lantern-of-knowledge-academy.png",
   "./Logos/NoInternet.png",
 ];
@@ -170,10 +184,13 @@ const APP_SHELL = [
 const PULSE_PATHS = [
   "/lsl-pulse.html",
   "/pulse-user.html",
-  "/js/lslPulse.js",
-  "/js/pulseUser.js",
-  "/js/pulseFirebase.js",
-  "/js/pulseShared.js",
+  "/js/pulse/lslPulse.js",
+  "/js/pulse/pulseUser.js",
+  "/js/pulse/firebaseClient.js",
+  "/js/pulse/pulseAccounts.js",
+  "/js/pulse/pulseFirebase.js",
+  "/js/pulse/pulseNotifications.js",
+  "/js/pulse/pulseShared.js",
 ];
 
 /*
@@ -188,29 +205,6 @@ const NEVER_CACHE_PATHS = [
   "/auth/",
   "/firestore/",
   "/firebase/",
-];
-
-/*
- * Player data views should pick up refreshed code on ordinary reloads,
- * while still falling back to cached assets when offline.
- */
-const NETWORK_FIRST_ASSET_PATHS = [
-  "/js/playerVsPlayer.js",
-  "/js/players.js",
-  "/css/players.css",
-  "/js/playerProfile.js",
-  "/js/playerCardStudio.js",
-  "/css/player-profile.css",
-  "/css/player-card-studio.css",
-  "/js/teamProfile.js",
-  "/js/teamStartingSeven.js",
-  "/css/team-starting-seven.css",
-  "/js/unites.js",
-  "/css/unites.css",
-  "/js/liveMatchCentre.js",
-  "/js/liveMatchCentreModel.js",
-  "/js/liveMatchCentreSync.js",
-  "/css/live-match-centre.css",
 ];
 
 /* =========================================================
@@ -230,10 +224,7 @@ function isPulseRequest(url) {
 }
 
 function isNetworkFirstAsset(url) {
-  return (
-    NETWORK_FIRST_ASSET_PATHS.some((path) => url.pathname.endsWith(path)) ||
-    /\.(?:js|css)$/i.test(url.pathname)
-  );
+  return /\.(?:js|css)$/i.test(url.pathname);
 }
 
 function isDataRequest(url) {
@@ -267,12 +258,13 @@ function isStaticAsset(request) {
 }
 
 /*
- * Only cache successful responses.
+ * Only cache complete, successful responses. A 206 is part of a file, which
+ * the cache refuses to store.
  */
 function isCacheableResponse(response) {
   return (
     response &&
-    response.ok &&
+    response.status === 200 &&
     response.type !== "opaque"
   );
 }
@@ -383,6 +375,15 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  /*
+   * Video and audio go straight to the network. The browser asks for them in
+   * pieces so they start at once; answering from here would download the whole
+   * file first, stop iPhones from playing it, and fill the phone's storage.
+   */
+  if (request.headers.has("range") || ["video", "audio"].includes(request.destination)) {
+    return;
+  }
+
   /* =======================================================
      1. LSL PULSE
      =======================================================
@@ -464,46 +465,55 @@ self.addEventListener("fetch", (event) => {
    WEB PUSH
    ========================================================= */
 
-self.addEventListener("push", (event) => {
-  if (!event.data) return;
+// Links arrive relative to the site ("./news.html?id=..."). Resolving them against
+// this worker's scope keeps them under /LSL/, and anything that points to another
+// website falls back to Pulse.
+function siteUrl(path) {
+  const fallback = new URL("./lsl-pulse.html", self.registration.scope);
+  try {
+    const url = new URL(path || fallback, self.registration.scope);
+    return url.href.startsWith(self.registration.scope) ? url.href : fallback.href;
+  } catch {
+    return fallback.href;
+  }
+}
 
+self.addEventListener("push", (event) => {
   let payload = {};
   try {
-    payload = event.data.json() || {};
+    payload = event.data?.json() || {};
   } catch {
     payload = { data: { body: event.data.text() } };
   }
 
-  const notification = payload.notification || {};
-  const data = payload.data || {};
-  const title = notification.title || data.title || "LSL Update";
-  const body = notification.body || data.body || "";
-  const targetUrl = data.url || notification.click_action || "/lsl-pulse.html";
+  const message = { ...payload.notification, ...payload.data };
+  const icon = siteUrl("./Logos/lsl-logo-small.webp");
 
   event.waitUntil(
-    self.registration.showNotification(title, {
-      body,
-      icon: "/Logos/lsl-logo.png",
-      badge: "/Logos/lsl-logo.png",
-      data: { url: targetUrl },
+    self.registration.showNotification(message.title || "LSL Update", {
+      body: message.body || "",
+      icon,
+      badge: icon,
+      data: { url: siteUrl(message.url) },
     })
   );
 });
 
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
-  const targetUrl = new URL(event.notification.data?.url || "/lsl-pulse.html", self.location.origin).href;
+  const targetUrl = siteUrl(event.notification.data?.url);
 
-  event.waitUntil(
-    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((clientList) => {
-      const existingClient = clientList.find((client) => "focus" in client);
-      if (existingClient) {
-        existingClient.navigate(targetUrl);
-        return existingClient.focus();
-      }
+  event.waitUntil((async () => {
+    const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    const open = windows.find((client) => client.url.startsWith(self.registration.scope));
+    if (!open) return self.clients.openWindow(targetUrl);
+    try {
+      await open.navigate(targetUrl);
+      return await open.focus();
+    } catch {
       return self.clients.openWindow(targetUrl);
-    })
-  );
+    }
+  })());
 });
 
 /* =========================================================
@@ -644,9 +654,10 @@ async function networkFirstNavigation(request) {
     );
 
     /*
-     * First try the exact page.
+     * First the exact page, then the same page saved with another link, such as
+     * a different player. The page reads its own address, so it shows the right one.
      */
-    const cachedPage = await caches.match(request);
+    const cachedPage = (await caches.match(request)) || (await caches.match(request, { ignoreSearch: true }));
 
     if (cachedPage) {
       return cachedPage;

@@ -1,0 +1,868 @@
+{
+  "corrections": [
+    {
+      "file": "2026/playoffs.json",
+      "at": "/rounds/1/matches/1/homeScore",
+      "reason": "Semifinal 2 finished 4-2, confirmed by the league owner on 2027-01-01.",
+      "from": 1,
+      "to": 2
+    },
+    {
+      "file": "2026/playoffs.json",
+      "at": "/rounds/1/matches/1/note",
+      "reason": "Semifinal 2 finished 4-2, confirmed by the league owner on 2027-01-01.",
+      "from": "Mudassir scored twice, and Ajmal Chakkari and Muhummud Teli each added a goal for Leeward Lions. Mosa Fazli scored for Refuel Rovers, assisted by Abdul Ghiyas Solyman.",
+      "to": "Mudassir scored twice, and Ajmal Chakkari and Muhummud Teli each added a goal for Leeward Lions. Mosa Fazli scored for Refuel Rovers, assisted by Abdul Ghiyas Solyman; Refuel Rovers' second scorer was not specified."
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/1/body/19",
+      "reason": "Semifinal 2 finished 4-2, confirmed by the league owner on 2027-01-01.",
+      "from": "Leeward carried the No. 1 seed into Finals Day and defeated Memon Mavericks 1-0 in the quarterfinal. Mudassir scored from the penalty spot. In the semifinal, Leeward defeated Refuel Rovers 4-1 as Mudassir scored twice and Ajmal Chakkari and Muhummud Teli each added a goal.",
+      "to": "Leeward carried the No. 1 seed into Finals Day and defeated Memon Mavericks 1-0 in the quarterfinal. Mudassir scored from the penalty spot. In the semifinal, Leeward defeated Refuel Rovers 4-2 as Mudassir scored twice and Ajmal Chakkari and Muhummud Teli each added a goal."
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/4/body/14",
+      "reason": "Semifinal 2 finished 4-2, confirmed by the league owner on 2027-01-01.",
+      "from": "SEMIFINAL 2 - LEEWARD LIONS 4, REFUEL ROVERS 1",
+      "to": "SEMIFINAL 2 - LEEWARD LIONS 4, REFUEL ROVERS 2"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/4/body/15",
+      "reason": "Semifinal 2 finished 4-2, confirmed by the league owner on 2027-01-01.",
+      "from": "Leeward Lions turned the second semifinal into another attacking statement. Mudassir scored twice, Ajmal Chakkari added one, and Muhummud Teli scored one in a 4-1 win. Mosa Fazli scored Refuel's goal from an Abdul Ghiyas Solyman assist, but Leeward's pressure was too much over the full match.",
+      "to": "Leeward Lions turned the second semifinal into another attacking statement. Mudassir scored twice, Ajmal Chakkari added one, and Muhummud Teli scored one in a 4-2 win. Mosa Fazli scored one of Refuel's two goals from an Abdul Ghiyas Solyman assist, but Leeward's pressure was too much over the full match."
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/4/body/16",
+      "reason": "Semifinal 2 finished 4-2, confirmed by the league owner on 2027-01-01.",
+      "from": "The result created the final the regular season had pointed toward: first-seeded Leeward against second-seeded EM. Leeward had scored five and conceded one through two playoff rounds. EM had scored six and conceded two. The Golden Boot winner was leading one side, while EM's two most dangerous scorers were leading the other.",
+      "to": "The result created the final the regular season had pointed toward: first-seeded Leeward against second-seeded EM. Leeward had scored five and conceded two through two playoff rounds. EM had scored six and conceded two. The Golden Boot winner was leading one side, while EM's two most dangerous scorers were leading the other."
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/6/body/4",
+      "reason": "Semifinal 2 finished 4-2, confirmed by the league owner on 2027-01-01.",
+      "from": "Leeward beat Memon Mavericks 1-0 in the quarterfinal off a Mudassir penalty, then pulled away from Refuel Rovers 4-1 in the semifinal behind two more Mudassir goals. The run ended in the Championship Final, a 2-1 extra-time loss to EM Haulers FC in which Mudassir's penalty tied the game before Haroon Ahmadi decided it during the final five minutes of extra time.",
+      "to": "Leeward beat Memon Mavericks 1-0 in the quarterfinal off a Mudassir penalty, then pulled away from Refuel Rovers 4-2 in the semifinal behind two more Mudassir goals. The run ended in the Championship Final, a 2-1 extra-time loss to EM Haulers FC in which Mudassir's penalty tied the game before Haroon Ahmadi decided it during the final five minutes of extra time."
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/10/related/title",
+      "reason": "Semifinal 2 finished 4-2, confirmed by the league owner on 2027-01-01.",
+      "from": "Semifinal 2 Recap: Leeward Lions Pull Away From Refuel Rovers 4-1 To Reach The Final",
+      "to": "Semifinal 2 Recap: Leeward Lions Pull Away From Refuel Rovers 4-2 To Reach The Final"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/10/body/4",
+      "reason": "Semifinal 2 finished 4-2, confirmed by the league owner on 2027-01-01.",
+      "from": "Refuel's defense carried them past a Rawaha Royals team that had just outscored them during the regular season, winning the quarterfinal 1-0 on an Abdul Ghiyas Solyman goal. The run ended in the semifinal, a 4-1 loss to Leeward Lions in which Mosa Fazli scored Refuel's goal, assisted by Abdul Ghiyas Solyman.",
+      "to": "Refuel's defense carried them past a Rawaha Royals team that had just outscored them during the regular season, winning the quarterfinal 1-0 on an Abdul Ghiyas Solyman goal. The run ended in the semifinal, a 4-2 loss to Leeward Lions in which Mosa Fazli scored one of Refuel's two goals, assisted by Abdul Ghiyas Solyman."
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/10/body/6",
+      "reason": "Semifinal 2 finished 4-2, confirmed by the league owner on 2027-01-01.",
+      "from": "Regular season and playoffs together, Refuel Rovers finish 2026 at 4-0-5 in 9 games, with 11 goals for and 14 against.",
+      "to": "Regular season and playoffs together, Refuel Rovers finish 2026 at 4-0-5 in 9 games, with 12 goals for and 14 against."
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/15/related/1/title",
+      "reason": "Semifinal 2 finished 4-2, confirmed by the league owner on 2027-01-01.",
+      "from": "Semifinal 2 Recap: Leeward Lions Pull Away From Refuel Rovers 4-1 To Reach The Final",
+      "to": "Semifinal 2 Recap: Leeward Lions Pull Away From Refuel Rovers 4-2 To Reach The Final"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/16/headline",
+      "reason": "Semifinal 2 finished 4-2, confirmed by the league owner on 2027-01-01.",
+      "from": "Semifinal 2 Recap: Leeward Lions Pull Away From Refuel Rovers 4-1 To Reach The Final",
+      "to": "Semifinal 2 Recap: Leeward Lions Pull Away From Refuel Rovers 4-2 To Reach The Final"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/16/caption",
+      "reason": "Semifinal 2 finished 4-2, confirmed by the league owner on 2027-01-01.",
+      "from": "Leeward Lions defeated Refuel Rovers 4-1 to reach the 2026 LSL Championship Final.",
+      "to": "Leeward Lions defeated Refuel Rovers 4-2 to reach the 2026 LSL Championship Final."
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/16/body/3",
+      "reason": "Semifinal 2 finished 4-2, confirmed by the league owner on 2027-01-01.",
+      "from": "Leeward Lions' 4-1 win sends them to the 2026 LSL Championship Final, their first appearance in the title game this season, where they'll face the winner of Semifinal 1.",
+      "to": "Leeward Lions' 4-2 win sends them to the 2026 LSL Championship Final, their first appearance in the title game this season, where they'll face the winner of Semifinal 1."
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/17/related/0/title",
+      "reason": "Semifinal 2 finished 4-2, confirmed by the league owner on 2027-01-01.",
+      "from": "Semifinal 2 Recap: Leeward Lions Pull Away From Refuel Rovers 4-1 To Reach The Final",
+      "to": "Semifinal 2 Recap: Leeward Lions Pull Away From Refuel Rovers 4-2 To Reach The Final"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/24/thumbnail",
+      "reason": "Picture folder moved to media/news-designs.",
+      "from": "./News Designs/Leeward Lions vs Memon Mavericks.png",
+      "to": "./media/news-designs/Leeward Lions vs Memon Mavericks.png"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/24/heroImage",
+      "reason": "Picture folder moved to media/news-designs.",
+      "from": "./News Designs/Leeward Lions vs Memon Mavericks.png",
+      "to": "./media/news-designs/Leeward Lions vs Memon Mavericks.png"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/25/thumbnail",
+      "reason": "Picture folder moved to media/news-designs.",
+      "from": "./News Designs/EM Haulers FC vs Gangat Warriors.png",
+      "to": "./media/news-designs/EM Haulers FC vs Gangat Warriors.png"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/25/heroImage",
+      "reason": "Picture folder moved to media/news-designs.",
+      "from": "./News Designs/EM Haulers FC vs Gangat Warriors.png",
+      "to": "./media/news-designs/EM Haulers FC vs Gangat Warriors.png"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/26/thumbnail",
+      "reason": "Picture folder moved to media/news-designs.",
+      "from": "./News Designs/Sharp Strikers vs Amax Visionaries.png",
+      "to": "./media/news-designs/Sharp Strikers vs Amax Visionaries.png"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/26/heroImage",
+      "reason": "Picture folder moved to media/news-designs.",
+      "from": "./News Designs/Sharp Strikers vs Amax Visionaries.png",
+      "to": "./media/news-designs/Sharp Strikers vs Amax Visionaries.png"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/27/thumbnail",
+      "reason": "Picture folder moved to media/news-designs.",
+      "from": "./News Designs/Rawaha Royals vs Refuel Rovers.png",
+      "to": "./media/news-designs/Rawaha Royals vs Refuel Rovers.png"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/27/heroImage",
+      "reason": "Picture folder moved to media/news-designs.",
+      "from": "./News Designs/Rawaha Royals vs Refuel Rovers.png",
+      "to": "./media/news-designs/Rawaha Royals vs Refuel Rovers.png"
+    },
+    {
+      "file": "2026/matches.json",
+      "at": "/matches/0/date",
+      "reason": "2026 game days given by the league owner on 2027-01-01: Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27; July 4 cancelled for weather.",
+      "from": "2026-06-13",
+      "to": "2026-06-06"
+    },
+    {
+      "file": "2026/matches.json",
+      "at": "/matches/0/notes/0",
+      "reason": "2026 game days given by the league owner on 2027-01-01: Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27; July 4 cancelled for weather.",
+      "from": "Final score reported June 13, 2026.",
+      "to": "Final score reported June 6, 2026."
+    },
+    {
+      "file": "2026/matches.json",
+      "at": "/matches/1/date",
+      "reason": "2026 game days given by the league owner on 2027-01-01: Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27; July 4 cancelled for weather.",
+      "from": "2026-06-13",
+      "to": "2026-06-06"
+    },
+    {
+      "file": "2026/matches.json",
+      "at": "/matches/2/date",
+      "reason": "2026 game days given by the league owner on 2027-01-01: Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27; July 4 cancelled for weather.",
+      "from": "2026-06-13",
+      "to": "2026-06-06"
+    },
+    {
+      "file": "2026/matches.json",
+      "at": "/matches/2/notes/0",
+      "reason": "2026 game days given by the league owner on 2027-01-01: Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27; July 4 cancelled for weather.",
+      "from": "Final score reported June 13, 2026.",
+      "to": "Final score reported June 6, 2026."
+    },
+    {
+      "file": "2026/matches.json",
+      "at": "/matches/3/date",
+      "reason": "2026 game days given by the league owner on 2027-01-01: Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27; July 4 cancelled for weather.",
+      "from": "2026-06-13",
+      "to": "2026-06-06"
+    },
+    {
+      "file": "2026/matches.json",
+      "at": "/matches/3/notes/0",
+      "reason": "2026 game days given by the league owner on 2027-01-01: Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27; July 4 cancelled for weather.",
+      "from": "Final score reported June 13, 2026.",
+      "to": "Final score reported June 6, 2026."
+    },
+    {
+      "file": "2026/matches.json",
+      "at": "/matches/5/date",
+      "reason": "2026 game days given by the league owner on 2027-01-01: Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27; July 4 cancelled for weather.",
+      "from": "2026-06-20",
+      "to": "2026-06-13"
+    },
+    {
+      "file": "2026/matches.json",
+      "at": "/matches/6/date",
+      "reason": "2026 game days given by the league owner on 2027-01-01: Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27; July 4 cancelled for weather.",
+      "from": "2026-06-20",
+      "to": "2026-06-13"
+    },
+    {
+      "file": "2026/matches.json",
+      "at": "/matches/7/date",
+      "reason": "2026 game days given by the league owner on 2027-01-01: Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27; July 4 cancelled for weather.",
+      "from": "2026-06-20",
+      "to": "2026-06-13"
+    },
+    {
+      "file": "2026/matches.json",
+      "at": "/matches/8/date",
+      "reason": "2026 game days given by the league owner on 2027-01-01: Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27; July 4 cancelled for weather.",
+      "from": "2026-06-20",
+      "to": "2026-06-13"
+    },
+    {
+      "file": "2026/matches.json",
+      "at": "/matches/10/date",
+      "reason": "2026 game days given by the league owner on 2027-01-01: Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27; July 4 cancelled for weather.",
+      "from": "2026-06-27",
+      "to": "2026-06-20"
+    },
+    {
+      "file": "2026/matches.json",
+      "at": "/matches/11/date",
+      "reason": "2026 game days given by the league owner on 2027-01-01: Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27; July 4 cancelled for weather.",
+      "from": "2026-06-27",
+      "to": "2026-06-20"
+    },
+    {
+      "file": "2026/matches.json",
+      "at": "/matches/12/date",
+      "reason": "2026 game days given by the league owner on 2027-01-01: Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27; July 4 cancelled for weather.",
+      "from": "2026-06-27",
+      "to": "2026-06-20"
+    },
+    {
+      "file": "2026/matches.json",
+      "at": "/matches/13/date",
+      "reason": "2026 game days given by the league owner on 2027-01-01: Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27; July 4 cancelled for weather.",
+      "from": "2026-06-27",
+      "to": "2026-06-20"
+    },
+    {
+      "file": "2026/matches.json",
+      "at": "/matches/15/date",
+      "reason": "2026 game days given by the league owner on 2027-01-01: Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27; July 4 cancelled for weather.",
+      "from": "2026-07-04",
+      "to": "2026-06-27"
+    },
+    {
+      "file": "2026/matches.json",
+      "at": "/matches/16/date",
+      "reason": "2026 game days given by the league owner on 2027-01-01: Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27; July 4 cancelled for weather.",
+      "from": "2026-07-04",
+      "to": "2026-06-27"
+    },
+    {
+      "file": "2026/matches.json",
+      "at": "/matches/17/date",
+      "reason": "2026 game days given by the league owner on 2027-01-01: Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27; July 4 cancelled for weather.",
+      "from": "2026-07-04",
+      "to": "2026-06-27"
+    },
+    {
+      "file": "2026/matches.json",
+      "at": "/matches/18/date",
+      "reason": "2026 game days given by the league owner on 2027-01-01: Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27; July 4 cancelled for weather.",
+      "from": "2026-07-04",
+      "to": "2026-06-27"
+    },
+    {
+      "file": "2026/matches.json",
+      "at": "/matches/4/date",
+      "reason": "2026 game days given by the league owner on 2027-01-01: Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27; July 4 cancelled for weather.",
+      "from": "2026-06-13",
+      "to": "2026-06-06"
+    },
+    {
+      "file": "2026/matches.json",
+      "at": "/matches/4/notes",
+      "reason": "2026 game days given by the league owner on 2027-01-01: Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27; July 4 cancelled for weather.",
+      "from": "LSL Week 1 Juniors skills, dribbling, and scrimmage session was completed on June 13, 2026.",
+      "to": "LSL Week 1 Juniors skills, dribbling, and scrimmage session was completed on June 6, 2026."
+    },
+    {
+      "file": "2026/matches.json",
+      "at": "/matches/9/date",
+      "reason": "2026 game days given by the league owner on 2027-01-01: Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27; July 4 cancelled for weather.",
+      "from": "2026-06-20",
+      "to": "2026-06-13"
+    },
+    {
+      "file": "2026/matches.json",
+      "at": "/matches/9/notes",
+      "reason": "2026 game days given by the league owner on 2027-01-01: Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27; July 4 cancelled for weather.",
+      "from": "LSL Week 2 Juniors skills, dribbling, and scrimmage session was completed on June 20, 2026.",
+      "to": "LSL Week 2 Juniors skills, dribbling, and scrimmage session was completed on June 13, 2026."
+    },
+    {
+      "file": "2026/matches.json",
+      "at": "/matches/14/date",
+      "reason": "2026 game days given by the league owner on 2027-01-01: Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27; July 4 cancelled for weather.",
+      "from": "2026-06-27",
+      "to": "2026-06-20"
+    },
+    {
+      "file": "2026/matches.json",
+      "at": "/matches/14/notes",
+      "reason": "2026 game days given by the league owner on 2027-01-01: Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27; July 4 cancelled for weather.",
+      "from": "Week 3 Juniors skills, dribbling, and scrimmage session was completed on June 27, 2026.",
+      "to": "Week 3 Juniors skills, dribbling, and scrimmage session was completed on June 20, 2026."
+    },
+    {
+      "file": "2026/matches.json",
+      "at": "/matches/19/date",
+      "reason": "2026 game days given by the league owner on 2027-01-01: Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27; July 4 cancelled for weather.",
+      "from": "2026-07-04",
+      "to": "2026-06-27"
+    },
+    {
+      "file": "2026/matches.json",
+      "at": "/matches/19/notes",
+      "reason": "2026 game days given by the league owner on 2027-01-01: Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27; July 4 cancelled for weather.",
+      "from": "Week 4 Juniors skills, dribbling, and scrimmage were held on Saturday, July 4, 2026 from 12:15 PM to 1:15 PM.",
+      "to": "Week 4 Juniors skills, dribbling, and scrimmage were held on Saturday, June 27, 2026 from 12:15 PM to 1:15 PM."
+    },
+    {
+      "file": "2026/teams.json",
+      "at": "/event/dates",
+      "reason": "2026 game days given by the league owner on 2027-01-01: Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27; July 4 cancelled for weather.",
+      "from": "Saturday, June 13 - August 8, 2026",
+      "to": "Saturday, June 6 - August 8, 2026"
+    },
+    {
+      "file": "2026/teams.json",
+      "at": "/event/firstDay",
+      "reason": "2026 game days given by the league owner on 2027-01-01: Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27; July 4 cancelled for weather.",
+      "from": "Saturday, June 13, 2026",
+      "to": "Saturday, June 6, 2026"
+    },
+    {
+      "file": "2026/standings.json",
+      "at": "/notes/2",
+      "reason": "2026 game days given by the league owner on 2027-01-01: Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27; July 4 cancelled for weather.",
+      "from": "Week 1 was played on Saturday, June 13, 2026. Week 2 was played on Saturday, June 20, 2026. Week 3 was played on Saturday, June 27, 2026.",
+      "to": "Week 1 was played on Saturday, June 6, 2026. Week 2 was played on Saturday, June 13, 2026. Week 3 was played on Saturday, June 20, 2026."
+    },
+    {
+      "file": "2026/standings.json",
+      "at": "/notes/3",
+      "reason": "2026 game days given by the league owner on 2027-01-01: Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27; July 4 cancelled for weather.",
+      "from": "Week 4 was played on Saturday, July 4, 2026.",
+      "to": "Week 4 was played on Saturday, June 27, 2026. Saturday, July 4 was cancelled because of the weather."
+    },
+    {
+      "file": "forms.json",
+      "at": "/forms/1/description",
+      "reason": "2026 game days given by the league owner on 2027-01-01: Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27; July 4 cancelled for weather.",
+      "from": "Registration for the 2026 Lantern Soccer League season is closed. The season ran June 13 through the August 8 Finals Day and has concluded. Check back here for 2027 registration details as they're announced.",
+      "to": "Registration for the 2026 Lantern Soccer League season is closed. The season ran June 6 through the August 8 Finals Day and has concluded. Check back here for 2027 registration details as they're announced."
+    },
+    {
+      "file": "transactions.json",
+      "at": "/transactions/2/articleId",
+      "reason": "Links the trade to its own news story.",
+      "to": "refuel-em-abdul-wahedi-trade-official"
+    },
+    {
+      "file": "transactions.json",
+      "at": "/transactions/3/articleId",
+      "reason": "Links the trade to its own news story.",
+      "to": "amax-sharp-adil-jamal-trade-official"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/33/date",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "July 4, 2026",
+      "to": "June 27, 2026"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/34/date",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "July 4, 2026",
+      "to": "June 27, 2026"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/35/date",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "June 27, 2026",
+      "to": "June 20, 2026"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/36/date",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "June 27, 2026",
+      "to": "June 20, 2026"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/37/date",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "June 27, 2026",
+      "to": "June 20, 2026"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/38/date",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "June 27, 2026",
+      "to": "June 20, 2026"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/39/date",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "June 27, 2026",
+      "to": "June 20, 2026"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/41/date",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "June 27, 2026",
+      "to": "June 20, 2026"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/43/date",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "June 20, 2026",
+      "to": "June 13, 2026"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/44/date",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "June 20, 2026",
+      "to": "June 13, 2026"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/46/date",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "June 20, 2026",
+      "to": "June 13, 2026"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/47/date",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "June 20, 2026",
+      "to": "June 13, 2026"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/48/date",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "June 20, 2026",
+      "to": "June 13, 2026"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/49/date",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "June 20, 2026",
+      "to": "June 13, 2026"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/50/date",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "June 20, 2026",
+      "to": "June 13, 2026"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/51/date",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "June 20, 2026",
+      "to": "June 13, 2026"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/56/date",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "June 13, 2026",
+      "to": "June 6, 2026"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/57/date",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "June 13, 2026",
+      "to": "June 6, 2026"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/58/date",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "June 13, 2026",
+      "to": "June 6, 2026"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/59/date",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "June 13, 2026",
+      "to": "June 6, 2026"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/61/date",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "June 13, 2026",
+      "to": "June 6, 2026"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/62/date",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "June 13, 2026",
+      "to": "June 6, 2026"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/64/date",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "June 13, 2026",
+      "to": "June 6, 2026"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/65/date",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "June 13, 2026",
+      "to": "June 6, 2026"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/66/date",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "June 13, 2026",
+      "to": "June 6, 2026"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/67/date",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "June 12, 2026",
+      "to": "June 5, 2026"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/34/headline",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "Week 4 Schedule Set for Saturday, July 4",
+      "to": "Week 4 Schedule Set for Saturday, June 27"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/34/caption",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "Week 4 is set for Saturday, July 4 at Grenoble P.S. Field.",
+      "to": "Week 4 is set for Saturday, June 27 at Grenoble P.S. Field."
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/34/body/0",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "Week 4 of the 2026 LSL season is set for Saturday, July 4 at Grenoble P.S. Field, located at 9 Grenoble Dr, North York.",
+      "to": "Week 4 of the 2026 LSL season is set for Saturday, June 27 at Grenoble P.S. Field, located at 9 Grenoble Dr, North York."
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/41/headline",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "Week 3 Schedule Posted for Saturday, June 27",
+      "to": "Week 3 Schedule Posted for Saturday, June 20"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/41/caption",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "The Week 3 schedule was posted for Saturday, June 27 at Grenoble P.S. Field.",
+      "to": "The Week 3 schedule was posted for Saturday, June 20 at Grenoble P.S. Field."
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/41/body/0",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "The Week 3 LSL schedule is posted for Saturday, June 27 at Grenoble P.S. Field, located at 9 Grenoble Dr, North York.",
+      "to": "The Week 3 LSL schedule is posted for Saturday, June 20 at Grenoble P.S. Field, located at 9 Grenoble Dr, North York."
+    },
+    {
+      "file": "news.json",
+      "at": "/items/5/date",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "July 4, 2026 12:30 PM",
+      "to": "June 27, 2026 12:30 PM"
+    },
+    {
+      "file": "news.json",
+      "at": "/items/6/date",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "July 3, 2026",
+      "to": "June 26, 2026"
+    },
+    {
+      "file": "news.json",
+      "at": "/items/7/date",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "June 27, 2026",
+      "to": "June 20, 2026"
+    },
+    {
+      "file": "news.json",
+      "at": "/items/8/date",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "June 27, 2026",
+      "to": "June 20, 2026"
+    },
+    {
+      "file": "news.json",
+      "at": "/items/9/date",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "June 27, 2026",
+      "to": "June 20, 2026"
+    },
+    {
+      "file": "news.json",
+      "at": "/items/10/date",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "June 27, 2026",
+      "to": "June 20, 2026"
+    },
+    {
+      "file": "news.json",
+      "at": "/items/11/date",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "June 27, 2026",
+      "to": "June 20, 2026"
+    },
+    {
+      "file": "news.json",
+      "at": "/items/13/date",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "June 24, 2026",
+      "to": "June 17, 2026"
+    },
+    {
+      "file": "news.json",
+      "at": "/items/14/date",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "June 20, 2026",
+      "to": "June 13, 2026"
+    },
+    {
+      "file": "news.json",
+      "at": "/items/20/date",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "June 18, 2026 3:48 PM",
+      "to": "June 11, 2026 3:48 PM"
+    },
+    {
+      "file": "news.json",
+      "at": "/items/26/date",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "June 13, 2026 9:05 PM",
+      "to": "June 6, 2026 9:05 PM"
+    },
+    {
+      "file": "news.json",
+      "at": "/items/29/date",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "June 13, 2026",
+      "to": "June 6, 2026"
+    },
+    {
+      "file": "news.json",
+      "at": "/items/30/date",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "June 13, 2026 4:12 PM",
+      "to": "June 6, 2026 4:12 PM"
+    },
+    {
+      "file": "news.json",
+      "at": "/items/31/date",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "June 12, 2026 9:39 PM",
+      "to": "June 5, 2026 9:39 PM"
+    },
+    {
+      "file": "news.json",
+      "at": "/items/32/date",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "June 11, 2026 4:04 PM",
+      "to": "June 4, 2026 4:04 PM"
+    },
+    {
+      "file": "news.json",
+      "at": "/items/6/message",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "Saturday, July 4 at Grenoble P.S. Field: Memon Mavericks face Leeward Lions at 9:15 AM, Sharp Strikers face Rawaha Royals at 10:00 AM, Refuel Rovers face EM Haulers FC at 10:45 AM, and Amax Visionaries face Gangat Warriors at 11:30 AM. Juniors skills, dribbling, and scrimmage run from 12:15 PM to 1:15 PM.",
+      "to": "Saturday, June 27 at Grenoble P.S. Field: Memon Mavericks face Leeward Lions at 9:15 AM, Sharp Strikers face Rawaha Royals at 10:00 AM, Refuel Rovers face EM Haulers FC at 10:45 AM, and Amax Visionaries face Gangat Warriors at 11:30 AM. Juniors skills, dribbling, and scrimmage run from 12:15 PM to 1:15 PM."
+    },
+    {
+      "file": "news.json",
+      "at": "/items/13/message",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "Saturday, June 27 at Grenoble P.S. Field: Gangat Warriors face Sharp Strikers at 9:15 AM, Refuel Rovers face Memon Mavericks at 10:00 AM, Leeward Lions face Amax Visionaries at 10:45 AM, and EM Haulers FC face Rawaha Royals at 11:30 AM. Juniors skills, dribbling, and scrimmage run from 12:15 PM to 1:15 PM.",
+      "to": "Saturday, June 20 at Grenoble P.S. Field: Gangat Warriors face Sharp Strikers at 9:15 AM, Refuel Rovers face Memon Mavericks at 10:00 AM, Leeward Lions face Amax Visionaries at 10:45 AM, and EM Haulers FC face Rawaha Royals at 11:30 AM. Juniors skills, dribbling, and scrimmage run from 12:15 PM to 1:15 PM."
+    },
+    {
+      "file": "news.json",
+      "at": "/items/20/message",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "Saturday, June 20: Refuel Rovers face Amax Visionaries, Gangat Warriors face Leeward Lions, Memon Mavericks face Rawaha Royals, and EM Haulers FC face Sharp Strikers. Seniors begin at 9:15 AM, followed by Juniors skills, dribbling, and scrimmage at 12:15 PM.",
+      "to": "Saturday, June 13: Refuel Rovers face Amax Visionaries, Gangat Warriors face Leeward Lions, Memon Mavericks face Rawaha Royals, and EM Haulers FC face Sharp Strikers. Seniors begin at 9:15 AM, followed by Juniors skills, dribbling, and scrimmage at 12:15 PM."
+    },
+    {
+      "file": "news.json",
+      "at": "/items/31/message",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "Saturday, June 13, 2026: players should arrive 20 minutes early, games start exactly on time, only indoor cleats are allowed, players should bring water, and light rain may still continue unless a morning update says otherwise.",
+      "to": "Saturday, June 6, 2026: players should arrive 20 minutes early, games start exactly on time, only indoor cleats are allowed, players should bring water, and light rain may still continue unless a morning update says otherwise."
+    },
+    {
+      "file": "news.json",
+      "at": "/items/32/message",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "Saturday, June 13: Sharp Strikers faced Refuel Rovers, EM Haulers FC faced Amax Visionaries, Memon Mavericks faced Gangat Warriors, and Rawaha Royals faced Leeward Lions. Juniors skills, dribbling, and scrimmage followed from 12:15 PM to 1:15 PM.",
+      "to": "Saturday, June 6: Sharp Strikers faced Refuel Rovers, EM Haulers FC faced Amax Visionaries, Memon Mavericks faced Gangat Warriors, and Rawaha Royals faced Leeward Lions. Juniors skills, dribbling, and scrimmage followed from 12:15 PM to 1:15 PM."
+    },
+    {
+      "file": "news.json",
+      "at": "/items/35/message",
+      "reason": "News dates moved to the real 2026 game days (Week 1 June 6, Week 2 June 13, Week 3 June 20, Week 4 June 27), approved by the league owner on 2027-01-01.",
+      "from": "The first day of soccer is Saturday, June 13, 2026.",
+      "to": "The first day of soccer is Saturday, June 6, 2026."
+    },
+    {
+      "file": "2025/tournament.json",
+      "at": "/divisions/0/teams/0/logo",
+      "reason": "School logo added to the 2025 Inter-Madrasah tournament, requested by the league owner on 2027-01-01. The value was not set before.",
+      "to": "./media/imt-2025/imt-2025-asset-045.png"
+    },
+    {
+      "file": "2025/tournament.json",
+      "at": "/divisions/0/teams/0/logoBg",
+      "reason": "School logo added to the 2025 Inter-Madrasah tournament, requested by the league owner on 2027-01-01. The value was not set before.",
+      "to": "#f4f6f8"
+    },
+    {
+      "file": "2025/tournament.json",
+      "at": "/divisions/0/teams/1/logo",
+      "reason": "School logo added to the 2025 Inter-Madrasah tournament, requested by the league owner on 2027-01-01. The value was not set before.",
+      "to": "./media/imt-2025/imt-2025-asset-046.webp"
+    },
+    {
+      "file": "2025/tournament.json",
+      "at": "/divisions/0/teams/1/logoBg",
+      "reason": "School logo added to the 2025 Inter-Madrasah tournament, requested by the league owner on 2027-01-01. The value was not set before.",
+      "to": "#f4f6f8"
+    },
+    {
+      "file": "2025/tournament.json",
+      "at": "/divisions/0/teams/2/logo",
+      "reason": "School logo added to the 2025 Inter-Madrasah tournament, requested by the league owner on 2027-01-01. The value was not set before.",
+      "to": "./media/imt-2026/imt-2026-asset-012.webp"
+    },
+    {
+      "file": "2025/tournament.json",
+      "at": "/divisions/0/teams/2/logoBg",
+      "reason": "School logo added to the 2025 Inter-Madrasah tournament, requested by the league owner on 2027-01-01. The value was not set before.",
+      "to": "#001a3a"
+    },
+    {
+      "file": "2025/tournament.json",
+      "at": "/divisions/0/teams/3/logo",
+      "reason": "School logo added to the 2025 Inter-Madrasah tournament, requested by the league owner on 2027-01-01. The value was not set before.",
+      "to": "./media/imt-2026/imt-2026-asset-013.png"
+    },
+    {
+      "file": "2025/tournament.json",
+      "at": "/divisions/0/teams/3/logoBg",
+      "reason": "School logo added to the 2025 Inter-Madrasah tournament, requested by the league owner on 2027-01-01. The value was not set before.",
+      "to": "#f4f6f8"
+    },
+    {
+      "file": "2025/tournament.json",
+      "at": "/divisions/1/teams/0/logo",
+      "reason": "School logo added to the 2025 Inter-Madrasah tournament, requested by the league owner on 2027-01-01. The value was not set before.",
+      "to": "./media/imt-2025/imt-2025-asset-043.webp"
+    },
+    {
+      "file": "2025/tournament.json",
+      "at": "/divisions/1/teams/0/logoBg",
+      "reason": "School logo added to the 2025 Inter-Madrasah tournament, requested by the league owner on 2027-01-01. The value was not set before.",
+      "to": "#f4f6f8"
+    },
+    {
+      "file": "2025/tournament.json",
+      "at": "/divisions/1/teams/1/logo",
+      "reason": "School logo added to the 2025 Inter-Madrasah tournament, requested by the league owner on 2027-01-01. The value was not set before.",
+      "to": "./media/imt-2025/imt-2025-asset-044.png"
+    },
+    {
+      "file": "2025/tournament.json",
+      "at": "/divisions/1/teams/1/logoBg",
+      "reason": "School logo added to the 2025 Inter-Madrasah tournament, requested by the league owner on 2027-01-01. The value was not set before.",
+      "to": "#f4f6f8"
+    },
+    {
+      "file": "2025/tournament.json",
+      "at": "/divisions/1/teams/2/logo",
+      "reason": "School logo added to the 2025 Inter-Madrasah tournament, requested by the league owner on 2027-01-01. The value was not set before.",
+      "to": "./media/imt-2025/imt-2025-asset-047.png"
+    },
+    {
+      "file": "2025/tournament.json",
+      "at": "/divisions/1/teams/2/logoBg",
+      "reason": "School logo added to the 2025 Inter-Madrasah tournament, requested by the league owner on 2027-01-01. The value was not set before.",
+      "to": "#001a3a"
+    },
+    {
+      "file": "2025/tournament.json",
+      "at": "/divisions/1/teams/3/logo",
+      "reason": "School logo added to the 2025 Inter-Madrasah tournament, requested by the league owner on 2027-01-01. The value was not set before.",
+      "to": "./media/imt-2026/imt-2026-asset-011.png"
+    },
+    {
+      "file": "2025/tournament.json",
+      "at": "/divisions/1/teams/3/logoBg",
+      "reason": "School logo added to the 2025 Inter-Madrasah tournament, requested by the league owner on 2027-01-01. The value was not set before.",
+      "to": "#99c4dd"
+    }
+  ]
+}

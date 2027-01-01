@@ -1,5 +1,5 @@
-import { escapeHTML, initials, teamProfileHref } from "../js/utils.js";
-import { SITE } from "../js/config.js";
+import { escapeHTML, initials, teamProfileHref } from "../js/core/utils.js?v=202701010436";
+import { SITE } from "../js/core/config.js?v=202701010436";
 
 function statusBadge(row, season = "") {
   if (row.notStarted) return `<span class="source-note">Not started yet</span>`;
@@ -7,7 +7,7 @@ function statusBadge(row, season = "") {
   if (row.rank === 1) return `<span class="pill">President Trophy</span>`;
   if (row.bye) return `<span class="pill green">Semifinal bye</span>`;
   if (row.playoff) return `<span class="pill">Playoff seed</span>`;
-  if (String(season) === String(SITE.defaultSeason)) return `<span class="pill red">Outside Playoff Line</span>`;
+  if (String(season) === String(SITE.upcomingSeason)) return `<span class="pill red">Outside Playoff Line</span>`;
   return `<span class="pill red">Missed Playoffs</span>`;
 }
 

@@ -1,0 +1,69 @@
+/* Combine Day countdown (home page) and the sign-up page (signup.html). */
+
+.countdown { display: grid; grid-template-columns: repeat(4, minmax(64px, 1fr)); gap: 8px; }
+.countdown > div { display: grid; justify-items: center; gap: 2px; padding: 12px 6px 9px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 8px; color: #ffffff; background: rgba(4, 20, 11, 0.46); }
+.countdown strong { font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.countdown span { color: #dfe9e1; font-size: 0.78rem; font-weight: 600; }
+.countdown-done { margin: 0; color: #ffffff; font-size: 1.4rem; font-weight: 800; }
+
+.signup-banner,
+.signup-hero {
+  border: 1px solid #2b6c42;
+  border-radius: 8px;
+  color: #ffffff;
+  background: radial-gradient(120% 160% at 88% 0%, #24703f 0%, #14532d 45%, #0d3a1f 100%);
+}
+
+.signup-banner { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 18px 28px; padding: 22px 24px; }
+.signup-banner h2 { margin: 0; color: #ffffff; font-size: clamp(1.4rem, 3vw, 1.9rem); letter-spacing: -0.02em; }
+.signup-banner p { margin: 6px 0 0; color: #dfe9e1; }
+
+#page-root :is(.signup-banner, .signup-action) > .button.primary { min-height: 50px; padding-inline: 24px; border-color: #ead7a7; color: #171a18; background: #ead7a7; font-weight: 800; }
+#page-root :is(.signup-banner, .signup-action) > .button.primary:hover { border-color: #ffffff; background: #ffffff; }
+
+.signup-hero { display: grid; justify-items: center; gap: 22px; padding: clamp(30px, 7vw, 72px) 18px; text-align: center; }
+.signup-hero h1 { max-width: 15ch; margin: 0; color: #ffffff; font-size: clamp(2.3rem, 7vw, 4.4rem); line-height: 1; letter-spacing: -0.04em; text-wrap: balance; }
+.signup-hero > p { max-width: 52ch; margin: 0; color: #dfe9e1; font-size: 1.1rem; line-height: 1.55; }
+.signup-hero .countdown { width: min(100%, 520px); }
+.signup-hero .countdown strong { font-size: clamp(1.9rem, 8vw, 3.4rem); }
+.signup-action { display: grid; justify-items: center; gap: 6px; }
+.signup-action strong { font-size: 1.15rem; }
+.signup-action p { margin: 0; color: #dfe9e1; }
+
+.signup-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.signup-panel { display: grid; align-content: start; gap: 16px; padding: 24px; border: 1px solid var(--ls-border); border-radius: 8px; background: var(--ls-surface); }
+.signup-panel h2 { margin: 0; font-size: 1.4rem; }
+.signup-panel > p { margin: 0; color: var(--ls-muted); }
+
+.signup-dates { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.signup-dates li { position: relative; display: grid; gap: 2px; padding: 0 0 20px 30px; }
+.signup-dates li::before { position: absolute; top: 5px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--ls-gold); content: ""; }
+.signup-dates li:not(:last-child)::after { position: absolute; top: 21px; bottom: -1px; left: 7px; width: 2px; background: var(--ls-border); content: ""; }
+.signup-dates li:last-child { padding-bottom: 0; }
+.signup-dates span, .signup-details dt { color: var(--ls-muted); }
+
+.signup-details { display: grid; margin: 0; }
+.signup-details div { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 12px; padding: 11px 0; border-top: 1px solid var(--ls-border-soft); }
+.signup-details div:first-child { padding-top: 0; border-top: 0; }
+.signup-details dd { margin: 0; font-weight: 700; }
+.signup-details .is-unset { color: var(--ls-muted); font-weight: 400; }
+.signup-links { display: flex; flex-wrap: wrap; gap: 8px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .countdown .is-ticking { animation: countdown-tick 340ms var(--lsl-out); }
+}
+@keyframes countdown-tick { from { opacity: 0.2; transform: translateY(-9px); } }
+
+@media (max-width: 1000px) {
+  .signup-banner { grid-template-columns: minmax(0, 1fr) auto; }
+  .signup-banner .countdown { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 760px) {
+  .signup-columns { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .signup-banner { grid-template-columns: minmax(0, 1fr); }
+  .signup-banner .countdown { grid-row: auto; }
+  .countdown { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .signup-details div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}

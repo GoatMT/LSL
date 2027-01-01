@@ -1,8 +1,8 @@
-import { NAV_LINKS, SITE } from "../js/config.js?v=20261206-features1";
-import { loadAllSeasons } from "../js/dataLoader.js?v=20261231-modern1";
-import { computeCoachSummary, computeCombinedPlayerStats, regularSeasonGameLabel } from "../js/leagueEngine.js";
-import { escapeHTML } from "../js/utils.js";
-import { hydrateThemeToggle, renderThemeToggle } from "../js/theme.js?v=20261231-modern1";
+import { NAV_GROUPS, NAV_LINKS, SITE } from "../js/core/config.js?v=202701010436";
+import { loadAllSeasons } from "../js/core/dataLoader.js?v=202701010436";
+import { computeCoachSummary, computeCombinedPlayerStats, regularSeasonGameLabel } from "../js/core/leagueEngine.js?v=202701010436";
+import { escapeHTML } from "../js/core/utils.js?v=202701010436";
+import { hydrateThemeToggle, renderThemeToggle } from "../js/core/theme.js?v=202701010436";
 
 const MAIN_NAV_ORDER = ["index.html", "news.html", "lsl-pulse.html", "season-recap.html", "projected.html", "free-agents.html", "all-time.html"];
 const MAIN_NAV_HREFS = new Set(MAIN_NAV_ORDER);
@@ -46,7 +46,11 @@ export function renderNavbar(activeHref = "") {
                 <span class="more-label">More</span>
               </button>
               <div id="nav-more-menu" class="nav-dropdown-menu" role="group" aria-label="More pages" hidden>
-                ${secondary.map((link) => `<a class="${isActive(link.href) ? "active" : ""}" href="./${link.href}"${isActive(link.href) ? ' aria-current="page"' : ""}>${escapeHTML(link.label)}</a>`).join("")}
+                ${NAV_GROUPS.map((group) => `
+                  <div class="nav-more-group" role="group" aria-labelledby="nav-more-${group.toLowerCase()}">
+                    <span class="nav-more-group-title" id="nav-more-${group.toLowerCase()}">${escapeHTML(group)}</span>
+                    ${secondary.filter((link) => link.group === group).map((link) => `<a class="${isActive(link.href) ? "active" : ""}" href="./${link.href}"${isActive(link.href) ? ' aria-current="page"' : ""}>${escapeHTML(link.label)}</a>`).join("")}
+                  </div>`).join("")}
               </div>
             </div>
           </div>

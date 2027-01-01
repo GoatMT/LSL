@@ -282,7 +282,9 @@
             "Bilal Momo",
             "Roholla",
             "Waris"
-          ]
+          ],
+          "logo": "./media/imt-2025/imt-2025-asset-045.png",
+          "logoBg": "#f4f6f8"
         },
         {
           "id": "hifz-city",
@@ -304,7 +306,9 @@
             "Rayyan Sayed",
             "Mazin Ezaz",
             "Hamza Karagoz"
-          ]
+          ],
+          "logo": "./media/imt-2025/imt-2025-asset-046.webp",
+          "logoBg": "#f4f6f8"
         },
         {
           "id": "lantern-of-knowledge-academy",
@@ -326,7 +330,9 @@
             "Basir Dastagiri",
             "Mudassir Nabizada",
             "Hassan Faraz"
-          ]
+          ],
+          "logo": "./media/imt-2026/imt-2026-asset-012.webp",
+          "logoBg": "#001a3a"
         },
         {
           "id": "madinah-masjid",
@@ -343,7 +349,9 @@
             "Ali Khan",
             "Ehsan Somali",
             "Yassir Somali"
-          ]
+          ],
+          "logo": "./media/imt-2026/imt-2026-asset-013.png",
+          "logoBg": "#f4f6f8"
         }
       ],
       "standings": [
@@ -421,7 +429,9 @@
             "Musab Abdul Matin",
             "Khalfan Abus Suboor",
             "Hamza Memon"
-          ]
+          ],
+          "logo": "./media/imt-2025/imt-2025-asset-043.webp",
+          "logoBg": "#f4f6f8"
         },
         {
           "id": "darul-imaan",
@@ -443,7 +453,9 @@
             "Usman Malik",
             "Mohsin Khan",
             "Humayd Khan"
-          ]
+          ],
+          "logo": "./media/imt-2025/imt-2025-asset-044.png",
+          "logoBg": "#f4f6f8"
         },
         {
           "id": "islamic-foundation",
@@ -465,7 +477,9 @@
             "Ishaaq Ali",
             "Yassin Al-Jaouni",
             "Yahya Jeebhai"
-          ]
+          ],
+          "logo": "./media/imt-2025/imt-2025-asset-047.png",
+          "logoBg": "#001a3a"
         },
         {
           "id": "khairul-ummah",
@@ -487,7 +501,9 @@
             "Muhammad Farooq Q. Shaikh",
             "Hassan Mohammed",
             "Affan Mohammed"
-          ]
+          ],
+          "logo": "./media/imt-2026/imt-2026-asset-011.png",
+          "logoBg": "#99c4dd"
         }
       ],
       "standings": [

@@ -1,5 +1,5 @@
-import { SITE } from "../js/config.js";
-import { escapeHTML } from "../js/utils.js";
+import { SITE } from "../js/core/config.js?v=202701010436";
+import { escapeHTML } from "../js/core/utils.js?v=202701010436";
 
 export function renderFooter() {
   const year = new Date().getFullYear();
@@ -31,7 +31,7 @@ export function renderFooter() {
           </div>
           <div class="footer-partner">
             <a class="footer-partner-link footer-rush-link" href="https://goatmt.github.io/Lantern-Rush/" target="_blank" rel="noopener noreferrer" aria-label="Play Lantern Rush">
-              <img class="footer-rush-logo" src="./Logos/LanternRush.png" alt="" width="160" height="112" loading="lazy">
+              <img class="footer-rush-logo" src="./Logos/LanternRush.webp" alt="" width="160" height="112" loading="lazy">
             </a>
             <span>Lantern Rush</span>
           </div>

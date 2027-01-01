@@ -10,5 +10,304 @@
       "seasons": null
     }
   ],
-  "sponsors": []
+  "sponsors": [
+    {
+      "id": "the-honest-butcher",
+      "name": "The Honest Butcher",
+      "about": "Halal butcher shop",
+      "logo": "./Logos/Sponsors/the-honest-butcher.webp",
+      "logoBg": "#2d2e36",
+      "website": "https://thehonestbutcher.ca/",
+      "phone": "416-759-9533",
+      "address": "130 Manville Rd, Unit 1, Toronto",
+      "supported": [
+        {
+          "season": "2025",
+          "event": "Lantern Inter-Madrasah team",
+          "href": "./tournament.html"
+        }
+      ]
+    },
+    {
+      "id": "silver-suits",
+      "name": "Silver Suits",
+      "about": null,
+      "logo": "./Logos/2024 Teams/silver-suits-strikers.png",
+      "logoBg": "#ffffff",
+      "supported": [
+        {
+          "season": "2025",
+          "event": "Lantern Inter-Madrasah team",
+          "href": "./tournament.html"
+        },
+        {
+          "season": "2024",
+          "teamId": "silver-suits-strikers"
+        }
+      ]
+    },
+    {
+      "id": "halal-tooth-fairy",
+      "name": "Halal Tooth Fairy",
+      "about": null,
+      "logo": "./Logos/Sponsors/halal-tooth-fairy.webp",
+      "logoBg": "#e9a3cf",
+      "instagram": "https://www.instagram.com/halaltoothfairy/",
+      "supported": [
+        {
+          "season": "2025",
+          "event": "Lantern Inter-Madrasah team",
+          "href": "./tournament.html"
+        }
+      ],
+      "logoRound": true
+    },
+    {
+      "id": "revent-crew",
+      "name": "Revent Crew",
+      "about": "Event rentals and decor",
+      "logo": "./Logos/Sponsors/revent-crew.webp",
+      "logoBg": "#e4e5ef",
+      "supported": [
+        {
+          "season": "2025",
+          "event": "Lantern Inter-Madrasah team",
+          "href": "./tournament.html"
+        }
+      ],
+      "logoRound": true
+    },
+    {
+      "id": "asif-gangat",
+      "name": "Asif Gangat",
+      "about": "Real estate broker",
+      "logo": "./Logos/2026 Teams/Gangat Warriors.jpg",
+      "logoBg": "#070708",
+      "phone": "647-707-8007",
+      "supported": [
+        {
+          "season": "2026",
+          "teamId": "gangat-warriors"
+        },
+        {
+          "season": "2025",
+          "teamId": "asif-gangat-united-2025"
+        },
+        {
+          "season": "2024",
+          "teamId": "asif-gangat-united"
+        }
+      ]
+    },
+    {
+      "id": "refuel-juicery",
+      "name": "Refuel Juicery",
+      "about": "Organic, raw, local juice",
+      "logo": "./Logos/2026 Teams/Refuel Rovers.jpg",
+      "logoBg": "#f8f8f8",
+      "website": "https://www.refueljuicery.ca/",
+      "supported": [
+        {
+          "season": "2026",
+          "teamId": "refuel-rovers"
+        },
+        {
+          "season": "2025",
+          "teamId": "refuel-juicery-athletic"
+        },
+        {
+          "season": "2024",
+          "teamId": "refuel-juicery-kickers"
+        }
+      ]
+    },
+    {
+      "id": "umer-memon",
+      "name": "Umer Memon",
+      "about": "Real estate sales representative",
+      "logo": "./Logos/2026 Teams/Memon Mavericks.jpg",
+      "logoBg": "#ececec",
+      "phone": "416-731-4075",
+      "supported": [
+        {
+          "season": "2026",
+          "teamId": "memon-mavericks"
+        },
+        {
+          "season": "2025",
+          "teamId": "umer-memon-fc-2025"
+        },
+        {
+          "season": "2024",
+          "teamId": "umer-memon-fc"
+        }
+      ]
+    },
+    {
+      "id": "amax-optical",
+      "name": "Amax Optical",
+      "about": "Your vision's our craft",
+      "logo": "./Logos/2026 Teams/Amax Visionaries.jpg",
+      "logoBg": "#e8e7e5",
+      "supported": [
+        {
+          "season": "2026",
+          "teamId": "amax-visionaries"
+        },
+        {
+          "season": "2025",
+          "teamId": "amax-optical-kickers"
+        }
+      ]
+    },
+    {
+      "id": "em-truck-repair",
+      "name": "EM Truck Repair",
+      "about": "Heavy duty truck repair",
+      "logo": "./Logos/2026 Teams/EM Haulers FC.jpg",
+      "logoBg": "#080c11",
+      "supported": [
+        {
+          "season": "2026",
+          "teamId": "em-haulers-fc"
+        },
+        {
+          "season": "2025",
+          "teamId": "em-truck-repair-fc"
+        }
+      ]
+    },
+    {
+      "id": "leeward-convenience",
+      "name": "Leeward Convenience",
+      "about": "Convenience store",
+      "logo": "./Logos/2026 Teams/Leeward Lions.jpg",
+      "logoBg": "#f0eff0",
+      "supported": [
+        {
+          "season": "2026",
+          "teamId": "leeward-lions"
+        }
+      ]
+    },
+    {
+      "id": "rawaha-fragrance",
+      "name": "Rawaha Fragrance",
+      "about": "Fragrances",
+      "logo": "./Logos/2026 Teams/Rawaha Royals.jpg",
+      "logoBg": "#0a0a0a",
+      "supported": [
+        {
+          "season": "2026",
+          "teamId": "rawaha-royals"
+        }
+      ]
+    },
+    {
+      "id": "sharp-air",
+      "name": "Sharp Air",
+      "about": "Heating and cooling",
+      "logo": "./Logos/2026 Teams/Sharp Strikers.jpg",
+      "logoBg": "#030e1d",
+      "supported": [
+        {
+          "season": "2026",
+          "teamId": "sharp-strikers"
+        }
+      ]
+    },
+    {
+      "id": "dhahabiya",
+      "name": "Dhahabiya",
+      "about": null,
+      "logo": null,
+      "logoBg": null,
+      "supported": [
+        {
+          "season": "2025",
+          "teamId": "dhahabiya-strikers"
+        }
+      ]
+    },
+    {
+      "id": "im-construction",
+      "name": "IM Construction",
+      "about": "Construction",
+      "logo": "./Logos/2025 Teams/IM Construction SC.jpg",
+      "logoBg": "#000000",
+      "supported": [
+        {
+          "season": "2025",
+          "teamId": "im-construction-sc"
+        }
+      ],
+      "logoRound": true
+    },
+    {
+      "id": "islamic-books-and-souvenirs",
+      "name": "Islamic Books and Souvenirs",
+      "about": "Bookstore",
+      "logo": "./Logos/2025 Teams/Islamic Bookstore.jpg",
+      "logoBg": "#000000",
+      "supported": [
+        {
+          "season": "2025",
+          "teamId": "islamic-bookstore-runners"
+        }
+      ],
+      "logoRound": true
+    },
+    {
+      "id": "rafik-enterprise",
+      "name": "Rafik Enterprise",
+      "about": null,
+      "logo": null,
+      "logoBg": null,
+      "supported": [
+        {
+          "season": "2025",
+          "teamId": "rafik-enterprise-fc"
+        }
+      ]
+    },
+    {
+      "id": "the-travel-builder",
+      "name": "The Travel Builder",
+      "about": null,
+      "logo": null,
+      "logoBg": null,
+      "supported": [
+        {
+          "season": "2025",
+          "teamId": "the-travel-builder-united"
+        }
+      ]
+    },
+    {
+      "id": "jogiat-palace",
+      "name": "Jogiat Palace",
+      "about": null,
+      "logo": "./Logos/2024 Teams/jogiat-palace.png",
+      "logoBg": "#08684c",
+      "supported": [
+        {
+          "season": "2024",
+          "teamId": "jogiat-palace"
+        }
+      ]
+    },
+    {
+      "id": "shifa-pharmacy",
+      "name": "Shifa Pharmacy",
+      "about": "Pharmacy",
+      "logo": "./Logos/2024 Teams/shifa-pharmacy-fc.png",
+      "logoBg": "#94bcc5",
+      "supported": [
+        {
+          "season": "2024",
+          "teamId": "shifa-pharmacy-fc"
+        }
+      ]
+    }
+  ]
 }

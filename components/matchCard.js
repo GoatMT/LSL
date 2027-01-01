@@ -1,212 +1,186 @@
-import { isCompletedMatch, playerMap, regularSeasonGameLabel, scoreText, teamMap, winnerTeamId } from "../js/leagueEngine.js";
-import { matchToCalendarEvent, renderCalendarButtons } from "../js/calendarLinks.js";
-import { escapeHTML, formatDateWithISO, joinNames, teamProfileHref } from "../js/utils.js";
+import { getMatchTeams, isCompletedMatch, playerMap, playerTeamForMatch, regularSeasonGameLabel, winnerTeamId } from "../js/core/leagueEngine.js?v=202701010436";
+import { matchToCalendarEvent, renderCalendarButtons } from "../js/features/calendarLinks.js?v=202701010436";
+import { escapeHTML, initials, teamProfileHref } from "../js/core/utils.js?v=202701010436";
 
-function playerHref(playerId = "") {
-  return playerId ? `./player.html?id=${encodeURIComponent(playerId)}` : "./players.html";
+// Result and fixture card used on Standings (playoffs) and the game page.
+// Styles: css/pages/match-card.css.
+
+const toList = (value) => (Array.isArray(value) ? value : value ? [value] : []);
+
+export function gameHref(match, season) {
+  return `./game.html?season=${encodeURIComponent(season)}&id=${encodeURIComponent(match.id)}`;
 }
 
-function eventText(event, players, key) {
-  const player = players.get(event.playerId);
-  const name = event.name || player?.name || "Unknown";
-  const count = Number(event[key]) || 0;
-  const jersey = event.jersey || player?.jersey || "";
-  const label = key === "goals" ? "goal" : key === "assists" ? "assist" : "shot";
-  const countText = count > 1 ? ` - ${count} ${label}s` : "";
-  return `${escapeHTML(name)}${jersey ? ` #${escapeHTML(jersey)}` : ""}${countText}`;
+function longDate(value) {
+  const date = new Date(`${value}T12:00:00`);
+  return Number.isNaN(date.getTime()) ? "Date to be announced" : date.toLocaleDateString("en-CA", { weekday: "short", month: "long", day: "numeric", year: "numeric" });
 }
 
-function splitEventsByTeam(events = [], players, match, key) {
-  const home = [];
-  const away = [];
-  const unknown = [];
-
-  events.forEach((event) => {
-    const playerTeamId = event.teamId || players.get(event.playerId)?.teamId || "";
-    if (playerTeamId === match.homeTeamId) home.push(event);
-    else if (playerTeamId === match.awayTeamId) away.push(event);
-    else unknown.push(event);
-  });
-
-  if (key === "goals" && Number.isFinite(match.homeScore) && Number.isFinite(match.awayScore)) {
-    unknown.forEach((event) => {
-      const count = Number(event[key]) || 0;
-      const homeTotal = home.reduce((sum, item) => sum + (Number(item[key]) || 0), 0);
-      const awayTotal = away.reduce((sum, item) => sum + (Number(item[key]) || 0), 0);
-      if (homeTotal + count <= match.homeScore) home.push(event);
-      else if (awayTotal + count <= match.awayScore) away.push(event);
-      else home.push(event);
-    });
-  } else {
-    home.push(...unknown);
-  }
-
-  return { home, away };
-}
-
-function renderStatBlock(title, events, players, match, key) {
-  const { home, away } = splitEventsByTeam(events, players, match, key);
-  const rowCount = Math.max(home.length, away.length);
-  if (rowCount === 0) return "";
-
-  const rows = Array.from({ length: rowCount }, (_, index) => {
-    const homeEvent = home[index];
-    const awayEvent = away[index];
-    return `
-      <div class="match-stat-row">
-        <span class="match-stat-player">${homeEvent ? eventText(homeEvent, players, key) : ""}</span>
-        <span class="match-stat-label">${index === 0 ? escapeHTML(title) : ""}</span>
-        <span class="match-stat-player right">${awayEvent ? eventText(awayEvent, players, key) : ""}</span>
-      </div>
-    `;
-  }).join("");
-
-  return `<div class="match-stat-block">${rows}</div>`;
-}
-
-function renderMatchStars(match, players) {
-  const stars = (match.stars || []).filter((star) => star && (star.name || star.playerId));
-  if (!stars.length) return "";
-
-  return `
-    <div class="match-stars-card">
-      <div class="match-stars-head">
-        <span class="eyebrow">Match Info</span>
-        <strong>3 Stars of the Match</strong>
-      </div>
-      <div class="match-stars-list">
-        ${stars
-          .map((star, index) => {
-            const player = players.get(star.playerId) || {};
-            const name = star.name || player.name || "Player TBA";
-            return `
-              <a class="match-star-row" href="${escapeHTML(playerHref(star.playerId || player.id || ""))}">
-                <span class="match-star-rank">${escapeHTML(star.rank || index + 1)}</span>
-                <div>
-                  <strong>${escapeHTML(name)}</strong>
-                  <small>${escapeHTML(star.teamName || player.teamName || "Team TBA")}</small>
-                </div>
-                <p>${escapeHTML(star.note || "Match impact")}</p>
-              </a>
-            `;
-          })
-          .join("")}
-      </div>
-    </div>
-  `;
-}
-
-function visibleStatusPill(match, hasScore) {
-  const status = String(match.status || "").trim();
-  if (!status) return "";
-  if (/^(complete|completed|scheduled|scheduled activity)$/i.test(status)) return "";
-  if (hasScore && /^final$/i.test(status)) return "";
-  return `<span class="pill">${escapeHTML(status)}</span>`;
-}
-
-function isMatchUpcoming(match) {
+export function isUpcoming(match) {
   if (isCompletedMatch(match)) return false;
-  if (!match.date) return true;
-  const matchDate = new Date(`${match.date}T23:59:59`);
-  return Number.isFinite(matchDate.getTime()) ? matchDate >= new Date() : true;
+  return !match.date || new Date(`${match.date}T23:59:59`) >= new Date();
 }
 
-export function renderMatchCard(data, match) {
-  const teams = teamMap(data);
-  const players = playerMap(data);
-  const home = teams.get(match.homeTeamId);
-  const away = teams.get(match.awayTeamId);
-  const winner = winnerTeamId(match);
-  const pom = match.playerOfMatchId ? players.get(match.playerOfMatchId)?.name || match.playerOfMatch || "" : match.playerOfMatch || "";
-  const hasScore = Number.isFinite(match.homeScore) && Number.isFinite(match.awayScore);
-  const statBlocks = [
-    renderStatBlock("Goals", match.scorers || [], players, match, "goals"),
-    renderStatBlock("Shots", match.shots || [], players, match, "shots"),
-    renderStatBlock("Assists", match.assists || [], players, match, "assists"),
-  ].join("");
-  const matchMeta = `${escapeHTML(match.division)} | ${escapeHTML(formatDateWithISO(match.date))}`;
-  const displayLabel = regularSeasonGameLabel(data.matches, match);
-  const timePill = match.time ? `<span class="match-time-pill">${escapeHTML(match.time)}</span>` : "";
+// ---------- People ----------
 
-  if (match.activityTitle) {
+function personLink(event, players) {
+  const player = players.get(event.playerId);
+  const name = escapeHTML(event.name || player?.name || "Name not recorded");
+  return event.playerId ? `<a href="./player.html?id=${encodeURIComponent(event.playerId)}">${name}</a>` : `<span>${name}</span>`;
+}
+
+// Sorts events into the two sides. Anyone whose team is not in the records is
+// listed separately instead of being guessed onto a team.
+export function bySide(events, match, players) {
+  const sides = { home: [], away: [], unknown: [] };
+  toList(events).forEach((event) => {
+    const player = players.get(event.playerId);
+    const teamId = event.teamId || (player && playerTeamForMatch(player, match)) || player?.teamId;
+    const side = teamId && teamId === match.homeTeamId ? "home" : teamId && teamId === match.awayTeamId ? "away" : "unknown";
+    sides[side].push(event);
+  });
+  return sides;
+}
+
+function eventList(events, players, key) {
+  return events
+    .map((event) => {
+      const count = Number(event[key]) || 0;
+      return `<li>${personLink(event, players)}${count > 1 ? `<b aria-label="${count} ${key}">${count}</b>` : ""}</li>`;
+    })
+    .join("");
+}
+
+function statGroup(title, events, key, match, players, names) {
+  const { home, away, unknown } = bySide(events, match, players);
+  if (!home.length && !away.length && !unknown.length) return "";
+  return `
+    <section class="fixture-stat">
+      <h4>${title}</h4>
+      <ul aria-label="${escapeHTML(`${names.home} ${title.toLowerCase()}`)}">${eventList(home, players, key)}</ul>
+      <ul aria-label="${escapeHTML(`${names.away} ${title.toLowerCase()}`)}">${eventList(away, players, key)}</ul>
+      ${unknown.length ? `<div class="fixture-unknown"><span>Team not recorded</span><ul>${eventList(unknown, players, key)}</ul></div>` : ""}
+    </section>`;
+}
+
+// ---------- Teams ----------
+
+function teamLogo(team, name) {
+  return team?.logo
+    ? `<img class="fixture-logo" src="${escapeHTML(team.logo)}" alt="" loading="lazy" decoding="async" style="background-color:${escapeHTML(team.logoBg || "#ffffff")}">`
+    : `<span class="fixture-logo" aria-hidden="true">${escapeHTML(initials(name, 3))}</span>`;
+}
+
+function teamSide(team, name, result, season, side) {
+  const inside = `${teamLogo(team, name)}<strong>${escapeHTML(name)}</strong>`;
+  const className = `fixture-team is-${side}${result ? ` is-${result}` : ""}`;
+  return team ? `<a class="${className}" href="${escapeHTML(teamProfileHref(team.id, season))}">${inside}</a>` : `<div class="${className}">${inside}</div>`;
+}
+
+function scoreBox(match, homeResult, awayResult) {
+  if (Number.isFinite(match.homeScore) && Number.isFinite(match.awayScore)) {
     return `
-      <article class="card match-card">
-        <div class="match-topline">
-          <div>
-            <span class="pill green">${escapeHTML(displayLabel)}</span>
-            <div class="match-meta-line">
-              <p class="source-note">${matchMeta}</p>
-              ${timePill}
-            </div>
-          </div>
-          <div class="match-status-stack">
-            ${visibleStatusPill(match, false)}
-          </div>
-        </div>
-        <div class="match-activity-card">
-          <span class="eyebrow">Week ${escapeHTML(match.week)} Activity</span>
-          <h3>${escapeHTML(match.activityTitle)}</h3>
-          <p>${escapeHTML(match.time || "Time TBA")}</p>
-        </div>
-        ${isMatchUpcoming(match) ? renderCalendarButtons(matchToCalendarEvent(match, data, {}), { compact: true }) : ""}
-        <details class="clean-details"${match.detailsOpen ? " open" : ""}>
-          <summary>Activity details</summary>
-          <ul class="detail-list compact">
-            <li><strong>Activity</strong><span>${escapeHTML(match.activityTitle)}</span></li>
-            <li><strong>Notes</strong><span>${escapeHTML(joinNames(match.notes || [], "No extra notes listed"))}</span></li>
-          </ul>
-        </details>
-      </article>
-    `;
+      <p class="fixture-score" aria-label="Final score ${match.homeScore} to ${match.awayScore}">
+        <span class="${homeResult === "loser" ? "is-loser" : ""}">${match.homeScore}</span><i aria-hidden="true"></i><span class="${awayResult === "loser" ? "is-loser" : ""}">${match.awayScore}</span>
+      </p>`;
   }
+  return `<p class="fixture-score is-text">${match.winnerId ? "Score not recorded" : "vs"}</p>`;
+}
+
+// A level score with a recorded winner was settled on penalties.
+export function renderShootout(match, names) {
+  if (!match.winnerId || match.homeScore !== match.awayScore || !match.penalties) return "";
+  const { homeScore, awayScore } = match.penalties;
+  return `<p class="fixture-shootout">${escapeHTML(match.winnerId === match.homeTeamId ? names.home : names.away)} won ${Math.max(homeScore, awayScore)}-${Math.min(homeScore, awayScore)} on penalties</p>`;
+}
+
+// ---------- Details ----------
+
+function renderStars(match, players) {
+  const stars = toList(match.stars).filter((star) => star.name || star.playerId);
+  if (!stars.length) return "";
+  return `
+    <section class="fixture-stars">
+      <h4>Stars of the match</h4>
+      <ol>${stars.map((star) => `<li><div>${personLink(star, players)}${star.note ? `<p>${escapeHTML(star.note)}</p>` : ""}</div></li>`).join("")}</ol>
+    </section>`;
+}
+
+function renderPlayerOfMatch(match, players) {
+  if (!match.playerOfMatchId && !match.playerOfMatch) return "";
+  return `<p class="fixture-best"><span>Player of the match</span>${personLink({ playerId: match.playerOfMatchId, name: match.playerOfMatch }, players)}</p>`;
+}
+
+function renderNotes(match) {
+  const notes = toList(match.notes);
+  return notes.length ? `<section class="fixture-notes"><h4>Match notes</h4><ul>${notes.map((note) => `<li>${escapeHTML(note)}</li>`).join("")}</ul></section>` : "";
+}
+
+function renderDetails(content, match, label) {
+  if (!content.trim()) return "";
+  return `<details class="fixture-details"${match.detailsOpen ? " open" : ""}><summary>${label}</summary><div>${content}</div></details>`;
+}
+
+export function statusLabel(match) {
+  const status = String(match.status || "").trim();
+  if (isCompletedMatch(match)) return "Final";
+  return /^(scheduled|scheduled activity|complete|completed)?$/i.test(status) ? "" : status;
+}
+
+function renderTop(data, match) {
+  const status = statusLabel(match);
+  return `
+    <header class="fixture-top">
+      <h3>${escapeHTML(regularSeasonGameLabel(data.matches, match))}</h3>
+      ${status ? `<span class="fixture-status">${escapeHTML(status)}</span>` : ""}
+      <p><time datetime="${escapeHTML(match.date || "")}">${escapeHTML(longDate(match.date))}</time>${match.time ? `<span>${escapeHTML(match.time)}</span>` : ""}</p>
+    </header>`;
+}
+
+function renderActivity(data, match) {
+  return `
+    <article class="fixture-card is-activity" data-match-id="${escapeHTML(match.id)}">
+      ${renderTop(data, match)}
+      ${match.activityTitle === match.label ? "" : `<p class="fixture-activity">${escapeHTML(match.activityTitle)}</p>`}
+      ${renderNotes(match)}
+      ${isUpcoming(match) ? renderCalendarButtons(matchToCalendarEvent(match, data, {}), { compact: true }) : ""}
+    </article>`;
+}
+
+/**
+ * @param data   one season from loadSeasonData
+ * @param match  a match from data.matches; detailsOpen: true starts it expanded
+ * @param gameLink  false on the game page itself
+ */
+export function renderMatchCard(data, match, { gameLink = true } = {}) {
+  if (match.activityTitle) return renderActivity(data, match);
+
+  const players = playerMap(data);
+  const { home, away } = getMatchTeams(data, match);
+  const names = { home: home?.name || match.homeTeamName || "Home team", away: away?.name || match.awayTeamName || "Away team" };
+  const winner = winnerTeamId(match);
+  const result = (teamId) => (winner ? (winner === teamId ? "winner" : "loser") : "");
+  const goals = statGroup("Goals", match.scorers, "goals", match, players, names);
+  const details = [
+    statGroup("Assists", match.assists, "assists", match, players, names),
+    statGroup("Shots", match.shots, "shots", match, players, names),
+    renderStars(match, players),
+    renderPlayerOfMatch(match, players),
+    renderNotes(match),
+  ].join("");
 
   return `
-    <article class="card match-card">
-      <div class="match-topline">
-        <div>
-          <span class="pill ${match.stage === "playoffs" ? "" : "green"}">${escapeHTML(displayLabel)}</span>
-          <div class="match-meta-line">
-            <p class="source-note">${matchMeta}</p>
-            ${timePill}
-          </div>
-        </div>
-        <div class="match-status-stack">
-          ${visibleStatusPill(match, hasScore)}
-        </div>
+    <article class="fixture-card${match.stage === "playoffs" ? " is-playoff" : ""}" data-match-id="${escapeHTML(match.id)}">
+      ${renderTop(data, match)}
+      <div class="fixture-board">
+        ${teamSide(home, names.home, result(match.homeTeamId), data.year, "home")}
+        ${scoreBox(match, result(match.homeTeamId), result(match.awayTeamId))}
+        ${teamSide(away, names.away, result(match.awayTeamId), data.year, "away")}
       </div>
-      <div class="match-scoreline">
-        <div class="match-team">
-          <strong><a href="${escapeHTML(teamProfileHref(match.homeTeamId, data.year))}">${escapeHTML(home?.name || match.homeTeamName || "Home team")}</a></strong>
-          ${winner === match.homeTeamId ? `<span class="source-note">Winner</span>` : ""}
-        </div>
-        <div class="score-box">${escapeHTML(scoreText(match))}</div>
-        <div class="match-team right">
-          <strong><a href="${escapeHTML(teamProfileHref(match.awayTeamId, data.year))}">${escapeHTML(away?.name || match.awayTeamName || "Away team")}</a></strong>
-          ${winner === match.awayTeamId ? `<span class="source-note">Winner</span>` : ""}
-        </div>
-      </div>
-      ${isMatchUpcoming(match) ? renderCalendarButtons(matchToCalendarEvent(match, data, { home: home?.name || match.homeTeamName, away: away?.name || match.awayTeamName }), { compact: true }) : ""}
-      <details class="clean-details"${match.detailsOpen ? " open" : ""}>
-        <summary>Match details</summary>
-        ${
-          statBlocks
-            ? `<div class="match-stat-board">
-                <div class="match-stat-teams">
-                  <strong>${escapeHTML(home?.name || match.homeTeamName || "Home team")}</strong>
-                  <span>Stats</span>
-                  <strong>${escapeHTML(away?.name || match.awayTeamName || "Away team")}</strong>
-                </div>
-                ${statBlocks}
-              </div>`
-            : ""
-        }
-        ${renderMatchStars(match, players)}
-        <ul class="detail-list compact">
-          <li><strong>Player of match</strong><span>${escapeHTML(pom || "Not listed")}</span></li>
-          <li><strong>Match notes</strong><span>${escapeHTML(joinNames(match.notes || [], "No extra notes listed"))}</span></li>
-        </ul>
-      </details>
-    </article>
-  `;
+      ${renderShootout(match, names)}
+      ${goals}
+      ${isUpcoming(match) ? renderCalendarButtons(matchToCalendarEvent(match, data, names), { compact: true }) : ""}
+      ${renderDetails(details, match, toList(match.assists).length ? "Assists and notes" : "Match notes")}
+      ${gameLink ? `<a class="button primary fixture-link" href="${escapeHTML(gameHref(match, data.year))}" aria-label="${escapeHTML(`Full game page: ${names.home} vs ${names.away}`)}">Full game page</a>` : ""}
+    </article>`;
 }
-

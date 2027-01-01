@@ -1,7 +1,7 @@
-import { escapeHTML, initials, leadershipRoleLabel, leadershipRoleShort, teamProfileHref } from "../js/utils.js";
-import { teamOVR } from "../js/leagueEngine.js?v=20261231-modern1";
-import { teamCodeForTeam } from "../js/teamNames.js";
-import { renderFormStrip } from "./formStrip.js";
+import { escapeHTML, initials, leadershipRoleLabel, leadershipRoleShort, teamProfileHref } from "../js/core/utils.js?v=202701010436";
+import { teamOVR } from "../js/core/leagueEngine.js?v=202701010436";
+import { teamCodeForTeam } from "../js/core/teamNames.js?v=202701010436";
+import { renderFormStrip } from "./formStrip.js?v=202701010436";
 
 function teamMark(team) {
   const logoStyle = team.logoBg ? ` style="--logo-bg: ${escapeHTML(team.logoBg)}"` : "";
@@ -64,7 +64,7 @@ export function renderTeamCard(team, stats, coach, season, form = [], playerRati
         <div>
           <h3 class="team-title-line">
             <a href="${escapeHTML(href)}">${escapeHTML(team.name)} <span class="team-name-code">(${escapeHTML(teamCode)})</span></a>
-            <span class="team-meta">| ${escapeHTML(team.division)} | Coach: ${escapeHTML(coachName)} |</span>
+            <span class="team-meta">| ${escapeHTML(team.division)} | Coach: ${escapeHTML(coachName)}</span>
           </h3>
         </div>
       </div>

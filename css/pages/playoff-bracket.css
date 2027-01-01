@@ -1,0 +1,105 @@
+/* Shared playoff bracket (components/bracketTree.js) for every bracket on the site. */
+
+.bracket-scroll { margin-top: 18px; overflow-x: auto; overscroll-behavior-x: contain; }
+.bracket-scroll:focus-visible { outline: 3px solid var(--ls-gold); outline-offset: 4px; }
+/* Equal rows keep each game halfway between the two before it, also when match details are open. */
+.bracket-tree {
+  display: grid;
+  grid-template-columns: repeat(calc(var(--rounds) - 1), minmax(0, 1fr) 44px) minmax(0, 1fr);
+  grid-template-rows: auto repeat(var(--rows), minmax(0, 1fr));
+  width: 100%;
+  min-width: calc(var(--rounds) * 226px + (var(--rounds) - 1) * 44px);
+  max-width: 1120px;
+  margin: 0 auto;
+}
+#page-root .bracket-tree > h3 { grid-row: 1; margin: 0 0 6px; color: var(--ls-gold-soft); font-size: 0.95rem; line-height: 1.3; }
+.tree-slot { display: grid; align-items: center; min-width: 0; padding: 7px 0; }
+.tree-slot.is-extra { padding-top: 20px; }
+.tree-slot > article { min-width: 0; }
+.tree-lines { width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--ls-gold); stroke-width: 2; }
+.tree-lines path { vector-effect: non-scaling-stroke; }
+#page-root .bracket-team.is-out :is(strong, a, span) { color: var(--ls-muted); font-weight: 600; }
+@media (max-width: 700px) {
+  .bracket-tree { grid-template-columns: repeat(calc(var(--rounds) - 1), minmax(0, 1fr) 30px) minmax(0, 1fr); min-width: calc(var(--rounds) * 226px + (var(--rounds) - 1) * 30px); padding-bottom: 8px; }
+}
+
+.bracket-match {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+}
+
+.bracket-match > .pill {
+  margin-bottom: 5px;
+}
+
+.bracket-details {
+  margin-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.bracket-details summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding-top: 7px;
+  color: var(--gold-soft);
+  font-size: 0.8rem;
+  font-weight: 750;
+  cursor: pointer;
+  list-style: none;
+}
+
+.bracket-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.bracket-details summary::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 150ms ease;
+}
+
+.bracket-details[open] summary::before {
+  transform: rotate(45deg);
+}
+
+.bracket-details summary:hover,
+.bracket-details summary:focus-visible {
+  color: var(--gold);
+}
+
+.bracket-details p {
+  margin: 0;
+  padding: 2px 0 3px 15px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+
+
+@media (prefers-reduced-motion: reduce) {
+  .bracket-details summary::before {
+    transition: none;
+  }
+}
+
+/* Inter-Madrasah games: small logos leave room for long school names. */
+.bracket-tree .imt-bracket-team-name > :first-child { flex: none; width: 34px; height: 34px; min-width: 0; min-height: 0; font-size: 0.72rem; }
+.bracket-tree .imt-bracket-match > div { grid-template-columns: minmax(0, 1fr) 34px; padding: 8px; }
+.bracket-tree .imt-bracket-match b { min-height: 34px; }
+.bracket-tree .imt-bracket-match strong { font-size: 0.95rem; line-height: 1.25; overflow-wrap: break-word; }
+.bracket-tree .imt-bracket-team-name > :first-child { overflow: hidden; line-height: 1; white-space: nowrap; letter-spacing: -0.04em; }
+body .bracket-tree .imt-bracket-match div.winner:not(.west, .east) { border-color: var(--ls-gold); background: var(--ls-gold-wash); }
+@media (max-width: 700px) { .bracket-tree:has(.imt-bracket-match) { min-width: calc(var(--rounds) * 244px + (var(--rounds) - 1) * 30px); } .bracket-tree .imt-bracket-match { padding: 12px; } .bracket-tree .imt-bracket-match strong { font-size: 0.9rem; } }
+.bracket-tree .imt-team-logo:not(.initials) { padding: 2px; border-radius: 8px; }

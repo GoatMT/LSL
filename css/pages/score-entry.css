@@ -1,0 +1,44 @@
+/* Score entry (score-entry.html). Form fields are styled in admin.css. */
+
+.score-picker { display: grid; grid-template-columns: 130px 150px minmax(0, 1fr) auto; align-items: end; gap: 14px; }
+#page-root .score-picker > button { min-height: 46px; }
+.score-add { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); align-items: end; gap: 16px; margin-top: 14px; }
+
+.score-form { display: grid; gap: 24px; }
+.score-when { margin: 0; color: var(--ls-muted); }
+.score-board { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.score-side { display: grid; justify-items: center; align-content: start; gap: 12px; padding: 20px 12px; border-radius: 8px; background: var(--ls-deep); text-align: center; }
+.score-side :is(img, .score-initials) { display: grid; width: 68px; height: 68px; place-items: center; border-radius: 50%; object-fit: contain; }
+.score-initials { color: #ffffff; background: var(--ls-primary); font-weight: 800; }
+.score-side strong { display: grid; min-height: 2.5em; align-items: center; line-height: 1.25; text-wrap: balance; }
+.score-stepper { display: grid; grid-template-columns: 48px 84px 48px; align-items: center; gap: 8px; }
+#page-root .score-stepper button { width: 48px; height: 48px; min-height: 0; padding: 0; border: 1px solid var(--ls-border-strong); border-radius: 8px; color: var(--ls-text); background: var(--ls-surface); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+#page-root .score-stepper button:hover { border-color: var(--ls-gold); background: var(--ls-hover); }
+#page-root .score-stepper input { height: 64px; padding: 0; font-size: 2.3rem; font-weight: 850; text-align: center; appearance: textfield; }
+.score-stepper input::-webkit-inner-spin-button { appearance: none; }
+
+.score-form fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.score-form legend { padding: 0 0 10px; font-size: 1.1rem; font-weight: 800; }
+.score-people, .score-pens { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.score-people ul { display: grid; gap: 8px; margin: 0 0 8px; padding: 0; list-style: none; }
+.score-people ul:empty { display: none; }
+.score-people li { display: grid; grid-template-columns: minmax(0, 1fr) 64px 46px; align-items: center; gap: 6px; }
+#page-root .score-people li > button { height: 46px; min-height: 0; padding: 0; border: 0; border-radius: 8px; color: var(--ls-muted); background: transparent; font-size: 1.5rem; cursor: pointer; }
+#page-root .score-people li > button:hover { color: var(--ls-error); background: var(--ls-hover); }
+.score-checks { display: grid; gap: 4px; margin: 0; padding: 0; color: var(--ls-warning); list-style: none; }
+.score-checks:empty { display: none; }
+#page-root .score-form > button { justify-self: start; min-width: 180px; }
+
+.score-done { border-color: var(--ls-success); }
+.score-done h2 { margin: 0 0 8px; }
+.score-done p { margin: 8px 0; }
+
+@media (max-width: 760px) {
+  .score-picker { grid-template-columns: 1fr 1fr; }
+  .score-picker > :is(.is-wide, button) { grid-column: 1 / -1; }
+  .score-side { padding: 16px 6px; }
+  .score-stepper { grid-template-columns: 40px 56px 40px; gap: 5px; }
+  #page-root .score-stepper button { width: 40px; }
+  .score-people { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  #page-root .score-form > button { width: 100%; }
+}
