@@ -1,6 +1,6 @@
-import { loadAllSeasons } from "./dataLoader.js?v=20261206-data-availability1";
-import { computeCombinedPlayerStats, computePlayerStats, playersWithOVR, playerTeamForMatch } from "./leagueEngine.js?v=3.24-playoff-threshold";
-import { setupLayout } from "./main.js?v=20261226-final2";
+import { loadAllSeasons } from "./dataLoader.js?v=20261231-modern1";
+import { computeCombinedPlayerStats, computePlayerStats, playersWithOVR, playerTeamForMatch } from "./leagueEngine.js?v=20261231-modern1";
+import { setupLayout } from "./main.js?v=20261231-modern1";
 import { SITE } from "./config.js";
 import { controlSelect, escapeHTML, setDocumentTitle, statusMessage } from "./utils.js";
 

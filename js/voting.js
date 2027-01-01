@@ -1,6 +1,6 @@
-import { loadJSON } from "./dataLoader.js?v=20261206-data-availability1";
+import { loadJSON } from "./dataLoader.js?v=20261231-modern1";
 import { renderFanVoteCard, hydrateFanVote } from "./fanVote.js";
-import { setupLayout } from "./main.js?v=20261226-final2";
+import { setupLayout } from "./main.js?v=20261231-modern1";
 import { setDocumentTitle, statusMessage } from "./utils.js";
 
 setupLayout("voting.html");

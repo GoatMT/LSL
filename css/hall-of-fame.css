@@ -44,7 +44,7 @@
 }
 
 .hof-hero-emblem span { color: var(--gold); font-size: 0.7rem; font-weight: 900; letter-spacing: 0.18em; }
-.hof-hero-emblem strong { margin: 4px 0; color: #fff; font-size: 2.6rem; line-height: 1; letter-spacing: 0.08em; }
+.hof-hero-emblem strong { margin: 4px 0; color: var(--ink); font-size: 2.6rem; line-height: 1; letter-spacing: 0.08em; }
 .hof-hero-emblem small { color: var(--muted); font-size: 0.62rem; font-weight: 900; letter-spacing: 0.16em; }
 
 .hof-standard-panel { gap: 26px; padding: 26px; background: var(--card-2); }

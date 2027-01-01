@@ -37,3 +37,246 @@
 
 .game-data-completeness.is-incomplete .game-data-completeness-icon { color: #f08a76; }
 .game-data-completeness.is-complete .game-data-completeness-icon { color: #7ed69a; }
+
+.game-lineups-panel .section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.match-rating-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ls-muted);
+  font-size: 0.82rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.match-rating-legend > span {
+  display: grid;
+  width: 38px;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid var(--ls-gold-line);
+  border-radius: 50%;
+  background: var(--ls-gold-surface);
+  color: var(--ls-gold-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.match-lineup-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.match-lineup-team {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--ls-gold-line);
+  border-radius: 8px;
+  background: var(--ls-deep);
+}
+
+.match-lineup-team-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.match-lineup-team-head h3 {
+  margin: 4px 0 0;
+  font-size: 1.05rem;
+}
+
+.match-lineup-status {
+  flex: none;
+  padding: 5px 9px;
+  border: 1px solid var(--ls-border);
+  border-radius: 999px;
+  color: var(--ls-muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.match-lineup-status.confirmed {
+  border-color: rgba(101, 180, 123, 0.5);
+  background: var(--ls-success-surface);
+  color: #bde9c8;
+}
+
+.match-lineup-pitch {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 1.16;
+  border: 1px solid rgba(235, 243, 233, 0.7);
+  border-radius: 7px;
+  background-color: #18452a;
+  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 12.5%, transparent 12.5% 25%);
+}
+
+.match-lineup-pitch::before {
+  position: absolute;
+  z-index: -1;
+  inset: 8px;
+  border: 1px solid rgba(235, 243, 233, 0.65);
+  content: "";
+}
+
+.match-lineup-pitch.is-empty {
+  display: grid;
+  min-height: 250px;
+  place-items: center;
+  background-color: #173c26;
+}
+
+.match-lineup-pitch.is-empty > span {
+  max-width: calc(100% - 36px);
+  padding: 10px 14px;
+  border: 1px solid rgba(235, 243, 233, 0.25);
+  border-radius: 7px;
+  background: rgba(17, 33, 23, 0.82);
+  color: #e4e9e2;
+  font-size: 0.86rem;
+  font-weight: 750;
+  text-align: center;
+}
+
+.match-lineup-pitch-mark {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.match-lineup-pitch-mark.center-circle {
+  top: 50%;
+  left: 50%;
+  width: 25%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(235, 243, 233, 0.52);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.match-lineup-pitch-mark.halfway-line {
+  top: 50%;
+  right: 8px;
+  left: 8px;
+  border-top: 1px solid rgba(235, 243, 233, 0.52);
+}
+
+.match-lineup-pitch-mark.penalty-area {
+  left: 31%;
+  width: 38%;
+  height: 12%;
+  border: 1px solid rgba(235, 243, 233, 0.52);
+}
+
+.match-lineup-pitch-mark.penalty-area.top { top: 8px; border-top: 0; }
+.match-lineup-pitch-mark.penalty-area.bottom { bottom: 8px; border-bottom: 0; }
+
+.match-lineup-player {
+  position: absolute;
+  z-index: 1;
+  top: var(--player-y);
+  left: var(--player-x);
+  display: grid;
+  width: 76px;
+  justify-items: center;
+  gap: 2px;
+  color: #f5f7f2;
+  text-decoration: none;
+  transform: translate(-50%, -50%);
+}
+
+.match-lineup-player:focus-visible {
+  outline: 2px solid var(--ls-focus);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.match-lineup-rating {
+  display: grid;
+  width: 32px;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  border-radius: 50%;
+  background: #3e9a5d;
+  color: #fff;
+  font-size: 0.67rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 900;
+}
+
+.match-lineup-rating.mid { background: #b88b3c; color: #161a17; }
+.match-lineup-rating.low { background: #ad5148; }
+.match-lineup-rating.unrated { border-color: rgba(255, 255, 255, 0.25); background: #292e2a; color: #d0d5cf; }
+
+.match-lineup-avatar {
+  display: grid;
+  width: 29px;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid var(--ls-gold);
+  border-radius: 50%;
+  background: var(--ls-deep);
+  color: var(--ls-gold-soft);
+  font-size: 0.63rem;
+  font-weight: 900;
+}
+
+.match-lineup-player-name {
+  display: block;
+  max-width: 76px;
+  overflow: hidden;
+  padding: 2px 4px;
+  border-radius: 3px;
+  background: rgba(18, 24, 19, 0.82);
+  font-size: 0.67rem;
+  font-weight: 750;
+  line-height: 1.2;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.match-lineup-player-slot {
+  color: #e4d5af;
+  font-size: 0.59rem;
+  font-weight: 800;
+}
+
+.match-lineup-team-note,
+.match-lineup-integrity-note {
+  margin: 10px 0 0;
+  color: var(--ls-muted);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.match-lineup-integrity-note {
+  padding-top: 12px;
+  border-top: 1px solid var(--ls-border-soft);
+}
+
+@media (max-width: 700px) {
+  .game-lineups-panel .section-head { align-items: flex-start; flex-direction: column; }
+  .match-lineup-grid { grid-template-columns: minmax(0, 1fr); }
+  .match-lineup-team { padding: 11px; }
+  .match-lineup-pitch { aspect-ratio: 1.2; }
+  .match-lineup-pitch.is-empty { min-height: 220px; }
+  .match-lineup-player { width: 68px; }
+  .match-lineup-player-name { max-width: 68px; font-size: 0.63rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .match-lineup-player { transition: none; }
+}

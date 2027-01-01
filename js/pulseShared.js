@@ -6,6 +6,15 @@ import { escapeHTML } from "./utils.js?v=1.0";
 
 export const OFFICIAL_BASE_POSTS = [
   {
+    id: "lantern-rush-2-coming-soon",
+    type: "league",
+    author: "LSL Official",
+    badge: "Official Announcement",
+    title: "Lantern Rush 2 Is Coming Soon",
+    body: "A new game based on Lantern Soccer League players is coming soon. More details will be shared soon.",
+    source: "LSL Pulse",
+  },
+  {
     id: "league-first-official-pulse",
     type: "league",
     author: "LSL Official",

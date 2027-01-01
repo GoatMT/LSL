@@ -2,9 +2,9 @@ import { renderPlayoffBracket } from "../components/playoffBracket.js?v=20261226
 import { renderStandingsTable } from "../components/standingsTable.js?v=3.1";
 import { matchToCalendarEvent, renderCalendarButtons, renderCalendarDownloadButton } from "./calendarLinks.js";
 import { playoffRulesFor, SITE } from "./config.js";
-import { loadSeasonData } from "./dataLoader.js?v=20261206-data-availability1";
-import { calculateStandings } from "./leagueEngine.js?v=3.24-playoff-threshold";
-import { setupLayout } from "./main.js?v=20261226-final2";
+import { loadSeasonData } from "./dataLoader.js?v=20261231-modern1";
+import { calculateStandings } from "./leagueEngine.js?v=20261231-modern1";
+import { setupLayout } from "./main.js?v=20261231-modern1";
 import { controlSelect, escapeHTML, formatDateWithISO, setDocumentTitle, statusMessage, teamProfileHref } from "./utils.js";
 
 setupLayout("playoffs.html");

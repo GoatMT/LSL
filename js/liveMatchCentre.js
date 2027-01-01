@@ -1,5 +1,5 @@
-import { loadAllSeasons } from "./dataLoader.js?v=20261206-data-availability1";
-import { setupLayout } from "./main.js?v=20261226-final2";
+import { loadAllSeasons } from "./dataLoader.js?v=20261231-modern1";
+import { setupLayout } from "./main.js?v=20261231-modern1";
 import { escapeHTML, setDocumentTitle, statusMessage } from "./utils.js";
 import { collectMatchCentreFixtures, fixtureStart, matchScore, matchStatus, statusLabel } from "./liveMatchCentreModel.js?v=20261121-matchcentre3";
 import { createLiveMatchCentreClient } from "./liveMatchCentreSync.js?v=20261121-matchcentre3";

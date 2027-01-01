@@ -1,5 +1,5 @@
-import { loadAllSeasons, loadJSON } from "./dataLoader.js?v=20261206-data-availability1";
-import { setupLayout } from "./main.js?v=20261226-final2";
+import { loadAllSeasons, loadJSON } from "./dataLoader.js?v=20261231-modern1";
+import { setupLayout } from "./main.js?v=20261231-modern1";
 import { mirrorLatestNewsArticles } from "./newsMirror.js";
 import { initShareButtons, renderShareButtons } from "./shareLinks.js";
 import { escapeHTML, getQueryParam, setDocumentTitle, statusMessage } from "./utils.js";
@@ -277,7 +277,7 @@ function render(articles, onThisDay = []) {
         <div class="section-head">
           <div>
           <span class="eyebrow">LSL News</span>
-          <h1>News</h1>
+          <h2>News</h2>
           <p>League updates, match results, roster notes, and announcements in one clean article view.</p>
           </div>
           </div>
@@ -312,7 +312,7 @@ function render(articles, onThisDay = []) {
       <div class="section-head">
         <div>
           <span class="eyebrow">LSL News</span>
-          <h1>News</h1>
+          <h2>News</h2>
           <p>League updates, match results, roster notes, and announcements in one clean article view.</p>
         </div>
       </div>

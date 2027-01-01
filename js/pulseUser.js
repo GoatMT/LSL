@@ -1,6 +1,6 @@
-import { setupLayout } from "./main.js?v=20261226-final2";
+import { setupLayout } from "./main.js?v=20261231-modern1";
 import { fetchAllPulseAccounts, fetchAllPulsePosts } from "./pulseFirebase.js?v=1.2";
-import { avatarMarkup, OFFICIAL_BASE_POSTS, normalizePost, pulseProfileHref, renderPostBody } from "./pulseShared.js";
+import { avatarMarkup, OFFICIAL_BASE_POSTS, normalizePost, pulseProfileHref, renderPostBody } from "./pulseShared.js?v=2027-rush2-1";
 import { escapeHTML, setDocumentTitle, statusMessage } from "./utils.js?v=1.0";
 
 setupLayout("lsl-pulse.html");

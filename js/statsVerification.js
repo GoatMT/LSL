@@ -1,7 +1,7 @@
-import { setupLayout } from "./main.js?v=20261226-final2";
-import { loadAllSeasons, loadJSON } from "./dataLoader.js?v=20261206-data-availability1";
+import { setupLayout } from "./main.js?v=20261231-modern1";
+import { loadAllSeasons, loadJSON } from "./dataLoader.js?v=20261231-modern1";
 import { inspectMatchRecord } from "./statsVerificationModel.js";
-import { getMatchTeams, regularSeasonGameLabel, scoreText } from "./leagueEngine.js?v=3.24-playoff-threshold";
+import { getMatchTeams, regularSeasonGameLabel, scoreText } from "./leagueEngine.js?v=20261231-modern1";
 import { escapeHTML, formatDate, setDocumentTitle, statusMessage } from "./utils.js";
 
 setupLayout("stats-verification.html");

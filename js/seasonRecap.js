@@ -1,9 +1,9 @@
 import { renderPlayoffBracket } from "../components/playoffBracket.js?v=20261226-bracket2";
 import { renderStandingsTable } from "../components/standingsTable.js";
 import { SITE } from "./config.js";
-import { loadAllSeasons, loadSeasonData } from "./dataLoader.js?v=20261206-data-availability1";
-import { calculateStandings, computePlayerStats } from "./leagueEngine.js?v=3.24-playoff-threshold";
-import { setupLayout } from "./main.js?v=20261226-final2";
+import { loadAllSeasons, loadSeasonData } from "./dataLoader.js?v=20261231-modern1";
+import { calculateStandings, computePlayerStats } from "./leagueEngine.js?v=20261231-modern1";
+import { setupLayout } from "./main.js?v=20261231-modern1";
 import { controlSelect, escapeHTML, setDocumentTitle, statusMessage } from "./utils.js";
 
 setupLayout("season-recap.html");
@@ -42,12 +42,12 @@ function leaderRows(players) {
       ${top
         .map(
           (player, index) => `
-            <a class="team-player-row" href="./player.html?id=${escapeHTML(player.id)}">
+            <a class="team-player-row recap-scorer-row" href="./player.html?id=${escapeHTML(player.id)}">
               <span class="rank-badge">${index + 1}</span>
               <strong>${escapeHTML(player.name)}</strong>
-              <span>${escapeHTML(player.teamName || "Team TBA")}</span>
-              <span>${player.goals} G</span>
-              <span>${player.points} PTS</span>
+              <span class="recap-scorer-team">${escapeHTML(player.teamName || "Team TBA")}</span>
+              <span class="recap-scorer-stat"><b>${player.goals}</b><small>Goals</small></span>
+              <span class="recap-scorer-stat"><b>${player.points}</b><small>Points</small></span>
             </a>
           `
         )

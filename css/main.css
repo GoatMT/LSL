@@ -151,7 +151,7 @@ button {
 
 .hero-copy {
   min-width: 0;
-  color: #ffffff;
+  color: var(--ink);
   background: var(--ls-surface);
   border: 1px solid var(--line-dark);
   border-radius: var(--radius-lg);
@@ -171,7 +171,7 @@ button {
 .hero-copy p {
   max-width: 780px;
   margin: 0;
-  color: rgba(255, 255, 255, 0.84);
+  color: color-mix(in srgb, var(--ink) 84%, transparent);
   font-size: 1.05rem;
 }
 
@@ -241,7 +241,7 @@ button {
   min-width: 220px;
   padding-right: 20px;
   border-right: 1px solid rgba(255, 255, 255, 0.18);
-  color: rgba(255, 255, 255, 0.86);
+  color: color-mix(in srgb, var(--ink) 86%, transparent);
   font-size: 0.78rem;
   font-weight: 800;
   white-space: nowrap;
@@ -307,7 +307,7 @@ button {
   flex: 0 0 auto;
   min-width: 148px;
   padding: 8px 12px;
-  color: #ffffff;
+  color: var(--ink);
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 12px;
@@ -326,7 +326,7 @@ button {
   align-items: center;
   gap: 5px;
   width: max-content;
-  color: rgba(255, 255, 255, 0.65);
+  color: color-mix(in srgb, var(--ink) 65%, transparent);
   font-size: 0.68rem;
   font-weight: 900;
   letter-spacing: 0.04em;
@@ -356,16 +356,16 @@ button {
 }
 
 .score-ticker-abbr {
-  color: rgba(255, 255, 255, 0.9);
+  color: color-mix(in srgb, var(--ink) 90%, transparent);
 }
 
 .score-ticker-team strong {
-  color: #ffffff;
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 
 .score-ticker-time {
-  color: rgba(255, 255, 255, 0.55);
+  color: color-mix(in srgb, var(--ink) 55%, transparent);
   font-size: 0.7rem;
   font-weight: 700;
 }
@@ -377,7 +377,7 @@ button {
 }
 
 .score-ticker-activity-name {
-  color: rgba(255, 255, 255, 0.92);
+  color: color-mix(in srgb, var(--ink) 92%, transparent);
   font-size: 0.86rem;
   font-weight: 800;
 }
@@ -584,7 +584,7 @@ button {
 }
 
 .home-leader-feature-copy strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 1.5rem;
   font-weight: 950;
   line-height: 1.12;
@@ -611,7 +611,7 @@ button {
 .home-leader-total strong {
   grid-column: 2;
   grid-row: 1 / span 2;
-  color: #ffffff;
+  color: var(--ink);
   font-size: 4rem;
   line-height: 0.9;
 }
@@ -636,7 +636,7 @@ button {
   align-items: center;
   min-height: 46px;
   padding: 9px 14px;
-  color: #ffffff;
+  color: var(--ink);
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -678,7 +678,7 @@ button {
 
 .home-leader-row strong {
   justify-self: end;
-  color: #ffffff;
+  color: var(--ink);
   font-size: 1.05rem;
 }
 
@@ -725,7 +725,7 @@ button {
 }
 
 .team-week-feature a {
-  color: #ffffff;
+  color: var(--ink);
   font-size: clamp(1.35rem, 2.5vw, 2rem);
   font-weight: 950;
   line-height: 1.12;
@@ -772,7 +772,7 @@ button {
 }
 
 .team-week-row a {
-  color: #ffffff;
+  color: var(--ink);
   font-weight: 950;
   line-height: 1.18;
   text-decoration: none;
@@ -863,7 +863,7 @@ button {
 }
 
 .home-award-watch-row strong {
-  color: #ffffff;
+  color: var(--ink);
   font-weight: 950;
   line-height: 1.15;
 }
@@ -879,7 +879,7 @@ button {
   justify-self: end;
   min-width: 66px;
   padding: 7px 10px;
-  color: #efd3a5;
+  color: var(--gold-soft);
   background: var(--soft-gold);
   border: 1px solid rgba(213, 181, 111, 0.38);
   border-radius: 999px;
@@ -961,7 +961,7 @@ button {
   display: inline-flex;
   align-items: center;
   padding: 4px 8px;
-  color: #efd3a5;
+  color: var(--gold-soft);
   background: var(--soft-gold);
   border: 1px solid rgba(213, 181, 111, 0.34);
   border-radius: 999px;
@@ -1000,7 +1000,7 @@ button {
   align-items: center;
   justify-content: center;
   padding: 5px 10px;
-  color: #ffffff;
+  color: var(--ink);
   background: var(--soft-gold);
   border: 1px solid rgba(213, 181, 111, 0.72);
   border-radius: 999px;
@@ -1019,7 +1019,7 @@ button {
 
 .home-match-line a {
   min-width: 0;
-  color: #ffffff;
+  color: var(--ink);
   font-size: 0.95rem;
   font-weight: 900;
   line-height: 1.2;
@@ -1152,7 +1152,7 @@ button {
   border-radius: var(--radius-sm);
   border: 1px solid var(--line);
   background: var(--card);
-  color: #ffffff;
+  color: var(--ink);
   font-weight: 800;
   text-decoration: none;
 }
@@ -1185,7 +1185,7 @@ button {
   padding: 4px 10px;
   border-radius: 999px;
   background: var(--soft-gold);
-  color: #efd3a5;
+  color: var(--gold-soft);
   border: 1px solid rgba(213, 181, 111, 0.36);
   font-size: 0.78rem;
   font-weight: 900;

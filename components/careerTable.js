@@ -3,7 +3,7 @@ import { escapeHTML } from "../js/utils.js";
 function ageForSeason(row) {
   const birthYear = Number(row.birthYear);
   const seasonYear = Number(row.year);
-  if (!Number.isFinite(birthYear) || !Number.isFinite(seasonYear)) return "Not listed";
+  if (!Number.isFinite(birthYear) || birthYear < 1900 || !Number.isFinite(seasonYear)) return "Not listed";
   const birthMonth = Number(row.birthMonth);
   const seasonMonth = 6;
   const birthdayNotReached = Number.isFinite(birthMonth) && birthMonth >= 1 && birthMonth <= 12 && seasonMonth < birthMonth;

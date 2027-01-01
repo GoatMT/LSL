@@ -1,6 +1,6 @@
 import { SITE } from "./config.js";
-import { loadJSON, loadSeasonData } from "./dataLoader.js?v=20261206-data-availability1";
-import { setupLayout } from "./main.js?v=20261226-final2";
+import { loadJSON, loadSeasonData } from "./dataLoader.js?v=20261231-modern1";
+import { setupLayout } from "./main.js?v=20261231-modern1";
 import { escapeHTML, getQueryParam, initials, setDocumentTitle, statusMessage, teamProfileHref } from "./utils.js";
 
 setupLayout("transactions.html");

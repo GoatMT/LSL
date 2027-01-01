@@ -24,7 +24,7 @@
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  color: #ffffff;
+  color: var(--ink);
   text-decoration: none;
   font-weight: 900;
 }
@@ -49,7 +49,7 @@
 
 .brand-text small {
   margin-top: 3px;
-  color: rgba(255, 255, 255, 0.72);
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
   font-weight: 700;
 }
 
@@ -61,7 +61,7 @@
   border-radius: 12px;
   border: 1px solid var(--line-dark);
   background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
+  color: var(--ink);
   font-size: 0.86rem;
   font-weight: 900;
   text-transform: uppercase;
@@ -91,7 +91,7 @@
 }
 
 .site-search-label {
-  color: rgba(255, 255, 255, 0.82);
+  color: color-mix(in srgb, var(--ink) 82%, transparent);
   font-size: 0.78rem;
   font-weight: 900;
   text-transform: uppercase;
@@ -174,7 +174,7 @@
   justify-content: center;
   padding: 9px 10px;
   border-radius: 12px;
-  color: rgba(255, 255, 255, 0.9);
+  color: color-mix(in srgb, var(--ink) 90%, transparent);
   text-decoration: none;
   text-align: center;
   font-size: 0.8rem;
@@ -188,7 +188,7 @@
 
 .nav-link:hover,
 .nav-dropdown-button:hover {
-  color: #ffffff;
+  color: var(--ink);
   background: rgba(255, 255, 255, 0.1);
   border-color: rgba(255, 255, 255, 0.72);
 }
@@ -207,7 +207,7 @@
 
 .nav-more-button {
   padding-inline: 8px;
-  color: #ffffff;
+  color: var(--ink);
   background: rgba(213, 181, 111, 0.2);
   border-color: rgba(213, 181, 111, 0.78);
 }
@@ -471,7 +471,7 @@
   place-items: center;
   border-radius: 11px;
   background: var(--soft-gold);
-  color: #efd3a5;
+  color: var(--gold-soft);
   border: 1px solid rgba(213, 181, 111, 0.45);
   font-weight: 900;
   font-size: 0.84rem;
@@ -536,7 +536,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: #efd3a5;
+  color: var(--gold-soft);
   font-size: 0.82rem;
   font-weight: 900;
   white-space: nowrap;
@@ -629,7 +629,7 @@
   align-items: center;
   justify-content: center;
   padding: 5px 10px;
-  color: #ffffff;
+  color: var(--ink);
   background: var(--soft-gold);
   border: 1px solid rgba(213, 181, 111, 0.72);
   border-radius: 999px;
@@ -653,7 +653,7 @@
 .team-title-line a,
 .team-name,
 .bracket-team a {
-  color: #ffffff;
+  color: var(--ink);
   text-decoration: none;
 }
 
@@ -772,7 +772,7 @@
   justify-content: center;
   min-height: 28px;
   padding: 4px 10px;
-  color: #efd3a5;
+  color: var(--gold-soft);
   background: var(--soft-gold);
   border: 1px solid rgba(213, 181, 111, 0.36);
   border-radius: 999px;
@@ -800,7 +800,7 @@
 }
 
 .match-stars-head strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 0.98rem;
 }
 
@@ -850,7 +850,7 @@
 
 .match-star-row strong {
   display: block;
-  color: #ffffff;
+  color: var(--ink);
   line-height: 1.16;
 }
 
@@ -918,7 +918,7 @@ details.clean-details summary {
 
 .team-club-strip strong {
   min-width: 0;
-  color: #ffffff;
+  color: var(--ink);
   font-size: 0.92rem;
   line-height: 1.2;
   overflow-wrap: anywhere;
@@ -969,7 +969,7 @@ details.clean-details summary {
 
 .team-leadership-strip strong {
   min-width: 0;
-  color: #ffffff;
+  color: var(--ink);
   font-size: 0.83rem;
   overflow-wrap: anywhere;
 }
@@ -1106,7 +1106,7 @@ details.clean-details summary {
 }
 
 .team-profile-head a {
-  color: #ffffff;
+  color: var(--ink);
   font-weight: 900;
   text-decoration: none;
 }
@@ -1168,7 +1168,7 @@ details.clean-details summary {
   align-items: center;
   justify-content: center;
   padding: 8px 10px;
-  color: #ffffff;
+  color: var(--ink);
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
@@ -1237,7 +1237,7 @@ details.clean-details summary {
 .profile-next-match-card h2,
 .profile-next-match-card h3 {
   margin: 0;
-  color: #ffffff;
+  color: var(--ink);
   line-height: 1.2;
   overflow-wrap: anywhere;
 }
@@ -1293,7 +1293,7 @@ details.clean-details summary {
 .team-club-metrics strong,
 .team-mini-leaders strong {
   min-width: 0;
-  color: #ffffff;
+  color: var(--ink);
   line-height: 1.2;
   overflow-wrap: anywhere;
 }
@@ -1347,7 +1347,7 @@ details.clean-details summary {
 
 .team-stat-leader-row strong {
   min-width: 0;
-  color: #ffffff;
+  color: var(--ink);
   overflow-wrap: anywhere;
 }
 
@@ -1364,7 +1364,7 @@ details.clean-details summary {
 }
 
 .team-stat-leader-row b {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 1.05rem;
 }
 
@@ -1412,7 +1412,7 @@ details.clean-details summary {
 }
 
 .team-record-card-head strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 1.35rem;
   font-weight: 950;
   font-variant-numeric: tabular-nums;
@@ -1503,7 +1503,7 @@ details.clean-details summary {
 .team-schedule-main a,
 .team-schedule-result strong {
   min-width: 0;
-  color: #ffffff;
+  color: var(--ink);
   line-height: 1.2;
   overflow-wrap: anywhere;
 }
@@ -1685,7 +1685,7 @@ details.clean-details summary {
 .players-title-copy h1,
 .coaches-title-copy h1 {
   margin: 0;
-  color: #ffffff;
+  color: var(--ink);
   font-size: clamp(2.1rem, 4.4vw, 4rem);
   line-height: 1;
 }
@@ -1694,7 +1694,7 @@ details.clean-details summary {
 .coaches-title-copy p {
   max-width: 680px;
   margin: 0;
-  color: rgba(255, 255, 255, 0.82);
+  color: color-mix(in srgb, var(--ink) 82%, transparent);
   font-size: 1.02rem;
 }
 
@@ -1774,7 +1774,7 @@ details.clean-details summary {
 .players-main-head h2,
 .coaches-main-head h2 {
   margin: 2px 0 0;
-  color: #ffffff;
+  color: var(--ink);
   font-size: clamp(1.4rem, 2.3vw, 2.1rem);
   line-height: 1.12;
 }
@@ -1821,7 +1821,7 @@ details.clean-details summary {
 }
 
 .summary-tile strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: clamp(1.35rem, 2.2vw, 2.1rem);
   line-height: 1.12;
   overflow-wrap: anywhere;
@@ -1900,7 +1900,7 @@ details.clean-details summary {
 }
 
 .player-leader-rank small {
-  color: #efd3a5;
+  color: var(--gold-soft);
   font-size: 0.66rem;
   font-weight: 900;
   text-transform: uppercase;
@@ -1922,7 +1922,7 @@ details.clean-details summary {
 }
 
 .player-leader-info a {
-  color: #ffffff;
+  color: var(--ink);
   text-decoration: none;
 }
 
@@ -2060,7 +2060,7 @@ details.clean-details summary {
 }
 
 .coach-leader-rank small {
-  color: #efd3a5;
+  color: var(--gold-soft);
   font-size: 0.66rem;
   font-weight: 900;
   text-transform: uppercase;
@@ -2082,7 +2082,7 @@ details.clean-details summary {
 }
 
 .coach-leader-info a {
-  color: #ffffff;
+  color: var(--ink);
   text-decoration: none;
 }
 
@@ -2155,7 +2155,7 @@ details.clean-details summary {
 }
 
 .coach-card-rating strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 1.25rem;
   line-height: 1.1;
   overflow-wrap: anywhere;
@@ -2331,7 +2331,7 @@ details.clean-details summary {
   min-height: 24px;
   margin-bottom: 5px;
   padding: 2px 8px;
-  color: #efd3a5;
+  color: var(--gold-soft);
   background: var(--soft-gold);
   border: 1px solid rgba(213, 181, 111, 0.34);
   border-radius: 999px;
@@ -2419,7 +2419,7 @@ details.clean-details summary {
 }
 
 .coach-card .person-title h3 a {
-  color: #ffffff;
+  color: var(--ink);
 }
 
 .coach-card .person-title p {
@@ -2505,7 +2505,7 @@ details.clean-details summary {
   width: 24px;
   height: 24px;
   flex: 0 0 24px;
-  color: #ffffff;
+  color: var(--ink);
   font-size: 0.72rem;
   overflow-wrap: normal;
 }
@@ -2696,7 +2696,7 @@ details.clean-details summary {
 
 .leader-name a {
   min-width: 0;
-  color: #ffffff;
+  color: var(--ink);
   font-weight: 900;
   text-decoration: none;
   overflow-wrap: break-word;
@@ -2707,7 +2707,7 @@ details.clean-details summary {
 .leader-name small {
   justify-self: start;
   padding: 3px 8px;
-  color: #efd3a5;
+  color: var(--gold-soft);
   background: rgba(213, 181, 111, 0.1);
   border: 1px solid rgba(213, 181, 111, 0.25);
   border-radius: 999px;
@@ -2844,7 +2844,7 @@ details.clean-details summary {
   width: 100%;
   min-height: 60px;
   padding: 0 14px;
-  color: #ffffff;
+  color: var(--ink);
   background: var(--card-2);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
@@ -2971,7 +2971,7 @@ details.clean-details summary {
   display: flex;
   align-items: center;
   padding: 10px 9px;
-  color: #ffffff;
+  color: var(--ink);
   font-weight: 900;
 }
 
@@ -3083,7 +3083,7 @@ details.clean-details summary {
 }
 
 .all-time-table a {
-  color: #ffffff;
+  color: var(--ink);
   font-weight: 900;
   text-decoration: none;
 }
@@ -3160,7 +3160,7 @@ details.clean-details summary {
 }
 
 .comparison-card-head h3 a {
-  color: #ffffff;
+  color: var(--ink);
   text-decoration: none;
 }
 
@@ -3288,7 +3288,7 @@ details.clean-details summary {
 
 .important-news-tag.next {
   background: var(--soft-gold);
-  color: #efd3a5;
+  color: var(--gold-soft);
 }
 
 .important-news-card.news {
@@ -3529,7 +3529,7 @@ details.clean-details summary {
   justify-content: center;
   margin-bottom: 8px;
   background: var(--soft-gold);
-  color: #efd3a5;
+  color: var(--gold-soft);
   border-color: rgba(213, 181, 111, 0.42);
   border-radius: 999px;
   font-size: 0.9rem;
@@ -3672,7 +3672,7 @@ details.clean-details summary {
 }
 
 .award-latest-winner {
-  color: #ffffff;
+  color: var(--ink);
   font-weight: 900;
   line-height: 1.2;
   text-decoration: none;
@@ -3806,7 +3806,7 @@ details.clean-details summary {
 .awards-cup-name-list li {
   min-width: 0;
   padding: 9px 12px;
-  color: #ffffff;
+  color: var(--ink);
   background: rgba(213, 181, 111, 0.1);
   border: 1px solid rgba(213, 181, 111, 0.3);
   border-radius: 10px;
@@ -3990,7 +3990,7 @@ details.clean-details summary {
 }
 
 .award-summary-tile strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: clamp(1.6rem, 3vw, 2.2rem);
   line-height: 1;
 }
@@ -4055,7 +4055,7 @@ details.clean-details summary {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: #efd3a5;
+  color: var(--gold-soft);
   font-size: 0.82rem;
   font-weight: 900;
   white-space: nowrap;
@@ -4251,7 +4251,7 @@ details.clean-details summary {
 }
 
 .award-winner-link {
-  color: #ffffff;
+  color: var(--ink);
   text-decoration: none;
 }
 
@@ -4345,7 +4345,7 @@ details.clean-details summary {
 
 .award-history-row strong {
   min-width: 0;
-  color: #ffffff;
+  color: var(--ink);
   overflow-wrap: anywhere;
 }
 
@@ -4391,7 +4391,7 @@ details.clean-details summary {
 }
 
 .award-history-season > summary strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 1rem;
 }
 
@@ -4588,7 +4588,7 @@ details.clean-details summary {
 }
 
 .award-history-season > summary strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 1rem;
 }
 
@@ -4795,7 +4795,7 @@ details.clean-details summary {
 }
 
 .coach-style-card strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: clamp(1rem, 2vw, 1.25rem);
   line-height: 1.2;
   overflow-wrap: anywhere;
@@ -5064,7 +5064,7 @@ details.clean-details summary {
 }
 
 .official-stat-card strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: clamp(2.2rem, 5vw, 3.45rem);
   line-height: 1;
   font-weight: 950;
@@ -5094,7 +5094,7 @@ details.clean-details summary {
 
 .official-achievements-box p {
   margin: 0;
-  color: #ffffff;
+  color: var(--ink);
   font-size: 1rem;
   line-height: 1.5;
   overflow-wrap: anywhere;
@@ -5311,7 +5311,7 @@ details.clean-details summary {
 }
 
 .productive-season-stats strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 1.2rem;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -5425,7 +5425,7 @@ details.clean-details summary {
 }
 
 .success-player a {
-  color: #ffffff;
+  color: var(--ink);
   text-decoration: none;
 }
 
@@ -5460,7 +5460,7 @@ details.clean-details summary {
 }
 
 .success-bar-label strong {
-  color: #ffffff;
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 
@@ -5495,7 +5495,7 @@ details.clean-details summary {
 }
 
 .success-result strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 1.22rem;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -5561,7 +5561,7 @@ details.clean-details summary {
 }
 
 .success-explainer strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 0.88rem;
   line-height: 1.35;
   overflow-wrap: anywhere;
@@ -5647,7 +5647,7 @@ details.clean-details summary {
 }
 
 .inter-profile-stats strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 1rem;
   line-height: 1.1;
 }
@@ -5853,7 +5853,7 @@ details.clean-details summary {
 
 .team-vs-team-cell a,
 .team-vs-card-head a {
-  color: #ffffff;
+  color: var(--ink);
   font-weight: 900;
   text-decoration: none;
 }
@@ -5871,7 +5871,7 @@ details.clean-details summary {
 }
 
 .team-vs-record-cell strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 1rem;
 }
 
@@ -5945,7 +5945,7 @@ details.clean-details summary {
 }
 
 .team-vs-mini strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 1.26rem;
 }
 
@@ -5980,7 +5980,7 @@ details.clean-details summary {
 }
 
 .record-table a {
-  color: #ffffff;
+  color: var(--ink);
   font-weight: 900;
   text-decoration: none;
 }
@@ -6183,7 +6183,7 @@ details.clean-details summary {
 
 .trade-division-toggle button:hover,
 .trade-division-toggle button:focus-visible {
-  color: #ffffff;
+  color: var(--ink);
   border-color: rgba(213, 181, 111, 0.58);
   outline: none;
 }
@@ -6297,7 +6297,7 @@ details.clean-details summary {
 .trade-detail-team-head a,
 .trade-detail-team-name {
   min-width: 0;
-  color: #ffffff;
+  color: var(--ink);
   font-size: 1.08rem;
   font-weight: 950;
   line-height: 1.18;
@@ -6306,7 +6306,7 @@ details.clean-details summary {
 }
 
 .trade-acquire-label {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 0.76rem;
   font-weight: 850;
   opacity: 0.82;
@@ -6332,7 +6332,7 @@ details.clean-details summary {
 .trade-asset-link:focus-visible,
 .trade-detail-asset:hover,
 .trade-detail-asset:focus-visible {
-  color: #ffffff;
+  color: var(--ink);
   text-decoration: underline;
   outline: none;
 }
@@ -6353,7 +6353,7 @@ details.clean-details summary {
   display: inline-flex;
   align-items: center;
   padding: 7px 12px;
-  color: #efd3a5;
+  color: var(--gold-soft);
   background: var(--soft-gold);
   border: 1px solid rgba(213, 181, 111, 0.36);
   border-radius: 999px;
@@ -6453,7 +6453,7 @@ details.clean-details summary {
 }
 
 .rule-pill strong {
-  color: #ffffff;
+  color: var(--ink);
   overflow-wrap: anywhere;
 }
 
@@ -6585,7 +6585,7 @@ details.clean-details summary {
 .matchday-status-card > div > strong {
   display: block;
   margin-top: 3px;
-  color: #ffffff;
+  color: var(--ink);
   font-size: 1.18rem;
   line-height: 1.1;
 }
@@ -6613,7 +6613,7 @@ details.clean-details summary {
 }
 
 .matchday-status-items strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 0.84rem;
   overflow-wrap: anywhere;
 }
@@ -6655,7 +6655,7 @@ details.clean-details summary {
 
 .matchday-row-time strong {
   min-width: 0;
-  color: #ffffff;
+  color: var(--ink);
   overflow-wrap: anywhere;
 }
 
@@ -6670,7 +6670,7 @@ details.clean-details summary {
 }
 
 .matchday-row-main a {
-  color: #ffffff;
+  color: var(--ink);
   text-decoration: none;
 }
 
@@ -6724,7 +6724,7 @@ details.clean-details summary {
 }
 
 .matchday-projection span {
-  color: #efd3a5;
+  color: var(--gold-soft);
   font-size: 0.74rem;
   font-weight: 950;
   letter-spacing: 0;
@@ -6732,7 +6732,7 @@ details.clean-details summary {
 }
 
 .matchday-projection strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 0.86rem;
   line-height: 1.25;
   overflow-wrap: anywhere;
@@ -6783,14 +6783,14 @@ details.clean-details summary {
 }
 
 .matchday-results-details > summary strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 1.08rem;
   overflow-wrap: anywhere;
 }
 
 .matchday-results-details > summary b {
   padding: 7px 11px;
-  color: #efd3a5;
+  color: var(--gold-soft);
   background: var(--soft-gold);
   border: 1px solid rgba(213, 181, 111, 0.35);
   border-radius: 999px;
@@ -6832,7 +6832,7 @@ details.clean-details summary {
 
 .matchday-final-teams a {
   min-width: 0;
-  color: #ffffff;
+  color: var(--ink);
   font-weight: 900;
   text-decoration: none;
   overflow-wrap: anywhere;
@@ -6843,7 +6843,7 @@ details.clean-details summary {
 }
 
 .matchday-final-teams .winner {
-  color: #efd3a5;
+  color: var(--gold-soft);
 }
 
 .matchday-final-teams strong {
@@ -6869,7 +6869,7 @@ details.clean-details summary {
   justify-content: center;
   min-height: 40px;
   padding: 8px 12px;
-  color: #efd3a5;
+  color: var(--gold-soft);
   background: var(--soft-gold);
   border: 1px solid rgba(213, 181, 111, 0.3);
   border-radius: 999px;
@@ -6928,7 +6928,7 @@ details.clean-details summary {
 }
 
 .forms-status-board > strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: clamp(1.7rem, 4vw, 2.35rem);
   line-height: 1.05;
 }
@@ -6959,7 +6959,7 @@ details.clean-details summary {
 }
 
 .forms-status-grid b {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 1.55rem;
   line-height: 1;
 }
@@ -7007,7 +7007,7 @@ details.clean-details summary {
 }
 
 .forms-office-card strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 1.35rem;
   line-height: 1.1;
 }
@@ -7090,7 +7090,7 @@ details.clean-details summary {
 
 .form-list-title-row h3 {
   margin-top: 4px;
-  color: #ffffff;
+  color: var(--ink);
   font-size: clamp(1.18rem, 2vw, 1.42rem);
   line-height: 1.18;
 }
@@ -7120,7 +7120,7 @@ details.clean-details summary {
 }
 
 .form-purpose-box span {
-  color: #ffffff;
+  color: var(--ink);
   font-weight: 750;
 }
 
@@ -7162,7 +7162,7 @@ details.clean-details summary {
 .forms-step-card h3,
 .form-card-pro h3 {
   margin: 0;
-  color: #ffffff;
+  color: var(--ink);
   font-size: 1.22rem;
   line-height: 1.2;
   overflow-wrap: anywhere;
@@ -7212,7 +7212,7 @@ details.clean-details summary {
   background: rgba(255, 255, 255, 0.035);
   border: 1px solid var(--line);
   border-radius: 14px;
-  color: #ffffff;
+  color: var(--ink);
   font-weight: 850;
   overflow-wrap: anywhere;
 }
@@ -7348,7 +7348,7 @@ details.clean-details summary {
 }
 
 .season-info-row strong {
-  color: #ffffff;
+  color: var(--ink);
   overflow-wrap: anywhere;
 }
 
@@ -7514,7 +7514,7 @@ details.clean-details summary {
 }
 
 .projected-team-cell a {
-  color: #ffffff;
+  color: var(--ink);
   text-decoration: none;
 }
 
@@ -7563,7 +7563,7 @@ details.clean-details summary {
 }
 
 .projection-card-head a {
-  color: #ffffff;
+  color: var(--ink);
   text-decoration: none;
 }
 
@@ -7584,7 +7584,7 @@ details.clean-details summary {
   display: inline-flex;
   align-items: center;
   padding: 5px 9px;
-  color: #efd3a5;
+  color: var(--gold-soft);
   background: var(--soft-gold);
   border: 1px solid rgba(213, 181, 111, 0.34);
   border-radius: 999px;
@@ -7606,7 +7606,7 @@ details.clean-details summary {
   justify-content: space-between;
   gap: 10px;
   padding: 10px 12px;
-  color: #ffffff;
+  color: var(--ink);
   font-weight: 900;
   cursor: pointer;
 }
@@ -7618,7 +7618,7 @@ details.clean-details summary {
   justify-content: center;
   min-height: 28px;
   padding: 4px 10px;
-  color: #efd3a5;
+  color: var(--gold-soft);
   background: var(--soft-gold);
   border: 1px solid rgba(213, 181, 111, 0.35);
   border-radius: 999px;
@@ -7651,7 +7651,7 @@ details.clean-details summary {
 
 .projection-roster-details a {
   min-width: 0;
-  color: #ffffff;
+  color: var(--ink);
   font-weight: 850;
   text-decoration: none;
   overflow-wrap: break-word;
@@ -7764,7 +7764,7 @@ details.clean-details summary {
 }
 
 .projected-match-row a {
-  color: #ffffff;
+  color: var(--ink);
   text-decoration: none;
 }
 
@@ -7789,7 +7789,7 @@ details.clean-details summary {
 }
 
 .projected-score-box strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 1.2rem;
   font-weight: 950;
   line-height: 1;
@@ -7882,7 +7882,7 @@ details.clean-details summary {
   justify-content: center;
   min-height: 28px;
   padding: 4px 9px;
-  color: #efd3a5;
+  color: var(--gold-soft);
   background: var(--soft-gold);
   border: 1px solid rgba(213, 181, 111, 0.34);
   border-radius: 999px;
@@ -7952,7 +7952,7 @@ details.clean-details summary {
 
 .projected-bracket-team b {
   min-width: 28px;
-  color: #ffffff;
+  color: var(--ink);
   font-size: 1rem;
   font-weight: 950;
   text-align: right;
@@ -7960,7 +7960,7 @@ details.clean-details summary {
 }
 
 .projected-bracket-team a {
-  color: #ffffff;
+  color: var(--ink);
   text-decoration: none;
 }
 
@@ -8034,7 +8034,7 @@ details.clean-details summary {
 }
 
 .news-on-this-day-card strong {
-  color: #ffffff;
+  color: var(--ink);
 }
 
 .news-on-this-day-card span:last-child {
@@ -8086,13 +8086,13 @@ details.clean-details summary {
 }
 
 .champion-banner-copy h2 a {
-  color: #ffffff;
+  color: var(--ink);
   text-decoration: none;
 }
 
 .champion-banner-copy p {
   margin: 2px 0 0;
-  color: rgba(255, 255, 255, 0.82);
+  color: color-mix(in srgb, var(--ink) 82%, transparent);
   font-size: 0.92rem;
 }
 
@@ -8137,7 +8137,7 @@ details.clean-details summary {
   min-height: 34px;
   display: grid;
   place-items: center;
-  color: #ffffff;
+  color: var(--ink);
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(213, 181, 111, 0.35);
   border-radius: 10px;
@@ -8209,7 +8209,7 @@ details.clean-details summary {
 }
 
 .news-story-name-thumb strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 0.86rem;
   line-height: 1.08;
   overflow-wrap: anywhere;
@@ -8249,7 +8249,7 @@ details.clean-details summary {
 
 .news-story-card strong {
   min-width: 0;
-  color: #ffffff;
+  color: var(--ink);
   font-size: 0.95rem;
   line-height: 1.2;
   overflow-wrap: anywhere;
@@ -8327,7 +8327,7 @@ details.clean-details summary {
   align-items: center;
   justify-content: center;
   padding: 6px 12px;
-  color: #ffffff;
+  color: var(--ink);
   background: rgba(213, 181, 111, 0.18);
   border: 1px solid rgba(213, 181, 111, 0.5);
   border-radius: 999px;
@@ -8339,7 +8339,7 @@ details.clean-details summary {
 .news-article-card h1 {
   max-width: 920px;
   margin: 0;
-  color: #ffffff;
+  color: var(--ink);
   font-size: clamp(2rem, 4vw, 4rem);
   line-height: 1.03;
   overflow-wrap: anywhere;
@@ -8404,7 +8404,7 @@ details.clean-details summary {
 
 .news-name-hero strong {
   max-width: min(820px, 92%);
-  color: #ffffff;
+  color: var(--ink);
   font-size: clamp(2.8rem, 8vw, 6.4rem);
   line-height: 0.95;
   overflow-wrap: anywhere;
@@ -8425,7 +8425,7 @@ details.clean-details summary {
 }
 
 .news-article-meta strong {
-  color: #ffffff;
+  color: var(--ink);
 }
 
 .news-article-actions {
@@ -8460,7 +8460,7 @@ details.clean-details summary {
 }
 
 .news-thread-head strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 1rem;
   line-height: 1.2;
 }
@@ -8495,7 +8495,7 @@ details.clean-details summary {
 }
 
 .news-current-story strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: clamp(1.15rem, 2vw, 1.55rem);
   line-height: 1.22;
   overflow-wrap: anywhere;
@@ -8503,7 +8503,7 @@ details.clean-details summary {
 
 .news-current-story time,
 .news-thread-card time {
-  color: #efd3a5;
+  color: var(--gold-soft);
   font-size: 0.78rem;
   font-weight: 900;
 }
@@ -8538,7 +8538,7 @@ details.clean-details summary {
 }
 
 .news-related-head strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 0.95rem;
 }
 
@@ -8552,7 +8552,7 @@ details.clean-details summary {
   display: grid;
   gap: 5px;
   padding: 14px;
-  color: #ffffff;
+  color: var(--ink);
   text-decoration: none;
   background: var(--card-2);
   border: 1px solid var(--line);
@@ -8574,7 +8574,7 @@ details.clean-details summary {
 
 .news-related-link strong,
 .news-thread-card strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 1rem;
   line-height: 1.25;
   overflow-wrap: anywhere;
@@ -8590,7 +8590,7 @@ details.clean-details summary {
 
 .news-related-link small,
 .news-thread-card small {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 0.76rem;
   font-weight: 900;
 }
@@ -8603,7 +8603,7 @@ details.clean-details summary {
 
 .news-article-body p {
   margin: 0;
-  color: #dce8df;
+  color: var(--ink);
   font-size: 1.02rem;
   line-height: 1.75;
 }
@@ -8631,7 +8631,7 @@ details.clean-details summary {
   gap: 26px;
   align-items: center;
   padding: 30px;
-  color: #ffffff;
+  color: var(--ink);
   background: var(--ls-surface);
   border: 1px solid rgba(213, 181, 111, 0.38);
   border-radius: var(--radius-lg);
@@ -8676,12 +8676,12 @@ details.clean-details summary {
 .rules-hero-copy strong {
   max-width: 720px;
   margin: 0;
-  color: rgba(255, 255, 255, 0.84);
+  color: color-mix(in srgb, var(--ink) 84%, transparent);
   line-height: 1.55;
 }
 
 .rules-hero-copy strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 0.94rem;
 }
 
@@ -9212,7 +9212,7 @@ details.clean-details summary {
 }
 
 .owner-row a {
-  color: #ffffff;
+  color: var(--ink);
   font-weight: 850;
   text-decoration: none;
 }
@@ -9267,7 +9267,7 @@ details.clean-details summary {
 .news-trade-stat-card h3,
 .news-trade-stat-card strong {
   margin: 0;
-  color: #ffffff;
+  color: var(--ink);
 }
 
 .news-trade-stat-card > div {
@@ -9332,7 +9332,7 @@ details.clean-details summary {
 }
 
 .news-developing-simple-links strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 0.9rem;
   line-height: 1.35;
 }
@@ -9422,7 +9422,7 @@ details.clean-details summary {
 .imt-hero-copy h1 {
   max-width: 920px;
   margin: 0;
-  color: #ffffff;
+  color: var(--ink);
   font-size: clamp(2.8rem, 7vw, 6.2rem);
   line-height: 0.95;
 }
@@ -9484,7 +9484,7 @@ details.clean-details summary {
 }
 
 .imt-event-card h2 {
-  color: #ffffff;
+  color: var(--ink);
   font-size: clamp(1.35rem, 3vw, 2rem);
 }
 
@@ -9531,7 +9531,7 @@ details.clean-details summary {
 }
 
 .imt-info-tile strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: clamp(1.25rem, 3vw, 2rem);
   line-height: 1.08;
   overflow-wrap: anywhere;
@@ -9569,7 +9569,7 @@ details.clean-details summary {
 }
 
 .imt-selection-copy h2 {
-  color: #ffffff;
+  color: var(--ink);
   font-size: clamp(1.9rem, 4vw, 3rem);
 }
 
@@ -9601,7 +9601,7 @@ details.clean-details summary {
 .imt-step-card span {
   width: max-content;
   padding: 6px 10px;
-  color: #ffffff;
+  color: var(--ink);
   background: var(--ls-surface);
   border: 1px solid rgba(213, 181, 111, 0.45);
   border-radius: 999px;
@@ -9612,7 +9612,7 @@ details.clean-details summary {
 
 .imt-step-card h3,
 .imt-alert-card strong {
-  color: #ffffff;
+  color: var(--ink);
 }
 
 .imt-alert-card {
@@ -9644,7 +9644,7 @@ details.clean-details summary {
 }
 
 .imt-final-squad-head h3 {
-  color: #ffffff;
+  color: var(--ink);
   font-size: clamp(1.25rem, 2vw, 1.75rem);
 }
 
@@ -9716,7 +9716,7 @@ details.clean-details summary {
 }
 
 .imt-roster-group-card a {
-  color: #ffffff;
+  color: var(--ink);
   overflow-wrap: anywhere;
 }
 
@@ -9739,7 +9739,7 @@ details.clean-details summary {
 
 .imt-division-title h2 {
   margin: 0;
-  color: #ffffff;
+  color: var(--ink);
   font-size: clamp(1.7rem, 4vw, 2.6rem);
 }
 
@@ -9813,7 +9813,7 @@ details.clean-details summary {
 .imt-match-teams strong,
 .imt-knockout-match strong {
   min-width: 0;
-  color: #ffffff;
+  color: var(--ink);
   overflow-wrap: anywhere;
 }
 
@@ -9846,7 +9846,7 @@ details.clean-details summary {
 }
 
 .imt-standing-stats b {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 0.98rem;
 }
 
@@ -9955,7 +9955,7 @@ details.clean-details summary {
   min-height: 46px;
   display: grid;
   place-items: center;
-  color: #ffffff;
+  color: var(--ink);
   background: var(--ls-surface);
   border: 1px solid rgba(213, 181, 111, 0.52);
   border-radius: 14px;
@@ -9994,7 +9994,7 @@ details.clean-details summary {
   width: max-content;
   max-width: 100%;
   padding: 6px 12px;
-  color: #ffffff;
+  color: var(--ink);
   background: rgba(213, 181, 111, 0.18);
   border: 1px solid rgba(213, 181, 111, 0.45);
   border-radius: 999px;
@@ -10334,7 +10334,7 @@ details.clean-details summary {
 .best-bench-pill,
 .best-coach-card,
 .best-assistant-card {
-  color: #ffffff;
+  color: var(--ink);
   text-decoration: none;
   background: var(--card);
   border: 1px solid var(--line);
@@ -11495,7 +11495,7 @@ details.clean-details summary {
 }
 
 .advanced-quick-grid strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 1.35rem;
   line-height: 1.12;
   overflow-wrap: anywhere;
@@ -11538,7 +11538,7 @@ details.clean-details summary {
 
 .advanced-chart-head h3 {
   margin: 0;
-  color: #ffffff;
+  color: var(--ink);
   font-size: 1.2rem;
   line-height: 1.2;
 }
@@ -11558,7 +11558,7 @@ details.clean-details summary {
 .advanced-scatter .axis {
   position: absolute;
   z-index: 1;
-  color: rgba(255, 255, 255, 0.62);
+  color: color-mix(in srgb, var(--ink) 62%, transparent);
   font-size: 0.72rem;
   font-weight: 900;
   text-transform: uppercase;
@@ -11635,7 +11635,7 @@ details.clean-details summary {
 .advanced-stack-row strong,
 .advanced-tug-row strong {
   min-width: 0;
-  color: #ffffff;
+  color: var(--ink);
   overflow-wrap: anywhere;
 }
 
@@ -11697,7 +11697,7 @@ details.clean-details summary {
 }
 
 .advanced-heat-team {
-  color: #ffffff;
+  color: var(--ink);
   background: var(--soft);
   border: 1px solid var(--line);
   font-weight: 950;
@@ -11724,11 +11724,11 @@ details.clean-details summary {
 }
 
 .advanced-heat-cell strong {
-  color: #ffffff;
+  color: var(--ink);
 }
 
 .advanced-heat-cell small {
-  color: rgba(255, 255, 255, 0.72);
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
   font-size: 0.72rem;
   font-weight: 850;
 }
@@ -11746,7 +11746,7 @@ details.clean-details summary {
   display: flex;
   align-items: center;
   padding: 0 8px;
-  color: #ffffff;
+  color: var(--ink);
   font-size: 0.78rem;
   font-weight: 950;
 }
@@ -11943,7 +11943,7 @@ details.clean-details summary {
 
 .game-win-prob-head p {
   margin: 4px 0 0;
-  color: rgba(255, 255, 255, 0.72);
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
   font-size: 0.88rem;
 }
 
@@ -11951,7 +11951,7 @@ details.clean-details summary {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  color: #ffffff;
+  color: var(--ink);
   font-weight: 900;
   font-size: 0.92rem;
 }
@@ -11969,7 +11969,7 @@ details.clean-details summary {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #ffffff;
+  color: var(--ink);
   font-size: 0.82rem;
   font-weight: 950;
   white-space: nowrap;
@@ -12037,12 +12037,12 @@ details.clean-details summary {
 }
 
 .game-goalie-copy strong {
-  color: #ffffff;
+  color: var(--ink);
   overflow-wrap: anywhere;
 }
 
 .game-goalie-copy small {
-  color: rgba(255, 255, 255, 0.65);
+  color: color-mix(in srgb, var(--ink) 65%, transparent);
   font-weight: 800;
 }
 
@@ -12081,7 +12081,7 @@ details.clean-details summary {
 
 .fan-vote-head h3 {
   margin: 2px 0;
-  color: #ffffff;
+  color: var(--ink);
 }
 
 .fan-vote-head p {
@@ -12142,7 +12142,7 @@ a.fan-vote-row {
 }
 
 .fan-vote-name strong {
-  color: #ffffff;
+  color: var(--ink);
   overflow-wrap: anywhere;
 }
 
@@ -12234,7 +12234,7 @@ a.fan-vote-row {
 }
 
 .playoff-central-countdown-clock strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 1.8rem;
   font-variant-numeric: tabular-nums;
 }
@@ -12280,7 +12280,7 @@ a.fan-vote-row {
 }
 
 .qf-central-matchup a {
-  color: #ffffff;
+  color: var(--ink);
   font-weight: 900;
   text-decoration: none;
 }
@@ -12352,7 +12352,7 @@ a.fan-vote-row {
 }
 
 .game-hero-team strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 1.1rem;
   text-align: center;
 }
@@ -12394,7 +12394,7 @@ a.fan-vote-row {
 }
 
 .game-team-summary > a {
-  color: #ffffff;
+  color: var(--ink);
   text-decoration: none;
   font-size: 1.05rem;
 }
@@ -12426,7 +12426,7 @@ a.fan-vote-row {
 }
 
 .calendar-add-link:hover {
-  color: #ffffff;
+  color: var(--ink);
   border-color: var(--gold);
 }
 
@@ -12522,7 +12522,7 @@ a.fan-vote-row {
 }
 
 .share-btn:hover {
-  color: #ffffff;
+  color: var(--ink);
   border-color: var(--gold);
 }
 
@@ -12605,7 +12605,7 @@ a.fan-vote-row {
 
 .game-top-scorer-name {
   min-width: 0;
-  color: #ffffff;
+  color: var(--ink);
   font-weight: 900;
   overflow-wrap: anywhere;
 }
@@ -13054,7 +13054,7 @@ summary.section-head::-webkit-details-marker {
 }
 
 .official-style-copy h2 {
-  color: #ffffff;
+  color: var(--ink);
   font-size: clamp(1.35rem, 2.4vw, 1.9rem);
   line-height: 1.12;
 }
@@ -13105,7 +13105,7 @@ summary.section-head::-webkit-details-marker {
 }
 
 .official-style-rates strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 1.25rem;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -13131,7 +13131,7 @@ summary.section-head::-webkit-details-marker {
   justify-content: center;
   min-height: 20px;
   padding: 2px 7px;
-  color: #ffffff;
+  color: var(--ink);
   border: 1px solid currentColor;
   border-radius: 999px;
   font-size: 0.62rem;
@@ -13209,7 +13209,7 @@ summary.section-head::-webkit-details-marker {
 }
 
 .scored-game-main h3 {
-  color: #ffffff;
+  color: var(--ink);
   font-size: clamp(1.2rem, 2.4vw, 1.7rem);
   line-height: 1.18;
 }
@@ -13248,14 +13248,14 @@ summary.section-head::-webkit-details-marker {
 
 .scored-game-scorebox span,
 .scored-game-scorebox small {
-  color: #efd3a5;
+  color: var(--gold-soft);
   font-size: 0.72rem;
   font-weight: 950;
   text-transform: uppercase;
 }
 
 .scored-game-scorebox strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 2.6rem;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -13283,7 +13283,7 @@ summary.section-head::-webkit-details-marker {
 }
 
 .scored-game-detail-grid strong {
-  color: #ffffff;
+  color: var(--ink);
   line-height: 1.25;
 }
 
@@ -13434,7 +13434,7 @@ summary.section-head::-webkit-details-marker {
 
 .pvp-hero-panel h1 {
   margin-top: 7px;
-  color: #ffffff;
+  color: var(--ink);
   font-size: clamp(2rem, 5vw, 3.7rem);
   line-height: 1.04;
 }
@@ -13442,7 +13442,7 @@ summary.section-head::-webkit-details-marker {
 .pvp-hero-panel p {
   max-width: 760px;
   margin-top: 12px;
-  color: rgba(255, 255, 255, 0.8);
+  color: color-mix(in srgb, var(--ink) 80%, transparent);
   line-height: 1.6;
 }
 
@@ -13533,7 +13533,7 @@ summary.section-head::-webkit-details-marker {
   align-items: center;
   gap: 9px;
   padding: 9px;
-  color: #ffffff;
+  color: var(--ink);
   background: transparent;
   border: 0;
   border-bottom: 1px solid var(--line);
@@ -13559,7 +13559,7 @@ summary.section-head::-webkit-details-marker {
 
 .pvp-picker-result strong,
 .pvp-selected-player strong {
-  color: #ffffff;
+  color: var(--ink);
 }
 
 .pvp-picker-result small,
@@ -13602,7 +13602,7 @@ summary.section-head::-webkit-details-marker {
 
 .pvp-clear-button:hover,
 .pvp-clear-button:focus-visible {
-  color: #ffffff;
+  color: var(--ink);
   border-color: var(--gold);
 }
 
@@ -13685,7 +13685,7 @@ summary.section-head::-webkit-details-marker {
 
 .pvp-player-card h3 a,
 .pvp-player-card p a {
-  color: #ffffff;
+  color: var(--ink);
   text-decoration: none;
 }
 
@@ -13740,7 +13740,7 @@ summary.section-head::-webkit-details-marker {
 }
 
 .pvp-card-stat-grid strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 1.24rem;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -13778,7 +13778,7 @@ summary.section-head::-webkit-details-marker {
 }
 
 .pvp-metric-row strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 1.08rem;
   font-variant-numeric: tabular-nums;
 }
@@ -13839,7 +13839,7 @@ summary.section-head::-webkit-details-marker {
 
 .pvp-match-head strong,
 .pvp-match-head time {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 0.82rem;
 }
 
@@ -13890,7 +13890,7 @@ summary.section-head::-webkit-details-marker {
 }
 
 .pvp-match-scoreline strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 1rem;
 }
 
@@ -13961,7 +13961,7 @@ summary.section-head::-webkit-details-marker {
 
 .pvp-season-games-head h3 {
   margin: 0;
-  color: #ffffff;
+  color: var(--ink);
   font-size: 1.15rem;
 }
 
@@ -13992,12 +13992,12 @@ summary.section-head::-webkit-details-marker {
 
 .pvp-verdict-head h2 {
   margin-top: 3px;
-  color: #ffffff;
+  color: var(--ink);
 }
 
 .pvp-verdict-head p {
   margin-top: 5px;
-  color: rgba(255, 255, 255, 0.76);
+  color: color-mix(in srgb, var(--ink) 76%, transparent);
   font-size: 0.84rem;
 }
 
@@ -14026,12 +14026,12 @@ summary.section-head::-webkit-details-marker {
 }
 
 .pvp-verdict-result strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 1.12rem;
 }
 
 .pvp-verdict-result span {
-  color: rgba(255, 255, 255, 0.8);
+  color: color-mix(in srgb, var(--ink) 80%, transparent);
   line-height: 1.45;
 }
 
@@ -14058,7 +14058,7 @@ summary.section-head::-webkit-details-marker {
 }
 
 .pvp-verdict-edges strong {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 0.84rem;
   line-height: 1.4;
 }

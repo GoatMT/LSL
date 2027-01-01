@@ -37,3 +37,11 @@ The current base tokens in `css/main.css` are:
 - Numeric displays use tabular lining numerals, shared transitions use duration/easing tokens, and reduced-motion overrides remain active.
 - Existing page-specific styles remain authoritative where more specific; resolving every legacy conflict belongs to the page redesign phases.
 - Detailed page transitions, modal semantics, and bracket geometry still require their later page-specific verification.
+
+## Motion and Interaction Layer (2026-12-31)
+
+- `css/lsl-motion.css` loads last on every page, IMST included. It uses the existing `--ls-*` tokens and holds the header, button, card, entrance, homepage-banner and light-theme treatments.
+- `js/animations.js` adds scroll reveals, pointer light, press ripple, whole-number count-up and the back-to-top button. All of it is skipped under `prefers-reduced-motion`, and content that arrives more than six seconds into a visit appears without an entrance.
+- Use `var(--ink)` / `var(--muted)` for text, never fixed white, unless the same rule paints its own dark or green surface. Fixed white is what made light mode unreadable.
+- `js/dataLoader.js` shapes one-item lists from JSON into arrays (`toList`, `SHARED_FILE_SHAPES`). Add new list fields there instead of guarding each page.
+- `playerRatingScore` in `js/leagueEngine.js` reuses pool maximums within one synchronous pass. The rating formula is unchanged.

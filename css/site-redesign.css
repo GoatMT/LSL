@@ -116,8 +116,13 @@ body:not(.imt-blue-page) .brand-link {
 }
 
 body:not(.imt-blue-page) .brand-link img {
+  display: block;
   width: 36px;
   height: 36px;
+  flex: 0 0 36px;
+  aspect-ratio: 1;
+  object-fit: contain;
+  object-position: center;
   border: 1px solid var(--ls-border);
   border-radius: 7px;
 }
@@ -641,7 +646,7 @@ body:not(.imt-blue-page).records-page .all-time-toggle {
   display: grid;
   width: 100%;
   max-width: none;
-  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 92px), 1fr));
   gap: 5px;
   padding: 0;
   border: 0;
@@ -964,9 +969,15 @@ body:not(.imt-blue-page) .home-lantern-rush-mark {
 }
 
 body:not(.imt-blue-page) .home-lantern-rush-mark img {
+  display: block;
   width: 48px;
   height: 48px;
+  max-width: 100%;
+  max-height: 100%;
+  flex: 0 0 auto;
+  aspect-ratio: 1;
   object-fit: contain;
+  object-position: center;
 }
 
 body:not(.imt-blue-page) .home-lantern-rush-copy h2,
@@ -1045,7 +1056,17 @@ body:not(.imt-blue-page) :where(a, button, .button, .text-link, summary, input, 
 }
 
 body:not(.imt-blue-page) .page-shell.page-enter > * {
-  animation: lsl-page-arrive 260ms ease both;
+  animation: lsl-page-arrive 620ms cubic-bezier(0.2, 0.72, 0.25, 1) both;
+}
+
+body:not(.imt-blue-page) .page-shell.page-enter > :first-child {
+  animation-duration: 1.35s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body:not(.imt-blue-page) #page-root.page-enter > :first-child {
+  animation-duration: 1.35s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 body:not(.imt-blue-page) .page-shell.page-enter > :nth-child(2) { animation-delay: 35ms; }
@@ -1294,6 +1315,189 @@ body:not(.imt-blue-page) .page-shell.page-enter > :nth-child(4) { animation-dela
   body:not(.imt-blue-page) .data-table th,
   body:not(.imt-blue-page) .data-table td {
     padding: 9px 10px;
+  }
+}
+
+body:not(.imt-blue-page) .recap-scorer-row {
+  grid-template-columns: 38px minmax(110px, 1.1fr) minmax(0, 1.5fr) repeat(2, minmax(78px, auto));
+  gap: 10px;
+  align-items: center;
+}
+
+body:not(.imt-blue-page) .recap-scorer-team {
+  min-width: 0;
+  color: var(--ls-muted);
+  text-align: left !important;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+body:not(.imt-blue-page) .recap-scorer-stat {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 5px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+body:not(.imt-blue-page) .recap-scorer-stat b {
+  color: var(--ls-text);
+  font-size: 1rem;
+}
+
+body:not(.imt-blue-page) .recap-scorer-stat small {
+  color: var(--ls-gold);
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+@media (max-width: 600px) {
+  body:not(.imt-blue-page) .recap-scorer-row {
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 8px 10px;
+    padding: 12px;
+  }
+
+  body:not(.imt-blue-page) .recap-scorer-row > .rank-badge {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+  }
+
+  body:not(.imt-blue-page) .recap-scorer-row > strong {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  body:not(.imt-blue-page) .recap-scorer-team {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    white-space: normal;
+    line-height: 1.35;
+  }
+
+  body:not(.imt-blue-page) .recap-scorer-stat {
+    justify-content: flex-start;
+    padding: 8px 10px;
+    border: 1px solid var(--ls-border-soft);
+    border-radius: 6px;
+    background: var(--ls-deep);
+  }
+}
+
+@media (max-width: 600px) {
+  body:not(.imt-blue-page) .standings-table tbody tr {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 7px 5px;
+    min-height: 0;
+    padding: 10px;
+    border-radius: 10px;
+  }
+
+  body:not(.imt-blue-page) .standings-table .standings-rank-cell {
+    grid-column: 1;
+    grid-row: 1;
+    display: grid;
+    width: auto;
+    min-height: 42px;
+    place-items: center;
+    border-radius: 6px;
+    background: var(--ls-card);
+    color: var(--ls-text);
+    font-size: 0.92rem;
+  }
+
+  body:not(.imt-blue-page) .standings-table .standings-team-cell {
+    grid-column: 2 / -1;
+    grid-row: 1;
+    min-width: 0;
+    overflow: visible;
+  }
+
+  body:not(.imt-blue-page) .standings-table .team-cell {
+    grid-template-columns: 26px minmax(0, 1fr);
+    gap: 8px;
+    min-height: 42px;
+    align-items: center;
+  }
+
+  body:not(.imt-blue-page) .standings-table .team-cell .team-logo,
+  body:not(.imt-blue-page) .standings-table .team-cell .team-mark {
+    width: 26px;
+    height: 26px;
+  }
+
+  body:not(.imt-blue-page) .standings-table .team-cell .team-name {
+    display: block;
+    min-width: 0;
+    overflow: visible;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    text-overflow: clip;
+    white-space: normal;
+    color: var(--ls-text);
+    font-size: 0.92rem;
+    line-height: 1.25;
+  }
+
+  body:not(.imt-blue-page) .standings-table .standings-move-cell {
+    display: none;
+  }
+
+  body:not(.imt-blue-page) .standings-table .standings-status-cell {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: block;
+    min-width: 0;
+    padding: 0 2px 2px;
+    white-space: normal;
+  }
+
+  body:not(.imt-blue-page) .standings-table .standings-stat-cell {
+    display: grid;
+    min-width: 0;
+    align-content: center;
+    justify-items: center;
+    gap: 3px;
+    padding: 6px 2px;
+    border: 1px solid var(--ls-border-soft);
+    border-radius: 5px;
+    background: transparent;
+    color: var(--ls-text);
+    font-size: 0.8rem;
+    line-height: 1.15;
+    text-align: center;
+    white-space: normal;
+  }
+
+  body:not(.imt-blue-page) .standings-table td.standings-stat-cell::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--ls-muted);
+    font-size: 0.58rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  body:not(.imt-blue-page) .standings-table td[data-label="W"]::after,
+  body:not(.imt-blue-page) .standings-table td[data-label="D"]::after {
+    content: none;
+  }
+
+  body:not(.imt-blue-page) .standings-table td[data-label="PTS"] {
+    margin-left: 0;
+    color: var(--ls-text);
+  }
+
+  body:not(.imt-blue-page) .standings-table td[data-label="PTS"] strong,
+  body:not(.imt-blue-page) .standings-table td[data-label="GD"] {
+    color: var(--ls-gold);
+    font-weight: 850;
   }
 }
 

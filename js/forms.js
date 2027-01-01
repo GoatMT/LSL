@@ -1,6 +1,6 @@
-import { loadJSON } from "./dataLoader.js?v=20261206-data-availability1";
+import { loadJSON } from "./dataLoader.js?v=20261231-modern1";
 import { SITE } from "./config.js";
-import { setupLayout } from "./main.js?v=20261226-final2";
+import { setupLayout } from "./main.js?v=20261231-modern1";
 import { escapeHTML, setDocumentTitle, statusMessage } from "./utils.js";
 
 setupLayout("forms.html");

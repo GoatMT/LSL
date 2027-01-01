@@ -1,9 +1,9 @@
-import { loadSeasonData } from "./dataLoader.js?v=20261206-data-availability1";
+import { loadSeasonData } from "./dataLoader.js?v=20261231-modern1";
 import { renderFooter } from "../components/footer.js";
-import { initGlobalAudioDock } from "../components/liveAudioDock.js?v=20261226-final2";
-import { hydrateThemeToggle, renderThemeToggle } from "./theme.js?v=20261226-final2";
+import { initGlobalAudioDock } from "../components/liveAudioDock.js?v=20261231-modern1";
+import { hydrateThemeToggle, renderThemeToggle } from "./theme.js?v=20261231-modern1";
 import { controlSelect, escapeHTML, initials, setDocumentTitle, statusMessage } from "./utils.js";
-import { initPageAnimations } from "./animations.js?v=20260907-2";
+import { initPageAnimations } from "./animations.js?v=20261231-modern1";
 import { asList, normalizeTournamentArchive, playoffRounds, scheduleMatches, tournamentScore, tournamentWinner } from "./tournamentData.js?v=20261108-phase8";
 
 document.getElementById("site-navbar").innerHTML = "";

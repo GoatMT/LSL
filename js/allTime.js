@@ -1,9 +1,9 @@
 import { SITE } from "./config.js";
-import { loadAllSeasons, loadJSON } from "./dataLoader.js?v=20261206-data-availability1";
+import { loadAllSeasons, loadJSON } from "./dataLoader.js?v=20261231-modern1";
 import { decorateCoachGrade } from "./coachRatings.js";
-import { calculateTeamRecord, computeCombinedPlayerStats, computePlayerStats, playersWithOVR } from "./leagueEngine.js?v=3.24-playoff-threshold";
+import { calculateTeamRecord, computeCombinedPlayerStats, computePlayerStats, playersWithOVR } from "./leagueEngine.js?v=20261231-modern1";
 import { escapeHTML, formatPercent, setDocumentTitle, slugify, statusMessage, teamProfileHref, unique } from "./utils.js";
-import { setupLayout } from "./main.js?v=20261226-final2";
+import { setupLayout } from "./main.js?v=20261231-modern1";
 import { buildTeamCodeMap, formatTeamLabel, teamCodeFor, teamCodeForTeam } from "./teamNames.js";
 
 setupLayout("all-time.html");

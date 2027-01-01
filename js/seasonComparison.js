@@ -1,5 +1,5 @@
-import { setupLayout } from "./main.js?v=20261226-final2";
-import { loadAllSeasons } from "./dataLoader.js?v=20261206-data-availability1";
+import { setupLayout } from "./main.js?v=20261231-modern1";
+import { loadAllSeasons } from "./dataLoader.js?v=20261231-modern1";
 import { buildSeasonComparison } from "./seasonComparisonModel.js";
 import { escapeHTML, formatDate, setDocumentTitle, statusMessage } from "./utils.js";
 

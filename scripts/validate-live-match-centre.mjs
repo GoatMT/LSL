@@ -69,7 +69,7 @@ const rules = await readFile(resolve(siteRoot, "firestore.rules"), "utf8");
 const config = await readFile(resolve(siteRoot, "js/config.js"), "utf8");
 const styles = await readFile(resolve(siteRoot, "css/live-match-centre.css"), "utf8");
 const worker = await readFile(resolve(siteRoot, "service-worker.js"), "utf8");
-assert.match(page, /liveMatchCentre\.js\?v=20261121-matchcentre3/);
+assert.match(page, /liveMatchCentre\.js\?v=20261231-modern1/);
 assert.match(controller, /onUpdates/);
 assert.match(controller, /Upcoming fixtures/);
 assert.match(controller, /Latest completed results/);
@@ -85,7 +85,7 @@ assert.match(rules, /match \/liveMatchCentre\/\{matchId\} \{[\s\S]*allow read: i
 assert.match(config, /label: "Live Match Centre", href: "live-match-centre\.html"/);
 assert.match(styles, /@media \(max-width: 680px\)/);
 assert.match(styles, /prefers-reduced-motion/);
-assert.match(worker, /lsl-cache-v180/);
+assert.match(worker, /lsl-cache-v186/);
 assert.match(worker, /\.\/live-match-centre\.html/);
 assert.match(worker, /\.\/js\/liveMatchCentreSync\.js\?v=20261121-matchcentre3/);
 await access(resolve(siteRoot, "data/2027/matches.json"));

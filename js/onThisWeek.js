@@ -1,4 +1,4 @@
-import { teamMap, winnerTeamId } from "./leagueEngine.js?v=3.24-playoff-threshold";
+import { teamMap, winnerTeamId } from "./leagueEngine.js?v=20261231-modern1";
 import { escapeHTML, formatDate } from "./utils.js";
 
 function calendarWeek(referenceDate) {

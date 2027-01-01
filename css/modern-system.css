@@ -727,7 +727,7 @@ body:not(.imt-blue-page) .stat-box {
 }
 
 body:not(.imt-blue-page) .stat-box span {
-  color: #c6d0c8;
+  color: var(--muted);
   font-size: 0.68rem;
   letter-spacing: 0;
 }

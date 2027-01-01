@@ -1,9 +1,9 @@
 import { renderFormStrip } from "../components/formStrip.js";
 import { SITE } from "./config.js";
-import { loadAllSeasons } from "./dataLoader.js?v=20261206-data-availability1";
+import { loadAllSeasons } from "./dataLoader.js?v=20261231-modern1";
 import { renderStartingSevenPanel, setupStartingSevenGraphic } from "./teamStartingSeven.js?v=20261207-cleanup1";
-import { calculateStandings, calculateTeamForm, calculateTeamRecord, computeCombinedPlayerStats, computePlayerStats, getAwards, getNextTeamMatch, isCompletedMatch, playersWithOVR, regularSeasonGameLabel, scoreText, teamOVR, winnerTeamId } from "./leagueEngine.js?v=3.24-playoff-threshold";
-import { setupLayout } from "./main.js?v=20261226-final2";
+import { calculateStandings, calculateTeamForm, calculateTeamRecord, computeCombinedPlayerStats, computePlayerStats, getAwards, getNextTeamMatch, isCompletedMatch, playersWithOVR, regularSeasonGameLabel, scoreText, teamOVR, winnerTeamId } from "./leagueEngine.js?v=20261231-modern1";
+import { setupLayout } from "./main.js?v=20261231-modern1";
 import { escapeHTML, formatDateWithISO, getQueryParam, initials, leadershipRoleLabel, leadershipRoleShort, setDocumentTitle, statusMessage } from "./utils.js";
 import { bindUserCollectionControls, recordRecentlyViewed, renderFollowButton } from "./userCollections.js?v=20261206-features1";
 

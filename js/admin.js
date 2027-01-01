@@ -1,4 +1,4 @@
-import { setupLayout } from "./main.js?v=20261226-final2";
+import { setupLayout } from "./main.js?v=20261231-modern1";
 import { createPulseAdminStore } from "./pulseFirebase.js?v=20261020-records1";
 import { escapeHTML, setDocumentTitle, statusMessage } from "./utils.js?v=1.0";
 

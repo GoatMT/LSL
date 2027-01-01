@@ -185,7 +185,7 @@
 }
 
 .player-tier-range {
-  color: rgba(255, 255, 255, 0.72);
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
   font-size: 0.78em;
   font-weight: 800;
   white-space: nowrap;
@@ -335,7 +335,7 @@
 
 .player-tier-empty {
   margin: 0;
-  color: rgba(255, 255, 255, 0.7);
+  color: color-mix(in srgb, var(--ink) 70%, transparent);
   font-size: 0.85rem;
 }
 

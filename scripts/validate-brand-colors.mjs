@@ -23,7 +23,7 @@ let imstPages = 0;
 for (const page of pages) {
   const html = await readFile(resolve(root, page), "utf8");
   const isImst = /class="[^"]*imt-blue-page/.test(html);
-  const hasRedesign = html.includes("./css/site-redesign.css?v=20261226-final2");
+  const hasRedesign = html.includes("./css/site-redesign.css?v=20261231-modern1");
   const hasDarkChrome = html.includes('name="theme-color" content="#171a18"');
   const themeBootstrapCount = [...html.matchAll(/themeBootstrap\.js\?v=20261226-final2/g)].length;
 
@@ -53,6 +53,9 @@ assert.match(redesign, /body:not\(\.imt-blue-page\) \.site-footer\s*\{[\s\S]*?ba
 assert.match(redesign, /body:not\(\.imt-blue-page\) \.champion-banner\s*\{[\s\S]*?width:\s*100%[\s\S]*?padding:\s*14px 16px/);
 assert.doesNotMatch(redesign, /body:not\(\.imt-blue-page\) \.champion-banner\s*\{[\s\S]*?width:\s*100vw/);
 assert.match(redesign, /body:not\(\.imt-blue-page\) \.controls\s*\{[\s\S]*?border:\s*1px solid var\(--ls-border\)/);
+assert.match(redesign, /standings-table tbody tr\s*\{[\s\S]*?grid-template-columns:\s*repeat\(4, minmax\(0, 1fr\)\)/);
+assert.match(redesign, /standings-table \.standings-team-cell\s*\{[\s\S]*?grid-column:\s*2 \/ -1/);
+assert.match(redesign, /standings-table td\.standings-stat-cell::before\s*\{[\s\S]*?content:\s*attr\(data-label\)/);
 assert.match(redesign, /nav-links\s*\{[\s\S]*grid-template-columns:\s*repeat\(7,\s*minmax\(0,\s*1fr\)\)/);
 assert.match(redesign, /records-filter-bar\s*\{[\s\S]*grid-template-columns/);
 assert.match(redesign, /@media \(max-width: 1180px\)/);
@@ -70,13 +73,13 @@ assert.match(players, /\.players-rank-table tbody tr,\s*\.players-rank-table tbo
 assert.match(audio, /background:\s*linear-gradient\(105deg, var\(--ls-success-surface\), var\(--ls-deep\) 70%\)/);
 assert.equal(manifest.theme_color, "#171a18");
 assert.equal(manifest.background_color, "#171a18");
-assert.match(worker, /lsl-cache-v180/);
-assert.match(worker, /\.\/js\/theme\.js\?v=20261226-final2/);
-assert.match(worker, /\.\/css\/site-redesign\.css\?v=20261226-final2/);
+assert.match(worker, /lsl-cache-v186/);
+assert.match(worker, /\.\/js\/theme\.js\?v=20261231-modern1/);
+assert.match(worker, /\.\/css\/site-redesign\.css\?v=20261231-modern1/);
 assert.match(worker, /\.\/css\/imt-microsite\.css\?v=20261226-final2/);
-assert.match(worker, /\.\/js\/main\.js\?v=20261226-final2/);
+assert.match(worker, /\.\/js\/main\.js\?v=20261231-modern1/);
 assert.match(worker, /\.\/js\/themeBootstrap\.js\?v=20261226-final2/);
-assert.match(main, /navbar\.js\?v=20261226-final2/);
+assert.match(main, /navbar\.js\?v=20261231-modern1/);
 assert.match(main, /service-worker\.js\?v=20261226-final2/);
 assert.match(navbar, /renderThemeToggle\(\)/);
 assert.match(theme, /localStorage\.setItem\(THEME_KEY/);

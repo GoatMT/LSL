@@ -1,5 +1,5 @@
 import { escapeHTML, initials, leadershipRoleLabel, leadershipRoleShort, teamProfileHref } from "../js/utils.js";
-import { teamOVR } from "../js/leagueEngine.js?v=3.20";
+import { teamOVR } from "../js/leagueEngine.js?v=20261231-modern1";
 import { teamCodeForTeam } from "../js/teamNames.js";
 import { renderFormStrip } from "./formStrip.js";
 

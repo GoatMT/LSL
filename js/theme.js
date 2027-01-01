@@ -40,8 +40,22 @@ export function hydrateThemeToggle() {
   }
   document.documentElement.dataset.themeToggleReady = "true";
   document.addEventListener("click", (event) => {
-    if (!event.target.closest("[data-theme-toggle]")) return;
-    applyTheme(selectedTheme() === "dark" ? "light" : "dark");
+    const button = event.target.closest("[data-theme-toggle]");
+    if (!button) return;
+    const next = selectedTheme() === "dark" ? "light" : "dark";
+    const still = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    if (!document.startViewTransition || still) {
+      applyTheme(next);
+      return;
+    }
+    // The new theme opens outward from the button that was pressed.
+    const root = document.documentElement;
+    const box = button.getBoundingClientRect();
+    root.style.setProperty("--tx", `${Math.round(box.left + box.width / 2)}px`);
+    root.style.setProperty("--ty", `${Math.round(box.top + box.height / 2)}px`);
+    root.classList.add("lsl-theme-switch");
+    const transition = document.startViewTransition(() => applyTheme(next));
+    transition.finished.catch(() => {}).finally(() => root.classList.remove("lsl-theme-switch"));
   });
   syncButtons();
 }

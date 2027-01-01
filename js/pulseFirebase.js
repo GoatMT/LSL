@@ -68,6 +68,31 @@ export async function createPulseCloudStore({ onUserPosts, onOfficialInteraction
     const accountsCol = firestore.collection(rootDoc, "accounts");
     const officialInteractionsCol = firestore.collection(rootDoc, "officialInteractions");
 
+    async function toggleReplyLike(collection, postId, replyId, replyIndex, expectedReply, accountId) {
+      const postRef = firestore.doc(collection, postId);
+      await firestore.runTransaction(db, async (transaction) => {
+        const snapshot = await transaction.get(postRef);
+        if (!snapshot.exists()) return;
+        const data = snapshot.data() || {};
+        const replies = Array.isArray(data.replies) ? data.replies : [];
+        let index = replies.findIndex((reply) => reply.id === replyId);
+        if (index < 0 && replies[replyIndex]) {
+          const candidate = replies[replyIndex];
+          if (candidate.accountId === expectedReply.accountId && candidate.body === expectedReply.body && candidate.date === expectedReply.date) index = replyIndex;
+        }
+        if (index < 0) return;
+
+        const reply = replies[index];
+        const likesBy = Array.isArray(reply.likesBy) ? reply.likesBy : [];
+        const nextLikes = likesBy.includes(accountId)
+          ? likesBy.filter((id) => id !== accountId)
+          : [...likesBy, accountId];
+        const nextReplies = [...replies];
+        nextReplies[index] = { ...reply, id: reply.id || replyId, likesBy: nextLikes };
+        transaction.update(postRef, { replies: nextReplies });
+      });
+    }
+
     const userPostsQuery = firestore.query(userPostsCol, firestore.orderBy("createdAtMs", "desc"));
     const unsubscribeUserPosts = firestore.onSnapshot(
       userPostsQuery,
@@ -186,6 +211,9 @@ export async function createPulseCloudStore({ onUserPosts, onOfficialInteraction
           { merge: true }
         );
       },
+      async toggleUserReplyLike(postId, replyId, replyIndex, reply, accountId) {
+        await toggleReplyLike(userPostsCol, postId, replyId, replyIndex, reply, accountId);
+      },
       async likeOfficialPost(postId, accountId) {
         await firestore.setDoc(
           firestore.doc(officialInteractionsCol, postId),
@@ -241,6 +269,9 @@ export async function createPulseCloudStore({ onUserPosts, onOfficialInteraction
           { replies: firestore.arrayRemove(reply) },
           { merge: true }
         );
+      },
+      async toggleOfficialReplyLike(postId, replyId, replyIndex, reply, accountId) {
+        await toggleReplyLike(officialInteractionsCol, postId, replyId, replyIndex, reply, accountId);
       },
       unsubscribe() {
         unsubscribeUserPosts();

@@ -1,9 +1,9 @@
-import { setupLayout } from "./main.js?v=20261226-final2";
-import { loadAllSeasons, loadJSON } from "./dataLoader.js?v=20261206-data-availability1";
+import { setupLayout } from "./main.js?v=20261231-modern1";
+import { loadAllSeasons, loadJSON } from "./dataLoader.js?v=20261231-modern1";
 import { matchToCalendarEvent, parseCalendarDateKey, renderCalendarDownloadButton } from "./calendarLinks.js";
-import { EXPECTED_LEAGUE_DATES } from "./seasonDates.js?v=20261206-features1";
+import { EXPECTED_LEAGUE_DATES } from "./seasonDates.js?v=2027-season-order1";
 import { scheduleMatches } from "./tournamentData.js?v=20261108-phase8";
-import { getMatchTeams, regularSeasonGameLabel } from "./leagueEngine.js?v=3.24-playoff-threshold";
+import { getMatchTeams, regularSeasonGameLabel } from "./leagueEngine.js?v=20261231-modern1";
 import { escapeHTML, formatDate, setDocumentTitle, statusMessage } from "./utils.js";
 
 setupLayout("calendar.html");

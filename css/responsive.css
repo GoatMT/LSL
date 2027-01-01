@@ -1136,7 +1136,7 @@
     display: block;
     place-items: unset;
     padding: 0;
-    color: #ffffff;
+    color: var(--ink);
     background: none;
     border: 0;
     border-radius: 0;
@@ -1202,7 +1202,7 @@
 
   .standings-table td[data-label="PTS"] {
     margin-left: 4px;
-    color: #ffffff;
+    color: var(--ink);
     font-weight: 950;
   }
 

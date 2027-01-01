@@ -1,5 +1,24 @@
 const MINI_PLAYER_URL = "https://emasjidlive.co.uk/miniplayer/flemindonmusalla?theme=light";
 
+const DOCK_KEY = "lsl-audio-dock";
+
+// Remember a visitor who hid the player so it does not reopen on every page.
+function dockWasHidden() {
+  try {
+    return localStorage.getItem(DOCK_KEY) === "hidden";
+  } catch {
+    return false;
+  }
+}
+
+function rememberDock(open) {
+  try {
+    localStorage.setItem(DOCK_KEY, open ? "open" : "hidden");
+  } catch {
+    // The dock still works for this page when storage is unavailable.
+  }
+}
+
 function ensureStylesheet() {
   const href = "./css/live-audio.css?v=20261226-final2";
   if (document.querySelector(`link[href="${href}"]`)) return;
@@ -82,7 +101,10 @@ export function initGlobalAudioDock() {
     if (!open) frameSlot.replaceChildren();
   };
 
-  toggle.addEventListener("click", () => setOpen(panel.hidden));
+  toggle.addEventListener("click", () => {
+    setOpen(panel.hidden);
+    rememberDock(!panel.hidden);
+  });
   dock.querySelector(".lsl-audio-full-link").addEventListener("click", () => setOpen(false));
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !panel.hidden) {
@@ -90,5 +112,6 @@ export function initGlobalAudioDock() {
       toggle.focus();
     }
   });
-  setOpen(true);
+  if (dockWasHidden()) setOpen(false);
+  else setOpen(true);
 }

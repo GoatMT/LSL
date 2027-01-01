@@ -42,7 +42,7 @@ for (const season of seasons) {
 
 assert.match(page, /LSL Unites/);
 assert.match(page, /unites\.css\?v=20261226-final2/);
-assert.match(page, /unites\.js\?v=20261121-unites1/);
+assert.match(page, /unites\.js\?v=20261231-modern1/);
 assert.match(moduleSource, /Sponsors who support LSL/);
 assert.match(moduleSource, /not presented as sponsors/);
 assert.match(moduleSource, /addEventListener\("input"/);
@@ -51,10 +51,10 @@ assert.match(moduleSource, /unites-division/);
 assert.match(styles, /@media \(max-width: 620px\)/);
 assert.match(styles, /prefers-reduced-motion/);
 assert.match(config, /label: "LSL Unites", href: "unites\.html"/);
-assert.match(serviceWorker, /lsl-cache-v180/);
+assert.match(serviceWorker, /lsl-cache-v186/);
 assert.match(serviceWorker, /\.\/unites\.html/);
 assert.match(serviceWorker, /\.\/data\/shared\/partners\.json/);
-assert.match(serviceWorker, /\.\/js\/unites\.js\?v=20261121-unites1/);
+assert.match(serviceWorker, /\.\/js\/unites\.js\?v=20261231-modern1/);
 assert.match(serviceWorker, /\/js\/unites\.js/);
 
 console.log(`LSL Unites checks passed: ${partners.partners.length} confirmed league partner, ${partners.sponsors.length} verified sponsor records, ${teamCount} archived team-season entries, local logos, filters, navigation, responsive styling, and cache updates verified.`);

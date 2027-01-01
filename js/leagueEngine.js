@@ -947,44 +947,87 @@ function ovrDivisionProfile(player = {}) {
   };
 }
 
+// Rating one player compares them with the whole pool, and rating the pool does
+// that for everybody. Keep the pool's maximums and scores while one synchronous
+// pass runs, then drop them so later data changes are always picked up.
+let ratingPools = null;
+
+function ratingPool(pool) {
+  if (!ratingPools) {
+    ratingPools = new WeakMap();
+    queueMicrotask(() => {
+      ratingPools = null;
+    });
+  }
+  let entry = ratingPools.get(pool);
+  if (!entry || entry.size !== pool.length) {
+    entry = { size: pool.length, scores: null, field: null, goalkeeper: null };
+    const field = pool.filter((item) => playerRoleFlags(item).field);
+    const goalkeepers = pool.filter((item) => playerRoleFlags(item).goalkeeper);
+    if (field.length) entry.field = fieldMaximums(field);
+    if (goalkeepers.length) entry.goalkeeper = goalkeeperMaximums(goalkeepers);
+    ratingPools.set(pool, entry);
+  }
+  return entry;
+}
+
+function highest(profiles, key) {
+  return profiles.reduce((best, item) => Math.max(best, Number(item[key]) || 0), 1);
+}
+
+function fieldMaximums(players) {
+  const profiles = players.map(ovrDivisionProfile);
+  return {
+    goals: highest(profiles, "goals"),
+    awardCount: highest(profiles, "awardCount"),
+    gamesPlayed: highest(profiles, "gamesPlayed"),
+    wins: highest(profiles, "wins"),
+    goalsPerGame: highest(profiles, "goalsPerGame"),
+  };
+}
+
+function goalkeeperMaximums(players) {
+  const profiles = players.map(ovrDivisionProfile).filter((item) => item.goalkeeperGames > 0);
+  return {
+    goals: highest(profiles, "goals"),
+    gamesPlayed: highest(profiles, "gamesPlayed"),
+    goalsAgainst: highest(profiles, "goalsAgainst"),
+    goalsAgainstPerGame: highest(profiles, "goalsAgainstPerGame"),
+  };
+}
+
 export function playerRatingScore(player = {}, comparisonPlayers = []) {
   const pool = comparisonPlayers.length ? comparisonPlayers : [player];
   const roles = playerRoleFlags(player);
   const profile = ovrDivisionProfile(player);
-  const fieldProfiles = (pool.filter((item) => playerRoleFlags(item).field).length ? pool.filter((item) => playerRoleFlags(item).field) : [player]).map(ovrDivisionProfile);
-  const goalkeeperProfiles = (pool.filter((item) => playerRoleFlags(item).goalkeeper).length ? pool.filter((item) => playerRoleFlags(item).goalkeeper) : [player]).map(ovrDivisionProfile);
+  const shared = ratingPool(pool);
+  const fieldMax = shared.field || fieldMaximums([player]);
+  const goalkeeperMax = shared.goalkeeper || goalkeeperMaximums([player]);
   const normalize = (value, maximum) => Math.min(1, Math.max(0, (Number(value) || 0) / maximum));
-  const fieldMax = (key) => Math.max(1, ...fieldProfiles.map((item) => Number(item[key]) || 0));
-  const goalkeeperMax = (key) => Math.max(1, ...goalkeeperProfiles.map((item) => Number(item[key]) || 0));
   const fieldScore = roles.field
     ? (
-        normalize(profile.goals, fieldMax("goals")) * OVR_FIELD_WEIGHTS.goals +
-        normalize(profile.awardCount, Math.max(1, ...fieldProfiles.map((item) => item.awardCount))) * OVR_FIELD_WEIGHTS.awards +
-        normalize(profile.gamesPlayed, fieldMax("gamesPlayed")) * OVR_FIELD_WEIGHTS.gamesPlayed +
-        normalize(profile.wins, fieldMax("wins")) * OVR_FIELD_WEIGHTS.wins +
-        normalize(profile.goalsPerGame, Math.max(1, ...fieldProfiles.map((item) => Number(item.goalsPerGame) || 0))) * OVR_FIELD_WEIGHTS.goalsPerGame
+        normalize(profile.goals, fieldMax.goals) * OVR_FIELD_WEIGHTS.goals +
+        normalize(profile.awardCount, fieldMax.awardCount) * OVR_FIELD_WEIGHTS.awards +
+        normalize(profile.gamesPlayed, fieldMax.gamesPlayed) * OVR_FIELD_WEIGHTS.gamesPlayed +
+        normalize(profile.wins, fieldMax.wins) * OVR_FIELD_WEIGHTS.wins +
+        normalize(profile.goalsPerGame, fieldMax.goalsPerGame) * OVR_FIELD_WEIGHTS.goalsPerGame
       )
     : 0;
-  const goalkeepersWithGames = goalkeeperProfiles.filter((item) => item.goalkeeperGames > 0);
-  const maxGoalkeeperGoals = Math.max(1, ...goalkeepersWithGames.map((item) => Number(item.goals) || 0));
-  const maxGoalkeeperGames = Math.max(1, ...goalkeepersWithGames.map((item) => Number(item.gamesPlayed) || 0));
-  const maxGoalsAgainst = Math.max(1, ...goalkeepersWithGames.map((item) => Number(item.goalsAgainst) || 0));
-  const maxGoalsAgainstPerGame = Math.max(1, ...goalkeepersWithGames.map((item) => Number(item.goalsAgainstPerGame) || 0));
   const goalkeeperGames = Math.max(0, Number(profile.gamesPlayed) || 0);
   const goalkeeperWinRate = goalkeeperGames > 0
     ? Math.min(1, Math.max(0, (Number(profile.wins) || 0) / goalkeeperGames))
     : 0;
   const goalkeeperGoalsAgainstScore = goalkeeperGames > 0
-    ? 1 - normalize(profile.goalsAgainst, maxGoalsAgainst)
+    ? 1 - normalize(profile.goalsAgainst, goalkeeperMax.goalsAgainst)
     : 0;
   const goalkeeperGaaScore = goalkeeperGames > 0
-    ? 1 - normalize(profile.goalsAgainstPerGame, maxGoalsAgainstPerGame)
+    ? 1 - normalize(profile.goalsAgainstPerGame, goalkeeperMax.goalsAgainstPerGame)
     : 0;
   const goalkeeperScore = roles.goalkeeper
     ? Math.min(99,
-        normalize(profile.goals, maxGoalkeeperGoals) * OVR_GOALKEEPER_WEIGHTS.goals +
+        normalize(profile.goals, goalkeeperMax.goals) * OVR_GOALKEEPER_WEIGHTS.goals +
         goalkeeperWinRate * OVR_GOALKEEPER_WEIGHTS.winRate +
-        normalize(goalkeeperGames, maxGoalkeeperGames) * OVR_GOALKEEPER_WEIGHTS.gamesPlayed +
+        normalize(goalkeeperGames, goalkeeperMax.gamesPlayed) * OVR_GOALKEEPER_WEIGHTS.gamesPlayed +
         goalkeeperGoalsAgainstScore * OVR_GOALKEEPER_WEIGHTS.goalsAgainst +
         goalkeeperGaaScore * OVR_GOALKEEPER_WEIGHTS.goalsAgainstPerGame
       )
@@ -1013,8 +1056,9 @@ export function playerOVR(player = {}, comparisonPlayers = []) {
     const loweredRating = Math.round(calibratedRating * OVR_GOALKEEPER_REDUCTION);
     return profile.juniorOnly ? Math.round(loweredRating * 0.9) : loweredRating;
   }
-  const scores = pool.map((item) => playerRatingScore(item, pool));
-  return ratingFromScore(score, scores, profile.juniorOnly);
+  const shared = ratingPool(pool);
+  shared.scores ??= pool.map((item) => playerRatingScore(item, pool));
+  return ratingFromScore(score, shared.scores, profile.juniorOnly);
 }
 
 export function playersWithOVR(players = [], comparisonPlayers = players) {

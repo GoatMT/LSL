@@ -46,6 +46,46 @@ function writeSessionJSON(path, value) {
   }
 }
 
+// Some source files store a one-item list as a bare string or object (and an
+// empty list as null). Pages always expect arrays, so shape them once here.
+function toList(value) {
+  if (Array.isArray(value)) return value;
+  return value === null || value === undefined || value === "" ? [] : [value];
+}
+
+function listFields(record, keys) {
+  if (!record || typeof record !== "object") return record;
+  const next = { ...record };
+  keys.forEach((key) => {
+    if (key in next) next[key] = toList(next[key]);
+  });
+  return next;
+}
+
+const SHARED_FILE_SHAPES = {
+  "rules.json": (data) => ({
+    ...data,
+    sections: toList(data.sections).map((section) => listFields(section, ["body"])),
+  }),
+  "transactions.json": (data) => ({
+    ...data,
+    transactions: toList(data.transactions).map((transaction) => {
+      const next = listFields(transaction, ["teams", "impact"]);
+      if (next.teams) next.teams = next.teams.map((side) => listFields(side, ["receives"]));
+      return next;
+    }),
+  }),
+  "news-articles.json": (data) => ({
+    ...data,
+    articles: toList(data.articles).map((article) => listFields(article, ["body", "playerProfiles", "related", "tradeStats"])),
+  }),
+};
+
+function shapeSharedFile(path, data) {
+  const shape = SHARED_FILE_SHAPES[String(path).split("?")[0].split("/").pop()];
+  return shape && data && typeof data === "object" ? shape(data) : data;
+}
+
 async function fetchJSON(path, optional = true) {
   if (jsonCache.has(path)) return jsonCache.get(path);
 
@@ -86,7 +126,7 @@ async function fetchJSON(path, optional = true) {
 
 export async function loadJSON(path, fallback = null) {
   const data = await fetchJSON(path, true);
-  return data ?? fallback;
+  return shapeSharedFile(path, data) ?? fallback;
 }
 
 async function loadPlayerAliases() {
@@ -122,12 +162,11 @@ function canonicalizeMatch(match, aliases = {}) {
     shots: hasSourceField("shots"),
     matchSheet: Boolean(match.matchSheet || match.matchSheetUrl || match.sheetImage || match.sheetUrl),
   };
+  next.notes = toList(next.notes ?? next.note);
   ["scorers", "assists", "shots", "stars"].forEach((key) => {
-    const entries = Array.isArray(next[key]) ? next[key] : next[key] ? [next[key]] : [];
-    next[key] = entries.map((event) => canonicalizePlayerEvent(event, aliases));
+    next[key] = toList(next[key]).map((event) => canonicalizePlayerEvent(event, aliases));
   });
-  const absences = Array.isArray(next.absences) ? next.absences : next.absences ? [next.absences] : [];
-  next.absences = absences.map((absence) => {
+  next.absences = toList(next.absences).map((absence) => {
     if (typeof absence === "string") return aliases[absence] || aliases[slugify(absence)] || absence;
     return canonicalizePlayerEvent(absence, aliases);
   });
@@ -185,8 +224,8 @@ function normalizeRosterPlayer(player, team, year, aliases = {}) {
     division: team.division,
     jersey: player.jersey || "",
     position: player.position || "Field",
-    birthYear: Number.isFinite(Number(player.birthYear)) ? Number(player.birthYear) : "",
-    birthMonth: Number.isFinite(Number(player.birthMonth)) ? Number(player.birthMonth) : "",
+    birthYear: Number(player.birthYear) > 0 ? Number(player.birthYear) : "",
+    birthMonth: Number(player.birthMonth) > 0 ? Number(player.birthMonth) : "",
     photo: player.photo || "",
     previousTeamId: player.previousTeamId || "",
     previousTeamName: player.previousTeamName || "",
@@ -195,7 +234,7 @@ function normalizeRosterPlayer(player, team, year, aliases = {}) {
     leadershipRole: player.leadershipRole || "",
     season: String(year),
     ovrOverride: Number.isFinite(player.ovrOverride) ? player.ovrOverride : undefined,
-    achievements: [...(player.achievements || []), ...(player.tradeNote ? [player.tradeNote] : [])],
+    achievements: [...toList(player.achievements), ...(player.tradeNote ? [player.tradeNote] : [])],
   };
 }
 
@@ -219,7 +258,7 @@ function mergePlayers(teams, playerPayload, year, aliases = {}) {
       teamId: player.teamId || existing.teamId || "",
       teamName: existing.teamName || player.teamName || "",
       division: player.division || existing.division || "Seniors",
-      achievements: [...(existing.achievements || []), ...(player.achievements || [])],
+      achievements: [...toList(existing.achievements), ...toList(player.achievements)],
     });
   });
 

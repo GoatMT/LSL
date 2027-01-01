@@ -1,4 +1,4 @@
-import { setupLayout } from "./main.js?v=20261226-final2";
+import { setupLayout } from "./main.js?v=20261231-modern1";
 import { setDocumentTitle } from "./utils.js";
 
 setupLayout("404.html");

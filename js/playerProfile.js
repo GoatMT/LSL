@@ -1,9 +1,9 @@
 import { renderPlayerCareerTable } from "../components/careerTable.js";
 import { renderFormStrip } from "../components/formStrip.js";
 import { scheduleMatches } from "./tournamentData.js";
-import { loadAllSeasons, loadJSON } from "./dataLoader.js?v=20261206-data-availability1";
-import { buildPlayerCareer, calculatePlayerForm, computeCombinedPlayerStats, computePlayerStats, computePlayerVsTeamStatsBySeason, getAwards, getCurrentPlayer, getNextTeamMatch, playerOVR, playerTeamForMatch, winnerTeamId } from "./leagueEngine.js?v=3.24-playoff-threshold";
-import { setupLayout } from "./main.js?v=20261226-final2";
+import { loadAllSeasons, loadJSON } from "./dataLoader.js?v=20261231-modern1";
+import { buildPlayerCareer, calculatePlayerForm, computeCombinedPlayerStats, computePlayerStats, computePlayerVsTeamStatsBySeason, getAwards, getCurrentPlayer, getNextTeamMatch, playerOVR, playerTeamForMatch, winnerTeamId } from "./leagueEngine.js?v=20261231-modern1";
+import { setupLayout } from "./main.js?v=20261231-modern1";
 import { controlSelect, escapeHTML, formatDate, getQueryParam, initials, setDocumentTitle, slugify, statusMessage, unique } from "./utils.js";
 import { bindUserCollectionControls, recordRecentlyViewed, renderFollowButton } from "./userCollections.js?v=20261206-features1";
 
@@ -20,7 +20,8 @@ let scoredMatchIndex = 0;
 
 function currentPlayerAge(birthYear, birthMonth) {
   const year = Number(birthYear);
-  if (!Number.isFinite(year)) return "Not listed";
+  // Number("") is 0, so a missing birth year must be rejected explicitly.
+  if (!Number.isFinite(year) || year < 1900) return "Not listed";
   const today = new Date();
   let age = today.getFullYear() - year;
   const month = Number(birthMonth);

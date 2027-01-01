@@ -1,6 +1,6 @@
-import { setupLayout } from "./main.js?v=20261226-final2";
-import { createPulseCloudStore, fetchAllPulseAccounts } from "./pulseFirebase.js?v=1.2";
-import { avatarMarkup, compressImageToDataUrl, compressImageToSquareDataUrl, OFFICIAL_BASE_POSTS, normalizePost, pulseProfileHref, renderPostBody } from "./pulseShared.js";
+import { setupLayout } from "./main.js?v=20261231-modern1";
+import { createPulseCloudStore, fetchAllPulseAccounts } from "./pulseFirebase.js?v=20261226-comments1";
+import { avatarMarkup, compressImageToDataUrl, compressImageToSquareDataUrl, OFFICIAL_BASE_POSTS, normalizePost, pulseProfileHref, renderPostBody } from "./pulseShared.js?v=2027-rush2-1";
 import { escapeHTML, setDocumentTitle, statusMessage } from "./utils.js?v=1.0";
 
 setupLayout("lsl-pulse.html");
@@ -20,6 +20,7 @@ let state = {
   accountMessage: "",
   avatarMessage: "",
   syncMessage: "",
+  activeCommentsPostId: "",
   posts: [],
   officialPosts: [],
   officialInteractions: {},
@@ -40,6 +41,7 @@ let justPostedId = "";
 // just clicked gets its pop/shake/spin animation - not every already-liked
 // button in the feed on every unrelated re-render.
 let pendingAction = null;
+let commentsEscapeBound = false;
 
 function nowLabel() {
   return new Date().toLocaleString("en-CA", {
@@ -227,11 +229,40 @@ async function replyToPost(post, reply) {
     } else {
       await cloudStore.replyUserPost(post.id, reply);
     }
+    const livePost = activePosts().find((item) => item.id === post.id) || post;
+    livePost.replies = Array.isArray(livePost.replies) ? livePost.replies : [];
+    if (!livePost.replies.some((item) => item.id === reply.id)) livePost.replies.push(reply);
+    persistPost(livePost);
     return;
   }
 
   post.replies = post.replies || [];
   post.replies.push(reply);
+  persistPost(post);
+}
+
+function rankedReplies(post) {
+  return (Array.isArray(post.replies) ? post.replies : [])
+    .map((reply, index) => ({ reply, index }))
+    .sort((a, b) => {
+      const likesDifference = (Array.isArray(b.reply.likesBy) ? b.reply.likesBy.length : 0) - (Array.isArray(a.reply.likesBy) ? a.reply.likesBy.length : 0);
+      return likesDifference || a.index - b.index;
+    });
+}
+
+async function toggleReplyLike(post, replyIndex, account) {
+  const reply = (post.replies || [])[replyIndex];
+  if (!reply) return;
+  const likesBy = Array.isArray(reply.likesBy) ? reply.likesBy : [];
+  const liked = likesBy.includes(account.id);
+  const nextLikes = liked ? likesBy.filter((id) => id !== account.id) : [...likesBy, account.id];
+
+  if (cloudStore) {
+    const method = post.type === "league" ? cloudStore.toggleOfficialReplyLike : cloudStore.toggleUserReplyLike;
+    await method(post.id, reply.id || `reply-${post.id}-${replyIndex}`, replyIndex, reply, account.id);
+  }
+
+  post.replies[replyIndex] = { ...reply, id: reply.id || `reply-${post.id}-${replyIndex}`, likesBy: nextLikes };
   persistPost(post);
 }
 
@@ -284,6 +315,7 @@ function rememberAccountLocally(account) {
 
 function requireAccount() {
   if (state.account?.id) return state.account;
+  state.activeCommentsPostId = "";
   state.accountPanelOpen = true;
   state.accountMessage = "Log in with a username and 4-digit PIN first.";
   render();
@@ -396,12 +428,50 @@ function renderComposer() {
 }
 
 function renderReplyForm(post) {
+  if (!state.account?.id) {
+    return `
+      <div class="pulse-comment-login">
+        <span>Log in to join the conversation.</span>
+        <button type="button" class="button primary small" data-pulse-comments-login>Log In</button>
+      </div>
+    `;
+  }
+
   return `
     <form class="pulse-reply-form pulse-mention-wrap" data-pulse-reply-form="${escapeHTML(post.id)}">
-      <input type="text" maxlength="180" placeholder="${state.account ? "Write a reply, @ to mention someone" : "Log in to reply"}">
-      <button type="submit" class="button secondary small">Send</button>
+      <input data-pulse-comments-input type="text" maxlength="180" aria-label="Write a comment" placeholder="${state.account ? "Add a comment..." : "Log in to comment"}">
+      <button type="submit" class="button primary small" aria-label="Post comment">Post</button>
       <div class="pulse-mention-menu" data-pulse-mention-menu="reply-${escapeHTML(post.id)}" hidden></div>
     </form>
+  `;
+}
+
+function renderReply(post, entry, preview = false) {
+  const { reply, index } = entry;
+  const likesBy = Array.isArray(reply.likesBy) ? reply.likesBy : [];
+  const liked = Boolean(state.account?.id && likesBy.includes(state.account.id));
+  const avatar = accountsByKey.get(usernameKey(reply.author || ""))?.avatarDataUrl;
+  const author = reply.accountId
+    ? `<a class="pulse-author-link" href="${escapeHTML(pulseProfileHref(reply.accountId, reply.author))}">${escapeHTML(reply.author)}</a>`
+    : escapeHTML(reply.author || "LSL User");
+
+  return `
+    <article class="pulse-reply${preview ? " pulse-reply-preview" : ""}">
+      <div class="pulse-reply-main">
+        <span class="pulse-reply-avatar">${avatarMarkup(reply.author || "LSL", avatar)}</span>
+        <div class="pulse-reply-copy">
+          <strong>${author}</strong>
+          <p>${renderPostBody(reply.body, accountsByKey)}</p>
+          <small>${escapeHTML(reply.date || "")}</small>
+        </div>
+      </div>
+      <div class="pulse-reply-tools">
+        <button type="button" class="pulse-reply-like${liked ? " liked" : ""}" data-pulse-like-reply="${escapeHTML(post.id)}" data-reply-index="${index}" aria-label="${liked ? "Unlike comment" : "Like comment"}; ${likesBy.length} likes">
+          <span aria-hidden="true">♥</span><span>${likesBy.length}</span>
+        </button>
+        ${!preview && state.account?.id && reply.accountId === state.account.id ? `<button type="button" class="pulse-delete-button small" data-pulse-delete-reply="${escapeHTML(post.id)}" data-reply-index="${index}" aria-label="Remove your comment">Remove</button>` : ""}
+      </div>
+    </article>
   `;
 }
 
@@ -520,6 +590,7 @@ function attachMentionAutocomplete(fieldEl, menuEl) {
 
 function renderPost(post) {
   const replies = post.replies || [];
+  const topReply = rankedReplies(post)[0];
   const likesBy = Array.isArray(post.likesBy) ? post.likesBy : [];
   const dislikesBy = Array.isArray(post.dislikesBy) ? post.dislikesBy : [];
   const repostsBy = Array.isArray(post.repostsBy) ? post.repostsBy : [];
@@ -558,30 +629,37 @@ function renderPost(post) {
           <span class="pulse-repost-label">${reposted ? "Reposted" : "Repost"}</span>
           <span>${repostsBy.length}</span>
         </button>
-        <span>${replies.length} repl${replies.length === 1 ? "y" : "ies"}</span>
+        <button type="button" class="pulse-comments-trigger" data-pulse-comments-open="${escapeHTML(post.id)}" aria-haspopup="dialog" aria-label="${replies.length ? `View ${replies.length} comments` : "Add a comment"}">
+          ${replies.length ? `View comments (${replies.length})` : "Add a comment"}
+        </button>
       </div>
-      ${
-        replies.length
-          ? `<div class="pulse-replies">
-              ${replies
-                .map(
-                  (reply, index) => `
-                    <div class="pulse-reply">
-                      <div>
-                        <strong>${reply.accountId ? `<a class="pulse-author-link" href="${escapeHTML(pulseProfileHref(reply.accountId, reply.author))}">${escapeHTML(reply.author)}</a>` : escapeHTML(reply.author)}</strong>
-                        <p>${renderPostBody(reply.body, accountsByKey)}</p>
-                      </div>
-                      <small>${escapeHTML(reply.date)}</small>
-                      ${state.account?.id && reply.accountId === state.account.id ? `<button type="button" class="pulse-delete-button small" data-pulse-delete-reply="${escapeHTML(post.id)}" data-reply-index="${index}">Remove</button>` : ""}
-                    </div>
-                  `
-                )
-                .join("")}
-            </div>`
-          : ""
-      }
-      ${renderReplyForm(post)}
+      ${topReply ? `<div class="pulse-replies"><span class="pulse-top-comment-label">Top comment</span>${renderReply(post, topReply, true)}</div>` : ""}
     </article>
+  `;
+}
+
+function renderCommentsDrawer() {
+  if (!state.activeCommentsPostId) return "";
+  const post = findPost(state.activeCommentsPostId);
+  if (!post) return "";
+  const replies = rankedReplies(post);
+
+  return `
+    <div class="pulse-comments-backdrop" data-pulse-comments-backdrop>
+      <section class="pulse-comments-sheet" role="dialog" aria-modal="true" aria-labelledby="pulse-comments-title" tabindex="-1" data-pulse-comments-sheet>
+        <header class="pulse-comments-head">
+          <div>
+            <h2 id="pulse-comments-title">Comments</h2>
+            <span>${replies.length} ${replies.length === 1 ? "comment" : "comments"}</span>
+          </div>
+          <button type="button" class="pulse-comments-close" data-pulse-comments-close aria-label="Close comments">✕</button>
+        </header>
+        <div class="pulse-comments-list" data-pulse-comments-list>
+          ${replies.length ? replies.map((entry) => renderReply(post, entry)).join("") : `<p class="pulse-comments-empty">No comments yet. Start the conversation.</p>`}
+        </div>
+        ${renderReplyForm(post)}
+      </section>
+    </div>
   `;
 }
 
@@ -613,9 +691,20 @@ function render() {
         ${renderFeed()}
       </div>
     </div>
+    ${renderCommentsDrawer()}
   `;
+  document.body.classList.toggle("pulse-comments-open", Boolean(state.activeCommentsPostId));
   pendingAction = null;
   bindEvents();
+}
+
+function closeCommentsDrawer() {
+  const postIdToFocus = state.activeCommentsPostId;
+  state.activeCommentsPostId = "";
+  render();
+  const trigger = [...root.querySelectorAll("[data-pulse-comments-open]")]
+    .find((button) => button.dataset.pulseCommentsOpen === postIdToFocus);
+  trigger?.focus({ preventScroll: true });
 }
 
 function bindEvents() {
@@ -623,9 +712,48 @@ function bindEvents() {
     button.addEventListener("click", () => {
       state.tab = button.dataset.pulseTab;
       state.accountMessage = "";
+      state.activeCommentsPostId = "";
       render();
     });
   });
+
+  root.querySelectorAll("[data-pulse-comments-open]").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.activeCommentsPostId = button.dataset.pulseCommentsOpen;
+      render();
+      root.querySelector("[data-pulse-comments-input]")?.focus({ preventScroll: true });
+    });
+  });
+
+  root.querySelector("[data-pulse-comments-close]")?.addEventListener("click", closeCommentsDrawer);
+  root.querySelector("[data-pulse-comments-login]")?.addEventListener("click", () => {
+    state.activeCommentsPostId = "";
+    requireAccount();
+  });
+  root.querySelector("[data-pulse-comments-backdrop]")?.addEventListener("click", (event) => {
+    if (event.target === event.currentTarget) closeCommentsDrawer();
+  });
+
+  if (!commentsEscapeBound) {
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && state.activeCommentsPostId) closeCommentsDrawer();
+      if (event.key !== "Tab" || !state.activeCommentsPostId) return;
+      const sheet = root.querySelector("[data-pulse-comments-sheet]");
+      const focusable = [...(sheet?.querySelectorAll('button:not(:disabled), input:not(:disabled), a[href]') || [])]
+        .filter((element) => element.getClientRects().length > 0);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+    commentsEscapeBound = true;
+  }
 
   root.querySelectorAll("[data-pulse-account-toggle]").forEach((button) => {
     button.addEventListener("click", () => {
@@ -789,7 +917,18 @@ function bindEvents() {
       }
       const post = findPost(form.dataset.pulseReplyForm);
       if (!post) return;
-      await replyToPost(post, { author: account.username, accountId: account.id, body, date: nowLabel() });
+      await replyToPost(post, { id: postId(), author: account.username, accountId: account.id, body, date: nowLabel(), createdAtMs: Date.now(), likesBy: [] });
+      render();
+    });
+  });
+
+  root.querySelectorAll("[data-pulse-like-reply]").forEach((button) => {
+    button.addEventListener("click", async () => {
+      const account = requireAccount();
+      if (!account) return;
+      const post = findPost(button.dataset.pulseLikeReply);
+      if (!post) return;
+      await toggleReplyLike(post, Number(button.dataset.replyIndex), account);
       render();
     });
   });

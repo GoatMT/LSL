@@ -1,14 +1,14 @@
 import { renderFooter } from "../components/footer.js?v=20261108-shared4";
-import { hydrateNavbar, renderNavbar } from "../components/navbar.js?v=20261226-final2";
-import { initGlobalAudioDock } from "../components/liveAudioDock.js?v=20261226-final2";
+import { hydrateNavbar, renderNavbar } from "../components/navbar.js?v=20261231-modern1";
+import { initGlobalAudioDock } from "../components/liveAudioDock.js?v=20261231-modern1";
 import { hydrateTabs } from "../components/tabs.js?v=20261108-shared4";
 import { SITE } from "./config.js";
-import { loadAllSeasons } from "./dataLoader.js?v=20261206-data-availability1";
-import { calculateStandings, computeCombinedPlayerStats, computePlayerStats, getAwards, isCompletedMatch, teamMap, winnerTeamId } from "./leagueEngine.js?v=3.24-playoff-threshold";
+import { loadAllSeasons } from "./dataLoader.js?v=20261231-modern1";
+import { calculateStandings, computeCombinedPlayerStats, computePlayerStats, getAwards, isCompletedMatch, teamMap, winnerTeamId } from "./leagueEngine.js?v=20261231-modern1";
 import { controlSelect, escapeHTML, formatDate, formatDateWithISO, initials, setDocumentTitle, statusMessage, teamProfileHref } from "./utils.js?v=1.0";
-import { initPageAnimations } from "./animations.js?v=20260907-2";
-import { renderHomeOnThisWeek } from "./homeSpotlights.js?v=20261207-cleanup1";
-import { EXPECTED_LEAGUE_DATES } from "./seasonDates.js?v=20261206-features1";
+import { initPageAnimations } from "./animations.js?v=20261231-modern1";
+import { renderHomeOnThisWeek } from "./homeSpotlights.js?v=20261231-modern1";
+import { EXPECTED_LEAGUE_DATES } from "./seasonDates.js?v=2027-season-order1";
 
 function playerHref(playerId = "") {
   return playerId ? `./player.html?id=${encodeURIComponent(playerId)}` : "./players.html";
@@ -890,6 +890,7 @@ export function renderHomeContent(data, allData) {
   }));
 
   return `
+    <h1 class="lsl-sr-only">Lantern Soccer League</h1>
     ${renderChampionBanner(data, allData)}
 
     ${renderExpectedDates(allData)}
