@@ -20,7 +20,7 @@ function rememberDock(open) {
 }
 
 function ensureStylesheet() {
-  const href = "./css/pages/live-audio.css?v=202701010436";
+  const href = "./css/pages/live-audio.css?v=202701011440";
   if (document.querySelector(`link[href="${href}"]`)) return;
   const link = document.createElement("link");
   link.rel = "stylesheet";

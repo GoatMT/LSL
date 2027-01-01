@@ -1,7 +1,7 @@
-import { loadJSON } from "../core/dataLoader.js?v=202701010436";
-import { renderFanVoteCard, hydrateFanVote } from "./fanVote.js?v=202701010436";
-import { setupLayout } from "../core/layout.js?v=202701010436";
-import { setDocumentTitle, statusMessage } from "../core/utils.js?v=202701010436";
+import { loadJSON } from "../core/dataLoader.js?v=202701011440";
+import { renderFanVoteCard, hydrateFanVote } from "./fanVote.js?v=202701011440";
+import { setupLayout } from "../core/layout.js?v=202701011440";
+import { setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011440";
 
 setupLayout("voting.html");
 setDocumentTitle("Voting");

@@ -32,7 +32,7 @@ for (const action of ["signUp", "signIn", "upgradePin", "signOut", "createPost",
 }
 
 // Notifications are only asked for after a tap.
-assert.match(pulse, /async function toggleNotifications\(\)/);
+assert.match(pulse, /async function toggleNotifications\(/);
 assert.match(notifications, /requestPermission|getToken/);
 
 assert.match(tokens, /--ls-canvas: #171a18/);

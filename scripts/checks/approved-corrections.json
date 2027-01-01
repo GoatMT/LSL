@@ -863,6 +863,279 @@
       "at": "/divisions/1/teams/3/logoBg",
       "reason": "School logo added to the 2025 Inter-Madrasah tournament, requested by the league owner on 2027-01-01. The value was not set before.",
       "to": "#99c4dd"
+    },
+    {
+      "file": "home-ad.json",
+      "at": "/image",
+      "reason": "New LSL logo supplied by the league owner on 2027-01-01.",
+      "from": "./Logos/lsl-logo.png",
+      "to": "./Logos/lsl-mark-large.webp"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/2/thumbnail",
+      "reason": "New LSL logo supplied by the league owner on 2027-01-01.",
+      "from": "./Logos/lsl-logo.png",
+      "to": "./Logos/lsl-mark-large.webp"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/2/heroImage",
+      "reason": "New LSL logo supplied by the league owner on 2027-01-01.",
+      "from": "./Logos/lsl-logo.png",
+      "to": "./Logos/lsl-mark-large.webp"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/5/thumbnail",
+      "reason": "New LSL logo supplied by the league owner on 2027-01-01.",
+      "from": "./Logos/lsl-logo.png",
+      "to": "./Logos/lsl-mark-large.webp"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/5/heroImage",
+      "reason": "New LSL logo supplied by the league owner on 2027-01-01.",
+      "from": "./Logos/lsl-logo.png",
+      "to": "./Logos/lsl-mark-large.webp"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/14/thumbnail",
+      "reason": "New LSL logo supplied by the league owner on 2027-01-01.",
+      "from": "./Logos/lsl-logo.png",
+      "to": "./Logos/lsl-mark-large.webp"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/14/heroImage",
+      "reason": "New LSL logo supplied by the league owner on 2027-01-01.",
+      "from": "./Logos/lsl-logo.png",
+      "to": "./Logos/lsl-mark-large.webp"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/18/thumbnail",
+      "reason": "New LSL logo supplied by the league owner on 2027-01-01.",
+      "from": "./Logos/lsl-logo.png",
+      "to": "./Logos/lsl-mark-large.webp"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/18/heroImage",
+      "reason": "New LSL logo supplied by the league owner on 2027-01-01.",
+      "from": "./Logos/lsl-logo.png",
+      "to": "./Logos/lsl-mark-large.webp"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/19/thumbnail",
+      "reason": "New LSL logo supplied by the league owner on 2027-01-01.",
+      "from": "./Logos/lsl-logo.png",
+      "to": "./Logos/lsl-mark-large.webp"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/19/heroImage",
+      "reason": "New LSL logo supplied by the league owner on 2027-01-01.",
+      "from": "./Logos/lsl-logo.png",
+      "to": "./Logos/lsl-mark-large.webp"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/20/thumbnail",
+      "reason": "New LSL logo supplied by the league owner on 2027-01-01.",
+      "from": "./Logos/lsl-logo.png",
+      "to": "./Logos/lsl-mark-large.webp"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/20/heroImage",
+      "reason": "New LSL logo supplied by the league owner on 2027-01-01.",
+      "from": "./Logos/lsl-logo.png",
+      "to": "./Logos/lsl-mark-large.webp"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/28/thumbnail",
+      "reason": "New LSL logo supplied by the league owner on 2027-01-01.",
+      "from": "./Logos/lsl-logo.png",
+      "to": "./Logos/lsl-mark-large.webp"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/28/heroImage",
+      "reason": "New LSL logo supplied by the league owner on 2027-01-01.",
+      "from": "./Logos/lsl-logo.png",
+      "to": "./Logos/lsl-mark-large.webp"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/34/thumbnail",
+      "reason": "New LSL logo supplied by the league owner on 2027-01-01.",
+      "from": "./Logos/lsl-logo.png",
+      "to": "./Logos/lsl-mark-large.webp"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/34/heroImage",
+      "reason": "New LSL logo supplied by the league owner on 2027-01-01.",
+      "from": "./Logos/lsl-logo.png",
+      "to": "./Logos/lsl-mark-large.webp"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/35/thumbnail",
+      "reason": "New LSL logo supplied by the league owner on 2027-01-01.",
+      "from": "./Logos/lsl-logo.png",
+      "to": "./Logos/lsl-mark-large.webp"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/35/heroImage",
+      "reason": "New LSL logo supplied by the league owner on 2027-01-01.",
+      "from": "./Logos/lsl-logo.png",
+      "to": "./Logos/lsl-mark-large.webp"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/40/thumbnail",
+      "reason": "New LSL logo supplied by the league owner on 2027-01-01.",
+      "from": "./Logos/lsl-logo.png",
+      "to": "./Logos/lsl-mark-large.webp"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/40/heroImage",
+      "reason": "New LSL logo supplied by the league owner on 2027-01-01.",
+      "from": "./Logos/lsl-logo.png",
+      "to": "./Logos/lsl-mark-large.webp"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/41/thumbnail",
+      "reason": "New LSL logo supplied by the league owner on 2027-01-01.",
+      "from": "./Logos/lsl-logo.png",
+      "to": "./Logos/lsl-mark-large.webp"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/41/heroImage",
+      "reason": "New LSL logo supplied by the league owner on 2027-01-01.",
+      "from": "./Logos/lsl-logo.png",
+      "to": "./Logos/lsl-mark-large.webp"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/43/thumbnail",
+      "reason": "New LSL logo supplied by the league owner on 2027-01-01.",
+      "from": "./Logos/lsl-logo.png",
+      "to": "./Logos/lsl-mark-large.webp"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/43/heroImage",
+      "reason": "New LSL logo supplied by the league owner on 2027-01-01.",
+      "from": "./Logos/lsl-logo.png",
+      "to": "./Logos/lsl-mark-large.webp"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/45/thumbnail",
+      "reason": "New LSL logo supplied by the league owner on 2027-01-01.",
+      "from": "./Logos/lsl-logo.png",
+      "to": "./Logos/lsl-mark-large.webp"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/45/heroImage",
+      "reason": "New LSL logo supplied by the league owner on 2027-01-01.",
+      "from": "./Logos/lsl-logo.png",
+      "to": "./Logos/lsl-mark-large.webp"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/51/thumbnail",
+      "reason": "New LSL logo supplied by the league owner on 2027-01-01.",
+      "from": "./Logos/lsl-logo.png",
+      "to": "./Logos/lsl-mark-large.webp"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/51/heroImage",
+      "reason": "New LSL logo supplied by the league owner on 2027-01-01.",
+      "from": "./Logos/lsl-logo.png",
+      "to": "./Logos/lsl-mark-large.webp"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/54/thumbnail",
+      "reason": "New LSL logo supplied by the league owner on 2027-01-01.",
+      "from": "./Logos/lsl-logo.png",
+      "to": "./Logos/lsl-mark-large.webp"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/54/heroImage",
+      "reason": "New LSL logo supplied by the league owner on 2027-01-01.",
+      "from": "./Logos/lsl-logo.png",
+      "to": "./Logos/lsl-mark-large.webp"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/55/thumbnail",
+      "reason": "New LSL logo supplied by the league owner on 2027-01-01.",
+      "from": "./Logos/lsl-logo.png",
+      "to": "./Logos/lsl-mark-large.webp"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/55/heroImage",
+      "reason": "New LSL logo supplied by the league owner on 2027-01-01.",
+      "from": "./Logos/lsl-logo.png",
+      "to": "./Logos/lsl-mark-large.webp"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/63/thumbnail",
+      "reason": "New LSL logo supplied by the league owner on 2027-01-01.",
+      "from": "./Logos/lsl-logo.png",
+      "to": "./Logos/lsl-mark-large.webp"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/63/heroImage",
+      "reason": "New LSL logo supplied by the league owner on 2027-01-01.",
+      "from": "./Logos/lsl-logo.png",
+      "to": "./Logos/lsl-mark-large.webp"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/65/thumbnail",
+      "reason": "New LSL logo supplied by the league owner on 2027-01-01.",
+      "from": "./Logos/lsl-logo.png",
+      "to": "./Logos/lsl-mark-large.webp"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/65/heroImage",
+      "reason": "New LSL logo supplied by the league owner on 2027-01-01.",
+      "from": "./Logos/lsl-logo.png",
+      "to": "./Logos/lsl-mark-large.webp"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/67/thumbnail",
+      "reason": "New LSL logo supplied by the league owner on 2027-01-01.",
+      "from": "./Logos/lsl-logo.png",
+      "to": "./Logos/lsl-mark-large.webp"
+    },
+    {
+      "file": "news-articles.json",
+      "at": "/articles/67/heroImage",
+      "reason": "New LSL logo supplied by the league owner on 2027-01-01.",
+      "from": "./Logos/lsl-logo.png",
+      "to": "./Logos/lsl-mark-large.webp"
     }
   ]
 }

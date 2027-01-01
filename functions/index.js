@@ -10,6 +10,7 @@ const { setGlobalOptions } = require("firebase-functions/v2");
 const { hasMatchAdminClaim, sanitizeLiveMatchUpdate } = require("./liveMatchValidation");
 const accounts = require("./pulseAccounts");
 const { newArticles } = require("./leagueNews");
+const { funFactAt } = require("./funFactAlerts");
 
 // Where the website is published. Used to read new League News articles.
 const SITE_URL = "https://goatmt.github.io/LSL/";
@@ -34,19 +35,26 @@ function truncate(text = "", max = 120) {
   return trimmed.length > max ? `${trimmed.slice(0, max - 1)}…` : trimmed;
 }
 
-// Sends to every registered device. Messages carry data only: service-worker.js
-// builds the notification and resolves `url` against the site's own folder, so
-// links work under /LSL/. Tokens Firebase reports as dead are removed.
-async function sendToAllTokens({ title, body, url }) {
+// Sends to every device that wants posts and news. Devices registered before
+// there was a choice have no `news` field and still get them.
+async function sendToAllTokens(message) {
   const snapshot = await db.collection("pushTokens").get();
-  const tokens = snapshot.docs.filter((item) => !item.data().revokedAt).map((item) => item.id);
+  await sendToDevices(snapshot.docs.filter((item) => item.data().news !== false), message);
+}
+
+// Messages carry data only: service-worker.js builds the notification and resolves
+// `url` against the site's own folder, so links work under /LSL/. Tokens Firebase
+// reports as dead are removed. `keepFor` is how many seconds Firebase keeps trying
+// a phone that is off.
+async function sendToDevices(devices, { title, body, url, keepFor = 86400 }) {
+  const tokens = devices.filter((item) => !item.data().revokedAt).map((item) => item.id);
 
   for (let start = 0; start < tokens.length; start += 500) {
     const group = tokens.slice(start, start + 500);
     const response = await getMessaging().sendEachForMulticast({
       tokens: group,
       data: { title, body, url },
-      webpush: { headers: { Urgency: "normal", TTL: "86400" } },
+      webpush: { headers: { Urgency: "normal", TTL: String(keepFor) } },
     });
     await Promise.all(response.responses.map((result, index) => {
       if (result.success) return null;
@@ -124,6 +132,27 @@ exports.checkLeagueNews = onSchedule({ schedule: "every 30 minutes", timeZone: "
     body: truncate(latest.headline),
     url: announced.length === 1 ? `./news.html?id=${encodeURIComponent(latest.id)}` : "./news.html",
   });
+});
+
+// Every fun fact, every 15 minutes, for devices that turned fun facts on. It is the
+// same fact the website shows at that time. A phone that is off gets at most the
+// last hour of facts when it comes back.
+exports.sendFunFact = onSchedule({ schedule: "*/15 * * * *", timeZone: "America/Toronto", memory: "512MiB", timeoutSeconds: 120, maxInstances: 1 }, async (event) => {
+  const devices = (await db.collection("pushTokens").where("funFacts", "==", true).get()).docs;
+  if (!devices.length) return;
+  const fact = await funFactAt(Date.parse(event.scheduleTime) || Date.now(), SITE_URL);
+  if (!fact) return;
+
+  // Firebase can run the same schedule twice, so each slot is sent once.
+  const ref = pulse.collection("serverState").doc("fun-fact");
+  const first = await db.runTransaction(async (transaction) => {
+    const last = Number((await transaction.get(ref)).data()?.slot) || 0;
+    if (fact.slot <= last) return false;
+    transaction.set(ref, { slot: fact.slot });
+    return true;
+  });
+  if (!first) return;
+  await sendToDevices(devices, { title: `Fun fact: ${fact.type}`, body: truncate(fact.text, 300), url: "./lsl-pulse.html", keepFor: 3600 });
 });
 
 // ---------- Pulse accounts ----------

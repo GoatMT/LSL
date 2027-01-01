@@ -1,13 +1,13 @@
-import { renderFormStrip } from "../../components/formStrip.js?v=202701010436";
-import { renderMatchCard } from "../../components/matchCard.js?v=202701010436";
-import { renderMatchLineupsAndRatings } from "../../components/matchLineupRatings.js?v=202701010436";
-import { SITE } from "../core/config.js?v=202701010436";
-import { loadAllSeasons } from "../core/dataLoader.js?v=202701010436";
-import { calculateTeamForm, calculateTeamRecord, computePlayerStats, getMatchTeams, matchGameNumberForWeek, regularSeasonGameLabel, scoreText, winnerTeamId } from "../core/leagueEngine.js?v=202701010436";
-import { setupLayout } from "../core/layout.js?v=202701010436";
-import { initShareButtons, renderShareButtons } from "../features/shareLinks.js?v=202701010436";
-import { escapeHTML, formatDate, getQueryParam, initials, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701010436";
-import { initializeMatchSummaryImage, renderMatchSummarySection } from "../features/matchSummaryImage.js?v=202701010436";
+import { renderFormStrip } from "../../components/formStrip.js?v=202701011440";
+import { renderMatchCard } from "../../components/matchCard.js?v=202701011440";
+import { renderMatchLineupsAndRatings } from "../../components/matchLineupRatings.js?v=202701011440";
+import { SITE } from "../core/config.js?v=202701011440";
+import { loadAllSeasons } from "../core/dataLoader.js?v=202701011440";
+import { calculateTeamForm, calculateTeamRecord, computePlayerStats, getMatchTeams, matchGameNumberForWeek, regularSeasonGameLabel, scoreText, winnerTeamId } from "../core/leagueEngine.js?v=202701011440";
+import { setupLayout } from "../core/layout.js?v=202701011440";
+import { initShareButtons, renderShareButtons } from "../features/shareLinks.js?v=202701011440";
+import { escapeHTML, formatDate, getQueryParam, initials, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701011440";
+import { initializeMatchSummaryImage, renderMatchSummarySection } from "../features/matchSummaryImage.js?v=202701011440";
 
 setupLayout("matches.html");
 
@@ -241,14 +241,14 @@ function renderDataCompleteness(match) {
   `;
 }
 
-function renderMissing(title, message) {
+function renderMissing(title, message, detail = "The link may be old, incomplete, or moved. Head back to the schedule to find the game you're looking for.") {
   setDocumentTitle(title);
   root.innerHTML = `
     <section class="section-panel not-found-panel">
       <div class="not-found-code">404</div>
       <span class="eyebrow">${escapeHTML(title)}</span>
       <h1>${escapeHTML(message)}</h1>
-      <p>The link may be old, incomplete, or moved. Head back to the schedule to find the game you're looking for.</p>
+      <p>${escapeHTML(detail)}</p>
       <div class="button-row not-found-actions">
         <a class="button primary" href="./matchday.html">Matchday Hub</a>
         <a class="button" href="./matches.html">All Matches</a>
@@ -302,7 +302,7 @@ async function init() {
   const { data, match } = found;
 
   if (match.activityTitle) {
-    renderMissing("No Game Page", "This is a Junior activity, not an individual game.");
+    renderMissing("No Game Page", `${match.activityTitle} is an event, not a game.`, "You can find it on the schedule for that day.");
     return;
   }
 

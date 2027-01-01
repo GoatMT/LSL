@@ -1,7 +1,7 @@
 export const SITE = {
   name: "Lantern Soccer League",
   shortName: "LSL",
-  logo: "./Logos/lsl-logo-small.webp",
+  logo: "./Logos/lsl-mark.webp",
   // Season pages open on the last completed season. When 2027 games start,
   // change defaultSeason to "2027" and every page follows.
   defaultSeason: "2026",

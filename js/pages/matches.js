@@ -1,10 +1,10 @@
-import { bySide, gameHref, isUpcoming, renderShootout, statusLabel } from "../../components/matchCard.js?v=202701010436";
-import { matchToCalendarEvent, renderCalendarDownloadButton } from "../features/calendarLinks.js?v=202701010436";
-import { SITE } from "../core/config.js?v=202701010436";
-import { loadSeasonData } from "../core/dataLoader.js?v=202701010436";
-import { getMatchTeams, playerMap, regularSeasonGameLabel, winnerTeamId } from "../core/leagueEngine.js?v=202701010436";
-import { setupLayout } from "../core/layout.js?v=202701010436";
-import { escapeHTML, getQueryParam, initials, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701010436";
+import { bySide, gameHref, isUpcoming, renderShootout, statusLabel } from "../../components/matchCard.js?v=202701011440";
+import { matchToCalendarEvent, renderCalendarDownloadButton } from "../features/calendarLinks.js?v=202701011440";
+import { SITE } from "../core/config.js?v=202701011440";
+import { loadSeasonData } from "../core/dataLoader.js?v=202701011440";
+import { getMatchTeams, playerMap, regularSeasonGameLabel, winnerTeamId } from "../core/leagueEngine.js?v=202701011440";
+import { setupLayout } from "../core/layout.js?v=202701011440";
+import { escapeHTML, getQueryParam, initials, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011440";
 
 // Matches: one Saturday at a time. The arrows move a week, including Saturdays
 // without games. Reasons for those come from noGameDays in the season's season-meta.json.

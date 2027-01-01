@@ -1,9 +1,9 @@
-import { SITE } from "../core/config.js?v=202701010436";
-import { loadSeasonData } from "../core/dataLoader.js?v=202701010436";
-import { playerTeamForMatch } from "../core/leagueEngine.js?v=202701010436";
-import { setupLayout } from "../core/layout.js?v=202701010436";
-import { escapeHTML, formatDate, initials, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701010436";
-import { addGame, applyBracketResult, applyResult, fileText, matchFilePath } from "../models/scoreEdits.js?v=202701010436";
+import { SITE } from "../core/config.js?v=202701011440";
+import { loadSeasonData } from "../core/dataLoader.js?v=202701011440";
+import { playerTeamForMatch } from "../core/leagueEngine.js?v=202701011440";
+import { setupLayout } from "../core/layout.js?v=202701011440";
+import { escapeHTML, formatDate, initials, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011440";
+import { addGame, applyBracketResult, applyResult, fileText, matchFilePath } from "../models/scoreEdits.js?v=202701011440";
 
 // Score entry. Results are written into the league's own match files, either
 // straight into the site folder on this computer or as a downloaded file.

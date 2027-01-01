@@ -241,7 +241,9 @@ service cloud.firestore {
     match /pushTokens/{token} {
       allow read, delete: if false;
       allow create, update: if token.size() <= 1000
-        && request.resource.data.keys().hasOnly(['token', 'platform', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['token', 'platform', 'news', 'funFacts', 'updatedAt'])
+        && request.resource.data.get('news', true) is bool
+        && request.resource.data.get('funFacts', false) is bool
         && request.resource.data.token == token
         && request.resource.data.platform in ['ios', 'android', 'desktop']
         && request.resource.data.updatedAt == request.time;

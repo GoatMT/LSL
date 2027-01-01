@@ -73,7 +73,6 @@ const report = [];
 for (const year of years) {
   const source = Object.fromEntries(files.map((name) => [name, readSource(year, `${name}.json`)]));
   const teams = rows(source.teams, "teams");
-  const teamDivision = new Map(teams.map((team) => [team.id, team.division]));
   const teamIds = new Set(teams.map((team) => team.id));
   const unlinkedPlayers = rows(source.players, "players").filter((player) => player.teamId && !teamIds.has(player.teamId));
   assert.equal(unlinkedPlayers.length, 0, `${year}: player references a missing team`);
@@ -84,10 +83,6 @@ for (const year of years) {
   assert.deepEqual(metadata.event, source.teams.event || {}, `${year}: event metadata changed`);
   assert.deepEqual(metadata.standings, { source: source.standings.source || "", notes: list(source.standings.notes) }, `${year}: standings notes changed`);
 
-  const divisionRows = (input, division) => input.filter((row) => {
-    const rowDivision = row?.division || (row?.teamId ? teamDivision.get(row.teamId) : "");
-    return rowDivision === division;
-  });
   const counts = {};
   for (const key of rowFiles) {
     const sourceRows = rows(source[key], key);

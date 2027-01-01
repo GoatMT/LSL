@@ -1,6 +1,6 @@
-import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701010436";
-import { setupLayout } from "../core/layout.js?v=202701010436";
-import { escapeHTML, initials, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701010436";
+import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701011440";
+import { setupLayout } from "../core/layout.js?v=202701011440";
+import { emptyPage, escapeHTML, initials, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701011440";
 
 // Sponsors page, from data/shared/partners.json. Each sponsor lists what it
 // supported: a league team (teamId) or an event such as the Inter-Madrasah team.
@@ -115,5 +115,5 @@ async function init() {
 
 init().catch((error) => {
   console.error("Could not load sponsors", error);
-  root.innerHTML = statusMessage("error", "The sponsors could not be loaded. Please try again.");
+  root.innerHTML = emptyPage("LSL Sponsors", "The sponsors could not be loaded. Check your internet and reload the page.");
 });

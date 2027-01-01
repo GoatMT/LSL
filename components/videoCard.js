@@ -1,4 +1,4 @@
-import { escapeHTML, formatDate } from "../js/core/utils.js?v=202701010436";
+import { escapeHTML, formatDate } from "../js/core/utils.js?v=202701011440";
 
 function detailRows(video) {
   return [

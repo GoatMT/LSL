@@ -130,10 +130,9 @@ body:not(.imt-blue-page) .site-search input {
   background: var(--ls-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238d968f' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='m16 16 4.5 4.5'/%3E%3C/svg%3E") 12px 50% / 17px no-repeat;
 }
 
-body:not(.imt-blue-page) .brand-link img { transition: transform 420ms var(--lsl-spring), box-shadow 220ms ease; }
+body:not(.imt-blue-page) .brand-link img { transition: transform 420ms var(--lsl-spring); }
 body:not(.imt-blue-page) .brand-link:hover img {
   transform: rotate(-6deg) scale(1.08);
-  box-shadow: 0 0 22px var(--lsl-light-strong);
 }
 
 body:not(.imt-blue-page) .nav-links .nav-link:not(.active),
@@ -664,3 +663,7 @@ html[data-lsl-theme="light"] body:not(#lsl) .advanced-heat-cell.negative { --hea
 html[data-lsl-theme="light"] body:not(#lsl) .advanced-heat-cell :is(strong, small) { color: #1d211e; }
 /* A 0.00 cell used to be as green as a +5.67 one; the colour now shows the size in both themes. */
 html:not([data-lsl-theme="light"]) body:not(#lsl) .advanced-heat-cell.positive { background: linear-gradient(90deg, #126c35 var(--heat), transparent var(--heat)), var(--soft); }
+
+/* The logo sits at the right of the All-Time Stats heading, as on Records. */
+body.all-time-page .page-shell > .all-time-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+body.all-time-page:not(#lsl) .all-time-hero-actions { width: auto; margin: 0; justify-self: end; align-self: center; }

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const { renderNavbar } = await import("../../components/navbar.js");
+const { buildSearchIndex, renderNavbar, searchIndexFor } = await import("../../components/navbar.js");
 const projectedPage = renderNavbar("projected.html");
 const primary = projectedPage.match(/<div class="nav-group nav-primary-group">([\s\S]*?)<\/div>\s*<div class="nav-group nav-secondary-group">/)?.[1] || "";
 const primaryHrefs = [...primary.matchAll(/href="\.\/([^\"]+)"/g)].map((match) => match[1]);
@@ -57,5 +57,22 @@ assert.match(worker, /\.\/css\/base\/site-redesign\.css\?v=[\w.-]+/);
 assert.match(worker, /\.\/css\/base\/components\.css\?v=[\w.-]+/);
 assert.match(main, /navbar\.js\?v=[\w.-]+/);
 assert.match(main, /service-worker\.js\?v=[\w.-]+/);
+
+// Search shows team names, finds them without their dots, and sends events to the schedule.
+const index = buildSearchIndex([{
+  year: "2026",
+  teams: [{ id: "a-fc", name: "Abu F.C.", division: "Seniors" }, { id: "b-fc", name: "Lions", division: "Seniors" }],
+  matches: [
+    { id: "g1", stage: "regular", week: 1, division: "Seniors", date: "2026-06-06", homeTeamId: "a-fc", awayTeamId: "b-fc" },
+    { id: "e1", stage: "regular", division: "Juniors", date: "2026-06-06", activityTitle: "Skills" },
+  ],
+}]);
+assert.equal(searchIndexFor(index, "lions abu fc")[0].title, "Abu F.C. vs Lions");
+const [skills] = searchIndexFor(index, "skills");
+assert.deepEqual([skills.type, skills.title, skills.href], ["Event", "Skills", "./matches.html?season=2026&division=Juniors&date=2026-06-06"]);
+assert.equal(searchIndexFor(index, "tba").length, 0);
+const twoYears = ["Forward", "Defender"].map((position, n) => ({ year: String(2025 + n), teams: [{ id: "t", name: "T", division: "Seniors", roster: [{ id: "p", name: "Pat" }] }], players: [{ id: "p", name: "Pat", position }], matches: [] }));
+assert.match(searchIndexFor(buildSearchIndex(twoYears), "pat")[0].subtitle, /Defender/, "the newest position is shown");
+assert.equal(searchIndexFor(index, "combine day")[0].href, "./signup.html");
 
 console.log("Navbar checks passed: seven requested primary links, permanent More button, grouped More menu, IMST access, responsive styling, and cache versions.");

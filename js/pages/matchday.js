@@ -1,9 +1,9 @@
-import { SITE } from "../core/config.js?v=202701010436";
-import { matchToCalendarEvent, renderCalendarDownloadButton } from "../features/calendarLinks.js?v=202701010436";
-import { loadSeasonData } from "../core/dataLoader.js?v=202701010436";
-import { filterMatches, getMatchTeams, isCompletedMatch, regularSeasonGameLabel, scoreText, winnerTeamId } from "../core/leagueEngine.js?v=202701010436";
-import { setupLayout } from "../core/layout.js?v=202701010436";
-import { controlSelect, escapeHTML, formatDate, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701010436";
+import { SITE } from "../core/config.js?v=202701011440";
+import { matchToCalendarEvent, renderCalendarDownloadButton } from "../features/calendarLinks.js?v=202701011440";
+import { loadSeasonData } from "../core/dataLoader.js?v=202701011440";
+import { filterMatches, getMatchTeams, isCompletedMatch, regularSeasonGameLabel, scoreText, winnerTeamId } from "../core/leagueEngine.js?v=202701011440";
+import { setupLayout } from "../core/layout.js?v=202701011440";
+import { controlSelect, escapeHTML, formatDate, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701011440";
 
 setupLayout("matchday.html");
 setDocumentTitle("Matchday");
@@ -28,9 +28,11 @@ function availableDivisionOptions(data) {
   return [{ value: "All", label: "All divisions" }, ...divisions.map((division) => ({ value: division, label: division }))];
 }
 
+const isUpcoming = (match) => !isCompletedMatch(match) && isTodayOrLater(match.date);
+
 function matchdayOptions(matches = []) {
   const seen = new Set();
-  const options = [{ value: "auto", label: "Next matchday" }];
+  const options = [{ value: "auto", label: matches.length && !matches.some(isUpcoming) ? "Latest matchday" : "Next matchday" }];
   matches.forEach((match) => {
     const key = matchdayKey(match);
     if (seen.has(key)) return;
@@ -53,8 +55,7 @@ function isTodayOrLater(date = "") {
 
 function matchdayAnchor(matches = []) {
   if (state.week !== "auto") return matches.find((match) => matchdayKey(match) === state.week) || null;
-  const upcoming = matches.filter((match) => !isCompletedMatch(match) && isTodayOrLater(match.date));
-  return upcoming[0] || matches.at(-1) || null;
+  return matches.find(isUpcoming) || matches.at(-1) || null;
 }
 
 function matchStartMinutes(match) {
@@ -388,7 +389,7 @@ async function render(data) {
   const first = dayMatches[0] || {};
   const completedCount = dayMatches.filter(isCompletedMatch).length;
   const seniorGames = dayMatches.filter((match) => match.division === "Seniors" && !match.activityTitle).length;
-  const juniorActivities = dayMatches.filter((match) => match.division === "Juniors" || match.activityTitle).length;
+  const juniorActivities = dayMatches.filter((match) => match.division === "Juniors").length;
   const calendarEvents = matchdayCalendarEvents(data, dayMatches);
   const calendarFilename = `lsl-matchday-${first.date || "schedule"}.ics`;
 

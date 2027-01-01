@@ -1,11 +1,11 @@
-import { renderMatchCard } from "../../components/matchCard.js?v=202701010436";
-import { renderPlayoffBracket } from "../../components/playoffBracket.js?v=202701010436";
-import { renderStandingsTable } from "../../components/standingsTable.js?v=202701010436";
-import { playoffRulesFor, SITE } from "../core/config.js?v=202701010436";
-import { loadSeasonData } from "../core/dataLoader.js?v=202701010436";
-import { filterMatches, getWeeks, standingsWithMovement } from "../core/leagueEngine.js?v=202701010436";
-import { setupLayout } from "../core/layout.js?v=202701010436";
-import { controlSelect, escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701010436";
+import { renderMatchCard } from "../../components/matchCard.js?v=202701011440";
+import { renderPlayoffBracket } from "../../components/playoffBracket.js?v=202701011440";
+import { renderStandingsTable } from "../../components/standingsTable.js?v=202701011440";
+import { playoffRulesFor, SITE } from "../core/config.js?v=202701011440";
+import { loadSeasonData } from "../core/dataLoader.js?v=202701011440";
+import { filterMatches, getWeeks, standingsWithMovement } from "../core/leagueEngine.js?v=202701011440";
+import { setupLayout } from "../core/layout.js?v=202701011440";
+import { controlSelect, escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011440";
 
 setupLayout("standings.html");
 setDocumentTitle("Standings");

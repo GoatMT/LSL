@@ -4,7 +4,7 @@ The active root pages below are current entry points. Pages are grouped by user-
 
 ## Core League
 
-`index.html` home; `news.html` news; `lsl-pulse.html` Official and Community feeds side by side; `standings.html`; `matches.html`; `matchday.html`; `game.html` individual match; `playoffs.html`; `projected.html`; `season-recap.html`; `advanced-stats.html`; `records.html`; `record-watch.html`; `all-time.html`; `lsl-timeline.html`; `captaincy.html`.
+`index.html` home; `news.html` news; `lsl-pulse.html` Official and Community feeds side by side, with a fun fact every 15 minutes (`js/features/funFactCard.js`, `js/models/funFacts.js`); `standings.html`; `matches.html`; `matchday.html`; `game.html` individual match; `playoffs.html`; `projected.html`; `season-recap.html`; `advanced-stats.html`; `records.html`; `record-watch.html`; `all-time.html`; `lsl-timeline.html`; `captaincy.html`.
 
 ## Players and Staff
 
@@ -19,6 +19,8 @@ The active root pages below are current entry points. Pages are grouped by user-
 `forms.html`; `rules.html`; `transactions.html`; `trade.html`; `signup.html` season sign-up and Combine Day countdown; `admin.html` league tools; `score-entry.html` result entry; `pulse-user.html`; `voting.html`; `404.html`.
 
 ## Set aside for deletion
+
+The LSL logo is `Logos/lsl-mark.webp` (menus), `Logos/lsl-mark-large.webp` (pictures) and `Logos/icons/` (browser tab, iPhone, Android, alerts and link previews).
 
 `TObeDELETED/` holds files no page uses: old pages, old code, unused images and one finished script. Nothing on the site loads from it and `.gitignore` keeps it out of uploads. The owner can delete the whole folder.
 
@@ -40,3 +42,5 @@ The shared LSL design uses open section layouts with thin separators. Keep table
 ## Known UX Follow-Up
 
 The Hall of Fame double-scroll report needs browser reproduction at desktop and mobile viewport sizes. Existing HOF layout does not intentionally define its own vertical scroll container; there are other intentionally scrollable tables, menus, and lists site-wide. Identify the actual scrollable ancestors and computed overflow before changing CSS.
+
+`functions/site/` is a copy of the fun fact code for the alert sender (`functions/funFactAlerts.js`). Never edit it: `node scripts/copy-to-functions.mjs` rebuilds it, and `bump-version.mjs` and the Firebase deploy both run that.

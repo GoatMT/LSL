@@ -1,10 +1,10 @@
-import { SITE } from "../core/config.js?v=202701010436";
-import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701010436";
-import { decorateCoachGrade } from "../models/coachRatings.js?v=202701010436";
-import { calculateTeamRecord, computeCombinedPlayerStats, computePlayerStats, playersWithOVR } from "../core/leagueEngine.js?v=202701010436";
-import { escapeHTML, formatPercent, setDocumentTitle, slugify, statusMessage, teamProfileHref, unique } from "../core/utils.js?v=202701010436";
-import { setupLayout } from "../core/layout.js?v=202701010436";
-import { buildTeamCodeMap, formatTeamLabel, teamCodeFor, teamCodeForTeam } from "../core/teamNames.js?v=202701010436";
+import { SITE } from "../core/config.js?v=202701011440";
+import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701011440";
+import { decorateCoachGrade } from "../models/coachRatings.js?v=202701011440";
+import { calculateTeamRecord, computeCombinedPlayerStats, computePlayerStats, playersWithOVR } from "../core/leagueEngine.js?v=202701011440";
+import { escapeHTML, formatPercent, setDocumentTitle, slugify, statusMessage, teamProfileHref, unique } from "../core/utils.js?v=202701011440";
+import { setupLayout } from "../core/layout.js?v=202701011440";
+import { buildTeamCodeMap, formatTeamLabel, teamCodeFor, teamCodeForTeam } from "../core/teamNames.js?v=202701011440";
 
 setupLayout("all-time.html");
 setDocumentTitle("All Time Stats");

@@ -90,6 +90,8 @@ npm install --prefix functions
 
 ### 3. Publish the server programs
 
+Do Part A, steps 3 and 4 again first if you did them before fun fact alerts were added. The rules and the website both changed, and alerts cannot be turned on until both are published.
+
 ```powershell
 firebase deploy --only functions --project lsl-pulse1
 ```
@@ -101,6 +103,7 @@ The first time can take several minutes. It may ask about deleting `onNewsArticl
 - [ ] On Pulse, press **Log in**, then **I have a PIN**, and upgrade one old account. Its photo and posts should come back.
 - [ ] Turn on notifications on a phone, then post from a different account.
 - [ ] Publish an official post with the alert box ticked. Every device with alerts on should get it.
+- [ ] Turn on **Fun facts** in the alerts box, then wait for :00, :15, :30 or :45. One alert should arrive within a minute or two.
 - [ ] Tap the notification. It should open LSL Pulse on your site, not an error page.
 - [ ] Open `admin.html`. The list of accounts should appear.
 
@@ -123,3 +126,11 @@ The first time can take several minutes. It may ask about deleting `onNewsArticl
 - The long codes in `js/pulse/firebaseConfig.js` are meant to be public. The rules are what protect the data.
 - Never put a **service account key** (a downloaded `.json` file from Firebase) in this folder or on GitHub.
 - PINs were weak, so old accounts choose a real password when they upgrade.
+
+## Fun facts on the Official side
+
+A new fun fact shows every 15 minutes, at :00, :15, :30 and :45. The card needs no Firebase setup. Facts come from the scores, awards and trades on file, so fixing a score also fixes the facts.
+
+**Alerts:** people can turn on **Fun facts** in the alerts box. It starts off and is separate from **Posts and news**. It sends every fact, 96 a day, including at night. This needs Part B. The program is `sendFunFact`, and it reads scores from the live website.
+
+When 2027 results are ready, add `"2027"` to `SEASONS` at the top of `js/models/funFactData.js`. After changing anything about the facts, upload the website and publish the server programs again (Part B, step 3) so alerts match the page.

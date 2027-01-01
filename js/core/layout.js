@@ -1,25 +1,13 @@
-import { renderFooter } from "../../components/footer.js?v=202701010436";
-import { hydrateNavbar, renderNavbar } from "../../components/navbar.js?v=202701010436";
-import { initGlobalAudioDock } from "../../components/liveAudioDock.js?v=202701010436";
-import { hydrateTabs } from "../../components/tabs.js?v=202701010436";
-import { initPageAnimations } from "./animations.js?v=202701010436";
+import { renderFooter } from "../../components/footer.js?v=202701011440";
+import { hydrateNavbar, renderNavbar } from "../../components/navbar.js?v=202701011440";
+import { initGlobalAudioDock } from "../../components/liveAudioDock.js?v=202701011440";
+import { hydrateTabs } from "../../components/tabs.js?v=202701011440";
+import { initPageAnimations } from "./animations.js?v=202701011440";
 
 // Shared page shell: navigation, footer, audio dock, animations and PWA registration.
 // Every page controller in js/pages/ calls setupLayout("<its page>.html") first.
 
 function registerPWA() {
-  if (!document.querySelector('link[rel="manifest"]')) {
-    const link = document.createElement("link");
-    link.rel = "manifest";
-    link.href = "./manifest.json";
-    document.head.appendChild(link);
-  }
-  if (!document.querySelector('link[rel="apple-touch-icon"]')) {
-    const appleIcon = document.createElement("link");
-    appleIcon.rel = "apple-touch-icon";
-    appleIcon.href = "./Logos/lsl-logo.png";
-    document.head.appendChild(appleIcon);
-  }
   if ("serviceWorker" in navigator) {
     let refreshing = false;
     const hadWorker = Boolean(navigator.serviceWorker.controller);

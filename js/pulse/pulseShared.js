@@ -1,8 +1,8 @@
 // Shared by the Pulse feed (lslPulse.js) and the account page (pulseUser.js):
 // league posts, photo handling, and the markup for posts and comments.
 
-import { escapeHTML } from "../core/utils.js?v=202701010436";
-import { usernameKey } from "./pulseAccounts.js?v=202701010436";
+import { escapeHTML } from "../core/utils.js?v=202701011440";
+import { usernameKey } from "./pulseAccounts.js?v=202701011440";
 
 export const OFFICIAL_BASE_POSTS = [
   {
@@ -67,7 +67,11 @@ function imageToJpeg(file, quality, layout) {
       URL.revokeObjectURL(url);
       const { width, height, source } = layout(image);
       const canvas = Object.assign(document.createElement("canvas"), { width, height });
-      canvas.getContext("2d").drawImage(image, ...source, 0, 0, width, height);
+      const pen = canvas.getContext("2d");
+      // JPEG has no see-through parts; without this they turn black.
+      pen.fillStyle = "#ffffff";
+      pen.fillRect(0, 0, width, height);
+      pen.drawImage(image, ...source, 0, 0, width, height);
       resolve(canvas.toDataURL("image/jpeg", quality));
     };
     image.src = url;
@@ -216,7 +220,7 @@ export function renderPostCard(post, { directory, accountId = "", canReport = fa
 
   return `
     <article class="pulse-post${official ? " is-official" : ""}" data-post-id="${escapeHTML(post.id)}">
-      ${official ? '<span class="pulse-avatar is-official" aria-hidden="true"><img src="./Logos/lsl-logo-small.webp" alt=""></span>' : avatarMarkup(name, directory.get(post.accountId)?.avatarDataUrl)}
+      ${official ? '<span class="pulse-avatar is-official" aria-hidden="true"><img src="./Logos/lsl-mark.webp" alt=""></span>' : avatarMarkup(name, directory.get(post.accountId)?.avatarDataUrl)}
       <div class="pulse-post-body">
         <p class="pulse-byline">${authorMarkup(name, official ? "" : post.accountId)} <span>${escapeHTML(details)}</span></p>
         ${post.title ? `<h3>${escapeHTML(post.title)}</h3>` : ""}

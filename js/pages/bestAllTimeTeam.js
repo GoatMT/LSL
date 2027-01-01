@@ -1,6 +1,6 @@
-import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701010436";
-import { setupLayout } from "../core/layout.js?v=202701010436";
-import { escapeHTML, initials, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701010436";
+import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701011440";
+import { setupLayout } from "../core/layout.js?v=202701011440";
+import { emptyPage, escapeHTML, initials, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011440";
 
 setupLayout("best-all-time-team.html");
 setDocumentTitle("Best All-Time Team");
@@ -203,7 +203,7 @@ function renderDetails(lineup) {
 function renderPage(data, lookups) {
   const lineups = data.teams || {};
   const lineup = lineups[state.view] || lineups[data.defaultView] || Object.values(lineups)[0];
-  if (!lineup) return statusMessage("empty", "Best team selections are coming soon.");
+  if (!lineup) return emptyPage("Best All-Time Team", "The team could not be loaded. Check your internet and reload the page.");
 
   return `
     <section class="section-panel best-team-hero">

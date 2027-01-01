@@ -1,7 +1,7 @@
-import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701010436";
-import { setupLayout } from "../core/layout.js?v=202701010436";
-import { initShareButtons, renderShareButtons } from "../features/shareLinks.js?v=202701010436";
-import { escapeHTML, getQueryParam, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701010436";
+import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701011440";
+import { setupLayout } from "../core/layout.js?v=202701011440";
+import { initShareButtons, renderShareButtons } from "../features/shareLinks.js?v=202701011440";
+import { emptyPage, escapeHTML, getQueryParam, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011440";
 
 // news.html shows the front page; news.html?id=<article> shows one story.
 setupLayout("news.html");
@@ -9,7 +9,7 @@ setDocumentTitle("News");
 
 const root = document.getElementById("page-root");
 const PAGE_SIZE = 12;
-const LOGO = "./Logos/lsl-logo.png";
+const LOGO = "./Logos/lsl-mark-large.webp";
 
 let articles = [];
 let onThisDay = [];
@@ -301,7 +301,7 @@ async function init() {
   articles = toList(data.articles).sort((a, b) => dateValue(b) - dateValue(a) || Number(b.isLatest === true) - Number(a.isLatest === true));
   onThisDay = findOnThisDay(seasons);
   if (!articles.length) {
-    root.innerHTML = statusMessage("empty", "There is no LSL news to show yet.");
+    root.innerHTML = emptyPage("LSL News", "The news could not be loaded. Check your internet and reload the page.");
     return;
   }
   draw();

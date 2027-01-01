@@ -6,6 +6,7 @@
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { copyToFunctions } from "./copy-to-functions.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const label = (process.argv[2] || "").trim();
@@ -47,3 +48,4 @@ for (const file of files) {
 }
 
 console.log(`Version ${version} written to ${changed} files.`);
+await copyToFunctions();

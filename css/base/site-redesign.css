@@ -117,14 +117,14 @@ body:not(.imt-blue-page) .brand-link {
 
 body:not(.imt-blue-page) .brand-link img {
   display: block;
-  width: 36px;
-  height: 36px;
-  flex: 0 0 36px;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
   aspect-ratio: 1;
   object-fit: contain;
   object-position: center;
-  border: 1px solid var(--ls-border);
-  border-radius: 7px;
+  background: none;
+  border-radius: 0;
 }
 
 body:not(.imt-blue-page) .brand-text strong {

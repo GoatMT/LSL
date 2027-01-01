@@ -1,17 +1,23 @@
-import { firebaseConfigured, firebaseService } from "./firebaseClient.js?v=202701010436";
-import { FIREBASE_VAPID_KEY } from "./firebaseConfig.js?v=202701010436";
+import { firebaseConfigured, firebaseService } from "./firebaseClient.js?v=202701011440";
+import { FIREBASE_VAPID_KEY } from "./firebaseConfig.js?v=202701011440";
 
 // Turns push notifications on or off for this browser.
 //
-//   1. enableNotifications() asks permission, gets a device token from Firebase
-//      and saves it in the pushTokens collection (write-only for browsers).
-//   2. Cloud Functions send to those tokens for league posts, community posts and
-//      League News.
+//   1. setAlert() asks permission, gets a device token from Firebase and saves it
+//      with this device's choices in pushTokens (write-only for browsers).
+//   2. Cloud Functions send to the tokens that asked for that kind of alert.
 //   3. service-worker.js shows the message and opens the right page when tapped.
 //
 // iPhone and iPad only allow this after LSL is added to the Home Screen.
 
 const TOKEN_KEY = "lsl-push-token";
+const CHOICES_KEY = "lsl-push-choices";
+
+// "news" and "funFacts" are also the field names in pushTokens.
+export const ALERT_KINDS = {
+  news: { label: "Posts and news", about: "Official posts, community posts and League News." },
+  funFacts: { label: "Fun facts", about: "One every 15 minutes, day and night. That is 96 a day." },
+};
 
 function isIOS() {
   return /iPad|iPhone|iPod/.test(navigator.userAgent || "") || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -21,11 +27,23 @@ function isInstalled() {
   return navigator.standalone === true || Boolean(window.matchMedia?.("(display-mode: standalone)").matches);
 }
 
-function savedToken() {
+function read(key) {
   try {
-    return localStorage.getItem(TOKEN_KEY) || "";
+    return localStorage.getItem(key) || "";
   } catch {
     return "";
+  }
+}
+
+// What this device gets now. People who turned alerts on before there was a
+// choice only asked for posts and news.
+export function alertChoices() {
+  if (!read(TOKEN_KEY) || globalThis.Notification?.permission !== "granted") return { news: false, funFacts: false };
+  try {
+    const saved = JSON.parse(read(CHOICES_KEY) || "{}");
+    return { news: saved.news !== false, funFacts: saved.funFacts === true };
+  } catch {
+    return { news: true, funFacts: false };
   }
 }
 
@@ -33,21 +51,16 @@ export function notificationState() {
   if (isIOS() && !isInstalled()) return "needs-install";
   if (!("Notification" in window) || !("serviceWorker" in navigator) || !("PushManager" in window)) return "unsupported";
   if (Notification.permission === "denied") return "blocked";
-  return Notification.permission === "granted" && savedToken() ? "on" : "off";
+  return Object.values(alertChoices()).some(Boolean) ? "on" : "off";
 }
 
 export const NOTIFICATION_TEXT = {
-  on: "Alerts are on for this device. You will hear about official posts, community posts and League News.",
-  off: "Get an alert on this device for official posts, community posts and League News.",
+  on: "Choose what this device gets.",
+  off: "Choose what this device gets. Everything is off now.",
   blocked: "Notifications are blocked. Allow them in your browser's site settings, then try again.",
   unsupported: "This browser does not support notifications.",
   "needs-install": "One step first on iPhone and iPad: tap Share, then Add to Home Screen. Open LSL from that new icon and turn alerts on there.",
 };
-
-async function pushTokens() {
-  const { sdk, service } = await firebaseService("firestore");
-  return { sdk, ref: (token) => sdk.doc(service, "pushTokens", token) };
-}
 
 // The service worker, or an error after 10 seconds so the button never hangs.
 function serviceWorkerReady() {
@@ -59,28 +72,35 @@ function serviceWorkerReady() {
   ]);
 }
 
-async function saveToken() {
+async function saveToken(choices) {
   const registration = await serviceWorkerReady();
   const { sdk, service } = await firebaseService("messaging");
   const token = await sdk.getToken(service, { vapidKey: FIREBASE_VAPID_KEY, serviceWorkerRegistration: registration });
   if (!token) throw new Error("Firebase did not return a device token.");
 
-  const store = await pushTokens();
-  await store.sdk.setDoc(store.ref(token), {
+  const store = await firebaseService("firestore");
+  await store.sdk.setDoc(store.sdk.doc(store.service, "pushTokens", token), {
     token,
     platform: isIOS() ? "ios" : /Android/i.test(navigator.userAgent || "") ? "android" : "desktop",
+    news: choices.news,
+    funFacts: choices.funFacts,
     updatedAt: store.sdk.serverTimestamp(),
   });
   localStorage.setItem(TOKEN_KEY, token);
+  localStorage.setItem(CHOICES_KEY, JSON.stringify(choices));
 }
 
-export async function enableNotifications() {
-  const state = notificationState();
-  if (["needs-install", "unsupported", "blocked"].includes(state)) return state;
-  if (!firebaseConfigured()) return "unsupported";
-  if ((await Notification.requestPermission()) !== "granted") return notificationState();
-  await saveToken();
-  return "on";
+// Turns one kind of alert on or off. The other kind stays as it was.
+export async function setAlert(kind, on) {
+  if (!["on", "off"].includes(notificationState()) || !firebaseConfigured()) return;
+  const choices = { ...alertChoices(), [kind]: on };
+  if (on && (await Notification.requestPermission()) !== "granted") return;
+  await saveToken(choices);
+  if (Object.values(choices).some(Boolean)) return;
+
+  const { sdk, service } = await firebaseService("messaging");
+  await sdk.deleteToken(service);
+  localStorage.removeItem(TOKEN_KEY);
 }
 
 // Browsers replace device tokens now and then. Saving the current one on each
@@ -88,15 +108,8 @@ export async function enableNotifications() {
 export async function refreshNotifications() {
   if (notificationState() !== "on") return;
   try {
-    await saveToken();
+    await saveToken(alertChoices());
   } catch (error) {
     console.warn("Could not refresh notifications", error);
   }
-}
-
-export async function disableNotifications() {
-  const { sdk, service } = await firebaseService("messaging");
-  await sdk.deleteToken(service);
-  localStorage.removeItem(TOKEN_KEY);
-  return notificationState();
 }

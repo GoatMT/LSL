@@ -1,5 +1,5 @@
-import { escapeHTML, initials, joinNames } from "../js/core/utils.js?v=202701010436";
-import { renderFormStrip } from "./formStrip.js?v=202701010436";
+import { escapeHTML, initials, joinNames } from "../js/core/utils.js?v=202701011440";
+import { renderFormStrip } from "./formStrip.js?v=202701011440";
 
 export function renderCoachCard(coach, index = null) {
   const rank = Number.isFinite(index) ? index + 1 : "";

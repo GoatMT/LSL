@@ -1,7 +1,7 @@
-import { setupLayout } from "../core/layout.js?v=202701010436";
-import { escapeHTML, getQueryParam, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701010436";
-import { fetchAllPulseAccounts, fetchAllPulsePosts } from "./pulseFirebase.js?v=202701010436";
-import { accountDirectory, avatarMarkup, officialPosts, renderPostCard, renderReply } from "./pulseShared.js?v=202701010436";
+import { setupLayout } from "../core/layout.js?v=202701011440";
+import { emptyPage, escapeHTML, getQueryParam, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011440";
+import { fetchAllPulseAccounts, fetchAllPulsePosts } from "./pulseFirebase.js?v=202701011440";
+import { accountDirectory, avatarMarkup, officialPosts, renderPostCard, renderReply } from "./pulseShared.js?v=202701011440";
 
 // One Pulse account: what it posted, commented on and liked.
 setupLayout("lsl-pulse.html");
@@ -51,7 +51,7 @@ function drawItems() {
 async function init() {
   setDocumentTitle("LSL Pulse Account");
   if (!accountId) {
-    root.innerHTML = statusMessage("empty", "This link does not include a Pulse account.");
+    root.innerHTML = emptyPage("Account not found", "This link does not include a Pulse account.", { href: "./lsl-pulse.html?tab=users", label: "Back to Pulse" });
     return;
   }
   root.innerHTML = statusMessage("loading", "Loading account...");
@@ -63,7 +63,7 @@ async function init() {
   const account = accounts.find((item) => item.id === accountId);
   const name = account?.username || everything.find((item) => item.accountId === accountId)?.author;
   if (!name) {
-    root.innerHTML = `${statusMessage("empty", "That Pulse account was not found.")}<p><a class="button secondary" href="./lsl-pulse.html?tab=users">Back to Pulse</a></p>`;
+    root.innerHTML = emptyPage("Account not found", "We could not find that Pulse account.", { href: "./lsl-pulse.html?tab=users", label: "Back to Pulse" });
     return;
   }
 

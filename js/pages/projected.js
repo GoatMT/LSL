@@ -1,9 +1,9 @@
-import { renderBracketTree } from "../../components/bracketTree.js?v=202701010436";
-import { loadAllSeasons, loadJSON, loadSeasonData } from "../core/dataLoader.js?v=202701010436";
-import { setupLayout } from "../core/layout.js?v=202701010436";
-import { SITE } from "../core/config.js?v=202701010436";
-import { buildPlayerProjections } from "../models/playerProjectionModel.js?v=202701010436";
-import { escapeHTML, initials, leadershipRoleLabel, leadershipRoleShort, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701010436";
+import { renderBracketTree } from "../../components/bracketTree.js?v=202701011440";
+import { loadAllSeasons, loadJSON, loadSeasonData } from "../core/dataLoader.js?v=202701011440";
+import { setupLayout } from "../core/layout.js?v=202701011440";
+import { SITE } from "../core/config.js?v=202701011440";
+import { buildPlayerProjections } from "../models/playerProjectionModel.js?v=202701011440";
+import { emptyPage, escapeHTML, initials, leadershipRoleLabel, leadershipRoleShort, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701011440";
 
 function list(value) {
   return Array.isArray(value) ? value : value && typeof value === "object" ? [value] : [];
@@ -630,7 +630,7 @@ async function init() {
   ]);
 
   if (!projected) {
-    root.innerHTML = statusMessage("empty", `Projected ${SITE.upcomingSeason} details are coming soon.`);
+    root.innerHTML = emptyPage(`Projected ${SITE.upcomingSeason}`, "The projections could not be loaded. Check your internet and reload the page.");
     return;
   }
 
@@ -640,7 +640,7 @@ async function init() {
 
 init().catch((error) => {
   console.error("Could not load LSL projections.", error);
-  root.innerHTML = statusMessage("error", "Player projections could not be loaded. Please check your connection and try again.");
+  root.innerHTML = emptyPage(`Projected ${SITE.upcomingSeason}`, "The projections could not be loaded. Check your internet and reload the page.");
 });
 
 

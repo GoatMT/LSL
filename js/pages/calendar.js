@@ -1,10 +1,10 @@
-import { setupLayout } from "../core/layout.js?v=202701010436";
-import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701010436";
-import { matchToCalendarEvent, parseCalendarDateKey, renderCalendarDownloadButton } from "../features/calendarLinks.js?v=202701010436";
-import { EXPECTED_LEAGUE_DATES } from "../core/seasonDates.js?v=202701010436";
-import { scheduleMatches } from "../models/tournamentData.js?v=202701010436";
-import { getMatchTeams, regularSeasonGameLabel } from "../core/leagueEngine.js?v=202701010436";
-import { escapeHTML, formatDate, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701010436";
+import { setupLayout } from "../core/layout.js?v=202701011440";
+import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701011440";
+import { matchToCalendarEvent, parseCalendarDateKey, renderCalendarDownloadButton } from "../features/calendarLinks.js?v=202701011440";
+import { EXPECTED_LEAGUE_DATES } from "../core/seasonDates.js?v=202701011440";
+import { scheduleMatches } from "../models/tournamentData.js?v=202701011440";
+import { getMatchTeams, regularSeasonGameLabel } from "../core/leagueEngine.js?v=202701011440";
+import { escapeHTML, formatDate, matchesPageHref, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011440";
 
 setupLayout("calendar.html");
 
@@ -93,7 +93,7 @@ function createCalendarEvents(seasons, tournaments = []) {
     event.dateKey = match.date;
     event.timeLabel = match.time || "Time not listed";
     event.label = label;
-    event.href = match.id ? `./game.html?id=${encodeURIComponent(match.id)}&season=${encodeURIComponent(data.year)}` : "./matches.html";
+    event.href = isActivity ? matchesPageHref(data.year, match) : match.id ? `./game.html?id=${encodeURIComponent(match.id)}&season=${encodeURIComponent(data.year)}` : "./matches.html";
     event.score = Number.isFinite(match.homeScore) && Number.isFinite(match.awayScore) ? `${match.homeScore}-${match.awayScore}` : "";
     if (event.score) event.description = `${event.description} Final score: ${event.score}.`;
     return event;
@@ -119,7 +119,7 @@ function createCalendarEvents(seasons, tournaments = []) {
       dateKey: item.isoDate,
       timeLabel: "Time not listed",
       label: "Expected date",
-      href: "./index.html",
+      href: "./signup.html",
       score: "",
       location: "",
     });
@@ -190,7 +190,7 @@ function render(focusSelector = "") {
     date.setDate(start.getDate() + index);
     const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
     const count = eventDays.get(key) || 0;
-    days.push(`<button type="button" class="calendar-day${date.getMonth() !== month ? " is-outside" : ""}${selectedDate === key ? " is-selected" : ""}${key === todayKey ? " is-today" : ""}${count ? " has-events" : ""}" data-calendar-day="${key}" aria-controls="calendar-selected-events" aria-label="${escapeHTML(formatDate(key))}${key === todayKey ? ", today" : ""}${count ? `, ${count} events` : ""}" aria-pressed="${selectedDate === key}"><span>${date.getDate()}</span>${count ? `<small>${count} ${count === 1 ? "event" : "events"}</small>` : ""}</button>`);
+    days.push(`<button type="button" class="calendar-day${date.getMonth() !== month ? " is-outside" : ""}${selectedDate === key ? " is-selected" : ""}${key === todayKey ? " is-today" : ""}${count ? " has-events" : ""}" data-calendar-day="${key}" aria-controls="calendar-selected-events" aria-label="${escapeHTML(formatDate(key))}${key === todayKey ? ", today" : ""}${count ? `, ${count} ${count === 1 ? "event" : "events"}` : ""}" aria-pressed="${selectedDate === key}"><span>${date.getDate()}</span>${count ? `<small>${count} ${count === 1 ? "event" : "events"}</small>` : ""}</button>`);
   }
   const dayEvents = selectedDate ? events.filter((event) => event.dateKey === selectedDate) : monthEvents;
   const download = renderCalendarDownloadButton(events, `lsl-calendar-${filters.year.toLowerCase()}-${filters.division.toLowerCase()}.ics`, "Download filtered calendar (.ics)");

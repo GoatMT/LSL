@@ -1,7 +1,7 @@
-import { loadAllSeasons } from "../core/dataLoader.js?v=202701010436";
-import { computeCombinedPlayerStats, computePlayerStats, getAwards, playerOVR } from "../core/leagueEngine.js?v=202701010436";
-import { setupLayout } from "../core/layout.js?v=202701010436";
-import { escapeHTML, getQueryParam, initials, setDocumentTitle, statusMessage, unique } from "../core/utils.js?v=202701010436";
+import { loadAllSeasons } from "../core/dataLoader.js?v=202701011440";
+import { computeCombinedPlayerStats, computePlayerStats, getAwards, playerOVR } from "../core/leagueEngine.js?v=202701011440";
+import { setupLayout } from "../core/layout.js?v=202701011440";
+import { emptyPage, escapeHTML, getQueryParam, initials, setDocumentTitle, statusMessage, unique } from "../core/utils.js?v=202701011440";
 
 setupLayout("player-card-studio.html");
 
@@ -384,5 +384,5 @@ async function init() {
 
 init().catch((error) => {
   console.error("Could not load the player card studio", error);
-  root.innerHTML = '<section class="section-panel">' + statusMessage("error", "Player Card Studio could not load its verified records. Please try again.") + "</section>";
+  root.innerHTML = emptyPage("Player Card Studio", "The player records could not be loaded. Check your internet and reload the page.");
 });

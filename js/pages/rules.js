@@ -1,6 +1,6 @@
-import { loadJSON } from "../core/dataLoader.js?v=202701010436";
-import { setupLayout } from "../core/layout.js?v=202701010436";
-import { escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701010436";
+import { loadJSON } from "../core/dataLoader.js?v=202701011440";
+import { setupLayout } from "../core/layout.js?v=202701011440";
+import { emptyPage, escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011440";
 
 setupLayout("rules.html");
 setDocumentTitle("Rules");
@@ -308,7 +308,7 @@ async function init() {
     render(data);
   } catch (error) {
     console.error("Could not load rules", error);
-    root.innerHTML = `<section class="section-panel">${statusMessage("error", "Rules are coming soon. Please check back later.")}</section>`;
+    root.innerHTML = emptyPage("LSL Rules", "The rules could not be loaded. Check your internet and reload the page.");
   }
 }
 

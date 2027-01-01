@@ -1,11 +1,11 @@
-import { renderBracketTree } from "../../components/bracketTree.js?v=202701010436";
-import { loadSeasonData } from "../core/dataLoader.js?v=202701010436";
-import { renderFooter } from "../../components/footer.js?v=202701010436";
-import { initGlobalAudioDock } from "../../components/liveAudioDock.js?v=202701010436";
-import { hydrateThemeToggle, renderThemeToggle } from "../core/theme.js?v=202701010436";
-import { controlSelect, escapeHTML, initials, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701010436";
-import { initPageAnimations } from "../core/animations.js?v=202701010436";
-import { asList, normalizeTournamentArchive, playoffRounds, scheduleMatches, tournamentScore, tournamentWinner } from "../models/tournamentData.js?v=202701010436";
+import { renderBracketTree } from "../../components/bracketTree.js?v=202701011440";
+import { loadSeasonData } from "../core/dataLoader.js?v=202701011440";
+import { renderFooter } from "../../components/footer.js?v=202701011440";
+import { initGlobalAudioDock } from "../../components/liveAudioDock.js?v=202701011440";
+import { hydrateThemeToggle, renderThemeToggle } from "../core/theme.js?v=202701011440";
+import { controlSelect, escapeHTML, initials, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011440";
+import { initPageAnimations } from "../core/animations.js?v=202701011440";
+import { asList, normalizeTournamentArchive, playoffRounds, scheduleMatches, tournamentScore, tournamentWinner } from "../models/tournamentData.js?v=202701011440";
 
 document.getElementById("site-navbar").innerHTML = "";
 document.getElementById("site-footer").innerHTML = renderFooter();

@@ -1,11 +1,11 @@
-import { renderFormStrip } from "../../components/formStrip.js?v=202701010436";
-import { SITE } from "../core/config.js?v=202701010436";
-import { loadAllSeasons } from "../core/dataLoader.js?v=202701010436";
-import { renderStartingSevenPanel, setupStartingSevenGraphic } from "../features/teamStartingSeven.js?v=202701010436";
-import { calculateStandings, calculateTeamForm, calculateTeamRecord, computeCombinedPlayerStats, computePlayerStats, getAwards, getNextTeamMatch, isCompletedMatch, playersWithOVR, regularSeasonGameLabel, scoreText, teamOVR, winnerTeamId } from "../core/leagueEngine.js?v=202701010436";
-import { setupLayout } from "../core/layout.js?v=202701010436";
-import { escapeHTML, formatDate, getQueryParam, initials, leadershipRoleLabel, leadershipRoleShort, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701010436";
-import { bindUserCollectionControls, recordRecentlyViewed, renderFollowButton } from "../features/userCollections.js?v=202701010436";
+import { renderFormStrip } from "../../components/formStrip.js?v=202701011440";
+import { SITE } from "../core/config.js?v=202701011440";
+import { loadAllSeasons } from "../core/dataLoader.js?v=202701011440";
+import { renderStartingSevenPanel, setupStartingSevenGraphic } from "../features/teamStartingSeven.js?v=202701011440";
+import { calculateStandings, calculateTeamForm, calculateTeamRecord, computeCombinedPlayerStats, computePlayerStats, getAwards, getNextTeamMatch, isCompletedMatch, playersWithOVR, regularSeasonGameLabel, scoreText, teamOVR, winnerTeamId } from "../core/leagueEngine.js?v=202701011440";
+import { setupLayout } from "../core/layout.js?v=202701011440";
+import { emptyPage, escapeHTML, formatDate, getQueryParam, initials, leadershipRoleLabel, leadershipRoleShort, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011440";
+import { bindUserCollectionControls, recordRecentlyViewed, renderFollowButton } from "../features/userCollections.js?v=202701011440";
 
 setupLayout("teams.html");
 
@@ -535,7 +535,7 @@ function render(allData) {
   const data = findTeamSeason(allData, requestedTeamId, state.season);
   if (!requestedTeamId || !data) {
     setDocumentTitle("Team Profile");
-    root.innerHTML = `<section class="section-panel">${statusMessage("empty", "Team profile not found. Open a team from the Teams page.")}</section>`;
+    root.innerHTML = emptyPage("Team not found", "We could not find that team. The link may be old.", { href: "./teams.html", label: "See all teams" });
     return;
   }
 

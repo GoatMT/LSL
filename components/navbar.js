@@ -1,8 +1,8 @@
-import { NAV_GROUPS, NAV_LINKS, SITE } from "../js/core/config.js?v=202701010436";
-import { loadAllSeasons } from "../js/core/dataLoader.js?v=202701010436";
-import { computeCoachSummary, computeCombinedPlayerStats, regularSeasonGameLabel } from "../js/core/leagueEngine.js?v=202701010436";
-import { escapeHTML } from "../js/core/utils.js?v=202701010436";
-import { hydrateThemeToggle, renderThemeToggle } from "../js/core/theme.js?v=202701010436";
+import { NAV_GROUPS, NAV_LINKS, SITE } from "../js/core/config.js?v=202701011440";
+import { loadAllSeasons } from "../js/core/dataLoader.js?v=202701011440";
+import { computeCoachSummary, computeCombinedPlayerStats, getMatchTeams, regularSeasonGameLabel } from "../js/core/leagueEngine.js?v=202701011440";
+import { escapeHTML, formatDate, matchesPageHref } from "../js/core/utils.js?v=202701011440";
+import { hydrateThemeToggle, renderThemeToggle } from "../js/core/theme.js?v=202701011440";
 
 const MAIN_NAV_ORDER = ["index.html", "news.html", "lsl-pulse.html", "season-recap.html", "projected.html", "free-agents.html", "all-time.html"];
 const MAIN_NAV_HREFS = new Set(MAIN_NAV_ORDER);
@@ -60,22 +60,40 @@ export function renderNavbar(activeHref = "") {
   `;
 }
 
-function buildSearchIndex(seasons) {
+// Words people may type for a page that are not in its name.
+const PAGE_WORDS = {
+  "signup.html": "combine day registration register jersey",
+  "transactions.html": "transactions transfers moves",
+  "lsl-pulse.html": "posts alerts notifications fun facts",
+  "matches.html": "scores results schedule games",
+  "videos.html": "videos photos clips",
+  "tournament.html": "imst imt tournament",
+};
+
+// Lower case without accents, dots or apostrophes, so "shifa fc" finds "Shifa F.C.".
+function searchText(text) {
+  return String(text).normalize("NFKD").replace(/[\u0300-\u036f.'’]/g, "").toLowerCase().trim();
+}
+
+export function buildSearchIndex(allSeasons) {
+  // Teams and games list the newest season first. Player and coach totals need the normal order.
+  const seasons = [...allSeasons].sort((a, b) => Number(b.year) - Number(a.year));
   const pages = NAV_LINKS.map((link) => ({
     type: "Page",
     title: link.label,
     subtitle: "Website section",
     href: `./${link.href}`,
+    words: PAGE_WORDS[link.href],
   }));
 
-  const players = computeCombinedPlayerStats(seasons).map((player) => ({
+  const players = computeCombinedPlayerStats(allSeasons).map((player) => ({
     type: "Player",
     title: player.name,
     subtitle: `${player.division || "Division TBA"} | ${player.position || "Field"}`,
     href: `./player.html?id=${player.id}`,
   }));
 
-  const coaches = computeCoachSummary(seasons).map((coach) => ({
+  const coaches = computeCoachSummary(allSeasons).map((coach) => ({
     type: "Coach",
     title: coach.name,
     subtitle: `${coach.division || "Seniors"} | Coach`,
@@ -95,12 +113,17 @@ function buildSearchIndex(seasons) {
     });
   });
 
-  const matches = seasons.flatMap((season) => (season.matches || []).filter((match) => match.id).map((match) => ({
-    type: "Match",
-    title: `${match.homeTeamName || match.homeTeamId || "Team TBA"} vs ${match.awayTeamName || match.awayTeamId || "Team TBA"}`,
-    subtitle: `${season.year} | ${match.division || "Seniors"} | ${regularSeasonGameLabel(season.matches, match)} | ${match.date || match.weekLabel || "Date TBA"}`,
-    href: `./game.html?season=${encodeURIComponent(season.year)}&id=${encodeURIComponent(match.id || "")}`,
-  })));
+  const matches = seasons.flatMap((season) => (season.matches || []).filter((match) => match.id).map((match) => {
+    const { home, away } = getMatchTeams(season, match);
+    const about = [season.year, match.division || "Seniors", regularSeasonGameLabel(season.matches, match), formatDate(match.date)];
+    const isEvent = Boolean(match.activityTitle);
+    return {
+      type: isEvent ? "Event" : "Match",
+      title: isEvent ? match.activityTitle : `${home?.name || match.homeTeamName || "Team TBA"} vs ${away?.name || match.awayTeamName || "Team TBA"}`,
+      subtitle: [...new Set(about)].filter((part) => part !== match.activityTitle).join(" | "),
+      href: isEvent ? matchesPageHref(season.year, match) : `./game.html?season=${encodeURIComponent(season.year)}&id=${encodeURIComponent(match.id)}`,
+    };
+  }));
   const tournaments = seasons.flatMap((season) => {
     const event = season.tournament?.event;
     return event?.name ? [{
@@ -117,7 +140,24 @@ function buildSearchIndex(seasons) {
     { title: "LSL Cup Records", subtitle: "Cup winners and championship history" },
   ].map((record) => ({ ...record, type: "Record", href: "./records.html" }));
 
-  return [...pages, ...players, ...coaches, ...teamMap.values(), ...matches, ...tournaments, ...records];
+  return [...pages, ...players, ...coaches, ...teamMap.values(), ...matches, ...tournaments, ...records].map((item) => ({
+    ...item,
+    name: searchText(item.title),
+    text: searchText(`${item.type} ${item.title} ${item.subtitle} ${item.words || ""}`),
+  }));
+}
+
+// Everything that has all the typed words. Names that start with them come first,
+// then names with a word that starts with them.
+export function searchIndexFor(index, query) {
+  const typed = searchText(query);
+  const words = typed.split(/\s+/);
+  const rank = (item) => (item.name.startsWith(typed) ? 0 : ` ${item.name}`.includes(` ${typed}`) ? 1 : ` ${item.text}`.includes(` ${typed}`) ? 2 : 3);
+  return index
+    .filter((item) => words.every((word) => item.text.includes(word)))
+    .map((item) => ({ item, place: rank(item) }))
+    .sort((a, b) => a.place - b.place)
+    .map(({ item }) => item);
 }
 
 function renderSearchResults(items, query) {
@@ -220,7 +260,7 @@ export function hydrateNavbar() {
 
   const renderCurrentSearch = () => {
     const query = searchInput?.value.trim().toLowerCase() || "";
-    const matches = searchIndex.filter((item) => `${item.type} ${item.title} ${item.subtitle}`.toLowerCase().includes(query));
+    const matches = searchIndexFor(searchIndex, query);
     if (searchResults) searchResults.innerHTML = renderSearchResults(matches, query);
   };
 

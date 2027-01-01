@@ -1,5 +1,5 @@
-import { DATA_FILES, SITE } from "./config.js?v=202701010436";
-import { slugify } from "./utils.js?v=202701010436";
+import { DATA_FILES, SITE } from "./config.js?v=202701011440";
+import { slugify } from "./utils.js?v=202701011440";
 
 let playerAliasCache;
 const DATA_CACHE_VERSION = "20261206-data-availability1";
@@ -121,6 +121,17 @@ async function fetchJSON(path, optional = true) {
     return await request;
   } finally {
     jsonRequests.delete(path);
+  }
+}
+
+// For the alert sender, which keeps running between sends and needs fresh scores.
+export function clearDataCache() {
+  [jsonCache, seasonCache, allSeasonsCache].forEach((cache) => cache.clear());
+  playerAliasCache = undefined;
+  try {
+    Object.keys(sessionStorage).filter((key) => key.startsWith("lsl-data:")).forEach((key) => sessionStorage.removeItem(key));
+  } catch {
+    // No session storage here, so nothing is saved in it.
   }
 }
 

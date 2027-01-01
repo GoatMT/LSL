@@ -1,8 +1,8 @@
-import { loadSeasonData } from "../core/dataLoader.js?v=202701010436";
-import { calculateStandings, computePlayerStats, isCompletedMatch, winnerTeamId } from "../core/leagueEngine.js?v=202701010436";
-import { setupLayout } from "../core/layout.js?v=202701010436";
-import { SITE } from "../core/config.js?v=202701010436";
-import { controlSelect, escapeHTML, formatPercent, initials, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701010436";
+import { loadSeasonData } from "../core/dataLoader.js?v=202701011440";
+import { calculateStandings, computePlayerStats, isCompletedMatch, winnerTeamId } from "../core/leagueEngine.js?v=202701011440";
+import { setupLayout } from "../core/layout.js?v=202701011440";
+import { SITE } from "../core/config.js?v=202701011440";
+import { controlSelect, escapeHTML, formatPercent, initials, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701011440";
 
 setupLayout("advanced-stats.html");
 setDocumentTitle("Advanced Stats");

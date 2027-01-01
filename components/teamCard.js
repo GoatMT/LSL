@@ -1,7 +1,7 @@
-import { escapeHTML, initials, leadershipRoleLabel, leadershipRoleShort, teamProfileHref } from "../js/core/utils.js?v=202701010436";
-import { teamOVR } from "../js/core/leagueEngine.js?v=202701010436";
-import { teamCodeForTeam } from "../js/core/teamNames.js?v=202701010436";
-import { renderFormStrip } from "./formStrip.js?v=202701010436";
+import { escapeHTML, initials, leadershipRoleLabel, leadershipRoleShort, teamProfileHref } from "../js/core/utils.js?v=202701011440";
+import { teamOVR } from "../js/core/leagueEngine.js?v=202701011440";
+import { teamCodeForTeam } from "../js/core/teamNames.js?v=202701011440";
+import { renderFormStrip } from "./formStrip.js?v=202701011440";
 
 function teamMark(team) {
   const logoStyle = team.logoBg ? ` style="--logo-bg: ${escapeHTML(team.logoBg)}"` : "";

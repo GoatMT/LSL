@@ -96,6 +96,21 @@ export function statusMessage(type, message) {
   return `<div class="${escapeHTML(type)}-state">${escapeHTML(message)}</div>`;
 }
 
+// The whole page when there is nothing to show: a heading, what to do, and a way back.
+export function emptyPage(title, message, link = { href: "./index.html", label: "Go to the home page" }) {
+  return `
+    <section class="section-panel empty-page">
+      <h1>${escapeHTML(title)}</h1>
+      <p>${escapeHTML(message)}</p>
+      <p><a class="button primary" href="${escapeHTML(link.href)}">${escapeHTML(link.label)}</a></p>
+    </section>`;
+}
+
+// The Matches page, open on one matchday.
+export function matchesPageHref(season, { division = "Seniors", date = "" } = {}) {
+  return `./matches.html?${new URLSearchParams({ season, division, ...(date && { date }) })}`;
+}
+
 export function joinNames(items = [], fallback = "None listed") {
   const names = items.filter(Boolean);
   return names.length ? names.join(", ") : fallback;

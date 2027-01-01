@@ -1,11 +1,11 @@
-import { renderFormStrip } from "../../components/formStrip.js?v=202701010436";
-import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701010436";
-import { buildPlayerCareer, computeCombinedPlayerStats, getAwards, getCurrentPlayer, playerOVR } from "../core/leagueEngine.js?v=202701010436";
-import { setupLayout } from "../core/layout.js?v=202701010436";
-import { escapeHTML, formatDate, getQueryParam, initials, setDocumentTitle, statusMessage, teamProfileHref, unique } from "../core/utils.js?v=202701010436";
-import { bindUserCollectionControls, recordRecentlyViewed, renderFollowButton } from "../features/userCollections.js?v=202701010436";
-import { buildInterMadrasahRows, buildPlayerGames, groupByOpponent } from "../models/playerHistory.js?v=202701010436";
-import { SCOUTING_PLAYSTYLES } from "../models/scoutingReports.js?v=202701010436";
+import { renderFormStrip } from "../../components/formStrip.js?v=202701011440";
+import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701011440";
+import { buildPlayerCareer, computeCombinedPlayerStats, getAwards, getCurrentPlayer, playerOVR } from "../core/leagueEngine.js?v=202701011440";
+import { setupLayout } from "../core/layout.js?v=202701011440";
+import { emptyPage, escapeHTML, formatDate, getQueryParam, initials, setDocumentTitle, statusMessage, teamProfileHref, unique } from "../core/utils.js?v=202701011440";
+import { bindUserCollectionControls, recordRecentlyViewed, renderFollowButton } from "../features/userCollections.js?v=202701011440";
+import { buildInterMadrasahRows, buildPlayerGames, groupByOpponent } from "../models/playerHistory.js?v=202701011440";
+import { SCOUTING_PLAYSTYLES } from "../models/scoutingReports.js?v=202701011440";
 
 setupLayout("players.html");
 
@@ -231,7 +231,7 @@ async function init() {
 
   if (!profile) {
     setDocumentTitle("Player Profile");
-    root.innerHTML = `<section class="section-panel">${statusMessage("empty", "We could not find that player.")}<p><a class="button primary" href="./players.html">See all players</a></p></section>`;
+    root.innerHTML = emptyPage("Player not found", "We could not find that player. The link may be old.", { href: "./players.html", label: "See all players" });
     return;
   }
 

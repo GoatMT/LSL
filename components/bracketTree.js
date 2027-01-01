@@ -1,4 +1,4 @@
-import { escapeHTML } from "../js/core/utils.js?v=202701010436";
+import { escapeHTML } from "../js/core/utils.js?v=202701011440";
 
 // Lays out knockout rounds as a tree: every game sits halfway between the two
 // games that feed it, with a line from each. Used by all playoff brackets.

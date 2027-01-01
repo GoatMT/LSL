@@ -1,11 +1,12 @@
-import { setupLayout } from "../core/layout.js?v=202701010436";
-import { escapeHTML, getQueryParam, setDocumentTitle } from "../core/utils.js?v=202701010436";
-import { createPulseCloudStore, fetchAllPulseAccounts } from "./pulseFirebase.js?v=202701010436";
-import { accountErrorMessage, passwordProblem, signUpProblem, usernameKey } from "./pulseAccounts.js?v=202701010436";
-import { disableNotifications, enableNotifications, NOTIFICATION_TEXT, notificationState, refreshNotifications } from "./pulseNotifications.js?v=202701010436";
+import { setupLayout } from "../core/layout.js?v=202701011440";
+import { escapeHTML, getQueryParam, setDocumentTitle } from "../core/utils.js?v=202701011440";
+import { startFunFacts } from "../features/funFactCard.js?v=202701011440";
+import { createPulseCloudStore, fetchAllPulseAccounts } from "./pulseFirebase.js?v=202701011440";
+import { accountErrorMessage, passwordProblem, signUpProblem, usernameKey } from "./pulseAccounts.js?v=202701011440";
+import { ALERT_KINDS, alertChoices, NOTIFICATION_TEXT, notificationState, refreshNotifications, setAlert } from "./pulseNotifications.js?v=202701011440";
 import {
   accountDirectory, avatarMarkup, compressImageToDataUrl, compressImageToSquareDataUrl, icon, officialPosts, pulseProfileHref, rankedReplies, renderPostCard, renderReply,
-} from "./pulseShared.js?v=202701010436";
+} from "./pulseShared.js?v=202701011440";
 
 setupLayout("lsl-pulse.html");
 setDocumentTitle("LSL Pulse");
@@ -118,6 +119,7 @@ function renderSide(side) {
   return `
     <section class="pulse-column is-${side}" id="pulse-side-${side}" aria-labelledby="pulse-title-${side}">
       <header class="pulse-column-head"><h2 id="pulse-title-${side}">${title}</h2><p>${about}</p></header>
+      ${side === "league" ? '<div data-fun-fact hidden></div>' : ""}
       ${renderComposer(side)}
       ${side === "users" ? '<div class="pulse-join" data-join><p>Want to join in?</p><button type="button" class="button primary small" data-open-account data-mode="signup">Sign up</button><button type="button" class="button secondary small" data-open-account data-mode="login">Log in</button></div>' : ""}
       <div class="pulse-feed" data-feed="${side}"></div>
@@ -159,7 +161,7 @@ function renderFrame() {
       <header><h2 id="pulse-alerts-title">Alerts</h2><button type="button" class="pulse-close" data-close aria-label="Close alerts">${icon("close")}</button></header>
       <div class="pulse-alerts-body">
         <p data-notify-text role="status"></p>
-        <button type="button" class="button primary" data-notify></button>
+        ${Object.entries(ALERT_KINDS).map(([kind, { label, about }]) => `<label class="pulse-alert-row"><span><strong>${label}</strong><small>${about}</small></span><input type="checkbox" role="switch" data-alert-kind="${kind}"></label>`).join("")}
       </div>
     </dialog>
 
@@ -262,7 +264,7 @@ function drawAccount() {
     ? `${avatarMarkup(account.username, account.avatarDataUrl, "small")}<span>${escapeHTML(account.username)}</span>`
     : "<span>Log in</span>";
   composer("users").querySelector("[data-composer-avatar]").innerHTML = avatarMarkup(account?.username || "?", account?.avatarDataUrl);
-  composer("league").querySelector("[data-composer-avatar]").innerHTML = '<span class="pulse-avatar is-official" aria-hidden="true"><img src="./Logos/lsl-logo-small.webp" alt=""></span>';
+  composer("league").querySelector("[data-composer-avatar]").innerHTML = '<span class="pulse-avatar is-official" aria-hidden="true"><img src="./Logos/lsl-mark.webp" alt=""></span>';
   composer("users").hidden = !account;
   composer("league").hidden = !account?.reporter;
   $("[data-join]").hidden = Boolean(account);
@@ -545,17 +547,23 @@ function drawNotifications() {
   $("[data-open-alerts]").innerHTML = `${icon("bell")}<span>${on ? "Alerts on" : "Get alerts"}</span>`;
   $("[data-open-alerts]").classList.toggle("is-on", on);
   $("[data-notify-text]").textContent = NOTIFICATION_TEXT[status];
-  const button = $("[data-notify]");
-  button.hidden = !["on", "off"].includes(status);
-  button.textContent = on ? "Turn off alerts" : "Turn on alerts";
+  const choices = alertChoices();
+  root.querySelectorAll("[data-alert-kind]").forEach((input) => {
+    input.checked = choices[input.dataset.alertKind];
+    input.closest("label").hidden = !["on", "off"].includes(status);
+  });
 }
 
-async function toggleNotifications() {
-  const button = $("[data-notify]");
-  button.disabled = true;
-  await attempt(notificationState() === "on" ? disableNotifications : enableNotifications, "Notifications could not be changed. Please try again later.");
-  button.disabled = false;
+async function toggleNotifications(input) {
+  const { alertKind: kind } = input.dataset;
+  const on = input.checked;
+  const switches = [...root.querySelectorAll("[data-alert-kind]")];
+  switches.forEach((item) => { item.disabled = true; });
+  const saved = await attempt(() => setAlert(kind, on), "Alerts could not be changed. Please try again later.");
+  switches.forEach((item) => { item.disabled = false; });
+  input.focus();
   drawNotifications();
+  if (saved && alertChoices()[kind] === on) toast(`${ALERT_KINDS[kind].label}: alerts ${on ? "on" : "off"}.`);
 }
 
 // ---------- Events ----------
@@ -573,7 +581,6 @@ const clicks = {
   "[data-mode]": (button) => switchForm(button.dataset.mode),
   "[data-close]": (button) => button.closest("dialog").close(),
   "[data-photo-remove]": (button) => setPhoto(button.closest("form"), ""),
-  "[data-notify]": toggleNotifications,
   "[data-open-comments]": (button) => openComments(button.closest("[data-post-id]").dataset.postId),
   "[data-logout]": () => {
     $("[data-account]").close();
@@ -621,6 +628,7 @@ function bindEvents() {
     else if (event.target.matches("[data-account-form]")) submitAccount(event.target);
   });
   root.addEventListener("change", (event) => {
+    if (event.target.matches("[data-alert-kind]")) toggleNotifications(event.target);
     const file = event.target.files?.[0];
     if (!file) return;
     if (event.target.matches("[data-avatar-input]")) changePhoto(file);
@@ -649,6 +657,7 @@ async function init() {
   drawNotifications();
   drawFeeds();
   beat();
+  startFunFacts($("[data-fun-fact]"), { onNew: beat });
   refreshNotifications();
 
   store = await createPulseCloudStore({

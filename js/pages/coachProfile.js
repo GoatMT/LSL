@@ -1,10 +1,10 @@
-import { renderCoachCareerTable } from "../../components/careerTable.js?v=202701010436";
-import { renderFormStrip } from "../../components/formStrip.js?v=202701010436";
-import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701010436";
-import { COACH_GRADE_SCALE, decorateCoachGrade } from "../models/coachRatings.js?v=202701010436";
-import { buildCoachCareer, calculateCoachForm, computeCoachSummary, getCurrentCoach, getNextTeamMatch } from "../core/leagueEngine.js?v=202701010436";
-import { setupLayout } from "../core/layout.js?v=202701010436";
-import { escapeHTML, formatDate, getQueryParam, initials, setDocumentTitle, statusMessage, unique } from "../core/utils.js?v=202701010436";
+import { renderCoachCareerTable } from "../../components/careerTable.js?v=202701011440";
+import { renderFormStrip } from "../../components/formStrip.js?v=202701011440";
+import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701011440";
+import { COACH_GRADE_SCALE, decorateCoachGrade } from "../models/coachRatings.js?v=202701011440";
+import { buildCoachCareer, calculateCoachForm, computeCoachSummary, getCurrentCoach, getNextTeamMatch } from "../core/leagueEngine.js?v=202701011440";
+import { setupLayout } from "../core/layout.js?v=202701011440";
+import { emptyPage, escapeHTML, formatDate, getQueryParam, initials, setDocumentTitle, statusMessage, unique } from "../core/utils.js?v=202701011440";
 
 setupLayout("coaches.html");
 
@@ -91,7 +91,7 @@ async function init() {
 
   if (!id || !summaryBase) {
     setDocumentTitle("Coach Profile");
-    root.innerHTML = `<section class="section-panel">${statusMessage("empty", "Coach profile not found. Check the coach ID in the URL.")}</section>`;
+    root.innerHTML = emptyPage("Coach not found", "We could not find that coach. The link may be old.", { href: "./coaches.html", label: "See all coaches" });
     return;
   }
 

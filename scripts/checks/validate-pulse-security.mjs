@@ -52,6 +52,7 @@ assert.match(rules, /match \/pulseAdmins\/\{uid\}[\s\S]*?allow list, write: if f
 assert.match(rules, /match \/pulseReporters\/\{uid\}[\s\S]*?allow list, write: if false;/, "nobody can make themselves a reporter");
 assert.match(rules, /match \/officialPosts\/\{postId\} \{\s*allow read: if true;\s*allow create: if isReporter\(\)/, "only reporters publish official posts");
 assert.match(functions, /onOfficialPostCreated[\s\S]*?if \(!post\?\.alert\) return;/);
+assert.match(rules, /match \/pushTokens\/\{token\} \{\s*allow read, delete: if false;/, "device tokens stay private");
 assert.equal((rules.match(/\{/g) || []).length, (rules.match(/\}/g) || []).length, "rules braces balance");
 assert.doesNotMatch(`${store}\n${admin}`, /pinHash|ADMIN_PASSPHRASE/);
 assert.match(functions, /permission-denied", "A league admin account is required/);

@@ -118,5 +118,24 @@ for (const match of appShell.matchAll(/["'](\.\/[^"']+)["']/g)) {
   await checkFile(match[1], rootPage, "service-worker app shell");
 }
 
+// Every page saved for offline use also needs its styles and all the code it imports.
+const saved = new Set([...appShell.matchAll(/["']\.\/([^"'?]+)/g)].map((match) => match[1]));
+async function withImports(file, found = new Set()) {
+  if (found.has(file)) return found;
+  found.add(file);
+  const code = await readFile(resolve(siteRoot, file), "utf8");
+  for (const match of code.matchAll(/(?:from|import)\s*\(?\s*["'](\.[^"'?]+)/g)) {
+    await withImports(relative(siteRoot, resolve(siteRoot, file, "..", match[1])).replaceAll("\\", "/"), found);
+  }
+  return found;
+}
+for (const page of [...saved].filter((file) => file.endsWith(".html"))) {
+  const html = await readFile(resolve(siteRoot, page), "utf8");
+  for (const match of html.matchAll(/(?:src|href)=["']\.\/([^"'?]+\.(?:js|css))["'?]/g)) {
+    const needed = match[1].endsWith(".js") ? await withImports(match[1]) : [match[1]];
+    for (const file of needed) if (!saved.has(file)) failures.push(`${page} works offline only if service-worker.js also saves ${file}`);
+  }
+}
+
 assert.deepEqual(failures, [], failures.slice(0, 50).join("\n"));
 console.log(`Local asset checks passed: ${rootPages.length} root pages, ${checked.size} file references, ${mediaQueue.size} media references, and service-worker app shell.`);
