@@ -1,24 +1,31 @@
-import { setupLayout } from "../core/layout.js?v=202701011535";
-import { escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011535";
-import { createLeagueAdminClient } from "../pulse/leagueAdmin.js?v=202701011535";
+import { setupLayout } from "../core/layout.js?v=202701011559";
+import { escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011559";
+import { loadSeasonData } from "../core/dataLoader.js?v=202701011559";
+import { COUNTDOWN_KINDS, countdownAlert, countdownSeason } from "../models/countdownAlert.js?v=202701011559";
+import { createLeagueAdminClient } from "../pulse/leagueAdmin.js?v=202701011559";
 
-// League tools. Entering scores works for anyone running the site's files;
+// League tools. Entering scores works for anyone running the site's files.
+// The emergency alert is only for GoatMT: firestore.rules refuses everyone else.
+//
 // Pulse account tools need a real admin sign-in, checked again by the
 // pulseAdmin Cloud Function on every action.
 setupLayout("admin.html");
 setDocumentTitle("LSL Admin");
 
 const root = document.getElementById("page-root");
-const state = { ready: false, isAdmin: false, email: "", accounts: null, message: "", error: "" };
+const state = { ready: false, isAdmin: false, isOwner: false, email: "", accounts: null, accountsOff: false, message: "", error: "", kind: "seasonStart", matches: null, request: null, requestError: "" };
 let admin = null;
+let stopRequests = null;
+
+const WAIT_MS = 6 * 60 * 60 * 1000; // the sender ignores requests older than this
+const RUN_PAGE = "https://github.com/GoatMT/LSL/actions/workflows/notifications.yml";
 
 const SETUP_ERRORS = {
-  "auth/invalid-credential": "That email and password do not match.",
+  "auth/invalid-credential": "That name and password do not match.",
   "auth/too-many-requests": "Too many tries. Wait a few minutes, then try again.",
   "auth/operation-not-allowed": "Email sign-in is not switched on in Firebase yet. See docs/guides/PULSE-SETUP.md.",
   "auth/configuration-not-found": "Email sign-in is not switched on in Firebase yet. See docs/guides/PULSE-SETUP.md.",
-  "functions/not-found": "The Pulse server functions are not published yet. See docs/guides/PULSE-SETUP.md.",
-  "functions/internal": "The Pulse server functions did not answer. Check that they are published.",
+  "permission-denied": "Firebase did not allow that. Publish the newest firestore.rules, then try again.",
 };
 const problem = (error) => SETUP_ERRORS[error?.code] || error?.message || "Something went wrong.";
 
@@ -29,13 +36,62 @@ function joined(ms) {
 function renderSignIn() {
   return `
     <form class="admin-form" data-sign-in>
-      <label>Admin email<input name="email" type="email" autocomplete="username" required></label>
+      <label>Pulse username or admin email<input name="email" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
       <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
       <button type="submit" class="button primary">Sign in</button>
     </form>`;
 }
 
+function renderRequest() {
+  const request = state.request;
+  if (state.requestError) return `<p class="admin-note is-bad" role="alert">${escapeHTML(state.requestError)}</p>`;
+  if (!request) return "";
+  const time = (ms) => new Date(ms).toLocaleString("en-CA", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  if (request.problem) return `<p class="admin-note is-bad" role="status">${escapeHTML(request.problem)}</p>`;
+  if (request.sentAtMs) return `<p class="admin-note is-good" role="status">Last alert sent ${time(request.sentAtMs)} to ${request.devices} device${request.devices === 1 ? "" : "s"}.</p>`;
+  if (!isWaiting()) return `<p class="admin-note is-bad" role="status">The alert from ${time(request.createdAtMs)} was never sent. Check the runs on GitHub, then try again.</p>`;
+  return `
+    <div class="admin-note emergency-waiting" role="status">
+      <strong>Waiting for GitHub to send it</strong>
+      <p>It usually goes out within 5 to 15 minutes. To send it now, open GitHub, press <b>Run workflow</b>, untick the test box and press the green button.</p>
+      <a class="button secondary small" href="${RUN_PAGE}" target="_blank" rel="noopener noreferrer">Send it now on GitHub</a>
+    </div>`;
+}
+
+const isWaiting = () => Boolean(state.request && !state.request.sentAtMs && !state.request.problem && Date.now() - state.request.createdAtMs < WAIT_MS);
+
+function renderEmergency() {
+  const alerts = Object.fromEntries(Object.keys(COUNTDOWN_KINDS).map((kind) => [kind, countdownAlert(kind, state.matches)]));
+  const chosen = alerts[state.kind];
+  const why = { nextGame: "No upcoming game is on the schedule yet.", seasonStart: "The season has already started." };
+  return `
+    <section class="section-panel emergency" aria-labelledby="emergency-title">
+      <div class="emergency-copy">
+        <h2 id="emergency-title">Emergency alert</h2>
+        <p>Sends one notification to every device that has alerts on. Only GoatMT can use this.</p>
+        <form data-emergency>
+          <fieldset>
+            <legend>What should it say?</legend>
+            ${Object.entries(COUNTDOWN_KINDS).map(([kind, label]) => `
+              <label class="emergency-choice"><input type="radio" name="kind" value="${kind}"${kind === state.kind ? " checked" : ""}${alerts[kind] ? "" : " disabled"}><span>${label}${alerts[kind] ? "" : `<small>${why[kind]}</small>`}</span></label>`).join("")}
+          </fieldset>
+          <button type="submit" class="button emergency-send"${chosen && !isWaiting() ? "" : " disabled"}>${isWaiting() ? "Alert is on its way" : "Send emergency alert"}</button>
+        </form>
+      </div>
+      <div class="emergency-side">
+        ${chosen ? `
+          <figure class="emergency-preview">
+            <img src="./Logos/icons/icon-96.png" alt="" width="44" height="44">
+            <div><strong>${escapeHTML(chosen.title)}</strong><p>${escapeHTML(chosen.body)}</p></div>
+            <figcaption>How it will look</figcaption>
+          </figure>` : ""}
+        ${renderRequest()}
+      </div>
+    </section>`;
+}
+
 function renderAccounts() {
+  if (state.accountsOff) return "<p>Account tools need Firebase's paid plan, which this site does not use. Everything else works without it.</p>";
   if (!state.accounts) return state.error ? "" : statusMessage("loading", "Loading accounts...");
   const options = state.accounts.map((account) => `<option value="${escapeHTML(account.id)}">${escapeHTML(account.username)}</option>`).join("");
   return `
@@ -73,22 +129,28 @@ function render() {
     ? statusMessage("loading", "Connecting...")
     : !admin
       ? statusMessage("error", "Could not connect to Firebase. Check your internet and reload.")
-      : state.isAdmin ? renderAccounts() : renderSignIn();
-  root.innerHTML = `
-    <header class="admin-head"><h1>LSL Admin</h1><p>Tools for running the league site.</p></header>
+      : state.isAdmin ? renderAccounts() : state.isOwner ? "" : renderSignIn();
+  const signedIn = state.isAdmin || state.isOwner;
+  const showPanel = !state.isOwner || state.isAdmin;
+  const notes = `<p class="admin-note is-good" role="status">${escapeHTML(state.message)}</p><p class="admin-note is-bad" role="alert">${escapeHTML(state.error)}</p>`;
+  const score = `
     <section class="section-panel admin-tool">
       <div><h2>Enter a score</h2><p>Fill in a result with goals and assists, then save it into the site's match file. Standings and player totals update by themselves.</p></div>
       <a class="button primary" href="./score-entry.html">Open score entry</a>
-    </section>
-    <section class="section-panel">
-      <div class="section-head compact-head">
-        <div><h2>Pulse accounts</h2><p>${state.isAdmin ? `Signed in as ${escapeHTML(state.email)}` : "Sign in to reset passwords or remove logins."}</p></div>
-        ${state.isAdmin ? '<div class="admin-actions"><button type="button" class="button secondary small" data-refresh>Refresh</button><button type="button" class="button secondary small" data-sign-out>Sign out</button></div>' : ""}
-      </div>
-      <p class="admin-note is-good" role="status">${escapeHTML(state.message)}</p>
-      <p class="admin-note is-bad" role="alert">${escapeHTML(state.error)}</p>
-      ${pulse}
     </section>`;
+  const panel = showPanel ? `<section class="section-panel">
+      <div class="section-head compact-head">
+        <div><h2>${state.isAdmin ? "Pulse accounts" : "Sign in"}</h2><p>${state.isAdmin ? "Reset passwords or remove logins." : "GoatMT: use your LSL Pulse username and password to send an emergency alert. Other admins: use your admin email."}</p></div>
+        ${state.isAdmin && !state.accountsOff ? '<button type="button" class="button secondary small" data-refresh>Refresh</button>' : ""}
+      </div>
+      ${signedIn ? "" : notes}
+      ${pulse}
+    </section>` : "";
+  root.innerHTML = `
+    <header class="admin-head"><div><h1>LSL Admin</h1><p>Tools for running the league site.</p></div>${signedIn ? `<div class="admin-who"><span>Signed in as <strong>${escapeHTML(state.email)}</strong></span><button type="button" class="button secondary small" data-sign-out>Sign out</button></div>` : ""}</header>
+    ${signedIn ? notes : ""}
+    ${state.isOwner ? renderEmergency() : ""}
+    ${signedIn ? score + panel : panel + score}`;
 }
 
 // Runs one admin action, then shows what happened.
@@ -111,7 +173,49 @@ const act = (action, input = {}) => admin.call("pulseAdmin", { action, ...input 
 const nameOf = (id) => state.accounts.find((account) => account.id === id)?.username || id;
 
 async function loadAccounts() {
-  state.accounts = (await act("list")).accounts;
+  try {
+    state.accounts = (await act("list")).accounts;
+    state.accountsOff = false;
+  } catch (error) {
+    // The account programs are not published, which is normal on the free plan.
+    if (!["functions/not-found", "functions/internal"].includes(error?.code)) throw error;
+    state.accountsOff = true;
+  }
+}
+
+// Shows whether the last request has been sent, and changes by itself when it has.
+function watchRequests() {
+  stopRequests?.();
+  stopRequests = null;
+  if (!state.isOwner) return;
+  const { fs, db } = admin;
+  const requests = fs.collection(db, "lslPulse", "main", "alertRequests");
+  stopRequests = fs.onSnapshot(fs.query(requests, fs.orderBy("createdAtMs", "desc"), fs.limit(1)), (snapshot) => {
+    state.request = snapshot.docs[0]?.data() || null;
+    state.requestError = "";
+    render();
+  }, (error) => {
+    state.requestError = problem(error);
+    render();
+  });
+}
+
+async function sendEmergency() {
+  const { fs, db } = admin;
+  const id = `${Date.now()}-${crypto.randomUUID().slice(0, 8)}`;
+  await fs.setDoc(fs.doc(db, "lslPulse", "main", "alertRequests", id), { kind: state.kind, createdAtMs: Date.now() });
+  return "";
+}
+
+async function openOwnerTools() {
+  watchRequests();
+  try {
+    state.matches = (await loadSeasonData(countdownSeason(), ["matches"])).matches;
+    if (countdownAlert("nextGame", state.matches)) state.kind = "nextGame";
+  } catch (error) {
+    console.error("Could not read the schedule", error);
+  }
+  render();
 }
 
 root.addEventListener("submit", (event) => {
@@ -120,6 +224,10 @@ root.addEventListener("submit", (event) => {
   if (event.target.matches("[data-sign-in]")) {
     const [email, password] = [fields.email.value, fields.password.value];
     run(() => admin.signIn(email, password).then(() => ""));
+  } else if (event.target.matches("[data-emergency]")) {
+    const alert = countdownAlert(state.kind, state.matches);
+    if (!state.isOwner || !alert || isWaiting()) return;
+    if (window.confirm(`Send this to every device with alerts on?\n\n${alert.title}\n${alert.body}`)) run(sendEmergency);
   } else if (event.target.matches("[data-merge]")) {
     const [from, into] = [fields.from.value, fields.into.value];
     if (from === into) {
@@ -134,6 +242,13 @@ root.addEventListener("submit", (event) => {
       });
     }
   }
+});
+
+root.addEventListener("change", (event) => {
+  if (!event.target.matches("[data-emergency] [name=kind]")) return;
+  state.kind = event.target.value;
+  render();
+  root.querySelector(`[data-emergency] [value="${state.kind}"]`)?.focus();
 });
 
 root.addEventListener("click", (event) => {
@@ -164,13 +279,18 @@ async function init() {
   render();
   try {
     admin = await createLeagueAdminClient({
-      onAuthChange({ user, isAdmin, unauthorized, error }) {
+      ownerMayEnter: true,
+      onAuthChange({ user, isAdmin, isOwner = false, unauthorized, error }) {
         state.ready = true;
         state.isAdmin = isAdmin;
+        state.isOwner = isOwner;
+        state.request = null;
         state.email = user?.email || "";
         state.accounts = null;
-        state.error = unauthorized ? "That login is not a league admin. See docs/guides/PULSE-SETUP.md." : error || "";
+        state.error = unauthorized ? "That login cannot use this page. Only GoatMT and league admins can." : error || "";
         render();
+        if (isOwner) openOwnerTools();
+        else watchRequests();
         if (isAdmin) run(loadAccounts);
       },
     });

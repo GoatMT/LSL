@@ -1,5 +1,5 @@
-import { DATA_FILES, SITE } from "./config.js?v=202701011535";
-import { slugify } from "./utils.js?v=202701011535";
+import { DATA_FILES, SITE } from "./config.js?v=202701011559";
+import { slugify } from "./utils.js?v=202701011559";
 
 let playerAliasCache;
 const DATA_CACHE_VERSION = "20261206-data-availability1";

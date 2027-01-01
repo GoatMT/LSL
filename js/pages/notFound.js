@@ -1,5 +1,5 @@
-import { setupLayout } from "../core/layout.js?v=202701011535";
-import { setDocumentTitle } from "../core/utils.js?v=202701011535";
+import { setupLayout } from "../core/layout.js?v=202701011559";
+import { setDocumentTitle } from "../core/utils.js?v=202701011559";
 
 setupLayout("404.html");
 setDocumentTitle("Page Not Found");

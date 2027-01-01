@@ -7,6 +7,7 @@ rules_version = '2';
 //     claimPulseAccount Cloud Function checks the PIN and upgrades them.
 //   * Only the logins listed in pulseReporters/{uid} can publish on the Official
 //     side. That list can only be edited in the Firebase console.
+//   * Only the login behind the GoatMT account can ask for an emergency alert.
 //   * League admins are the logins listed in pulseAdmins/{uid}, which can only
 //     be edited in the Firebase console.
 //
@@ -226,6 +227,22 @@ service cloud.firestore {
             || replyAdded([], request.resource.data.replies, myAccount()));
         allow update: if signedIn() && interactionOk(myAccount());
         allow delete: if isAdmin();
+      }
+
+      // Emergency alerts from the admin page. The request only says which countdown
+      // to send. The alert sender on GitHub writes the words and marks it as sent.
+      function isOwner() {
+        return signedIn() && get(pulsePath('profiles', 'goatmt')).data.uid == request.auth.uid;
+      }
+
+      match /alertRequests/{requestId} {
+        allow read: if isOwner();
+        allow create: if isOwner()
+          && requestId.matches('^[a-z0-9-]{1,80}$')
+          && request.resource.data.keys().hasOnly(['kind', 'createdAtMs'])
+          && request.resource.data.kind in ['nextGame', 'seasonStart']
+          && recentTime(request.resource.data.createdAtMs);
+        allow update, delete: if false;
       }
 
       // Server bookkeeping: news already announced, PIN attempts, notification limits.

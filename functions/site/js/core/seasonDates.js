@@ -8,3 +8,4 @@ export const EXPECTED_LEAGUE_DATES = [
 
 // The Combine has no start time yet, so countdowns run to the start of the day.
 export const COMBINE_DAY = EXPECTED_LEAGUE_DATES[0].isoDate;
+export const SEASON_START = EXPECTED_LEAGUE_DATES.at(-1).isoDate;

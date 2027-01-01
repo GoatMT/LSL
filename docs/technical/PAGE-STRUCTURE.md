@@ -43,4 +43,6 @@ The shared LSL design uses open section layouts with thin separators. Keep table
 
 The Hall of Fame double-scroll report needs browser reproduction at desktop and mobile viewport sizes. Existing HOF layout does not intentionally define its own vertical scroll container; there are other intentionally scrollable tables, menus, and lists site-wide. Identify the actual scrollable ancestors and computed overflow before changing CSS.
 
-`functions/site/` is a copy of the fun fact code for the alert sender (`functions/funFactAlerts.js`, used by `scripts/send-alerts.mjs`, which GitHub runs every few minutes through `.github/workflows/notifications.yml`). Never edit it: `node scripts/copy-to-functions.mjs` rebuilds it, and `bump-version.mjs` and the Firebase deploy both run that.
+The emergency alert on `admin.html` saves a request in `lslPulse/main/alertRequests`, which `firestore.rules` only allows from the login behind the `goatmt` profile. `scripts/send-alerts.mjs` claims each request, writes the words with `js/models/countdownAlert.js`, sends it once and records the result.
+
+`functions/site/` is a copy of the fun fact and countdown code for the alert sender (`functions/funFactAlerts.js`, used by `scripts/send-alerts.mjs`, which GitHub runs through `.github/workflows/notifications.yml`, started every 5 minutes by `scripts/google-timer.gs`). Never edit it: `node scripts/copy-to-functions.mjs` rebuilds it, and `bump-version.mjs` and the Firebase deploy both run that.

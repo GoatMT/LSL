@@ -1,4 +1,4 @@
-import { escapeHTML, initials } from "../js/core/utils.js?v=202701011535";
+import { escapeHTML, initials } from "../js/core/utils.js?v=202701011559";
 
 const FORMATIONS = {
   "2-3-1": [

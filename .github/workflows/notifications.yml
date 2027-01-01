@@ -5,7 +5,8 @@ name: LSL notifications
 on:
   schedule:
     # Every 5 minutes, a little off the hour because GitHub is busiest then.
-    # Each fact, post and story is still only sent once.
+    # Each fact, post and story is still only sent once. GitHub often skips these runs,
+    # so scripts/google-timer.gs starts this workflow too and this is the backup.
     - cron: "2-57/5 * * * *"
   workflow_dispatch:
     inputs:
@@ -13,6 +14,10 @@ on:
         description: "Send the current fun fact now, as a test"
         type: boolean
         default: true
+      auto:
+        description: "Leave this one empty (the automatic timer uses it)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -36,5 +41,5 @@ jobs:
       - run: node scripts/send-alerts.mjs
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-          MANUAL_RUN: ${{ github.event_name == 'workflow_dispatch' }}
+          MANUAL_RUN: ${{ github.event_name == 'workflow_dispatch' && format('{0}', inputs.auto) != 'true' }}
           SEND_TEST: ${{ inputs.test == true }}

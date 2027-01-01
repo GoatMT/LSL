@@ -62,7 +62,7 @@ Only people you list here can publish official posts. Do this after step 4.
 
 Add another reporter the same way. To remove one, delete their document.
 
-Until Part B is done, notifications do not arrive. Without Part C, old PIN accounts cannot be upgraded and the account list on the admin page shows an error. People with an old PIN account can make a new account instead.
+Until Part B is done, notifications do not arrive. Without Part C, old PIN accounts cannot be upgraded and the account tools on the admin page stay off. People with an old PIN account can make a new account instead.
 
 ## Part B: notifications (free)
 
@@ -101,7 +101,7 @@ GitHub hides secrets, also in a public project.
 
 1. On the live site, open LSL Pulse, open the alerts box, turn on **Fun facts** and allow notifications.
 2. On GitHub, open **Actions > LSL notifications > Run workflow**, leave the test box ticked and press the green button.
-3. A fun fact should arrive within a minute or two. After that it runs by itself.
+3. A fun fact should arrive within a minute or two. Do step 5 to make it automatic.
 
 Also check:
 
@@ -110,10 +110,48 @@ Also check:
 
 **iPhone and iPad:** notifications only work after the person opens the site in Safari, presses Share, then **Add to Home Screen**, and opens LSL from that new icon.
 
+### 5. Make it automatic
+
+GitHub has its own timer, but it is often late and skips runs. Google's free timer starts the sender every 5 minutes instead. It needs no card. Upload the newest website files first.
+
+**Make a GitHub token.** It lets the timer press **Run workflow** for you.
+
+1. Open [GitHub's new token page](https://github.com/settings/personal-access-tokens/new).
+2. Name: `LSL timer`. Expiration: **Custom**, about a year from now.
+3. Repository access: **Only select repositories**, then choose **LSL**.
+4. Permissions: add the repository permission **Actions** and set it to **Read and write**. Add nothing else.
+5. Press **Generate token** and copy it. **It is a password:** never post it, photograph it or put it in the website's files.
+
+**Start the timer.**
+
+1. Open [script.google.com](https://script.google.com) and press **New project**.
+2. Delete the code that is there. Open `scripts/google-timer.gs` in Notepad, copy everything, paste it and press **Save**.
+3. Press the gear (**Project Settings**). Under **Script Properties**, press **Add script property**. Property: `GITHUB_TOKEN`. Value: paste the token. Press **Save script properties**.
+4. Go back to the code (**Editor**). Choose **start** in the list at the top and press **Run**.
+5. Google asks for permission. Choose your account. If it says it has not verified the app, press **Advanced**, then **Go to** your project. This is your own script. Press **Allow**.
+6. The log should say "It works".
+
+Check GitHub's **Actions > LSL notifications** after 10 minutes. New runs should be there.
+
+To turn the timer off, choose **stop** and press **Run**. When the token expires, Google emails you that the script failed: make a new token and save it over the old one.
+
+### 6. Send an emergency alert (GoatMT only)
+
+This sends one notification to every device that has any alert on. It counts down to the next game, or to the new season while no game is on the schedule. It needs the newest rules (Part A, step 3).
+
+1. Open `admin.html` on the live site, or press **More > Admin**.
+2. Sign in with the username `GoatMT` and the password you use on LSL Pulse. You do not need an admin email or a `pulseAdmins` document for this.
+3. Choose the countdown, read the preview, press **Send emergency alert** and confirm.
+4. It usually goes out within 5 to 15 minutes. To send it now, press **Send it now on GitHub**, then **Run workflow**, untick the test box and press the green button.
+
+The page shows when the alert was sent and to how many devices. A request that is not sent within 6 hours is dropped.
+
+The button belongs to the login that made the GoatMT account. Nobody else sees it, and the rules refuse everyone else. Keep that password secret.
+
 ### What free means here
 
-- Alerts are not exactly on time. GitHub starts late when it is busy, and now and then it skips a run. Most facts come a few minutes after :00, :15, :30 and :45, and some may be missed.
-- GitHub turns the timer off after 60 days with no changes to the project. If that happens, open **Actions > LSL notifications** and press **Enable workflow**, or upload any change.
+- Alerts are not exactly on time. With Google's timer (step 5), most facts come within a few minutes of :00, :15, :30 and :45. With only GitHub's timer, many are late or missed.
+- GitHub turns the workflow off after 60 days with no changes to the project. Google's timer turns it back on by itself. Without that timer, open **Actions > LSL notifications** and press **Enable workflow**, or upload any change.
 - Firebase's free plan allows 50,000 reads a day. One fact every 15 minutes uses 96 a day for each device, so about 400 devices fit.
 
 ## Part C: old accounts and admin tools (optional, paid plan)
@@ -159,10 +197,13 @@ The first time can take several minutes. This command leaves out the alert progr
 | --- | --- |
 | "Email sign-in is not switched on" | Part A, step 1. |
 | Posting says you do not have permission | The new rules are not published. Part A, step 3. |
-| The admin page shows the sign-in form again after you sign in | The `pulseAdmins` document ID is not exactly your User UID. |
+| "That login cannot use this page" | Sign in as GoatMT. For another admin, check that the `pulseAdmins` document ID is exactly their User UID. |
+| The emergency alert says Firebase did not allow that | The new rules are not published. Part A, step 3. |
 | Someone forgot their password | Admin page, **Reset password**, then send them the new one. Needs Part C. |
 | The official post box does not show | The `pulseReporters` document ID is not exactly the User UID, or the page needs a reload. |
 | Publishing says Pulse did not allow that | The new rules are not published, or the `name` field is missing. |
+| Alerts only arrive when you press **Run workflow** | Set up the automatic timer. Part B, step 5. |
+| The timer script shows an error | The message says what to fix. Then run **start** again. |
 | No alerts arrive | On GitHub, open **Actions > LSL notifications** and open the newest run. A yellow warning says what is wrong. |
 | The warning says a role is missing | Part B, step 2. Add both roles to `lsl-alerts` in Google Cloud under **IAM**. |
 | The warning says Google did not accept the key | Make a new key (Part B, step 2.5) and save it over the old secret. |
@@ -172,7 +213,7 @@ The first time can take several minutes. This command leaves out the alert progr
 ## Good to know
 
 - The long codes in `js/pulse/firebaseConfig.js` are meant to be public. The rules are what protect the data.
-- Never put a **service account key** (a downloaded `.json` file from Firebase) in this folder or in the project's files on GitHub. It only goes in GitHub's **Secrets** page (Part B, step 3).
+- Never put a **service account key** (a downloaded `.json` file from Firebase) in this folder or in the project's files on GitHub. It only goes in GitHub's **Secrets** page (Part B, step 3). The GitHub token only goes in Google's **Script Properties** (Part B, step 5).
 - PINs were weak, so old accounts choose a real password when they upgrade.
 
 ## Fun facts on the Official side

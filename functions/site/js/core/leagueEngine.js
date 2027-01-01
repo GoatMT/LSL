@@ -50,7 +50,7 @@ export function isCompletedMatch(match) {
   return (Number.isFinite(match.homeScore) && Number.isFinite(match.awayScore)) || Boolean(match.winnerId);
 }
 
-function matchStartMinutes(time = "") {
+export function matchStartMinutes(time = "") {
   const start = String(time).split(/\s+(?:-|to|–)\s+/i)[0].trim();
   const parts = start.match(/^(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?$/i);
   if (!parts) return 0;

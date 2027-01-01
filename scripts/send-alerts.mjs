@@ -1,4 +1,4 @@
-// Sends LSL notifications from GitHub's free timer (.github/workflows/notifications.yml).
+// Sends LSL notifications, and GoatMT's emergency alerts from admin.html, from GitHub's free timer (.github/workflows/notifications.yml).
 // It does the same work as the alert programs in functions/index.js, which need
 // Firebase's paid plan, and keeps the same records, so the two never send doubles.
 // It needs no packages. The log only ever shows counts: it is public.
@@ -19,6 +19,7 @@ const SLOT_MS = 15 * 60 * 1000;
 // GitHub can start late, so each run looks back an hour for new posts.
 const LOOK_BACK_MS = 60 * 60 * 1000;
 const POST_GAP_MS = 10 * 60 * 1000;
+const REQUEST_MS = 6 * 60 * 60 * 1000; // an emergency alert older than this is not sent any more
 const SEND_AT_ONCE = 40;
 
 const truncate = (text = "", max = 120) => {
@@ -102,6 +103,11 @@ export function client(token) {
       if (["ALREADY_EXISTS", "FAILED_PRECONDITION", "ABORTED"].includes(reason)) return false;
       throw failed("Writing to Firebase", response);
     },
+    async write(path, data) {
+      const fields = Object.fromEntries(Object.entries(data).map(([name, value]) => [name, firestoreValue(value)]));
+      const response = await call(`${FIRESTORE}/${path}`, { method: "PATCH", body: { fields } });
+      if (!response.ok) throw failed("Writing to Firebase", response);
+    },
     async remove(path) {
       await call(`${FIRESTORE}/${path}`, { method: "DELETE" });
     },
@@ -118,7 +124,7 @@ export function client(token) {
         } },
       });
       if (!response.ok) throw failed("Reading posts", response);
-      return (await response.json()).filter((row) => row.document).map(({ document }) => ({ id: document.name.split("/").at(-1), ...plain(document.fields) }));
+      return (await response.json()).filter((row) => row.document).map(({ document }) => ({ id: document.name.split("/").at(-1), updateTime: document.updateTime, ...plain(document.fields) }));
     },
     async devices() {
       const all = [];
@@ -138,7 +144,7 @@ export function client(token) {
 // ---------- Sending ----------
 
 // Messages carry data only: service-worker.js builds the notification.
-async function send(db, devices, { title, body, url, keepFor = 86400 }) {
+async function send(db, devices, { title, body, url, keepFor = 86400, urgency = "normal" }) {
   let delivered = 0;
   let removed = 0;
   let refused = 0;
@@ -146,7 +152,7 @@ async function send(db, devices, { title, body, url, keepFor = 86400 }) {
     await Promise.all(devices.slice(start, start + SEND_AT_ONCE).map(async ({ token }) => {
       const response = await db.call(`https://fcm.googleapis.com/v1/projects/${PROJECT}/messages:send`, {
         method: "POST",
-        body: { message: { token, data: { title, body, url }, webpush: { headers: { Urgency: "normal", TTL: String(keepFor) } } } },
+        body: { message: { token, data: { title, body, url }, webpush: { headers: { Urgency: urgency, TTL: String(keepFor) } } } },
       });
       if (response.ok) {
         delivered += 1;
@@ -161,6 +167,20 @@ async function send(db, devices, { title, body, url, keepFor = 86400 }) {
   }
   console.log(`  sent ${delivered}, removed ${removed} old device(s), refused ${refused}`);
   if (refused && !delivered) throw new Error("Firebase refused every message. Check the Firebase Cloud Messaging role.");
+  return delivered;
+}
+
+// The countdown's words, from the live website's schedule.
+async function countdownFor(kind, now) {
+  const [{ SITE }, { clearDataCache, loadSeasonData }, { countdownAlert, countdownSeason }] = await Promise.all([
+    import("../functions/site/js/core/config.js"),
+    import("../functions/site/js/core/dataLoader.js"),
+    import("../functions/site/js/models/countdownAlert.js"),
+  ]);
+  SITE.dataPath = new URL("data", SITE_URL).href;
+  clearDataCache();
+  const season = await loadSeasonData(countdownSeason(), ["matches"]);
+  return countdownAlert(kind, season.matches, new Date(now));
 }
 
 export async function run({ keyText, now = Date.now(), test = false }) {
@@ -177,6 +197,30 @@ export async function run({ keyText, now = Date.now(), test = false }) {
       problems.push(`${name}: ${error.message}`);
     }
   };
+
+  // Emergency alerts go first, to every device with any alert on. Only GoatMT can ask
+  // for one (firestore.rules). The request is claimed before sending, so it goes once.
+  await step("Emergency alert", async () => {
+    const requests = await db.postsSince("alertRequests", now - REQUEST_MS, ["kind", "createdAtMs", "startedAtMs"]);
+    for (const { id, updateTime, kind, createdAtMs, startedAtMs } of requests) {
+      const path = `lslPulse/main/alertRequests/${encodeURIComponent(id)}`;
+      const request = { kind, createdAtMs, startedAtMs: now };
+      if (startedAtMs || !(await db.claim(path, request, { updateTime }))) continue;
+      const alert = await countdownFor(kind, now);
+      if (!alert) {
+        await db.write(path, { ...request, problem: "There was nothing to count down to, so no alert was sent." });
+        continue;
+      }
+      console.log("Emergency alert");
+      try {
+        const devices = await send(db, await devicesFor((device) => wantsNews(device) || wantsFacts(device)), { ...alert, keepFor: REQUEST_MS / 1000, urgency: "high" });
+        await db.write(path, { ...request, sentAtMs: now, devices });
+      } catch (error) {
+        await db.write(path, { ...request, problem: "Firebase refused the alert. Open the run on GitHub to see why." });
+        throw error;
+      }
+    }
+  });
 
   await step("Fun fact", async () => {
     const path = "lslPulse/main/serverState/fun-fact";

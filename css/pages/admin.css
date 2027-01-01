@@ -1,6 +1,6 @@
 /* League tools: admin.html and score-entry.html. */
 
-#page-root .admin-head { margin-bottom: 18px; background: transparent; }
+#page-root .admin-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px 32px; margin-bottom: 18px; background: transparent; }
 #page-root .admin-head h1 { margin: 0 0 6px; }
 .admin-head p { max-width: 68ch; margin: 0; color: var(--ls-muted); }
 
@@ -20,3 +20,36 @@
 .admin-note.is-bad { border-color: var(--ls-error); }
 .admin-merge { margin-top: 18px; border-top: 1px solid var(--ls-border-soft); }
 .admin-merge > summary { padding: 14px 0; font-weight: 700; cursor: pointer; }
+.admin-who { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; color: var(--ls-muted); }
+#page-root :is(.admin-who, .admin-tool, .emergency-waiting) > .button { flex: none; width: auto; justify-self: start; }
+.admin-who strong { color: var(--ls-text); }
+
+/* ---------- Emergency alert (GoatMT only) ---------- */
+
+#page-root .emergency { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 24px 56px; margin-bottom: 18px; padding: 28px; border-color: #a33b36; }
+.emergency h2 { margin: 0 0 6px; font-size: 1.6rem; }
+.emergency-copy > p { max-width: 56ch; margin: 0; color: var(--ls-muted); }
+.emergency fieldset { display: grid; gap: 8px; margin: 22px 0; padding: 0; border: 0; }
+.emergency legend { margin-bottom: 10px; padding: 0; font-weight: 700; }
+.emergency-choice { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 10px 16px; border: 1px solid var(--ls-border); border-radius: 8px; color: var(--ls-text); background: var(--ls-deep); font-weight: 650; cursor: pointer; }
+.emergency-choice:has(:checked) { border-color: var(--ls-gold); background: var(--ls-gold-wash); }
+.emergency-choice:has(:disabled) { color: var(--ls-muted); cursor: not-allowed; }
+.emergency-choice:has(:focus-visible) { outline: 3px solid var(--ls-gold); outline-offset: 2px; }
+.emergency-choice input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: #d5b56f; }
+.emergency-choice small { display: block; margin-top: 2px; font-size: 0.9rem; font-weight: 400; }
+body:not(#lsl) #page-root .emergency-send { min-height: 54px; padding-inline: 28px; border-color: #c2413a; color: #ffffff; background: #b3322c; font-size: 1.05rem; font-weight: 800; }
+body:not(#lsl) #page-root .emergency-send:hover:not(:disabled) { border-color: #ffffff; background: #c63a33; }
+body:not(#lsl) #page-root .emergency-send:disabled { border-color: var(--ls-border); color: var(--ls-muted); background: var(--ls-deep); cursor: not-allowed; opacity: 1; }
+.emergency-side { display: grid; align-content: start; gap: 18px; }
+.emergency-side .admin-note { margin: 0; }
+.emergency-preview { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: start; gap: 4px 14px; margin: 0; }
+.emergency-preview > :is(img, div) { padding-top: 0; }
+.emergency-preview img { border-radius: 10px; }
+.emergency-preview strong { line-height: 1.35; }
+.emergency-preview p { margin: 4px 0 0; color: var(--ls-muted); line-height: 1.5; }
+.emergency-preview figcaption { grid-column: 1 / -1; grid-row: 1; margin-bottom: 8px; color: var(--ls-muted); font-size: 0.92rem; }
+.emergency-waiting p { margin: 6px 0 12px; color: var(--ls-muted); line-height: 1.5; }
+@media (max-width: 900px) {
+  #page-root .emergency { grid-template-columns: minmax(0, 1fr); padding: 20px 16px; }
+  #page-root .emergency-send { width: 100%; }
+}

@@ -1,6 +1,6 @@
-import { escapeHTML } from "../core/utils.js?v=202701011535";
-import { factsAtSlot, loadFactData } from "../models/funFactData.js?v=202701011535";
-import { factForSlot, factSlot, slotStart } from "../models/funFacts.js?v=202701011535";
+import { escapeHTML } from "../core/utils.js?v=202701011559";
+import { factsAtSlot, loadFactData } from "../models/funFactData.js?v=202701011559";
+import { factForSlot, factSlot, slotStart } from "../models/funFacts.js?v=202701011559";
 
 // The fun fact at the top of the Official side. The clock picks the fact, so it
 // changes for everyone at :00, :15, :30 and :45 without a server.

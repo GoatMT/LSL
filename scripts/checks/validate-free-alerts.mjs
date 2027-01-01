@@ -47,6 +47,9 @@ globalThis.fetch = async (input, options = {}) => {
   if (path === "lslPulse/main:runQuery") {
     const ask = JSON.parse(options.body).structuredQuery;
     const since = Number(ask.where.fieldFilter.value.integerValue);
+    if (ask.from[0].collectionId === "alertRequests") {
+      return reply(200, [...stored].filter(([key, doc]) => key.startsWith("lslPulse/main/alertRequests/") && Number(doc.fields.createdAtMs.integerValue) > since).map(([key, doc]) => ({ document: { name: `x/${key}`, ...doc } })));
+    }
     const rows = posts[ask.from[0].collectionId].filter((post) => post.createdAtMs > since).sort((a, b) => b.createdAtMs - a.createdAtMs);
     return reply(200, rows.length ? rows.map(({ id, ...data }) => ({ document: { name: `x/${id}`, fields: wrap(data) } })) : [{ readTime: "now" }]);
   }
@@ -140,6 +143,27 @@ now += 60 * MINUTE;
 sent = [];
 await Promise.all([run({ keyText, now }), run({ keyText, now })]);
 assert.equal(sent.length, 2, "two runs at once do not send doubles");
+
+// Emergency alerts: once, to every device with any alert on, with a fresh countdown.
+fcm = () => 200;
+now += 5 * MINUTE;
+const request = "lslPulse/main/alertRequests/1-a";
+put("pushTokens/none", { news: false, funFacts: false });
+put(request, { kind: "seasonStart", createdAtMs: now - 20 * MINUTE });
+result = await go(now);
+assert.deepEqual(result.problems, []);
+assert.deepEqual(result.to, ["both:a", "facts", "news", "old"]);
+assert.match(result.sent[0].data.title, /^\d+ days until the 2027 LSL season$/);
+assert.equal(result.sent[0].webpush.headers.Urgency, "high");
+assert.equal(stored.get(request).fields.devices.integerValue, "4");
+assert.equal(stored.get(request).fields.kind.stringValue, "seasonStart");
+assert.equal((await go(now)).sent.length, 0, "an emergency alert is only sent once");
+put("lslPulse/main/alertRequests/2-b", { kind: "nextGame", createdAtMs: now });
+put("lslPulse/main/alertRequests/3-c", { kind: "seasonStart", createdAtMs: now - 7 * 60 * MINUTE });
+result = await go(now);
+assert.equal(result.sent.length, 0, "nothing is sent without a game to count down to, or for an old request");
+assert.match(stored.get("lslPulse/main/alertRequests/2-b").fields.problem.stringValue, /nothing to count down to/);
+stored.delete("pushTokens/none");
 
 // A bad message never deletes devices, and is reported.
 fcm = () => 400;

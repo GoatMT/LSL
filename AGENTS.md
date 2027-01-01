@@ -15,7 +15,7 @@ This repository is the static Lantern Soccer League website deployed through Git
 - `data/2027/` remains in its legacy season-level layout, including `projected.json`; projected/future data must not be mistaken for completed historical data.
 - `media/` and `Logos/` hold local assets referenced by relative paths.
 - `functions/`, `firebase.json`, `firestore.rules`, `js/pulse/firebaseConfig.js`, and the Pulse modules implement the current Firebase integrations.
-- `.github/workflows/notifications.yml` runs `scripts/send-alerts.mjs`, the free notification sender. The owner does not want Firebase's paid plan, so alerts must keep working without Cloud Functions.
+- `.github/workflows/notifications.yml` runs `scripts/send-alerts.mjs`, the free notification sender. The owner does not want Firebase's paid plan, so alerts must keep working without Cloud Functions. GitHub's schedule skips many runs, so the owner's Google Apps Script (`scripts/google-timer.gs`) starts the workflow every 5 minutes.
 - `service-worker.js` and `manifest.json` implement PWA caching and offline behavior.
 - `scripts/bump-version.mjs` refreshes file versions; `scripts/checks/` holds the site checks. `docs/guides/` is for the league owner, `docs/technical/` for developers.
 - `TObeDELETED/` holds unused files waiting for the owner to delete. Never load anything from it.

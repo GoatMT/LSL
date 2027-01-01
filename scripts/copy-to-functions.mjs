@@ -1,5 +1,4 @@
-// Copies the fun fact code into functions/site, because Firebase only uploads the
-// functions folder. Runs by itself after bump-version.mjs and before a deploy.
+// Copies the fun fact and countdown code into functions/site for the alert senders. Runs by itself after bump-version.mjs and before a deploy.
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, posix, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -7,10 +6,10 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const target = resolve(root, "functions/site");
 
-// The starting file and everything it imports, without the ?v= versions.
-export async function filesToCopy(start = "js/models/funFactData.js") {
+// The starting files and everything they import, without the ?v= versions.
+export async function filesToCopy(starts = ["js/models/funFactData.js", "js/models/countdownAlert.js"]) {
   const files = new Map();
-  const waiting = [start];
+  const waiting = [...starts];
   while (waiting.length) {
     const file = waiting.pop();
     if (files.has(file)) continue;

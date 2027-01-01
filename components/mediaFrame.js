@@ -1,5 +1,5 @@
-import { bindModalDialog } from "./dialog.js?v=202701011535";
-import { escapeHTML } from "../js/core/utils.js?v=202701011535";
+import { bindModalDialog } from "./dialog.js?v=202701011559";
+import { escapeHTML } from "../js/core/utils.js?v=202701011559";
 
 // Photos and videos shown whole, never cropped. Used by the gallery, game pages, news
 // and the Inter-Madrasah gallery. Styles: css/pages/media-frame.css.
