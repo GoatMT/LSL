@@ -1,14 +1,16 @@
-import { cleanTitle, initMedia, renderPhoto, renderVideo } from "../../components/mediaFrame.js?v=202701020314";
-import { renderFormStrip } from "../../components/formStrip.js?v=202701020314";
-import { renderMatchCard } from "../../components/matchCard.js?v=202701020314";
-import { confirmedLineup, renderMatchLineupsAndRatings } from "../../components/matchLineupRatings.js?v=202701020314";
-import { SITE } from "../core/config.js?v=202701020314";
-import { loadAllSeasons } from "../core/dataLoader.js?v=202701020314";
-import { calculateTeamForm, calculateTeamRecord, computePlayerStats, getMatchTeams, matchGameNumberForWeek, regularSeasonGameLabel, scoreText, winnerTeamId } from "../core/leagueEngine.js?v=202701020314";
-import { setupLayout } from "../core/layout.js?v=202701020314";
-import { initShareButtons, renderShareButtons } from "../features/shareLinks.js?v=202701020314";
-import { escapeHTML, formatDate, getQueryParam, initials, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701020314";
-import { initializeMatchSummaryImage, renderMatchSummarySection } from "../features/matchSummaryImage.js?v=202701020314";
+import { cleanTitle, initMedia, renderPhoto, renderVideo } from "../../components/mediaFrame.js?v=202701020337";
+import { renderFormStrip } from "../../components/formStrip.js?v=202701020337";
+import { renderMatchCard } from "../../components/matchCard.js?v=202701020337";
+import { confirmedLineup, renderMatchLineupsAndRatings } from "../../components/matchLineupRatings.js?v=202701020337";
+import { SITE } from "../core/config.js?v=202701020337";
+import { loadAllSeasons } from "../core/dataLoader.js?v=202701020337";
+import { calculateTeamForm, calculateTeamRecord, computePlayerStats, getMatchTeams, regularSeasonGameLabel, scoreText, winnerTeamId } from "../core/leagueEngine.js?v=202701020337";
+import { mediaBelongsToMatch } from "../models/matchday.js?v=202701020337";
+import { essentials, mountPrediction } from "../features/matchday.js?v=202701020337";
+import { setupLayout } from "../core/layout.js?v=202701020337";
+import { initShareButtons, renderShareButtons } from "../features/shareLinks.js?v=202701020337";
+import { escapeHTML, formatDate, getQueryParam, initials, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701020337";
+import { initializeMatchSummaryImage, renderMatchSummarySection } from "../features/matchSummaryImage.js?v=202701020337";
 
 setupLayout("matches.html");
 
@@ -148,30 +150,6 @@ function matchDisplayLabel(matches, match) {
   return regularSeasonGameLabel(matches, match);
 }
 
-function mediaBelongsToMatch(item, match, matches) {
-  if (!item || !match) return false;
-  const ids = [item.matchId, item.gameId, ...(Array.isArray(item.matchIds) ? item.matchIds : [])]
-    .filter(Boolean)
-    .map((value) => String(value).toLowerCase());
-  if (ids.includes(String(match.id || "").toLowerCase())) return true;
-
-  const week = Number(match.week);
-  const game = matchGameNumberForWeek(matches, match);
-  const itemWeek = Number(item.week ?? item.matchWeek);
-  const itemGame = Number(item.game ?? item.gameNumber ?? item.matchNumber);
-  if (Number.isFinite(week) && Number.isFinite(game) && itemWeek === week && itemGame === game) return true;
-
-  const references = [item.matchReference, item.matchLabel, item.gameLabel, item.title, item.description]
-    .filter(Boolean)
-    .join(" ")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
-  const label = matchDisplayLabel(matches, match).toLowerCase();
-  const normalizedLabel = label.replace(/[^a-z0-9]+/g, " ").trim();
-  return Boolean(normalizedLabel && references.includes(normalizedLabel));
-}
-
 function renderGameMediaCard(item, type) {
   const isPhoto = type === "photo";
   const source = isPhoto ? item.imageUrl : item.videoUrl;
@@ -199,7 +177,7 @@ function renderGameMedia(data, match) {
   ];
 
   return `
-    <section class="section-panel game-media-panel">
+    <section id="match-media" class="section-panel game-media-panel">
       <div class="section-head">
         <div>
           <span class="eyebrow">Match Media</span>
@@ -336,13 +314,14 @@ async function init() {
           <strong>${escapeHTML(awayName)}</strong>
         </a>
       </div>
+      ${essentials(data, match, true)}
       ${winner || (Number.isFinite(match.homeScore) && Number.isFinite(match.awayScore)) ? "" : renderWinProbability(homeName, awayName, homeRecord, awayRecord, homeForm, awayForm)}
       ${renderStartingGoalies(data, home, away)}
       ${renderShareButtons(window.location.href, `${homeName} vs ${awayName}`, { label: "Share This Game" })}
     </section>
-
+    <section class="section-panel md-section" id="prediction" hidden></section>
     <section class="section-panel game-details">
-      <h2>What happened</h2>
+      <h2>${Number.isFinite(match.homeScore) || winner ? "What happened" : "Match details"}</h2>
       ${renderMatchCard(data, { ...match, detailsOpen: true }, { gameLink: false })}
     </section>
 
@@ -369,6 +348,8 @@ async function init() {
     ${renderGameMedia(data, match)}
   `;
 
+  mountPrediction(root.querySelector("#prediction"), data, match, homeName, awayName);
+  if (location.hash === "#match-media") root.querySelector("#match-media")?.scrollIntoView();
   initShareButtons(root);
   initMedia();
   initializeMatchSummaryImage(root, match, data, homeName, awayName);

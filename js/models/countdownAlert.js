@@ -1,6 +1,6 @@
-import { SITE } from "../core/config.js?v=202701020314";
-import { isCompletedMatch, matchStartMinutes } from "../core/leagueEngine.js?v=202701020314";
-import { COMBINE_DAY, SEASON_START } from "../core/seasonDates.js?v=202701020314";
+import { SITE } from "../core/config.js?v=202701020337";
+import { isCompletedMatch, matchStartMinutes } from "../core/leagueEngine.js?v=202701020337";
+import { COMBINE_DAY, SEASON_START } from "../core/seasonDates.js?v=202701020337";
 
 // The words of the emergency alert. The admin page shows them as a preview and
 // scripts/send-alerts.mjs writes them again when it sends, so the count is never old.

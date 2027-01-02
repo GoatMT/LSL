@@ -1,11 +1,11 @@
-import { renderRecordWatch } from "../features/recordWatch.js?v=202701020314";
-import { SITE } from "../core/config.js?v=202701020314";
-import { loadAllSeasons } from "../core/dataLoader.js?v=202701020314";
-import { calculateTeamRecord, computeCoachSummary, computeCombinedPlayerStats, computePlayerStats } from "../core/leagueEngine.js?v=202701020314";
-import { setupLayout } from "../core/layout.js?v=202701020314";
-import { escapeHTML, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701020314";
-import { buildTeamCodeMap, formatTeamLabel, teamCodeFor } from "../core/teamNames.js?v=202701020314";
-import { joinWords, pickField, plainText, plural, readView, saveView, searchField, sharePlaces, tabRow, teamCrest } from "../features/statBook.js?v=202701020314";
+import { renderRecordWatch } from "../features/recordWatch.js?v=202701020337";
+import { SITE } from "../core/config.js?v=202701020337";
+import { loadAllSeasons } from "../core/dataLoader.js?v=202701020337";
+import { calculateTeamRecord, computeCoachSummary, computeCombinedPlayerStats, computePlayerStats } from "../core/leagueEngine.js?v=202701020337";
+import { setupLayout } from "../core/layout.js?v=202701020337";
+import { escapeHTML, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701020337";
+import { buildTeamCodeMap, formatTeamLabel, teamCodeFor } from "../core/teamNames.js?v=202701020337";
+import { joinWords, pickField, plainText, plural, readView, saveView, searchField, sharePlaces, tabRow, teamCrest } from "../features/statBook.js?v=202701020337";
 
 setupLayout("records.html");
 setDocumentTitle("Records");

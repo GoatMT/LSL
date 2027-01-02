@@ -58,6 +58,9 @@ assert.match(home, /EM Haulers FC 2-1 Leeward Lions/, "the ticker shows the reco
 assert.doesNotMatch(home, /champion-banner/, "the large champion banner is gone");
 assert.doesNotMatch(home, /class="hero"|hero-logo-card/, "the duplicate home hero and logo are removed");
 assert.match(home, /Best regular-season team/, "history includes the regular-season table leader");
+assert.match(home, /class="rush-logo" src="\.\/Logos\/LanternRush\.webp"/);
+assert.deepEqual([...home.matchAll(/class="honours-year">\s*<h3>(\d{4})<\/h3>/g)].map(match => match[1]),
+  ["2026", "2025", "2024"], "champion seasons appear newest first");
 for (const season of seasons) {
   const leader = calculateStandings(season, { division: "Seniors" }).find((row) => row.gp > 0 && row.pendingScores === 0);
   if (leader) assert.ok(home.includes(leader.team.name), `${season.year} regular-season leader is derived from recorded results`);

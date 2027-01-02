@@ -1,6 +1,6 @@
-import { escapeHTML } from "../core/utils.js?v=202701020314";
-import { factAtSlot, loadFactData } from "../models/funFactData.js?v=202701020314";
-import { factSlot, slotStart } from "../models/funFacts.js?v=202701020314";
+import { escapeHTML } from "../core/utils.js?v=202701020337";
+import { factAtSlot, loadFactData } from "../models/funFactData.js?v=202701020337";
+import { factSlot, slotStart } from "../models/funFacts.js?v=202701020337";
 
 export async function startFunFacts(box, { onNew = () => {} } = {}) {
   if (!box) return;

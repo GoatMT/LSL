@@ -1,5 +1,5 @@
-import { cleanTitle, renderVideo } from "./mediaFrame.js?v=202701020314";
-import { escapeHTML, formatDate } from "../js/core/utils.js?v=202701020314";
+import { cleanTitle, renderVideo } from "./mediaFrame.js?v=202701020337";
+import { escapeHTML, formatDate } from "../js/core/utils.js?v=202701020337";
 
 function detailRows(video) {
   return [

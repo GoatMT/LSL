@@ -1,10 +1,11 @@
-import { missingGoalCount, goalsBySide, gameHref, isUpcoming, renderShootout, statusLabel } from "../../components/matchCard.js?v=202701020314";
-import { matchToCalendarEvent, renderCalendarDownloadButton } from "../features/calendarLinks.js?v=202701020314";
-import { SITE } from "../core/config.js?v=202701020314";
-import { loadJSON, loadSeasonData } from "../core/dataLoader.js?v=202701020314";
-import { getMatchTeams, playerMap, regularSeasonGameLabel, winnerTeamId } from "../core/leagueEngine.js?v=202701020314";
-import { setupLayout } from "../core/layout.js?v=202701020314";
-import { escapeHTML, getQueryParam, initials, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020314";
+import { missingGoalCount, goalsBySide, gameHref, isUpcoming, renderShootout, statusLabel } from "../../components/matchCard.js?v=202701020337";
+import { essentials, watchKickoff } from "../features/matchday.js?v=202701020337";
+import { matchToCalendarEvent, renderCalendarDownloadButton } from "../features/calendarLinks.js?v=202701020337";
+import { SITE } from "../core/config.js?v=202701020337";
+import { loadJSON, loadSeasonData } from "../core/dataLoader.js?v=202701020337";
+import { getMatchTeams, playerMap, regularSeasonGameLabel, winnerTeamId } from "../core/leagueEngine.js?v=202701020337";
+import { setupLayout } from "../core/layout.js?v=202701020337";
+import { escapeHTML, getQueryParam, initials, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020337";
 
 // Matches: one Saturday at a time. The arrows move a week, including Saturdays
 // without games. Reasons for those come from noGameDays in the season's season-meta.json.
@@ -106,6 +107,7 @@ function renderRow(match) {
       </div>
       <div class="score-status"><strong>${escapeHTML(statusLabel(match) || (isUpcoming(match) ? "Upcoming" : "Not recorded"))}</strong>${renderShootout(match, names)}</div>
       ${arrow("m9 6 6 6-6 6")}
+      ${essentials(data, match)}
     </li>`;
 }
 
@@ -129,7 +131,7 @@ function renderSeasonSoon() {
   return `
     <div class="season-soon">
       <h2>The ${escapeHTML(state.season)} schedule is not out yet</h2>
-      <p>Games will show up here once the league posts them. Until then, see the 2027 dates or look back at last season.</p>
+      <p>Score predictions open when the league posts games with confirmed kickoff times.</p>
       <div><a class="button primary" href="./signup.html">2027 dates and sign-up</a><button type="button" class="button secondary" data-go-season="${SITE.defaultSeason}">See ${SITE.defaultSeason} results</button></div>
     </div>`;
 }
@@ -164,11 +166,15 @@ function renderWeekBar() {
     </div>
     ${renderDaySponsor()}`;
 }
+const checkKickoff = watchKickoff(root, () => draw());
+window.addEventListener("pageshow", event => { if (event.persisted && data) draw(); });
+
+
 
 function draw(direction = 0) {
   if (!days.includes(state.date)) state.date = startDay();
   root.innerHTML = `
-    <header class="scores-head"><div><h1>LSL Scores</h1><p>Tap a game for the full story, or a player to see their page.</p></div>${calendarButton()}</header>
+    <header class="scores-head"><div><h1>LSL Scores</h1><p><a class="text-link" href="./my-lsl.html#picks">My predictions &rarr;</a></p></div>${calendarButton()}</header>
     <div class="scores-bar">
       <div class="scores-switch" role="group" aria-label="Division">${SITE.divisions.map((division) => `<button type="button" data-division="${division}" aria-pressed="${division === state.division}">${division}</button>`).join("")}</div>
       <label><span>Season</span><select data-season>${[...SITE.seasons].reverse().map((season) => `<option${season === state.season ? " selected" : ""}>${season}</option>`).join("")}</select></label>
@@ -180,6 +186,7 @@ function draw(direction = 0) {
   url.searchParams.set("division", state.division);
   if (state.date) url.searchParams.set("date", state.date);
   else url.searchParams.delete("date");
+  checkKickoff();
   window.history.replaceState(null, "", url);
 }
 

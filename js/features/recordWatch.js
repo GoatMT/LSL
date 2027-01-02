@@ -1,5 +1,5 @@
-import { calculateTeamRecord, computeCombinedPlayerStats } from "../core/leagueEngine.js?v=202701020314";
-import { escapeHTML } from "../core/utils.js?v=202701020314";
+import { calculateTeamRecord, computeCombinedPlayerStats } from "../core/leagueEngine.js?v=202701020337";
+import { escapeHTML } from "../core/utils.js?v=202701020337";
 
 function playerMetricRows(players, key, minimumGames = 1) {
   return players

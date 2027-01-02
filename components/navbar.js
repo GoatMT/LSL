@@ -1,8 +1,8 @@
-import { NAV_GROUPS, NAV_LINKS, SITE } from "../js/core/config.js?v=202701020314";
-import { loadAllSeasons } from "../js/core/dataLoader.js?v=202701020314";
-import { computeCoachSummary, computeCombinedPlayerStats, getMatchTeams, regularSeasonGameLabel } from "../js/core/leagueEngine.js?v=202701020314";
-import { escapeHTML, formatDate, matchesPageHref } from "../js/core/utils.js?v=202701020314";
-import { hydrateThemeToggle, renderThemeToggle } from "../js/core/theme.js?v=202701020314";
+import { NAV_GROUPS, NAV_LINKS, SITE } from "../js/core/config.js?v=202701020337";
+import { loadAllSeasons } from "../js/core/dataLoader.js?v=202701020337";
+import { computeCoachSummary, computeCombinedPlayerStats, getMatchTeams, regularSeasonGameLabel } from "../js/core/leagueEngine.js?v=202701020337";
+import { escapeHTML, formatDate, matchesPageHref } from "../js/core/utils.js?v=202701020337";
+import { hydrateThemeToggle, renderThemeToggle } from "../js/core/theme.js?v=202701020337";
 
 export function renderNavbar(activeHref = "") {
   const primary = NAV_LINKS.filter((link) => link.group === "Main");

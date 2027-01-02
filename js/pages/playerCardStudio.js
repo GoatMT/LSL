@@ -1,7 +1,7 @@
-import { loadAllSeasons } from "../core/dataLoader.js?v=202701020314";
-import { computeCombinedPlayerStats, computePlayerStats, getAwards, playerOVR } from "../core/leagueEngine.js?v=202701020314";
-import { setupLayout } from "../core/layout.js?v=202701020314";
-import { emptyPage, escapeHTML, getQueryParam, initials, setDocumentTitle, statusMessage, unique } from "../core/utils.js?v=202701020314";
+import { loadAllSeasons } from "../core/dataLoader.js?v=202701020337";
+import { computeCombinedPlayerStats, computePlayerStats, getAwards, playerOVR } from "../core/leagueEngine.js?v=202701020337";
+import { setupLayout } from "../core/layout.js?v=202701020337";
+import { emptyPage, escapeHTML, getQueryParam, initials, setDocumentTitle, statusMessage, unique } from "../core/utils.js?v=202701020337";
 
 setupLayout("player-card-studio.html");
 

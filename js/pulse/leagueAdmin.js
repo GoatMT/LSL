@@ -1,5 +1,5 @@
-import { loginEmail, OWNER, usernameKey } from "./pulseAccounts.js?v=202701020314";
-import { ADMIN_APP_NAME, firebaseConfigured, firebaseService } from "./firebaseClient.js?v=202701020314";
+import { loginEmail, OWNER, usernameKey } from "./pulseAccounts.js?v=202701020337";
+import { ADMIN_APP_NAME, firebaseConfigured, firebaseService } from "./firebaseClient.js?v=202701020337";
 
 // League admin sign-in, shared by admin.html and the Live Match Centre.
 // A login is an admin only when the project owner has created

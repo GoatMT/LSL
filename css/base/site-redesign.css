@@ -905,105 +905,6 @@ body:not(.imt-blue-page) .home-on-this-week-empty {
   padding: 12px 0;
 }
 
-body:not(.imt-blue-page) .home-lantern-rush {
-  display: grid;
-  grid-template-columns: 70px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 16px;
-  padding: 16px;
-  border: 1px solid var(--ls-border);
-  border-radius: 8px;
-  background: var(--ls-surface);
-  box-shadow: 0 5px 16px var(--ls-shadow);
-}
-
-body:not(.imt-blue-page) .home-lantern-rush-mark {
-  display: grid;
-  width: 62px;
-  aspect-ratio: 1;
-  place-items: center;
-  border: 1px solid var(--ls-border);
-  border-radius: 50%;
-  background: var(--ls-deep);
-}
-
-body:not(.imt-blue-page) .home-lantern-rush-mark img {
-  display: block;
-  width: 48px;
-  height: 48px;
-  max-width: 100%;
-  max-height: 100%;
-  flex: 0 0 auto;
-  aspect-ratio: 1;
-  object-fit: contain;
-  object-position: center;
-}
-
-body:not(.imt-blue-page) .home-lantern-rush-copy h2,
-body:not(.imt-blue-page) .home-lantern-rush-copy p {
-  margin: 3px 0 0;
-}
-
-body:not(.imt-blue-page) .home-lantern-rush-copy p {
-  color: var(--ls-muted);
-}
-
-body:not(.imt-blue-page) .home-lantern-rush-action {
-  min-width: 160px;
-}
-
-body:not(.imt-blue-page) .history-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0 24px;
-}
-
-body:not(.imt-blue-page) .history-card {
-  min-height: 0;
-  padding: 18px 0;
-  border: 0;
-  border-bottom: 1px solid var(--ls-border);
-  border-radius: 0;
-  background: transparent;
-}
-
-body:not(.imt-blue-page) .history-card h3 {
-  margin: 0;
-  font-size: 1.12rem;
-}
-
-body:not(.imt-blue-page) .history-card > p {
-  margin: 0;
-  color: var(--ls-muted);
-  line-height: 1.45;
-}
-
-body:not(.imt-blue-page) .history-card .history-best-team {
-  display: grid;
-  gap: 3px;
-  margin-top: 4px;
-  padding-top: 11px;
-  border-top: 1px solid var(--ls-border-soft);
-}
-
-body:not(.imt-blue-page) .history-best-team strong {
-  color: var(--ls-gold-soft);
-  font-size: 0.76rem;
-}
-
-body:not(.imt-blue-page) .history-best-team a {
-  width: fit-content;
-  color: var(--ls-text);
-  font-weight: 720;
-  text-underline-offset: 3px;
-}
-
-body:not(.imt-blue-page) .history-best-team span {
-  color: var(--ls-muted);
-  font-size: 0.82rem;
-  font-variant-numeric: tabular-nums;
-}
-
 body:not(.imt-blue-page) :where(a, button, .button, .text-link, summary, input, select, textarea, [role="tab"], [role="switch"]):focus-visible {
   outline-color: var(--ls-gold);
   outline-offset: 2px;
@@ -1162,29 +1063,6 @@ body:not(.imt-blue-page) :where(a, button, .button, .text-link, summary, input, 
     border-left: 0;
   }
 
-  body:not(.imt-blue-page) .history-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 16px;
-  }
-
-  body:not(.imt-blue-page) .home-lantern-rush {
-    grid-template-columns: 54px minmax(0, 1fr);
-    gap: 12px;
-  }
-
-  body:not(.imt-blue-page) .home-lantern-rush-mark {
-    width: 52px;
-  }
-
-  body:not(.imt-blue-page) .home-lantern-rush-mark img {
-    width: 40px;
-    height: 40px;
-  }
-
-  body:not(.imt-blue-page) .home-lantern-rush-action {
-    grid-column: 2;
-    justify-self: start;
-  }
 }
 
 @media (max-width: 440px) {
@@ -1204,10 +1082,6 @@ body:not(.imt-blue-page) :where(a, button, .button, .text-link, summary, input, 
     grid-template-columns: 1fr;
   }
 
-  body:not(.imt-blue-page) .history-grid {
-    grid-template-columns: 1fr;
-  }
-
   body:not(.imt-blue-page) .home-expected-dates .section-head {
     flex-direction: row;
     align-items: center;
@@ -1224,19 +1098,6 @@ body:not(.imt-blue-page) :where(a, button, .button, .text-link, summary, input, 
     padding: 10px 0;
     border-top: 1px solid var(--ls-gold-line);
     border-left: 0;
-  }
-
-  body:not(.imt-blue-page) .home-lantern-rush {
-    grid-template-columns: 44px minmax(0, 1fr);
-  }
-
-  body:not(.imt-blue-page) .home-lantern-rush-mark {
-    width: 42px;
-  }
-
-  body:not(.imt-blue-page) .home-lantern-rush-mark img {
-    width: 34px;
-    height: 34px;
   }
 
   body:not(.imt-blue-page) .data-table th,
@@ -1557,9 +1418,6 @@ body:not(.imt-blue-page) .team-player-list:has(.recap-scorer-row) {
 }
 .timeline-photo { max-width: 400px; display: block; object-fit: contain; margin-bottom: 14px; }
 .home-news h2 { margin-block: 8px; }
-.home-sponsors { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
-.home-sponsors a { display: grid; place-items: center; background: var(--ls-card); border-radius: 8px; padding: 8px; }
-.home-sponsors img { width: 100%; height: 72px; object-fit: contain; }
 #record-watch, #comparison { scroll-margin-top: 120px; }
 #record-watch summary { font-size: 1.2rem; font-weight: 750; padding-block: 10px; cursor: pointer; }
 #record-watch[open] summary { margin-bottom: 16px; }
@@ -1576,7 +1434,6 @@ body:not(.imt-blue-page) .team-player-list:has(.recap-scorer-row) {
 @media (max-width: 720px) {
   .footer-shortcuts { justify-content: center; }
   .home-news { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .home-sponsors { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   body:not(.imt-blue-page) :is(.text-link, .section-head a, .button, .nav-link, .footer-tagline, .control label, .muted-text) { font-size: .9rem; }
   body:not(.imt-blue-page) :is(.text-link, .section-head a, .button) { min-height: 44px; display: inline-flex; align-items: center; }
   body:not(.imt-blue-page) .team-list .team-card :is(.stat-grid, .team-club-strip) {

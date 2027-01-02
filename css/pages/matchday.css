@@ -1,0 +1,104 @@
+/* My LSL, fixture rows, and individual games */
+#page-root .md-section[hidden] { display: none; }
+#page-root .md-section {
+  display: grid;
+  gap: 16px;
+  scroll-margin-top: 120px;
+  min-width: 0;
+}
+#match-media { scroll-margin-top: 120px; }
+#page-root .md-section :is(h2, h3, p) { margin: 0; }
+.md-section :is(small, p), .md-place { color: var(--ls-muted); }
+#page-root .md-section small { font-size: .875rem; line-height: 1.45; }
+.md-title, .md-plan, .md-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.md-title, .md-plan { justify-content: space-between; }
+#page-root :is(.md-title a, .md-title > strong, .md-earned, .md-alert, .md-links a) {
+  color: var(--ls-gold-soft);
+  font-weight: 700;
+}
+#page-root :is(.md-title a, .md-links a, .md-section > .text-link) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-underline-offset: 4px;
+}
+#page-root :is(.md-section, .md-plan) a:focus-visible {
+  outline: 3px solid var(--ls-gold);
+  outline-offset: 3px;
+}
+.md-games, .md-next, .md-coverage, .md-gallery, .md-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 12px;
+}
+#page-root .md-game, #page-root .md-news, #page-root .md-gallery a {
+  display: grid;
+  gap: 6px;
+  color: var(--ls-text);
+  text-decoration: none;
+  overflow-wrap: break-word;
+  min-width: 0;
+  align-content: start;
+}
+#page-root .md-game {
+  padding: 14px;
+  background: var(--ls-surface);
+  border-radius: 8px;
+  border: 1px solid var(--ls-border);
+  font-variant-numeric: tabular-nums;
+  transition: border-color 140ms ease;
+}
+#page-root .md-game:hover { border-color: var(--ls-gold); }
+.md-side { display: flex; align-items: center; gap: 10px; min-height: 32px; line-height: 1.3; }
+.md-side img { width: 30px; height: 30px; border-radius: 5px; object-fit: contain; }
+.md-side b { margin-left: auto; font-size: 1.125rem; }
+#page-root .md-coverage { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 24px; }
+.md-gallery { margin-top: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); }
+.md-gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
+.md-gallery span { font-size: .9rem; font-weight: 600; }
+#page-root .md-news { padding: 14px 0; line-height: 1.35; }
+.md-news + .md-news { border-top: 1px solid var(--ls-border); }
+#page-root :is(.md-news, .md-gallery a):hover { color: var(--ls-gold-soft); }
+.md-plan { min-width: 0; text-align: left; }
+.score-row .md-plan, .game-hero-panel .md-plan {
+  position: relative;
+  z-index: 1;
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--ls-border);
+  padding-top: 12px;
+}
+.md-alert { flex-basis: 100%; }
+.md-place { display: grid; gap: 4px; font-size: .9375rem; }
+.md-place strong { color: var(--ls-text); }
+#page-root .md-links a { font-size: .9375rem; text-decoration: underline; }
+#page-root .md-form { grid-template-columns: 1fr 1fr auto; align-items: end; }
+.md-form label { min-width: 0; font-weight: 700; }
+#page-root .md-form input {
+  width: 100%;
+  min-width: 0;
+  margin-top: 6px;
+  min-height: 48px;
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+  background: var(--ls-surface);
+  color: var(--ls-text);
+  border: 1px solid var(--ls-border);
+  border-radius: 6px;
+}
+#page-root .md-form input:focus { outline: 2px solid var(--ls-gold); }
+.md-section [role="status"]:empty { display: none; }
+@media (max-width: 700px) {
+  #page-root .md-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .md-form button { grid-column: 1 / -1; }
+  #page-root .md-plan .button { width: 100%; }
+  .md-links { gap: 0 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #page-root .md-game { transition: none; }
+}

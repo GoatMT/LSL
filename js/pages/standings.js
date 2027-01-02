@@ -1,10 +1,10 @@
-import { renderMatchCard } from "../../components/matchCard.js?v=202701020314";
-import { renderStandingsTable } from "../../components/standingsTable.js?v=202701020314";
-import { playoffRulesFor, SITE } from "../core/config.js?v=202701020314";
-import { loadSeasonData } from "../core/dataLoader.js?v=202701020314";
-import { filterMatches, getWeeks, standingsWithMovement } from "../core/leagueEngine.js?v=202701020314";
-import { setupLayout } from "../core/layout.js?v=202701020314";
-import { controlSelect, escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020314";
+import { renderMatchCard } from "../../components/matchCard.js?v=202701020337";
+import { renderStandingsTable } from "../../components/standingsTable.js?v=202701020337";
+import { playoffRulesFor, SITE } from "../core/config.js?v=202701020337";
+import { loadSeasonData } from "../core/dataLoader.js?v=202701020337";
+import { filterMatches, getWeeks, standingsWithMovement } from "../core/leagueEngine.js?v=202701020337";
+import { setupLayout } from "../core/layout.js?v=202701020337";
+import { controlSelect, escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020337";
 
 setupLayout("standings.html");
 setDocumentTitle("Standings");

@@ -1,5 +1,5 @@
-import { calculateStandings, getMatchTeams } from "../core/leagueEngine.js?v=202701020314";
-import { inspectMatchRecord } from "./matchRecordModel.js?v=202701020314";
+import { calculateStandings, getMatchTeams } from "../core/leagueEngine.js?v=202701020337";
+import { inspectMatchRecord } from "./matchRecordModel.js?v=202701020337";
 
 function isScoredLeagueMatch(match) {
   return ["regular", "playoffs"].includes(match.stage) &&

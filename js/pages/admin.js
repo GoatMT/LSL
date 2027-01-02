@@ -1,8 +1,8 @@
-import { setupLayout } from "../core/layout.js?v=202701020314";
-import { escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020314";
-import { loadSeasonData } from "../core/dataLoader.js?v=202701020314";
-import { COUNTDOWN_KINDS, countdownAlert, countdownSeason } from "../models/countdownAlert.js?v=202701020314";
-import { createLeagueAdminClient } from "../pulse/leagueAdmin.js?v=202701020314";
+import { setupLayout } from "../core/layout.js?v=202701020337";
+import { escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020337";
+import { loadSeasonData } from "../core/dataLoader.js?v=202701020337";
+import { COUNTDOWN_KINDS, countdownAlert, countdownSeason } from "../models/countdownAlert.js?v=202701020337";
+import { createLeagueAdminClient } from "../pulse/leagueAdmin.js?v=202701020337";
 
 // League tools. Entering scores works for anyone running the site's files.
 // The emergency alert is only for GoatMT: firestore.rules refuses everyone else.

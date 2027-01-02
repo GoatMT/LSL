@@ -1,5 +1,5 @@
-import { buildSeasonComparison } from "../models/seasonComparisonModel.js?v=202701020314";
-import { escapeHTML, formatDate } from "../core/utils.js?v=202701020314";
+import { buildSeasonComparison } from "../models/seasonComparisonModel.js?v=202701020337";
+import { escapeHTML, formatDate } from "../core/utils.js?v=202701020337";
 
 function renderMatchRecord(record, key) {
   if (!record) return `<p class="source-note">No scored matches are published for this selection.</p>`;

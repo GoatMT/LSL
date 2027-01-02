@@ -1,8 +1,8 @@
-import { SITE } from "../core/config.js?v=202701020314";
-import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701020314";
-import { getAwards } from "../core/leagueEngine.js?v=202701020314";
-import { setupLayout } from "../core/layout.js?v=202701020314";
-import { controlSelect, escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020314";
+import { SITE } from "../core/config.js?v=202701020337";
+import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701020337";
+import { getAwards } from "../core/leagueEngine.js?v=202701020337";
+import { setupLayout } from "../core/layout.js?v=202701020337";
+import { controlSelect, escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020337";
 
 setupLayout("awards.html");
 setDocumentTitle("Awards");

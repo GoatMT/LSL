@@ -1,12 +1,12 @@
-import { renderFormStrip } from "../../components/formStrip.js?v=202701020314";
-import { ratingText, renderRatingParts } from "../../components/ratingGuide.js?v=202701020314";
-import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701020314";
-import { buildPlayerCareer, computeCombinedPlayerStats, getAwards, getCurrentPlayer, ratingDetails } from "../core/leagueEngine.js?v=202701020314";
-import { setupLayout } from "../core/layout.js?v=202701020314";
-import { emptyPage, escapeHTML, formatDate, getQueryParam, initials, setDocumentTitle, statusMessage, teamProfileHref, unique } from "../core/utils.js?v=202701020314";
-import { bindUserCollectionControls, recordRecentlyViewed, renderFollowButton } from "../features/userCollections.js?v=202701020314";
-import { buildInterMadrasahRows, buildPlayerGames, groupByOpponent } from "../models/playerHistory.js?v=202701020314";
-import { SCOUTING_PLAYSTYLES } from "../models/scoutingReports.js?v=202701020314";
+import { renderFormStrip } from "../../components/formStrip.js?v=202701020337";
+import { ratingText, renderRatingParts } from "../../components/ratingGuide.js?v=202701020337";
+import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701020337";
+import { buildPlayerCareer, computeCombinedPlayerStats, getAwards, getCurrentPlayer, ratingDetails } from "../core/leagueEngine.js?v=202701020337";
+import { setupLayout } from "../core/layout.js?v=202701020337";
+import { emptyPage, escapeHTML, formatDate, getQueryParam, initials, setDocumentTitle, statusMessage, teamProfileHref, unique } from "../core/utils.js?v=202701020337";
+import { bindUserCollectionControls, recordRecentlyViewed, renderFollowButton } from "../features/userCollections.js?v=202701020337";
+import { buildInterMadrasahRows, buildPlayerGames, groupByOpponent } from "../models/playerHistory.js?v=202701020337";
+import { SCOUTING_PLAYSTYLES } from "../models/scoutingReports.js?v=202701020337";
 
 setupLayout("players.html");
 

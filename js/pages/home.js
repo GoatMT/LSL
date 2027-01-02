@@ -1,11 +1,12 @@
-import { setupLayout } from "../core/layout.js?v=202701020314";
-import { SITE } from "../core/config.js?v=202701020314";
-import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701020314";
-import { calculateStandings, computePlayerStats, getAwards, isCompletedMatch } from "../core/leagueEngine.js?v=202701020314";
-import { controlSelect, escapeHTML, initials, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701020314";
-import { renderHomeOnThisWeek } from "../features/homeSpotlights.js?v=202701020314";
-import { EXPECTED_LEAGUE_DATES } from "../core/seasonDates.js?v=202701020314";
-import { renderCombineCountdown, startCountdown } from "../features/combineCountdown.js?v=202701020314";
+import { setupLayout } from "../core/layout.js?v=202701020337";
+import { SITE } from "../core/config.js?v=202701020337";
+import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701020337";
+import { calculateStandings, computePlayerStats, getAwards, isCompletedMatch } from "../core/leagueEngine.js?v=202701020337";
+import { controlSelect, escapeHTML, initials, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701020337";
+import { renderHomeOnThisWeek } from "../features/homeSpotlights.js?v=202701020337";
+import { EXPECTED_LEAGUE_DATES } from "../core/seasonDates.js?v=202701020337";
+import { renderCombineCountdown, startCountdown } from "../features/combineCountdown.js?v=202701020337";
+import { gameHref } from "../../components/matchCard.js?v=202701020337";
 
 function playerHref(playerId = "") {
   return playerId ? `./player.html?id=${encodeURIComponent(playerId)}` : "./players.html";
@@ -472,28 +473,51 @@ function renderSignUp() {
 function renderLanternRushSpotlight() {
   return `
     <section class="section-panel home-lantern-rush" aria-labelledby="home-lantern-rush-title">
-      <div class="home-lantern-rush-mark" aria-hidden="true">
-        <img src="./Logos/LanternRush.webp" alt="">
-      </div>
-      <div class="home-lantern-rush-copy">
-        <span class="eyebrow">New LSL Game</span>
+      <img class="rush-logo" src="./Logos/LanternRush.webp" alt="" loading="lazy">
+      <div class="rush-copy">
+        <span class="eyebrow">New LSL game</span>
         <h2 id="home-lantern-rush-title">Try Lantern Rush</h2>
-        <p>Put your soccer instincts to the test in our new Lantern Soccer League game.</p>
       </div>
-      <a class="button primary home-lantern-rush-action" href="https://goatmt.github.io/Lantern-Rush/" target="_blank" rel="noopener noreferrer">
-        Play Lantern Rush
+      <a class="button rush-play" href="https://goatmt.github.io/Lantern-Rush/" target="_blank" rel="noopener noreferrer" aria-label="Play Lantern Rush in a new tab">
+        Play now <span aria-hidden="true">&nearr;</span>
       </a>
     </section>
   `;
 }
 
+function renderSeasonHonours(award, season) {
+  const champion = season.teams.find(team => team.id === award.teamId);
+  const leader = calculateStandings(season, { division: "Seniors" })
+    .find(row => row.gp > 0 && row.pendingScores === 0);
+  const final = season.matches.find(match => match.division === "Seniors" &&
+    match.id.endsWith("-final") && match.winnerId === champion?.id);
+  const score = final && Number.isFinite(final.homeScore) && Number.isFinite(final.awayScore)
+    ? [final.homeScore, final.awayScore] : null;
+  if (score && final.awayTeamId === champion.id) score.reverse();
+  const finalLabel = score ? `Final &nbsp;${score.join("&ndash;")}${/extra time/i.test(final.status) ? " (AET)" : ""}` : "View final";
+
+  return `
+    <article class="season-honours">
+      <div class="honours-year">
+        <h3>${escapeHTML(award.season)}</h3>
+        ${final ? `<a href="${escapeHTML(gameHref(final, season.year))}">${finalLabel} &rarr;</a>` : ""}
+      </div>
+      ${champion ? `<a class="honours-winner" href="${escapeHTML(teamProfileHref(champion.id, season.year))}">
+        ${champion.logo ? `<img src="${escapeHTML(champion.logo)}" alt="" width="56" height="56" loading="lazy">` : ""}
+        ${escapeHTML(champion.name)}
+      </a>` : `<strong>${escapeHTML(award.winner)}</strong>`}
+      <div class="honours-leader">
+        <span>${leader?.rankLabel?.includes("/") ? "Tied for best regular-season record" : "Best regular-season team"}</span>
+        ${leader ? `<a href="${escapeHTML(teamProfileHref(leader.teamId, season.year))}">${escapeHTML(leader.team.name)}</a>
+          <span>${leader.w}W &middot; ${leader.d}D &middot; ${leader.l}L &nbsp; | &nbsp; ${leader.pts} pts</span>` : "Not recorded"}
+      </div>
+    </article>`;
+}
+
 export function renderHomeContent(data, allData) {
-  const allChampions = getAwards(allData, { division: "Seniors" }).filter((award) => award.category === "Champion Team");
-  const bestRegularSeasonByYear = new Map(allData.map((season) => {
-    const leader = calculateStandings(season, { division: "Seniors" })
-      .find((row) => row.gp > 0 && row.pendingScores === 0);
-    return [String(season.year), leader || null];
-  }));
+  const allChampions = getAwards(allData, { division: "Seniors" })
+    .filter(award => award.category === "Champion Team")
+    .sort((a, b) => Number(b.season) - Number(a.season));
 
   return `
     <h1 class="lsl-sr-only">Lantern Soccer League</h1>
@@ -509,39 +533,17 @@ export function renderHomeContent(data, allData) {
 
     ${renderLanternRushSpotlight()}
 
-    <section id="history" class="section-panel home-low-priority history-panel">
+    <section id="history" class="section-panel history-panel" aria-labelledby="champions-heading">
       <div class="section-head">
         <div>
-          <span class="eyebrow">Senior Champions</span>
-          <h2>History</h2>
-          <p>Season champions and the teams that led the regular-season table.</p>
+          <span class="eyebrow">League history</span>
+          <h2 id="champions-heading">Senior Champions</h2>
         </div>
         <a class="text-link" href="./awards.html">Awards</a>
       </div>
-      <div class="history-grid">
-        ${allChampions
-          .map(
-            (award) => {
-              const pending = /to be announced/i.test(award.winner);
-              return `
-                <article class="history-card${pending ? " pending" : ""}">
-                  <div class="history-card-top">
-                    <span class="history-season">${escapeHTML(award.season)}</span>
-                    <span class="pill ${pending ? "" : "green"}">${pending ? "Pending" : "Champion"}</span>
-                  </div>
-                  <h3>${escapeHTML(award.winner)}</h3>
-                  <p>${escapeHTML(award.sourceNote || "Season champion.")}</p>
-                  ${(() => {
-                    const leader = bestRegularSeasonByYear.get(String(award.season));
-                    if (!leader) return `<p class="history-best-team"><strong>Best regular-season team</strong><span>Not recorded</span></p>`;
-                    const rankText = leader.rankLabel.includes("/") ? "Tied for best regular-season record" : "Best regular-season team";
-                    return `<p class="history-best-team"><strong>${escapeHTML(rankText)}</strong><a href="${escapeHTML(teamProfileHref(leader.teamId, award.season))}">${escapeHTML(leader.team.name)}</a><span>${leader.w}-${leader.d}-${leader.l} | ${leader.pts} pts</span></p>`;
-                  })()}
-                </article>
-              `;
-            }
-          )
-          .join("")}
+      <div class="honours-grid">
+        ${allChampions.map(award => renderSeasonHonours(award,
+          allData.find(season => String(season.year) === String(award.season)))).join("")}
       </div>
     </section>
   `;
@@ -560,17 +562,11 @@ async function renderHome() {
     root.innerHTML = renderHomeContent(data, allData);
     hydrateHomeLeaders(allData);
     startCountdown(root);
-    const [news, partners] = await Promise.all([
-      loadJSON("./data/shared/news-articles.json", { articles: [] }),
-      loadJSON("./data/shared/partners.json", { sponsors: [] }),
-    ]);
+    const news = await loadJSON("./data/shared/news-articles.json", { articles: [] });
     const latest = news.articles?.[0];
-    root.querySelector("#home-updates").innerHTML = `
-      ${latest ? `<section class="section-panel home-news"><img src="${escapeHTML(latest.heroImage || latest.thumbnail)}" alt="" loading="lazy">
-        <div><span class="eyebrow">Latest news</span><h2><a href="./news.html?id=${encodeURIComponent(latest.id)}">${escapeHTML(latest.headline)}</a></h2><p>${escapeHTML(latest.subtitle)}</p><a class="text-link" href="./news.html">All news</a></div></section>` : ""}
-      <section class="section-panel"><div class="section-head"><h2>League sponsors</h2><a class="text-link" href="./unites.html">All sponsors</a></div>
-        <div class="home-sponsors">${(partners.sponsors || []).filter((item) => item.logo && item.supported.some((s) => s.season === "2026")).slice(0,6).map((item) => `<a href="./unites.html#${escapeHTML(item.id)}"><img src="${escapeHTML(item.logo)}" alt="${escapeHTML(item.name)}" loading="lazy"></a>`).join("")}</div>
-      </section>`;
+    if (latest) root.querySelector("#home-updates").innerHTML = `
+      <section class="section-panel home-news"><img src="${escapeHTML(latest.heroImage || latest.thumbnail)}" alt="" loading="lazy">
+        <div><span class="eyebrow">Latest news</span><h2><a href="./news.html?id=${encodeURIComponent(latest.id)}">${escapeHTML(latest.headline)}</a></h2><p>${escapeHTML(latest.subtitle)}</p><a class="text-link" href="./news.html">All news</a></div></section>`;
   } catch (error) {
     console.error("Could not load the LSL homepage", error);
     root.innerHTML = `<section class="section-panel">${statusMessage("error", "The LSL homepage could not load right now. Please check your connection and try again.")}</section>`;

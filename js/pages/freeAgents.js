@@ -1,8 +1,8 @@
-import { SITE } from "../core/config.js?v=202701020314";
-import { loadAllSeasons } from "../core/dataLoader.js?v=202701020314";
-import { computeCombinedPlayerStats, computePlayerStats, playersWithOVR } from "../core/leagueEngine.js?v=202701020314";
-import { escapeHTML, initials, setDocumentTitle, slugify, statusMessage, unique } from "../core/utils.js?v=202701020314";
-import { setupLayout } from "../core/layout.js?v=202701020314";
+import { SITE } from "../core/config.js?v=202701020337";
+import { loadAllSeasons } from "../core/dataLoader.js?v=202701020337";
+import { computeCombinedPlayerStats, computePlayerStats, playersWithOVR } from "../core/leagueEngine.js?v=202701020337";
+import { escapeHTML, initials, setDocumentTitle, slugify, statusMessage, unique } from "../core/utils.js?v=202701020337";
+import { setupLayout } from "../core/layout.js?v=202701020337";
 
 setupLayout("free-agents.html");
 setDocumentTitle("Free Agents");
