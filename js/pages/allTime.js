@@ -1,11 +1,10 @@
-import { SITE } from "../core/config.js?v=202701020241";
-import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701020241";
-import { decorateCoachGrade } from "../models/coachRatings.js?v=202701020241";
-import { calculateTeamRecord, computeCombinedPlayerStats, computePlayerStats, playersWithOVR } from "../core/leagueEngine.js?v=202701020241";
-import { escapeHTML, formatPercent, setDocumentTitle, slugify, statusMessage, teamProfileHref, unique } from "../core/utils.js?v=202701020241";
-import { setupLayout } from "../core/layout.js?v=202701020241";
-import { buildTeamCodeMap, formatTeamLabel, teamCodeFor } from "../core/teamNames.js?v=202701020241";
-import { joinWords, ordinal, pickField, plainText, plural, readView, saveView, searchField, sharePlaces, tabRow, teamCrest } from "../features/statBook.js?v=202701020241";
+import { SITE } from "../core/config.js?v=202701020314";
+import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701020314";
+import { calculateTeamRecord, computeCoachSummary, computeCombinedPlayerStats, computePlayerStats, playersWithOVR } from "../core/leagueEngine.js?v=202701020314";
+import { escapeHTML, formatPercent, setDocumentTitle, slugify, statusMessage, teamProfileHref, unique } from "../core/utils.js?v=202701020314";
+import { setupLayout } from "../core/layout.js?v=202701020314";
+import { buildTeamCodeMap, formatTeamLabel, teamCodeFor } from "../core/teamNames.js?v=202701020314";
+import { joinWords, ordinal, pickField, plainText, plural, readView, saveView, searchField, sharePlaces, tabRow, teamCrest } from "../features/statBook.js?v=202701020314";
 
 setupLayout("all-time.html");
 setDocumentTitle("All-Time Stats");
@@ -64,7 +63,6 @@ const STATS = {
     { key: "ties", label: "Ties", one: "tie", about: "Games that ended level." },
     { key: "losses", label: "Losses", one: "loss", many: "losses", about: "Games lost." },
     { key: "winPctValue", label: "Win rate", many: "of games won", show: (value) => formatPercent(value), about: "Wins divided by all games coached. Ties count as games." },
-    { key: "gradeValue", label: "Grade", many: "grade", show: (value, row) => row.overallGrade, about: "The coach grade on record, from D (lowest) to S (highest). Filters do not change it." },
     { key: "seasons", label: "Seasons", one: "season", value: (row) => row.seasons.length, cell: (row) => row.seasons.join(", "), about: "Seasons with this coach on record." },
   ],
 };
@@ -75,7 +73,6 @@ let state = { ...NORMAL };
 let expanded = false;
 let seasonsData = [];
 let aliases = {};
-let coachRatings = {};
 let playerRatings = new Map();
 let teamCodeMap = new Map();
 let teamById = new Map();
@@ -203,52 +200,16 @@ function buildPlayerRatings(allData) {
 }
 
 function buildAllTimeCoaches(seasons, stage) {
-  const rows = new Map();
-  const includePostseasonHonors = state.week === "All";
-
-  seasons.forEach((season) => {
-    const coachList = Array.isArray(season.coaches)
-      ? season.coaches
-      : season.coaches && typeof season.coaches === "object"
-        ? [season.coaches]
-        : [];
-    coachList.filter(matchesDivision).forEach((coach) => {
-      const key = coach.id || slugify(coach.name);
-      const teamStats = calculateTeamRecord(season, coach.teamId, { stage }) || {};
-      const row = rows.get(key) || {
-        id: key,
-        name: coach.name || "Unknown Coach",
-        teams: [],
-        seasons: [],
-        games: 0,
-        wins: 0,
-        ties: 0,
-        losses: 0,
-        points: 0,
-        finals: 0,
-        championships: 0,
-        winPctValue: 0,
-      };
-
-      row.name = coach.name || row.name;
-      row.teamId = coach.teamId || row.teamId;
-      row.teams = unique([...row.teams, coach.teamName]);
-      row.seasons = unique([...row.seasons, season.year]).sort((a, b) => Number(a) - Number(b));
-      addNumber(row, "games", teamStats.gp);
-      addNumber(row, "wins", teamStats.w);
-      addNumber(row, "ties", teamStats.d);
-      addNumber(row, "losses", teamStats.l);
-      addNumber(row, "points", teamStats.pts);
-      if (includePostseasonHonors) {
-        addNumber(row, "finals", coach.finals);
-        addNumber(row, "championships", coach.championships);
-      }
-      row.winPctValue = row.games ? (row.wins / row.games) * 100 : 0;
-      rows.set(key, row);
-    });
-  });
-
-  return [...rows.values()].sort(
+  const coaches = computeCoachSummary(seasons, { stage, division: state.division, combineDivisions: true });
+  return coaches.map((coach) => ({
+    ...coach,
+    teams: coach.pastTeams,
+    seasons: coach.years,
+    games: coach.gamesPlayed,
+    finals: state.week === "All" ? coach.finals : 0,
+    championships: state.week === "All" ? coach.championships : 0,
+    winPctValue: coach.gamesPlayed ? (coach.wins / coach.gamesPlayed) * 100 : 0,
+  })).sort(
     (a, b) =>
       b.championships - a.championships ||
       b.finals - a.finals ||
@@ -315,7 +276,7 @@ const unitOf = (value, stat) => (value === 1 && stat.one ? stat.one : stat.many 
 
 function rowsFor(view, seasons) {
   if (view === "teams") return buildAllTimeTeams(seasons);
-  if (view === "coaches") return buildAllTimeCoaches(seasons, state.games).map((coach) => decorateCoachGrade(coach, coachRatings));
+  if (view === "coaches") return buildAllTimeCoaches(seasons, state.games);
   return buildAllTimePlayers(seasons, state.games).map((player) => ({ ...player, ovr: playerRatings.get(player.id) ?? "N/A" }));
 }
 
@@ -582,14 +543,12 @@ function renderShell() {
 
 async function init() {
   root.innerHTML = statusMessage("loading", "Loading all-time stats...");
-  const [allData, knownAliases, ratings] = await Promise.all([
+  const [allData, knownAliases] = await Promise.all([
     loadAllSeasons(SITE.seasons, ALL_TIME_DATA_FILES),
     loadJSON("./data/shared/player-aliases.json", {}),
-    loadJSON("./data/shared/coach-ratings.json", { coaches: {} }),
   ]);
   seasonsData = allData;
   aliases = knownAliases || {};
-  coachRatings = ratings;
   teamCodeMap = buildTeamCodeMap(allData);
   teamById = new Map(allData.flatMap((season) => (Array.isArray(season.teams) ? season.teams : []).map((team) => [team.id, team])));
   playerRatings = buildPlayerRatings(allData);

@@ -1,6 +1,6 @@
-import { goalsBySide, renderShootout } from "../../components/matchCard.js?v=202701020241";
-import { getMatchTeams, playerMap, regularSeasonGameLabel, winnerTeamId } from "../core/leagueEngine.js?v=202701020241";
-import { escapeHTML, formatDate, initials } from "../core/utils.js?v=202701020241";
+import { goalsBySide, renderShootout } from "../../components/matchCard.js?v=202701020314";
+import { getMatchTeams, playerMap, regularSeasonGameLabel, winnerTeamId } from "../core/leagueEngine.js?v=202701020314";
+import { escapeHTML, formatDate, initials } from "../core/utils.js?v=202701020314";
 
 // The picture people download or share from a game page. Each team has its own side:
 // logo, name, score and that team's scorers.

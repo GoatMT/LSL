@@ -69,6 +69,7 @@ const index = buildSearchIndex([{
     { id: "e1", stage: "regular", division: "Juniors", date: "2026-06-06", activityTitle: "Skills" },
   ],
 }]);
+assert.deepEqual(searchIndexFor(index, "   "), [], "empty searches must not return the entire league");
 assert.equal(searchIndexFor(index, "lions abu fc")[0].title, "Abu F.C. vs Lions");
 const [skills] = searchIndexFor(index, "skills");
 assert.deepEqual([skills.type, skills.title, skills.href], ["Event", "Skills", "./matches.html?season=2026&division=Juniors&date=2026-06-06"]);

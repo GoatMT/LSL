@@ -1,9 +1,9 @@
-import { renderCoachCareerTable } from "../../components/careerTable.js?v=202701020241";
-import { renderFormStrip } from "../../components/formStrip.js?v=202701020241";
-import { loadAllSeasons } from "../core/dataLoader.js?v=202701020241";
-import { buildCoachCareer, calculateCoachForm, computeCoachSummary, getCurrentCoach, getNextTeamMatch } from "../core/leagueEngine.js?v=202701020241";
-import { setupLayout } from "../core/layout.js?v=202701020241";
-import { emptyPage, escapeHTML, formatDate, getQueryParam, initials, setDocumentTitle, statusMessage, unique } from "../core/utils.js?v=202701020241";
+import { renderCoachCareerTable } from "../../components/careerTable.js?v=202701020314";
+import { renderFormStrip } from "../../components/formStrip.js?v=202701020314";
+import { loadAllSeasons } from "../core/dataLoader.js?v=202701020314";
+import { buildCoachCareer, calculateCoachForm, computeCoachSummary, getCurrentCoach, getNextTeamMatch } from "../core/leagueEngine.js?v=202701020314";
+import { setupLayout } from "../core/layout.js?v=202701020314";
+import { emptyPage, escapeHTML, formatDate, getQueryParam, initials, setDocumentTitle, statusMessage, unique } from "../core/utils.js?v=202701020314";
 
 setupLayout("coaches.html");
 

@@ -1,28 +1,40 @@
 # Page and Feature Inventory
 
-The active root pages below are current entry points. Pages are grouped by user-facing workflow; some are linked through the shared navigation or profile links rather than the primary nav.
+The site has 45 page entries and four legacy URLs. Keep all public HTML files at the root for GitHub Pages. The menu in `js/core/config.js` includes the public destinations, not admin screens or every detail page.
 
-## Core League
+## League
 
-`index.html` home; `news.html` news; `lsl-pulse.html` Official and Community feeds side by side, with one daily fun fact (`js/features/funFactCard.js`, `js/models/funFacts.js`); `standings.html`; `matches.html`; `matchday.html`; `game.html` individual match; `playoffs.html`; `projected.html`; `season-recap.html`; `advanced-stats.html`; `records.html`; `record-watch.html`; `all-time.html`; `lsl-timeline.html`; `captaincy.html`.
+- Home and coverage: `index.html`, `news.html`, `season-recap.html`, `calendar.html`, `videos.html`.
+- Competition: `matches.html`, `game.html`, `standings.html`, `playoffs.html`, `live-match-centre.html`, `projected.html`.
+- Separate blue IMST mini-site: `tournament.html`. Data lives in the competition's own folder.
 
-## Players and Staff
+## People and clubs
 
-`players.html`; `player.html` individual profile; `player-tiers.html`; `player-vs-player.html`; `free-agents.html`; `teams.html`; `team.html` individual team; `team-vs-team.html`; `coaches.html`; `coach.html` individual coach; `awards.html`; `best-all-time-team.html`; `hall-of-fame.html`; `owners.html`.
+- Players: `players.html`, `player.html`, `player-card-studio.html`, `player-tiers.html`, `player-vs-player.html`, `free-agents.html`.
+- Coaches and captains: `coaches.html`, `coach.html`, `captaincy.html`.
+- Teams and moves: `teams.html`, `team.html`, `team-vs-team.html`, `transactions.html`, `trade.html`.
 
-## Tournament and Media
+## Statistics and history
 
-`tournament.html` IMST; `videos.html` media; tournament data and media are currently stored in year-level `tournament.json` plus shared media folders.
+- Rankings: `all-time.html`, `advanced-stats.html`, `records.html`.
+- History: `lsl-timeline.html`, `awards.html`, `best-all-time-team.html`, `hall-of-fame.html`.
 
-## Operations, Accounts, and Other
+## Community and operations
 
-`forms.html`; `rules.html` rules in matchday order from `data/shared/rules.json` (each rule's `when` and `who` place it; `css/pages/rules.css`); `transactions.html`; `trade.html`; `signup.html` season sign-up and Combine Day countdown; `admin.html` league tools; `score-entry.html` result entry; `pulse-user.html`; `voting.html`; `404.html`.
+- Community: `lsl-pulse.html`, `pulse-user.html`, `my-lsl.html`, `live-audio.html`, `voting.html`. Pulse uses `js/features/funFactCard.js` and `js/models/funFacts.js` for its daily fact.
+- Information: `signup.html`, `rules.html`, `owners.html`, `unites.html`.
+- Tools and fallback: `admin.html`, `score-entry.html`, `404.html`.
 
-## Set aside for deletion
+## Older bookmarks
 
-The LSL logo is `Logos/lsl-mark.webp` (menus), `Logos/lsl-mark-large.webp` (pictures) and `Logos/icons/` (browser tab, iPhone, Android, alerts and link previews).
+`js/core/redirect.js` keeps query parameters. Each HTML file contains its own fallback link.
 
-`TObeDELETED/` holds files no page uses: old pages, old code, unused images and one finished script. Nothing on the site loads from it and `.gitignore` keeps it out of uploads. The owner can delete the whole folder.
+| Original URL | Current destination |
+| --- | --- |
+| `forms.html` | `signup.html#forms-list` |
+| `matchday.html` | `matches.html` |
+| `record-watch.html` | `records.html#record-watch` |
+| `season-comparison.html` | `lsl-timeline.html#comparison` |
 
 ## Shared Implementation
 
@@ -35,13 +47,11 @@ The LSL logo is `Logos/lsl-mark.webp` (menus), `Logos/lsl-mark-large.webp` (pict
 
 ## Homepage Hierarchy
 
-The home page leads with the full-width championship banner, then the 2027 sign-up banner with the Combine Day countdown, 2027 Expected Dates, League Leaders, On This Week, Try Lantern Rush, and History. History pairs each recorded Seniors champion with the team that finished at the top of that season's regular-season table. The duplicate hero/logo block and home-only Record Watch carousel are omitted; the dedicated `record-watch.html` page remains the place for that feature.
+The home page starts with championship and registration banners. See `js/pages/home.js` for the current section order. Record Watch is part of Records and Season Comparison is part of Timeline.
 
 The shared LSL design uses open section layouts with thin separators. Keep table/filter boundaries and repeated data items legible, but do not wrap every content section in a card. `tournament.html` remains a separate blue microsite and does not load the LSL shared redesign layer.
 
-## Known UX Follow-Up
-
-The Hall of Fame double-scroll report needs browser reproduction at desktop and mobile viewport sizes. Existing HOF layout does not intentionally define its own vertical scroll container; there are other intentionally scrollable tables, menus, and lists site-wide. Identify the actual scrollable ancestors and computed overflow before changing CSS.
+## Alert sender
 
 The emergency alert on `admin.html` saves a request in `lslPulse/main/alertRequests`, which `firestore.rules` only allows from the login behind the `goatmt` profile. `scripts/send-alerts.mjs` claims each request, writes the words with `js/models/countdownAlert.js`, sends it once and records the result.
 

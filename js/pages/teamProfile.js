@@ -1,11 +1,11 @@
-import { renderFormStrip } from "../../components/formStrip.js?v=202701020241";
-import { SITE } from "../core/config.js?v=202701020241";
-import { loadAllSeasons } from "../core/dataLoader.js?v=202701020241";
-import { resolveConfirmedStartingSeven, renderStartingSevenPanel, setupStartingSevenGraphic } from "../features/teamStartingSeven.js?v=202701020241";
-import { calculateStandings, calculateTeamForm, calculateTeamRecord, computeCombinedPlayerStats, computePlayerStats, getAwards, getNextTeamMatch, isCompletedMatch, playersWithOVR, regularSeasonGameLabel, scoreText, teamOVR, winnerTeamId } from "../core/leagueEngine.js?v=202701020241";
-import { setupLayout } from "../core/layout.js?v=202701020241";
-import { emptyPage, escapeHTML, formatDate, getQueryParam, initials, leadershipRoleLabel, leadershipRoleShort, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020241";
-import { bindUserCollectionControls, recordRecentlyViewed, renderFollowButton } from "../features/userCollections.js?v=202701020241";
+import { renderFormStrip } from "../../components/formStrip.js?v=202701020314";
+import { SITE } from "../core/config.js?v=202701020314";
+import { loadAllSeasons } from "../core/dataLoader.js?v=202701020314";
+import { resolveConfirmedStartingSeven, renderStartingSevenPanel, setupStartingSevenGraphic } from "../features/teamStartingSeven.js?v=202701020314";
+import { calculateStandings, calculateTeamForm, calculateTeamRecord, computeCombinedPlayerStats, computePlayerStats, getAwards, isCompletedMatch, playersWithOVR, regularSeasonGameLabel, scoreText, teamOVR, winnerTeamId } from "../core/leagueEngine.js?v=202701020314";
+import { setupLayout } from "../core/layout.js?v=202701020314";
+import { emptyPage, escapeHTML, formatDate, getQueryParam, initials, leadershipRoleLabel, leadershipRoleShort, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020314";
+import { bindUserCollectionControls, recordRecentlyViewed, renderFollowButton } from "../features/userCollections.js?v=202701020314";
 
 setupLayout("teams.html");
 
@@ -436,16 +436,6 @@ function standingMoveText(row) {
   if (row.rankChange > 0) return `+${row.rankChange}`;
   if (row.rankChange < 0) return String(row.rankChange);
   return "0";
-}
-
-function nextMatchText(data, team, match) {
-  if (!match) return "No upcoming match listed";
-  const matchData = match.data || data;
-  const isHome = match.homeTeamId === team.id;
-  const opponentId = isHome ? match.awayTeamId : match.homeTeamId;
-  const opponent = (matchData.teams || []).find((item) => item.id === opponentId);
-  const side = isHome ? "vs" : "@";
-  return `${side} ${opponent?.name || "Opponent TBA"} | ${formatDate(match.date)} | ${match.time || "Time TBA"}`;
 }
 
 function renderTeamStatusGrid(data, team, form, standingRow) {

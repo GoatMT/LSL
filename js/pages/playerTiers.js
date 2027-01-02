@@ -1,9 +1,9 @@
-import { renderRatingGuide } from "../../components/ratingGuide.js?v=202701020241";
-import { loadAllSeasons } from "../core/dataLoader.js?v=202701020241";
-import { computeCombinedPlayerStats, computePlayerStats, playersWithOVR } from "../core/leagueEngine.js?v=202701020241";
-import { setupLayout } from "../core/layout.js?v=202701020241";
-import { SITE } from "../core/config.js?v=202701020241";
-import { controlSelect, escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020241";
+import { renderRatingGuide } from "../../components/ratingGuide.js?v=202701020314";
+import { loadAllSeasons } from "../core/dataLoader.js?v=202701020314";
+import { computeCombinedPlayerStats, computePlayerStats, playersWithOVR } from "../core/leagueEngine.js?v=202701020314";
+import { setupLayout } from "../core/layout.js?v=202701020314";
+import { SITE } from "../core/config.js?v=202701020314";
+import { controlSelect, escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020314";
 
 setupLayout("player-tiers.html");
 
@@ -160,10 +160,6 @@ function formatMetric(value, metric) {
 function selectedMetric() {
   const options = metricOptionsForPosition();
   return options.find((option) => option.value === state.metric) || options[0];
-}
-
-function selectedStageLabel() {
-  return stageOptions.find((option) => option.value === state.stage)?.label || "All Games";
 }
 
 function metricOptionsForPosition() {

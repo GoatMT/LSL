@@ -1,7 +1,8 @@
-import { renderFooter } from "../../components/footer.js?v=202701020241";
-import { hydrateNavbar, renderNavbar } from "../../components/navbar.js?v=202701020241";
-import { hydrateTabs } from "../../components/tabs.js?v=202701020241";
-import { initPageAnimations } from "./animations.js?v=202701020241";
+import { renderFooter } from "../../components/footer.js?v=202701020314";
+import { hydrateNavbar, renderNavbar } from "../../components/navbar.js?v=202701020314";
+import { hydrateTabs } from "../../components/tabs.js?v=202701020314";
+import { initPageAnimations } from "./animations.js?v=202701020314";
+import { initQuickTour } from "../features/quickTour.js?v=202701020314";
 
 // Shared page shell: navigation, footer, animations and PWA registration.
 // Every page controller in js/pages/ calls setupLayout("<its page>.html") first.
@@ -77,4 +78,5 @@ export function setupLayout(activeHref) {
   hydrateMediaRecovery();
   initPageAnimations();
   registerPWA();
+  initQuickTour(activeHref);
 }

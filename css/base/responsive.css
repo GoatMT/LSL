@@ -404,53 +404,12 @@
 
   .awards-latest-grid,
   .awards-filter-controls,
-  .awards-medal-grid,
-  .forms-office-grid,
-  .forms-step-grid,
-  .forms-status-grid {
+  .awards-medal-grid {
     grid-template-columns: 1fr;
-  }
-
-  .awards-medal-card,
-  .forms-help-strip,
-  .form-list-card {
-    grid-template-columns: 1fr;
-  }
-
-  .forms-status-board {
-    padding: 20px;
-  }
-
-  .forms-hero-actions,
-  .forms-help-actions {
-    width: 100%;
-  }
-
-  .forms-hero-actions .button,
-  .forms-help-actions .button {
-    flex: 1 1 180px;
-  }
-
-  .form-list-icon {
-    width: 54px;
-    height: 54px;
-  }
-
-  .form-list-title-row {
-    align-items: stretch;
-    flex-direction: column;
-  }
-
-  .form-list-action {
-    justify-items: stretch;
   }
 
   .awards-medal-art img {
     max-height: 240px;
-  }
-
-  .forms-help-strip .button {
-    width: 100%;
   }
 
   .award-search {
@@ -578,21 +537,6 @@
   .match-week-count {
     justify-content: space-between;
     width: 100%;
-  }
-
-  .matchday-results-details > summary {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  .matchday-results-details > summary::after {
-    grid-column: 2;
-    grid-row: 1;
-    align-self: start;
-  }
-
-  .matchday-results-details > summary b {
-    grid-column: 1 / -1;
-    justify-self: start;
   }
 
   .match-team.right {
@@ -1091,58 +1035,8 @@
   .team-mini-leaders,
   .team-stat-leader-grid,
   .team-vs-tier-grid,
-  .team-vs-card-grid,
-  .matchday-summary-grid,
-  .matchday-status-grid {
+  .team-vs-card-grid {
     grid-template-columns: 1fr;
-  }
-
-  .matchday-status-panel .section-head {
-    align-items: flex-start;
-  }
-
-  .matchday-status-overview {
-    justify-self: start;
-  }
-
-  .team-record-card-head,
-  .team-form-row,
-  .team-schedule-row,
-  .matchday-row,
-  .matchday-final-row,
-  .matchday-final-teams {
-    grid-template-columns: 1fr;
-    align-items: stretch;
-  }
-
-  .team-form-row b,
-  .team-schedule-result,
-  .matchday-row .pill,
-  .matchday-projection,
-  .matchday-final-winner {
-    justify-self: start;
-  }
-
-  .matchday-projection,
-  .matchday-final-winner {
-    justify-items: start;
-    width: 100%;
-    text-align: left;
-  }
-
-  .matchday-final-teams {
-    gap: 8px;
-  }
-
-  .matchday-final-teams a,
-  .matchday-final-teams a:last-child {
-    text-align: left;
-  }
-
-  .matchday-final-teams strong {
-    justify-self: start;
-    min-width: 0;
-    width: 100%;
   }
 
   .team-vs-summary-grid {
@@ -1548,23 +1442,13 @@
   .awards-summary-grid,
   .award-tabs,
   .award-history-row,
-  .award-meta-row,
-  .form-card-pro-meta,
-  .forms-office-grid {
+  .award-meta-row {
     grid-template-columns: 1fr;
   }
 
-  .form-actions,
-  .form-purpose-box {
+  .form-actions {
     align-items: stretch;
     grid-template-columns: 1fr;
-  }
-
-  .forms-office-card,
-  .forms-step-card,
-  .form-card-pro {
-    padding: 16px;
-    border-radius: 20px;
   }
 
   .award-summary-tile {
@@ -1888,236 +1772,6 @@
 }
 
 @media (max-width: 1040px) {
-  .imt-blue-hero,
-  .imt-status-panel,
-  .imt-lantern-layout,
-  .imt-form-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .imt-event-detail-grid,
-  .imt-status-mini-grid,
-  .imt-division-card-grid,
-  .imt-news-grid,
-  .imt-media-grid,
-  .imt-team-grid,
-  .imt-lantern-results {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .imt-standings-row {
-    grid-template-columns: 96px minmax(0, 1fr) repeat(4, minmax(70px, 1fr));
-  }
-
-  .imt-standing-stat {
-    min-height: 52px;
-  }
-
-  .advanced-quick-grid,
-  .advanced-chart-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .advanced-controls {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 760px) {
-  .imt-blue-page .page-shell {
-    width: min(100% - 22px, 1320px);
-  }
-
-  .imt-site-bar,
-  .imt-subnav,
-  .imt-quick-actions,
-  .imt-choice-row {
-    grid-template-columns: 1fr;
-  }
-
-  .imt-blue-hero,
-  .imt-section,
-  .imt-status-panel {
-    padding: 16px;
-    border-radius: 22px;
-  }
-
-  .imt-blue-hero h1 {
-    font-size: clamp(2rem, 11vw, 3rem);
-  }
-
-  .imt-live-card,
-  .imt-status-main,
-  .imt-section-head,
-  .imt-division-card,
-  .imt-team-card {
-    border-radius: 20px;
-  }
-
-  .imt-event-detail-grid,
-  .imt-status-mini-grid,
-  .imt-division-card-grid,
-  .imt-news-grid,
-  .imt-media-grid,
-  .imt-team-grid,
-  .imt-lantern-results,
-  .imt-institution-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .imt-schedule-group {
-    border-width: 2px;
-  }
-
-  .imt-schedule-row {
-    grid-template-columns: 1fr;
-    gap: 10px;
-    padding: 14px;
-    border-top-width: 2px;
-  }
-
-  .imt-schedule-match {
-    grid-template-columns: 1fr;
-  }
-
-  .imt-schedule-match b {
-    justify-self: start;
-    min-width: 54px;
-  }
-
-  .imt-schedule-result {
-    justify-items: start;
-    width: 100%;
-    text-align: left;
-  }
-
-  .imt-standings-row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .imt-standing-rank {
-    grid-column: 1;
-    grid-row: 1;
-    align-self: center;
-  }
-
-  .imt-standing-name-text {
-    grid-column: 2;
-    grid-row: 1;
-    align-self: center;
-  }
-
-  .imt-standing-stat {
-    grid-template-columns: 1fr;
-    min-height: 58px;
-  }
-
-  .imt-standing-stat:nth-of-type(n) {
-    grid-column: auto;
-  }
-
-  .imt-standings-row .imt-standing-stat {
-    grid-column: auto;
-  }
-
-  .imt-standing-name-text + .imt-standing-stat {
-    grid-column: 1 / -1;
-  }
-
-  .imt-bracket-match div {
-    grid-template-columns: minmax(0, 1fr) 40px;
-  }
-
-  .imt-roster-list li,
-  .imt-team-match-list div {
-    grid-template-columns: 1fr;
-  }
-
-  .advanced-quick-grid,
-  .advanced-chart-grid,
-  .advanced-controls {
-    grid-template-columns: 1fr;
-  }
-
-  .advanced-chart-card.wide {
-    grid-column: auto;
-  }
-
-  .advanced-stack-row,
-  .advanced-tug-row {
-    grid-template-columns: 1fr;
-  }
-
-  .advanced-stack-row small {
-    grid-column: auto;
-  }
-
-  .advanced-heatmap {
-    grid-template-columns: 1fr;
-  }
-
-  .advanced-heat-head {
-    display: none;
-  }
-
-  .advanced-heat-team {
-    margin-top: 8px;
-  }
-
-  .advanced-heat-cell {
-    grid-template-columns: minmax(90px, 0.7fr) minmax(0, 1fr);
-    justify-items: start;
-    text-align: left;
-  }
-
-  .advanced-line-chart,
-  .advanced-radar {
-    min-height: 220px;
-  }
-}
-
-@media (max-width: 430px) {
-  .imt-blue-page .page-shell {
-    width: min(100% - 18px, 1320px);
-  }
-
-  .imt-blue-hero,
-  .imt-section,
-  .imt-status-panel {
-    padding: 12px;
-  }
-
-  .imt-site-bar,
-  .imt-subnav,
-  .imt-quick-actions,
-  .imt-choice-row {
-    padding: 10px;
-    border-radius: 18px;
-  }
-
-  .imt-status-main,
-  .imt-live-card,
-  .imt-section-head,
-  .imt-division-card,
-  .imt-team-card,
-  .imt-bracket-match {
-    padding: 14px;
-  }
-
-  .imt-team-card-top,
-  .imt-institution-chip {
-    grid-template-columns: 48px minmax(0, 1fr);
-  }
-
-  .imt-team-logo {
-    width: 48px;
-    height: 48px;
-    border-radius: 14px;
-  }
-}
-
-@media (max-width: 1040px) {
   .players-title-panel,
   .coaches-title-panel {
     grid-template-columns: 1fr;
@@ -2251,74 +1905,6 @@
 
   .player-leader-info h3 {
     font-size: 1.24rem;
-  }
-
-  .imt-hero-panel,
-  .imt-division-grid,
-  .imt-alert-card {
-    grid-template-columns: 1fr;
-  }
-
-  .imt-hero-copy {
-    min-height: 0;
-    padding: 24px;
-    border-radius: 22px;
-  }
-
-  .imt-event-card {
-    border-radius: 22px;
-  }
-
-  .imt-controls,
-  .imt-info-strip,
-  .imt-selection-steps {
-    grid-template-columns: 1fr;
-  }
-
-  .imt-final-squad-head {
-    flex-direction: column;
-  }
-
-  .imt-staff-stack {
-    width: 100%;
-  }
-
-  .imt-roster-groups {
-    grid-template-columns: 1fr;
-  }
-
-  .imt-division-title,
-  .imt-standing-team {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .imt-standing-row {
-    grid-template-columns: 42px minmax(0, 1fr);
-  }
-
-  .imt-rank-chip {
-    width: 42px;
-    height: 42px;
-  }
-
-  .imt-standing-stats {
-    grid-column: 1 / -1;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .imt-roster-drawer ul,
-  .imt-match-teams {
-    grid-template-columns: 1fr;
-  }
-
-  .imt-match-row {
-    grid-template-columns: 1fr;
-  }
-
-  .imt-match-teams strong,
-  .imt-match-teams strong:last-child {
-    text-align: center;
   }
 }
 
@@ -2476,9 +2062,7 @@
   }
 
   .button-row,
-  .hero-actions,
-  .forms-hero-actions,
-  .forms-help-actions {
+  .hero-actions {
     display: grid;
     grid-template-columns: 1fr;
     gap: 10px;
@@ -2613,123 +2197,6 @@
 
   .player-scored-games-card .section-head > .pill {
     align-self: flex-start;
-  }
-}
-
-/* ---------- Player vs Player mobile ---------- */
-
-@media (max-width: 900px) {
-  .pvp-hero-panel {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  .pvp-card-stat-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .pvp-match-head {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  .pvp-match-head .pvp-relationship {
-    grid-column: 1 / -1;
-    justify-self: start;
-  }
-}
-
-@media (max-width: 640px) {
-  .pvp-hero-panel,
-  .pvp-picker-grid,
-  .pvp-scope-controls,
-  .pvp-comparison-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .pvp-hero-panel {
-    padding: 18px;
-  }
-
-  .pvp-hero-mark {
-    width: 76px;
-    justify-self: start;
-  }
-
-  .pvp-scope-row {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .pvp-selected-player {
-    grid-template-columns: 38px minmax(0, 1fr) auto;
-  }
-
-  .pvp-avatar.large {
-    width: 56px;
-  }
-
-  .pvp-player-card-head {
-    grid-template-columns: 56px minmax(0, 1fr);
-  }
-
-  .pvp-metric-row {
-    grid-template-columns: minmax(48px, 1fr) minmax(92px, 1.1fr) minmax(48px, 1fr);
-    gap: 7px;
-    padding-inline: 5px;
-  }
-
-  .pvp-metric-row span {
-    font-size: 0.66rem;
-  }
-
-  .pvp-metric-row strong {
-    font-size: 0.98rem;
-  }
-
-  .pvp-games-head {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .pvp-match-card {
-    padding: 13px;
-  }
-
-  .pvp-match-scoreline {
-    gap: 9px;
-  }
-
-  .pvp-match-scoreline strong {
-    font-size: 0.88rem;
-  }
-
-  .pvp-match-scoreline small {
-    font-size: 0.75rem;
-  }
-
-  .pvp-match-scoreline b {
-    min-width: 58px;
-    padding-inline: 6px;
-    font-size: 0.96rem;
-  }
-}
-
-@media (max-width: 640px) {
-  .pvp-season-games {
-    padding: 12px;
-  }
-
-  .pvp-season-games-head,
-  .pvp-verdict-head {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .pvp-verdict-edges {
-    grid-template-columns: 1fr;
-  }
-
-  .pvp-verdict-badge {
-    justify-self: start;
   }
 }
 

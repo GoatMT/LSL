@@ -1,5 +1,5 @@
-import { escapeHTML } from "../js/core/utils.js?v=202701020241";
-import { ROLES } from "../js/models/overallRating.js?v=202701020241";
+import { escapeHTML } from "../js/core/utils.js?v=202701020314";
+import { ROLES } from "../js/models/overallRating.js?v=202701020314";
 
 const PART_NAMES = { scoring: "Scoring", defending: "Team defending", results: "Win percentage", championships: "Championships" };
 const PART_NOTES = {

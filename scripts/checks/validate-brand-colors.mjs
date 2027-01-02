@@ -27,6 +27,12 @@ for (const page of pages) {
   const hasDarkChrome = html.includes(`name="theme-color" content="${isImst ? "#12161d" : "#171a18"}"`);
   const themeBootstrapCount = [...html.matchAll(/themeBootstrap\.js\?v=[\w.-]+/g)].length;
 
+  if (["forms.html", "matchday.html", "record-watch.html", "season-comparison.html"].includes(page)) {
+    assert.match(html, /id="destination" href="\.\/[^"]+\.html/);
+    assert.match(html, /js\/core\/redirect\.js\?v=[\w.-]+/);
+    assert.equal(hasDarkChrome, true);
+    continue;
+  }
   if (isImst) {
     imstPages += 1;
     assert.equal(hasRedesign, false, `${page} must remain outside the LSL design layer`);
@@ -70,7 +76,7 @@ assert.match(imstStyles, /prefers-reduced-motion: reduce/);
 assert.match(freeAgents, /\.free-agents-status-toggle\s*\{[\s\S]*?background:\s*var\(--ls-deep\)/);
 assert.match(playerTiers, /\.player-tiers-metric-toggle\s*\{[\s\S]*?background:\s*var\(--ls-deep\)/);
 assert.match(players, /\.players-rank-table tbody tr,\s*\.players-rank-table tbody tr:nth-child\(even\)\s*\{[\s\S]*?background:\s*var\(--ls-surface\)/);
-assert.match(audio, /background:\s*linear-gradient\(105deg, var\(--ls-success-surface\), var\(--ls-deep\) 70%\)/);
+assert.match(audio, /\.live-audio-live-label\s*\{[^}]*color:\s*var\(--gold-soft/);
 assert.equal(manifest.theme_color, "#171a18");
 assert.equal(manifest.background_color, "#171a18");
 assert.match(worker, /lsl-cache-v\d+/);

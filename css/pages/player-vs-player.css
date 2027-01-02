@@ -1,0 +1,728 @@
+/* ---------- Player vs Player ---------- */
+
+.pvp-page {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+}
+
+.pvp-hero-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 22px;
+  padding: 28px;
+  background: var(--ls-surface);
+  border-color: rgba(213, 181, 111, 0.52);
+}
+
+.pvp-hero-panel h1,
+.pvp-hero-panel p {
+  margin: 0;
+}
+
+.pvp-hero-panel h1 {
+  margin-top: 7px;
+  color: var(--ink);
+  font-size: clamp(2rem, 5vw, 3.7rem);
+  line-height: 1.04;
+}
+
+.pvp-hero-panel p {
+  max-width: 760px;
+  margin-top: 12px;
+  color: color-mix(in srgb, var(--ink) 80%, transparent);
+  line-height: 1.6;
+}
+
+.pvp-hero-mark {
+  width: 112px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  background: #1d6838;
+  border: 2px solid rgba(213, 181, 111, 0.72);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 10px rgba(255, 255, 255, 0.05);
+  font-size: 1.4rem;
+  font-weight: 950;
+  letter-spacing: 0.04em;
+}
+
+.pvp-controls-panel,
+.pvp-main-panel,
+.pvp-games-panel,
+.pvp-note-panel {
+  display: grid;
+  gap: 18px;
+}
+
+.pvp-controls-panel .section-head,
+.pvp-main-panel .section-head,
+.pvp-games-head {
+  align-items: center;
+}
+
+.pvp-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.pvp-picker {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.pvp-picker > label {
+  color: var(--gold);
+  font-size: 0.76rem;
+  font-weight: 950;
+  text-transform: uppercase;
+}
+
+.pvp-picker input {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 14px;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  outline: 0;
+}
+
+.pvp-picker input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(213, 181, 111, 0.14);
+}
+
+.pvp-selected-copy {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.pvp-selected-player strong {
+  color: var(--ink);
+}
+
+.pvp-selected-player small {
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.pvp-selected-player {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 60px;
+  padding: 9px 11px;
+  background: #202920;
+  border: 1px solid rgba(213, 181, 111, 0.3);
+  border-radius: 16px;
+}
+
+.pvp-selected-player.empty {
+  display: flex;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.pvp-clear-button {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.pvp-clear-button:hover,
+.pvp-clear-button:focus-visible {
+  color: var(--ink);
+  border-color: var(--gold);
+}
+
+.pvp-avatar {
+  width: 42px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  color: #ffffff;
+  background: #1d6838;
+  border: 1px solid rgba(213, 181, 111, 0.5);
+  border-radius: 50%;
+  font-weight: 950;
+}
+
+.pvp-avatar.small {
+  width: 34px;
+  font-size: 0.72rem;
+}
+
+.pvp-avatar.large {
+  width: 64px;
+  font-size: 1.1rem;
+}
+
+.pvp-scope-controls {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 2px;
+}
+
+.pvp-scope-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 14px;
+  background: var(--ls-deep);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.pvp-scope-row > span:last-child {
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.pvp-comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.pvp-player-card {
+  min-width: 0;
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+  background: #202920;
+  border: 1px solid rgba(213, 181, 111, 0.36);
+  border-radius: 20px;
+}
+
+.pvp-player-card.unavailable {
+  align-content: center;
+  min-height: 180px;
+  border-style: dashed;
+}
+
+.pvp-player-card h3,
+.pvp-player-card p {
+  margin: 0;
+}
+
+.pvp-player-card h3 {
+  margin-top: 3px;
+  font-size: 1.3rem;
+  line-height: 1.18;
+}
+
+.pvp-player-card h3 a,
+.pvp-player-card p a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.pvp-player-card h3 a:hover,
+.pvp-player-card h3 a:focus-visible,
+.pvp-player-card p a:hover,
+.pvp-player-card p a:focus-visible {
+  color: var(--gold);
+}
+
+.pvp-player-card p {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.pvp-player-card p a small {
+  color: var(--gold);
+  font-size: 0.72rem;
+}
+
+.pvp-player-card-head {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: center;
+  gap: 13px;
+}
+
+.pvp-card-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pvp-card-stat-grid > div {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+  padding: 10px 8px;
+  background: var(--ls-deep);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.pvp-card-stat-grid span {
+  color: var(--gold);
+  font-size: 0.68rem;
+  font-weight: 950;
+  text-transform: uppercase;
+}
+
+.pvp-card-stat-grid strong {
+  color: var(--ink);
+  font-size: 1.24rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.pvp-metric-table {
+  display: grid;
+  gap: 5px;
+  padding: 8px;
+  background: var(--ls-deep);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.pvp-metric-row {
+  display: grid;
+  grid-template-columns: minmax(80px, 1fr) minmax(120px, 0.7fr) minmax(80px, 1fr);
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 7px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+
+.pvp-metric-row:last-child {
+  border-bottom: 0;
+}
+
+.pvp-metric-row span {
+  color: var(--muted);
+  font-size: 0.77rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.pvp-metric-row strong {
+  color: var(--ink);
+  font-size: 1.08rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pvp-metric-row strong.winner {
+  color: var(--gold);
+}
+
+.pvp-games-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.pvp-games-head h2,
+.pvp-games-head p {
+  margin: 0;
+}
+
+.pvp-games-head h2 {
+  margin-top: 4px;
+}
+
+.pvp-games-head p {
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.pvp-match-list {
+  display: grid;
+  gap: 12px;
+}
+
+.pvp-match-card {
+  display: grid;
+  gap: 13px;
+  padding: 16px;
+  background: #202920;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.pvp-match-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.pvp-match-head > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.pvp-match-head strong,
+.pvp-match-head time {
+  color: var(--ink);
+  font-size: 0.82rem;
+}
+
+.pvp-match-head time {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.pvp-relationship {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 950;
+  white-space: nowrap;
+}
+
+.pvp-relationship.opponents {
+  color: #ffffff;
+  background: #3a3427;
+  border-color: rgba(213, 181, 111, 0.5);
+}
+
+.pvp-relationship.shared {
+  color: #ffffff;
+  background: #1d6838;
+  border-color: rgba(89, 177, 110, 0.55);
+}
+
+.pvp-match-scoreline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+}
+
+.pvp-match-scoreline > div {
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+}
+
+.pvp-match-scoreline > div:last-child {
+  text-align: right;
+}
+
+.pvp-match-scoreline strong {
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.pvp-match-scoreline small {
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.pvp-match-scoreline b {
+  min-width: 70px;
+  padding: 8px 10px;
+  color: #ffffff;
+  background: var(--green);
+  border: 1px solid rgba(213, 181, 111, 0.48);
+  border-radius: 12px;
+  text-align: center;
+  font-size: 1.08rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pvp-match-result {
+  margin: 0;
+  color: var(--gold);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.pvp-note-panel {
+  background: #202920;
+}
+
+.pvp-note-panel h2,
+.pvp-note-panel p {
+  margin: 0;
+}
+
+.pvp-note-panel h2 {
+  margin-top: 3px;
+}
+
+.pvp-note-panel p {
+  max-width: 880px;
+  color: var(--muted);
+}
+
+.pvp-season-games-list {
+  display: grid;
+  gap: 18px;
+}
+
+.pvp-season-games {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  background: var(--ls-deep);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.pvp-season-games-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.pvp-season-games-head h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.15rem;
+}
+
+.pvp-season-games .pvp-match-card {
+  background: #202920;
+}
+
+.pvp-verdict-card {
+  display: grid;
+  gap: 15px;
+  padding: 18px;
+  background: var(--ls-surface);
+  border: 1px solid rgba(213, 181, 111, 0.62);
+  border-radius: 20px;
+}
+
+.pvp-verdict-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pvp-verdict-head h2,
+.pvp-verdict-head p {
+  margin: 0;
+}
+
+.pvp-verdict-head h2 {
+  margin-top: 3px;
+  color: var(--ink);
+}
+
+.pvp-verdict-head p {
+  margin-top: 5px;
+  color: color-mix(in srgb, var(--ink) 76%, transparent);
+  font-size: 0.84rem;
+}
+
+.pvp-verdict-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 7px 12px;
+  color: #ffffff;
+  background: #1d6838;
+  border: 1px solid rgba(213, 181, 111, 0.7);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 950;
+  text-align: center;
+}
+
+.pvp-verdict-result {
+  display: grid;
+  gap: 3px;
+  padding: 13px 14px;
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+}
+
+.pvp-verdict-result strong {
+  color: var(--ink);
+  font-size: 1.12rem;
+}
+
+.pvp-verdict-result span {
+  color: color-mix(in srgb, var(--ink) 80%, transparent);
+  line-height: 1.45;
+}
+
+.pvp-verdict-edges {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pvp-verdict-edges > div {
+  display: grid;
+  gap: 4px;
+  padding: 11px 12px;
+  background: #202920;
+  border: 1px solid rgba(213, 181, 111, 0.28);
+  border-radius: 13px;
+}
+
+.pvp-verdict-edges span {
+  color: var(--gold);
+  font-size: 0.72rem;
+  font-weight: 950;
+  text-transform: uppercase;
+}
+
+.pvp-verdict-edges strong {
+  color: var(--ink);
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+
+/* ---------- Player vs Player mobile ---------- */
+
+@media (max-width: 900px) {
+  .pvp-hero-panel {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .pvp-card-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pvp-match-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .pvp-match-head .pvp-relationship {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .pvp-hero-panel,
+  .pvp-picker-grid,
+  .pvp-scope-controls,
+  .pvp-comparison-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pvp-hero-panel {
+    padding: 18px;
+  }
+
+  .pvp-hero-mark {
+    width: 76px;
+    justify-self: start;
+  }
+
+  .pvp-scope-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .pvp-selected-player {
+    grid-template-columns: 38px minmax(0, 1fr) auto;
+  }
+
+  .pvp-avatar.large {
+    width: 56px;
+  }
+
+  .pvp-player-card-head {
+    grid-template-columns: 56px minmax(0, 1fr);
+  }
+
+  .pvp-metric-row {
+    grid-template-columns: minmax(48px, 1fr) minmax(92px, 1.1fr) minmax(48px, 1fr);
+    gap: 7px;
+    padding-inline: 5px;
+  }
+
+  .pvp-metric-row span {
+    font-size: 0.66rem;
+  }
+
+  .pvp-metric-row strong {
+    font-size: 0.98rem;
+  }
+
+  .pvp-games-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .pvp-match-card {
+    padding: 13px;
+  }
+
+  .pvp-match-scoreline {
+    gap: 9px;
+  }
+
+  .pvp-match-scoreline strong {
+    font-size: 0.88rem;
+  }
+
+  .pvp-match-scoreline small {
+    font-size: 0.75rem;
+  }
+
+  .pvp-match-scoreline b {
+    min-width: 58px;
+    padding-inline: 6px;
+    font-size: 0.96rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .pvp-season-games {
+    padding: 12px;
+  }
+
+  .pvp-season-games-head,
+  .pvp-verdict-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .pvp-verdict-edges {
+    grid-template-columns: 1fr;
+  }
+
+  .pvp-verdict-badge {
+    justify-self: start;
+  }
+}

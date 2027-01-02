@@ -1,15 +1,12 @@
-import { NAV_GROUPS, NAV_LINKS, SITE } from "../js/core/config.js?v=202701020241";
-import { loadAllSeasons } from "../js/core/dataLoader.js?v=202701020241";
-import { computeCoachSummary, computeCombinedPlayerStats, getMatchTeams, regularSeasonGameLabel } from "../js/core/leagueEngine.js?v=202701020241";
-import { escapeHTML, formatDate, matchesPageHref } from "../js/core/utils.js?v=202701020241";
-import { hydrateThemeToggle, renderThemeToggle } from "../js/core/theme.js?v=202701020241";
-
-const MAIN_NAV_ORDER = ["index.html", "news.html", "lsl-pulse.html", "season-recap.html", "standings.html", "matches.html", "teams.html", "all-time.html"];
-const MAIN_NAV_HREFS = new Set(MAIN_NAV_ORDER);
+import { NAV_GROUPS, NAV_LINKS, SITE } from "../js/core/config.js?v=202701020314";
+import { loadAllSeasons } from "../js/core/dataLoader.js?v=202701020314";
+import { computeCoachSummary, computeCombinedPlayerStats, getMatchTeams, regularSeasonGameLabel } from "../js/core/leagueEngine.js?v=202701020314";
+import { escapeHTML, formatDate, matchesPageHref } from "../js/core/utils.js?v=202701020314";
+import { hydrateThemeToggle, renderThemeToggle } from "../js/core/theme.js?v=202701020314";
 
 export function renderNavbar(activeHref = "") {
-  const primary = MAIN_NAV_ORDER.map((href) => NAV_LINKS.find((link) => link.href === href)).filter(Boolean);
-  const secondary = NAV_LINKS.filter((link) => !MAIN_NAV_HREFS.has(link.href));
+  const primary = NAV_LINKS.filter((link) => link.group === "Main");
+  const secondary = NAV_LINKS.filter((link) => link.group !== "Main");
   const isActive = (href) => href === activeHref || (activeHref === "" && href === "index.html");
   const renderLink = (link) => {
     const featureClass = link.href === "tournament.html" ? " nav-link-imt" : "";
@@ -151,6 +148,7 @@ export function buildSearchIndex(allSeasons) {
 // then names with a word that starts with them.
 export function searchIndexFor(index, query) {
   const typed = searchText(query);
+  if (!typed) return [];
   const words = typed.split(/\s+/);
   const rank = (item) => (item.name.startsWith(typed) ? 0 : ` ${item.name}`.includes(` ${typed}`) ? 1 : ` ${item.text}`.includes(` ${typed}`) ? 2 : 3);
   return index
@@ -160,11 +158,7 @@ export function searchIndexFor(index, query) {
     .map(({ item }) => item);
 }
 
-function renderSearchResults(items, query) {
-  if (!query.trim()) {
-    return `<div class="site-search-empty">Start typing to search LSL.</div>`;
-  }
-
+function renderSearchResults(items) {
   if (!items.length) {
     return `<div class="site-search-empty">No results found.</div>`;
   }
@@ -253,7 +247,7 @@ export function hydrateNavbar() {
     menu?.toggleAttribute("hidden", !isOpen);
     moreButton.setAttribute("aria-expanded", String(isOpen));
     moreButton.setAttribute("aria-label", isOpen ? "Close more navigation" : "Open more navigation");
-    if (isOpen && (window.matchMedia?.("(max-width: 1040px)")?.matches ?? window.innerWidth <= 1040)) {
+    if (isOpen && toggle?.getClientRects().length) {
       menu?.querySelector("a")?.focus();
     }
   });
@@ -261,7 +255,7 @@ export function hydrateNavbar() {
   const renderCurrentSearch = () => {
     const query = searchInput?.value.trim().toLowerCase() || "";
     const matches = searchIndexFor(searchIndex, query);
-    if (searchResults) searchResults.innerHTML = renderSearchResults(matches, query);
+    if (searchResults) searchResults.innerHTML = renderSearchResults(matches);
   };
 
   const loadSearchIndex = () => {
@@ -299,30 +293,23 @@ export function hydrateNavbar() {
       options[next].focus();
     };
 
-    searchInput.addEventListener("input", () => {
-      const query = searchInput.value.trim().toLowerCase();
-      setSearchOpen(true);
-      if (searchIndexReady) renderCurrentSearch();
-      else if (query) loadSearchIndex();
-      else searchResults.innerHTML = renderSearchResults([], query);
-    });
+    const updateSearch = () => {
+      const hasQuery = Boolean(searchInput.value.trim());
+      setSearchOpen(hasQuery);
+      if (!hasQuery) searchResults.replaceChildren();
+      else if (searchIndexReady) renderCurrentSearch();
+      else return loadSearchIndex();
+    };
 
-    searchInput.addEventListener("focus", () => {
-      setSearchOpen(true);
-      if (searchIndexReady) renderCurrentSearch();
-      else {
-        searchResults.innerHTML = renderSearchResults([], "");
-        if (searchInput.value.trim()) loadSearchIndex();
-      }
-    });
-
-    searchInput.addEventListener("keydown", (event) => {
+    searchInput.addEventListener("input", updateSearch);
+    searchInput.addEventListener("focus", updateSearch);
+    searchInput.addEventListener("keydown", async (event) => {
       if (event.key === "Escape") {
         setSearchOpen(false);
-      } else if (event.key === "ArrowDown") {
+      } else if (event.key === "ArrowDown" && searchInput.value.trim()) {
         event.preventDefault();
-        if (!searchIndexReady && searchInput.value.trim()) loadSearchIndex()?.then(() => stepSearchFocus(1));
-        else stepSearchFocus(1);
+        await updateSearch();
+        if (!searchResults.hidden && document.activeElement === searchInput) stepSearchFocus(1);
       }
     });
 
@@ -331,23 +318,21 @@ export function hydrateNavbar() {
         event.preventDefault();
         stepSearchFocus(event.key === "ArrowDown" ? 1 : -1);
       } else if (event.key === "Escape") {
-        setSearchOpen(false);
+        event.preventDefault();
         searchInput.focus();
+        setSearchOpen(false);
       }
     });
   }
 
-  document.addEventListener("click", (event) => {
+  function closeOutside(event) {
     if (!event.target.closest(".nav-dropdown")) closeMoreMenu();
-    if (!event.target.closest(".nav-links") && !event.target.closest(".nav-toggle")) closeNavigation();
-    if (!event.target.closest(".site-search")) {
-      setSearchOpen(false);
-    }
-  });
+    if (!event.target.closest(".nav-links, .nav-toggle")) closeNavigation();
+    if (!event.target.closest("#site-search-input, #site-search-results")) setSearchOpen(false);
+  }
 
-  document.addEventListener("focusin", (event) => {
-    if (!event.target.closest?.(".site-search")) setSearchOpen(false);
-  });
+  document.addEventListener("click", closeOutside);
+  document.addEventListener("focusin", closeOutside);
 
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;

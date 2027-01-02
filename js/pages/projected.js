@@ -1,9 +1,9 @@
-import { renderBracketTree } from "../../components/bracketTree.js?v=202701020241";
-import { loadAllSeasons, loadJSON, loadSeasonData } from "../core/dataLoader.js?v=202701020241";
-import { setupLayout } from "../core/layout.js?v=202701020241";
-import { SITE } from "../core/config.js?v=202701020241";
-import { buildPlayerProjections } from "../models/playerProjectionModel.js?v=202701020241";
-import { emptyPage, escapeHTML, initials, leadershipRoleLabel, leadershipRoleShort, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701020241";
+import { renderBracketTree } from "../../components/bracketTree.js?v=202701020314";
+import { loadAllSeasons, loadJSON, loadSeasonData } from "../core/dataLoader.js?v=202701020314";
+import { setupLayout } from "../core/layout.js?v=202701020314";
+import { SITE } from "../core/config.js?v=202701020314";
+import { buildPlayerProjections } from "../models/playerProjectionModel.js?v=202701020314";
+import { emptyPage, escapeHTML, initials, leadershipRoleLabel, leadershipRoleShort, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701020314";
 
 function list(value) {
   return Array.isArray(value) ? value : value && typeof value === "object" ? [value] : [];
@@ -57,35 +57,6 @@ function renderHero(projected) {
           <span class="eyebrow">${escapeHTML(projected.status || "Projected")} | ${escapeHTML(projected.officialStatus || "Not Official")}</span>
           <h1>${escapeHTML(projected.title || `${SITE.upcomingSeason} Projected Season`)}</h1>
         </div>
-      </div>
-    </section>
-  `;
-}
-
-function renderOpeningNotes(projected) {
-  const notes = projected.openingNotes || [];
-  if (!notes.length) return "";
-  return `
-    <section class="section-panel projected-notice-panel">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">Matchday</span>
-          <h2>Player Reminders</h2>
-          <p>Important reminders for ${escapeHTML(projected.season || SITE.upcomingSeason)} LSL matchdays.</p>
-        </div>
-        <span class="pill green">Please Read</span>
-      </div>
-      <div class="projected-note-grid">
-        ${notes
-          .map(
-            (note) => `
-              <article class="projected-note-card">
-                <span>${escapeHTML(note.title || "Reminder")}</span>
-                <p>${escapeHTML(note.message || "")}</p>
-              </article>
-            `
-          )
-          .join("")}
       </div>
     </section>
   `;

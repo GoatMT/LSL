@@ -1,4 +1,4 @@
-import { FIREBASE_CONFIG, FIREBASE_ENABLED } from "./firebaseConfig.js?v=202701020241";
+import { FIREBASE_CONFIG, FIREBASE_ENABLED } from "./firebaseConfig.js?v=202701020314";
 
 // The one place that loads the Firebase SDK. Everything is imported on demand so
 // a blocked or slow CDN can never stop a page from rendering.

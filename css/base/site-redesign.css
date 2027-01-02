@@ -1539,7 +1539,7 @@ body:not(.imt-blue-page) .team-player-list:has(.recap-scorer-row) {
   gap: 4px 18px;
 }
 .suggested-player, .league-pager { justify-content: space-between; padding-block: 8px; }
-.footer-shortcuts a, .suggested-player a, .club-comparison .text-link {
+.footer-shortcuts :is(a, .tour-replay), .suggested-player a, .club-comparison .text-link {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -1616,3 +1616,120 @@ body:not(.imt-blue-page) .team-player-list:has(.recap-scorer-row) {
 }
 
 body:not(.imt-blue-page) .match-centre-admin-panel[hidden] { display: none !important; }
+
+/* First-visit tour and its footer replay control. */
+#site-footer .tour-replay {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ls-gold-soft);
+  cursor: pointer;
+}
+.footer-shortcuts .tour-replay:hover { text-decoration: underline; }
+
+html:has(.lsl-tour[open]) { overflow: hidden; }
+.lsl-tour {
+  width: min(448px, calc(100% - 28px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--ls-border-strong);
+  border-radius: 12px;
+  background: var(--ls-surface);
+  color: var(--ls-text);
+  box-shadow: 0 20px 70px rgba(0, 0, 0, .42);
+  overscroll-behavior: contain;
+}
+.lsl-tour::backdrop { background: rgba(5, 11, 8, .78); }
+.tour-cover {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  height: clamp(128px, 26dvh, 196px);
+  overflow: hidden;
+  padding: 12px;
+  background: #124329;
+}
+.tour-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .44), transparent 45%);
+  z-index: -1;
+}
+.tour-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  z-index: -2;
+}
+.lsl-tour[data-step="1"] .tour-photo { object-position: center 37%; }
+.lsl-tour[data-step="2"] .tour-photo { object-position: center 24%; }
+.tour-crest { width: 44px; height: 44px; object-fit: contain; padding: 4px; background: #131d16; border-radius: 50%; }
+.lsl-tour button { min-height: 44px; cursor: pointer; font-size: .95rem; }
+#tour-skip {
+  color: #fff;
+  background: rgba(9, 18, 13, .87);
+  border: 1px solid rgba(255, 255, 255, .38);
+  border-radius: 24px;
+  font-size: .875rem;
+}
+#tour-skip:hover { background: #142b1c; }
+.tour-content { padding: 22px 24px 24px; }
+.tour-progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--ls-gold-soft);
+  font-size: .8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.tour-progress div {
+  width: 30%;
+  height: 4px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--ls-border);
+}
+.tour-progress div::before {
+  content: "";
+  display: block;
+  height: 100%;
+  width: var(--progress);
+  background: var(--ls-gold);
+}
+.tour-step { margin-block: 10px 16px; }
+.tour-step h2 { margin: 0; font-size: 1.65rem; line-height: 1.2; }
+.tour-step p { margin: 10px 0 0; color: var(--ls-muted); line-height: 1.55; min-height: 4.65em; }
+.tour-step a { color: var(--ls-gold-soft); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.tour-actions { display: flex; gap: 12px; }
+.tour-actions button { flex: 1; }
+.lsl-tour .tour-back { background: var(--ls-card); color: var(--ls-text); border: 1px solid var(--ls-border-strong); }
+.lsl-tour .tour-back:hover { background: var(--ls-hover); }
+.lsl-tour .tour-next { background: var(--ls-primary); color: white; border: 1px solid var(--ls-primary-hover); }
+.lsl-tour .tour-next:hover { background: var(--ls-primary-hover); }
+@media (max-width: 460px) {
+  .tour-content { padding: 18px; }
+  .tour-step h2 { font-size: 1.375rem; }
+  .tour-step p { min-height: 6.2em; }
+}
+@media (max-height: 480px) {
+  .tour-cover { height: 68px; }
+  .tour-content { padding: 14px 18px; }
+  .tour-step p { min-height: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lsl-tour[open] { animation: tour-enter 300ms cubic-bezier(.2, .8, .2, 1); }
+  .lsl-tour[open]::backdrop { animation: tour-fade 220ms ease-out; }
+  .tour-progress div::before { transition: width 260ms ease-out; }
+  @keyframes tour-enter { from { opacity: 0; transform: translateY(16px) scale(.975); } }
+  @keyframes tour-fade { from { opacity: 0; } }
+}

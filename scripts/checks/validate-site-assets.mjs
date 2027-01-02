@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readdir, readFile, stat } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import { relative, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -10,10 +10,31 @@ const rootPages = (await readdir(siteRoot, { withFileTypes: true }))
   .map((entry) => entry.name)
   .sort();
 const failures = [];
+const inventory = await readFile(resolve(siteRoot, "docs/technical/PAGE-STRUCTURE.md"), "utf8");
+const documented = new Set([...inventory.matchAll(/`([\w-]+\.html)(?:#[\w-]+)?`/g)].map((match) => match[1]));
+for (const page of rootPages) {
+  if (!documented.has(page)) failures.push(`Add ${page} to the page inventory`);
+}
+for (const page of documented) {
+  if (!rootPages.includes(page)) failures.push(`Stale page inventory entry: ${page}`);
+}
+
 const checked = new Set();
 const cssQueue = new Set();
 const moduleQueue = new Set();
 const mediaQueue = new Set();
+const folderNames = new Map();
+
+// A differently capitalized URL works on Windows but not on GitHub Pages.
+async function checkSpelling(path) {
+  let folder = siteRoot;
+  for (const name of relative(siteRoot, path).split(sep)) {
+    if (!name) continue;
+    if (!folderNames.has(folder)) folderNames.set(folder, new Set(await readdir(folder)));
+    if (!folderNames.get(folder).has(name)) throw new Error("Missing path or incorrect case");
+    folder = resolve(folder, name);
+  }
+}
 
 const fileReference = (value, baseFile, source) => {
   if (!value || value.includes("${") || value.startsWith("#") || value.startsWith("//")) return null;
@@ -25,7 +46,7 @@ const fileReference = (value, baseFile, source) => {
       failures.push(`Non-portable local path ${value} referenced by ${source}`);
       return null;
     }
-    return { path, key: path.toLowerCase() };
+    return { path, key: path };
   } catch {
     return null;
   }
@@ -36,9 +57,9 @@ const checkFile = async (value, baseFile, source) => {
   if (!ref || checked.has(ref.key)) return ref;
   checked.add(ref.key);
   try {
-    await stat(ref.path);
+    await checkSpelling(ref.path);
   } catch {
-    failures.push(`Missing ${relative(siteRoot, ref.path)} referenced by ${source}`);
+    failures.push(`Missing or wrong case: ${relative(siteRoot, ref.path)} referenced by ${source}`);
   }
   return ref;
 };
@@ -78,15 +99,6 @@ for (const page of rootPages) {
   }
 }
 
-while (cssQueue.size) {
-  const path = cssQueue.values().next().value;
-  cssQueue.delete(path);
-  const css = await readFile(path, "utf8");
-  for (const match of css.matchAll(/url\(\s*(["']?)(.*?)\1\s*\)/g)) {
-    await checkFile(match[2].trim(), path, relative(siteRoot, path));
-  }
-}
-
 const modulePattern = /\b(?:import|export)\s+[^;]*?\bfrom\s*["']([^"']+)["']|\bimport\s*["']([^"']+)["']|\bimport\s*\(\s*["']([^"']+)["']\s*\)/g;
 const assetStringPattern = /["'`]((?:\.\/|\.\.\/|\/)(?:data|Logos|media)\/[^"'`\s]+\.(?:json|png|jpe?g|webp|gif|svg|mp4|m4v|mov|webm|mp3|wav)(?:\?[^"'`]*)?)["'`]/g;
 while (moduleQueue.size) {
@@ -101,8 +113,21 @@ while (moduleQueue.size) {
     if (ref && (ref.path.endsWith(".js") || ref.path.endsWith(".mjs"))) moduleQueue.add(ref.path);
     if (ref?.path.endsWith(".css")) cssQueue.add(ref.path);
   }
+  // Page links in navigation and templates resolve against the document, not the module.
+  for (const match of source.matchAll(/["'`\s]((?:\.\/)?[\w-]+\.html)(?=["'`?#])/g)) {
+    await checkFile(match[1], rootPage, relative(siteRoot, path));
+  }
   for (const match of source.matchAll(assetStringPattern)) {
     await checkFile(match[1], rootPage, relative(siteRoot, path));
+  }
+}
+
+while (cssQueue.size) {
+  const path = cssQueue.values().next().value;
+  cssQueue.delete(path);
+  const css = await readFile(path, "utf8");
+  for (const match of css.matchAll(/url\(\s*(["']?)(.*?)\1\s*\)/g)) {
+    await checkFile(match[2].trim(), path, relative(siteRoot, path));
   }
 }
 

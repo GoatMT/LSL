@@ -1,4 +1,4 @@
-import { COMBINE_DAY } from "../core/seasonDates.js?v=202701020241";
+import { COMBINE_DAY } from "../core/seasonDates.js?v=202701020314";
 
 // Countdown to Combine Day, used on the home page and signup.html.
 const UNITS = [["Days", 86_400], ["Hours", 3_600], ["Minutes", 60], ["Seconds", 1]];

@@ -1,34 +1,6 @@
-/* =========================================================
-   LSL SERVICE WORKER
-   Lantern Soccer League
-   =========================================================
-
-   Strategy
-   ---------------------------------------------------------
-   1. HTML / page navigation
-      -> NETWORK FIRST
-      -> Cache fallback only when offline
-
-   2. LSL Pulse
-      -> NETWORK FIRST
-      -> Never allow an old Pulse version to silently win
-
-   3. JSON / data
-      -> NETWORK FIRST
-      -> Cache fallback when offline
-
-   4. CSS / JS / images / fonts
-      -> STALE WHILE REVALIDATE
-      -> Fast loading while still updating in background
-
-   5. Firebase / external services
-      -> NEVER intercepted if cross-origin
-
-   6. Old service-worker caches
-      -> Automatically deleted on activation
-   ========================================================= */
-
-const CACHE_NAME = "lsl-cache-v252";
+// Cache scoped LSL assets only. Pages, Pulse, league data and media prefer the network.
+// Only the exact versioned JS/CSS in this release can skip a network request.
+const CACHE_NAME = "lsl-cache-v254";
 const NETWORK_TIMEOUT_MS = 6_000;
 
 /*
@@ -62,130 +34,137 @@ const APP_SHELL = [
   "./my-lsl.html",
   "./signup.html",
   "./matches.html",
+  "./forms.html",
+  "./matchday.html",
+  "./js/core/redirect.js?v=202701020314",
   "./standings.html",
   "./news.html",
   "./live-audio.html",
   "./manifest.json",
   "./data/shared/partners.json",
   "./data/shared/rules.json",
-  "./data/shared/news.json",
+  "./data/shared/news-articles.json",
 
   /* Main CSS */
-  "./css/base/main.css?v=202701020241",
-  "./css/base/components.css?v=202701020241",
-  "./css/base/responsive.css?v=202701020241",
-  "./css/base/modern-system.css?v=202701020241",
-  "./css/base/brand-colors.css?v=202701020241",
-  "./css/base/site-redesign.css?v=202701020241",
-  "./css/base/lsl-motion.css?v=202701020241",
-  "./css/pages/all-time.css?v=202701020241",
-  "./css/pages/projected.css?v=202701020241",
-  "./css/pages/homepage.css?v=202701020241",
-  "./css/pages/imt-microsite.css?v=202701020241",
-  "./css/pages/playoff-bracket.css?v=202701020241",
-  "./components/bracketTree.js?v=202701020241",
-  "./css/pages/players.css?v=202701020241",
-  "./css/pages/player-profile.css?v=202701020241",
-  "./css/pages/match-card.css?v=202701020241",
-  "./css/pages/media-frame.css?v=202701020241",
-  "./css/pages/matches.css?v=202701020241",
-  "./css/pages/transactions.css?v=202701020241",
-  "./css/pages/signup.css?v=202701020241",
-  "./css/pages/rules.css?v=202701020241",
-  "./css/pages/news.css?v=202701020241",
-  "./css/pages/player-card-studio.css?v=202701020241",
-  "./css/pages/team-starting-seven.css?v=202701020241",
-  "./css/pages/unites.css?v=202701020241",
-  "./css/pages/live-match-centre.css?v=202701020241",
-  "./css/pages/live-audio.css?v=202701020241",
-  "./css/pages/player-tiers.css?v=202701020241",
-  "./css/pages/home-facts.css?v=202701020241",
-  "./css/pages/records.css?v=202701020241",
-  "./css/pages/hall-of-fame.css?v=202701020241",
-  "./css/pages/free-agents.css?v=202701020241",
-  "./css/pages/archive-pages.css?v=202701020241",
-  "./css/pages/game-enhancements.css?v=202701020241",
-  "./css/pages/feature-tools.css?v=202701020241",
+  "./css/base/main.css?v=202701020314",
+  "./css/base/components.css?v=202701020314",
+  "./css/base/responsive.css?v=202701020314",
+  "./css/base/modern-system.css?v=202701020314",
+  "./css/base/brand-colors.css?v=202701020314",
+  "./css/base/site-redesign.css?v=202701020314",
+  "./css/base/lsl-motion.css?v=202701020314",
+  "./css/pages/all-time.css?v=202701020314",
+  "./css/pages/awards.css?v=202701020314",
+  "./css/pages/imt-components.css?v=202701020314",
+  "./css/pages/best-team.css?v=202701020314",
+  "./css/pages/advanced-stats.css?v=202701020314",
+  "./css/pages/player-vs-player.css?v=202701020314",
+  "./css/pages/projected.css?v=202701020314",
+  "./css/pages/homepage.css?v=202701020314",
+  "./css/pages/imt-microsite.css?v=202701020314",
+  "./css/pages/playoff-bracket.css?v=202701020314",
+  "./components/bracketTree.js?v=202701020314",
+  "./css/pages/players.css?v=202701020314",
+  "./css/pages/player-profile.css?v=202701020314",
+  "./css/pages/match-card.css?v=202701020314",
+  "./css/pages/media-frame.css?v=202701020314",
+  "./css/pages/matches.css?v=202701020314",
+  "./css/pages/transactions.css?v=202701020314",
+  "./css/pages/signup.css?v=202701020314",
+  "./css/pages/rules.css?v=202701020314",
+  "./css/pages/news.css?v=202701020314",
+  "./css/pages/player-card-studio.css?v=202701020314",
+  "./css/pages/team-starting-seven.css?v=202701020314",
+  "./css/pages/unites.css?v=202701020314",
+  "./css/pages/live-match-centre.css?v=202701020314",
+  "./css/pages/live-audio.css?v=202701020314",
+  "./css/pages/player-tiers.css?v=202701020314",
+  "./css/pages/home-facts.css?v=202701020314",
+  "./css/pages/records.css?v=202701020314",
+  "./css/pages/hall-of-fame.css?v=202701020314",
+  "./css/pages/free-agents.css?v=202701020314",
+  "./css/pages/archive-pages.css?v=202701020314",
+  "./css/pages/game-enhancements.css?v=202701020314",
+  "./css/pages/feature-tools.css?v=202701020314",
 
   /* Core JS */
-  "./js/pages/home.js?v=202701020241",
-  "./js/pages/signup.js?v=202701020241",
-  "./js/pages/rules.js?v=202701020241",
-  "./js/pages/matches.js?v=202701020241",
-  "./js/pages/standings.js?v=202701020241",
-  "./js/pages/news.js?v=202701020241",
-  "./js/pages/seasonRecap.js?v=202701020241",
-  "./js/pages/teams.js?v=202701020241",
-  "./js/pages/allTime.js?v=202701020241",
-  "./js/features/statBook.js?v=202701020241",
-  "./js/pages/records.js?v=202701020241",
-  "./js/core/teamNames.js?v=202701020241",
-  "./components/teamCard.js?v=202701020241",
-  "./components/ratingGuide.js?v=202701020241",
-  "./js/models/overallRating.js?v=202701020241",
-  "./components/matchCard.js?v=202701020241",
-  "./components/mediaFrame.js?v=202701020241",
-  "./components/formStrip.js?v=202701020241",
-  "./js/pages/tournament.js?v=202701020241",
-  "./js/models/tournamentData.js?v=202701020241",
-  "./js/models/playerHistory.js?v=202701020241",
-  "./js/models/scoutingReports.js?v=202701020241",
-  "./js/core/config.js?v=202701020241",
-  "./js/core/dataLoader.js?v=202701020241",
-  "./js/core/utils.js?v=202701020241",
-  "./js/core/layout.js?v=202701020241",
-  "./js/core/leagueEngine.js?v=202701020241",
-  "./js/pages/playerVsPlayer.js?v=202701020241",
-  "./js/pages/playerTiers.js?v=202701020241",
-  "./js/pages/playerProfile.js?v=202701020241",
-  "./js/pages/playerCardStudio.js?v=202701020241",
-  "./js/pages/teamProfile.js?v=202701020241",
-  "./js/pages/game.js?v=202701020241",
-  "./components/matchLineupRatings.js?v=202701020241",
-  "./js/features/teamStartingSeven.js?v=202701020241",
-  "./js/pages/unites.js?v=202701020241",
-  "./js/pages/liveMatchCentre.js?v=202701020241",
-  "./js/models/liveMatchCentreModel.js?v=202701020241",
-  "./js/pulse/liveMatchCentreSync.js?v=202701020241",
-  "./js/pages/projected.js?v=202701020241",
-  "./js/models/playerProjectionModel.js?v=202701020241",
-  "./js/core/animations.js?v=202701020241",
-  "./js/pages/hallOfFame.js?v=202701020241",
-  "./js/pages/freeAgents.js?v=202701020241",
-  "./js/pages/recordWatch.js?v=202701020241",
-  "./js/pages/captaincy.js?v=202701020241",
-  "./js/pages/lslTimeline.js?v=202701020241",
-  "./js/features/calendarLinks.js?v=202701020241",
-  "./js/features/combineCountdown.js?v=202701020241",
-  "./js/core/seasonDates.js?v=202701020241",
-  "./js/features/userCollections.js?v=202701020241",
-  "./js/models/seasonComparisonModel.js?v=202701020241",
-  "./js/features/matchSummaryImage.js?v=202701020241",
-  "./js/pages/myLsl.js?v=202701020241",
-  "./js/pages/seasonComparison.js?v=202701020241",
-  "./js/pages/calendar.js?v=202701020241",
+  "./js/pages/home.js?v=202701020314",
+  "./js/pages/signup.js?v=202701020314",
+  "./js/pages/rules.js?v=202701020314",
+  "./js/pages/matches.js?v=202701020314",
+  "./js/pages/standings.js?v=202701020314",
+  "./js/pages/news.js?v=202701020314",
+  "./js/pages/seasonRecap.js?v=202701020314",
+  "./js/pages/teams.js?v=202701020314",
+  "./js/pages/allTime.js?v=202701020314",
+  "./js/features/statBook.js?v=202701020314",
+  "./js/pages/records.js?v=202701020314",
+  "./js/core/teamNames.js?v=202701020314",
+  "./components/teamCard.js?v=202701020314",
+  "./components/ratingGuide.js?v=202701020314",
+  "./js/models/overallRating.js?v=202701020314",
+  "./components/matchCard.js?v=202701020314",
+  "./components/mediaFrame.js?v=202701020314",
+  "./components/formStrip.js?v=202701020314",
+  "./js/pages/tournament.js?v=202701020314",
+  "./js/models/tournamentData.js?v=202701020314",
+  "./js/models/playerHistory.js?v=202701020314",
+  "./js/models/scoutingReports.js?v=202701020314",
+  "./js/core/config.js?v=202701020314",
+  "./js/core/dataLoader.js?v=202701020314",
+  "./js/core/utils.js?v=202701020314",
+  "./js/features/quickTour.js?v=202701020314",
+  "./js/core/layout.js?v=202701020314",
+  "./js/core/leagueEngine.js?v=202701020314",
+  "./js/pages/playerVsPlayer.js?v=202701020314",
+  "./js/pages/playerTiers.js?v=202701020314",
+  "./js/pages/playerProfile.js?v=202701020314",
+  "./js/pages/playerCardStudio.js?v=202701020314",
+  "./js/pages/teamProfile.js?v=202701020314",
+  "./js/pages/game.js?v=202701020314",
+  "./components/matchLineupRatings.js?v=202701020314",
+  "./js/features/teamStartingSeven.js?v=202701020314",
+  "./js/pages/unites.js?v=202701020314",
+  "./js/pages/liveMatchCentre.js?v=202701020314",
+  "./js/models/liveMatchCentreModel.js?v=202701020314",
+  "./js/pulse/liveMatchCentreSync.js?v=202701020314",
+  "./js/pages/projected.js?v=202701020314",
+  "./js/models/playerProjectionModel.js?v=202701020314",
+  "./js/core/animations.js?v=202701020314",
+  "./js/pages/hallOfFame.js?v=202701020314",
+  "./js/pages/freeAgents.js?v=202701020314",
+  "./js/features/recordWatch.js?v=202701020314",
+  "./js/pages/captaincy.js?v=202701020314",
+  "./js/pages/lslTimeline.js?v=202701020314",
+  "./js/features/calendarLinks.js?v=202701020314",
+  "./js/features/combineCountdown.js?v=202701020314",
+  "./js/core/seasonDates.js?v=202701020314",
+  "./js/features/userCollections.js?v=202701020314",
+  "./js/models/seasonComparisonModel.js?v=202701020314",
+  "./js/features/matchSummaryImage.js?v=202701020314",
+  "./js/pages/myLsl.js?v=202701020314",
+  "./js/features/seasonComparison.js?v=202701020314",
+  "./js/pages/calendar.js?v=202701020314",
 
-  "./js/models/coachRatings.js?v=202701020241",
-  "./js/models/matchRecordModel.js?v=202701020241",
-  "./js/features/shareLinks.js?v=202701020241",
-  "./js/pulse/leagueAdmin.js?v=202701020241",
-  "./js/pulse/pulseAccounts.js?v=202701020241",
-  "./js/pulse/firebaseClient.js?v=202701020241",
-  "./js/pulse/firebaseConfig.js?v=202701020241",
-  "./components/playoffBracket.js?v=202701020241",
-  "./components/standingsTable.js?v=202701020241",
+  "./js/models/matchRecordModel.js?v=202701020314",
+  "./js/features/shareLinks.js?v=202701020314",
+  "./js/pulse/leagueAdmin.js?v=202701020314",
+  "./js/pulse/pulseAccounts.js?v=202701020314",
+  "./js/pulse/firebaseClient.js?v=202701020314",
+  "./js/pulse/firebaseConfig.js?v=202701020314",
+  "./components/playoffBracket.js?v=202701020314",
+  "./components/standingsTable.js?v=202701020314",
 
   /* Components */
-  "./components/navbar.js?v=202701020241",
-  "./js/core/themeBootstrap.js?v=202701020241",
-  "./js/core/theme.js?v=202701020241",
-  "./components/liveAudioDock.js?v=202701020241",
-  "./components/footer.js?v=202701020241",
-  "./components/tabs.js?v=202701020241",
-  "./components/dialog.js?v=202701020241",
-  "./js/pages/liveAudioPage.js?v=202701020241",
-  "./js/features/homeSpotlights.js?v=202701020241",
-  "./js/models/onThisWeek.js?v=202701020241",
+  "./components/navbar.js?v=202701020314",
+  "./js/core/themeBootstrap.js?v=202701020314",
+  "./js/core/theme.js?v=202701020314",
+  "./components/footer.js?v=202701020314",
+  "./components/tabs.js?v=202701020314",
+  "./components/dialog.js?v=202701020314",
+  "./js/pages/liveAudioPage.js?v=202701020314",
+  "./js/features/homeSpotlights.js?v=202701020314",
+  "./js/models/onThisWeek.js?v=202701020314",
 
   /* Logo */
   "./Logos/lsl-mark.webp",
@@ -195,92 +174,31 @@ const APP_SHELL = [
   "./Logos/NoInternet.png",
 ];
 
-/*
- * These pages are important to LSL Pulse.
- *
- * They are NOT precached.
- * They are fetched from the network first.
- */
-const PULSE_PATHS = [
-  "/lsl-pulse.html",
-  "/pulse-user.html",
-  "/js/pulse/lslPulse.js",
-  "/js/pulse/pulseUser.js",
-  "/js/pulse/firebaseClient.js",
-  "/js/pulse/pulseAccounts.js",
-  "/js/pulse/pulseFirebase.js",
-  "/js/pulse/pulseNotifications.js",
-  "/js/pulse/pulseShared.js",
-];
+const releaseAssets = new Set(APP_SHELL
+  .filter((file) => /\.(js|css)\?v=/.test(file) && !file.includes("/js/pulse/"))
+  .map((file) => new URL(file, self.registration.scope).href));
 
-/*
- * Requests that should never be cached.
- *
- * This prevents the service worker from interfering with
- * authentication, Firebase/API-style requests, or other
- * dynamic resources.
- */
-const NEVER_CACHE_PATHS = [
-  "/api/",
-  "/auth/",
-  "/firestore/",
-  "/firebase/",
-];
+const NEVER_CACHE_PATHS = ["/api/", "/auth/", "/firestore/", "/firebase/"];
 
-/* =========================================================
-   HELPERS
-   ========================================================= */
-
-function isSameOrigin(url) {
-  return url.origin === self.location.origin;
+async function readCache(request, ignoreSearch = false) {
+  try {
+    return await caches.match(request, { cacheName: CACHE_NAME, ignoreSearch });
+  } catch {
+    return undefined;
+  }
 }
 
-function isPulseRequest(url) {
-  const pathname = url.pathname;
-
-  return PULSE_PATHS.some((path) => {
-    return pathname.endsWith(path);
-  });
+// Storage can be disabled or full. Always return a successful network response.
+async function saveResponse(request, response) {
+  if (!isCacheableResponse(response)) return;
+  try {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.put(request, response.clone());
+  } catch (error) {
+    console.warn("[LSL SW] Could not save:", request.url, error);
+  }
 }
 
-function isNetworkFirstAsset(url) {
-  return /\.(?:js|css)$/i.test(url.pathname);
-}
-
-function isDataRequest(url) {
-  return (
-    url.pathname.includes("/data/") ||
-    url.pathname.endsWith(".json")
-  );
-}
-
-function isMediaRequest(url) {
-  return url.pathname.includes("/media/");
-}
-
-function shouldNeverCache(url) {
-  return NEVER_CACHE_PATHS.some((path) =>
-    url.pathname.includes(path)
-  );
-}
-
-function isStaticAsset(request) {
-  const destination = request.destination;
-
-  return [
-    "script",
-    "style",
-    "image",
-    "font",
-    "audio",
-    "video",
-  ].includes(destination);
-}
-
-/*
- * Only cache complete, successful responses. A 206 is part of a file, which
- * the cache refuses to store.
- */
 function isCacheableResponse(response) {
   return (
     response &&
@@ -300,185 +218,53 @@ async function fetchWithTimeout(request, timeoutMs = NETWORK_TIMEOUT_MS) {
   }
 }
 
-/* =========================================================
-   INSTALL
-   ========================================================= */
+async function installShell() {
+  const cache = await caches.open(CACHE_NAME);
+  // Limit downloads on phones, and don't let one missing asset block installation.
+  const batch = 6;
+  for (let i = 0; i < APP_SHELL.length; i += batch) {
+    await Promise.all(APP_SHELL.slice(i, i + batch).map(async (file) => {
+      try {
+        await cache.add(file);
+      } catch (error) {
+        console.warn("[LSL SW] Could not cache:", file, error);
+      }
+    }));
+  }
+  await self.skipWaiting();
+}
 
-self.addEventListener("install", (event) => {
-  console.log("[LSL SW] Installing:", CACHE_NAME);
-
-  event.waitUntil(
-    caches
-      .open(CACHE_NAME)
-      .then(async (cache) => {
-        /*
-         * Cache files individually instead of using cache.addAll().
-         *
-         * This is more reliable because one missing file will not
-         * cause the entire service worker installation to fail.
-         */
-        for (const file of APP_SHELL) {
-          try {
-            await cache.add(file);
-            console.log("[LSL SW] Cached:", file);
-          } catch (error) {
-            console.warn(
-              "[LSL SW] Could not cache:",
-              file,
-              error
-            );
-          }
-        }
-      })
-      .then(() => self.skipWaiting())
-  );
-});
-
-/* =========================================================
-   ACTIVATE
-   ========================================================= */
+self.addEventListener("install", (event) => event.waitUntil(installShell()));
 
 self.addEventListener("activate", (event) => {
-  console.log("[LSL SW] Activating:", CACHE_NAME);
-
-  event.waitUntil(
-    caches
-      .keys()
-      .then((cacheNames) => {
-        return Promise.all(
-          cacheNames
-            .filter((name) => name !== CACHE_NAME)
-            .map((name) => {
-              console.log(
-                "[LSL SW] Deleting old cache:",
-                name
-              );
-
-              return caches.delete(name);
-            })
-        );
-      })
-      .then(() => self.clients.claim())
-  );
+  event.waitUntil((async () => {
+    // Other sites on the same GitHub Pages origin share this cache storage.
+    const names = await caches.keys();
+    const obsolete = names.filter((name) => /^lsl-cache-v\d+$/.test(name) && name !== CACHE_NAME);
+    await Promise.all(obsolete.map((name) => caches.delete(name)));
+    await self.clients.claim();
+  })());
 });
 
-/* =========================================================
-   FETCH
-   ========================================================= */
-
 self.addEventListener("fetch", (event) => {
-  const request = event.request;
-
-  /*
-   * Only GET requests are handled.
-   */
-  if (request.method !== "GET") {
-    return;
-  }
-
+  const { request } = event;
+  if (request.method !== "GET" || !request.url.startsWith(self.registration.scope)) return;
   const url = new URL(request.url);
+  if (NEVER_CACHE_PATHS.some((path) => url.pathname.includes(path))) return;
+  // Media players request byte ranges. Let the browser stream these directly.
+  if (request.headers.has("range") || ["video", "audio"].includes(request.destination)) return;
 
-  /*
-   * Never touch external requests.
-   *
-   * This is especially important for Firebase, Google APIs,
-   * CDNs, analytics, etc.
-   */
-  if (!isSameOrigin(url)) {
-    return;
-  }
-
-  /*
-   * Never cache explicitly dynamic paths.
-   */
-  if (shouldNeverCache(url)) {
-    return;
-  }
-
-  /*
-   * Video and audio go straight to the network. The browser asks for them in
-   * pieces so they start at once; answering from here would download the whole
-   * file first, stop iPhones from playing it, and fill the phone's storage.
-   */
-  if (request.headers.has("range") || ["video", "audio"].includes(request.destination)) {
-    return;
-  }
-
-  /* =======================================================
-     1. LSL PULSE
-     =======================================================
-
-     Pulse is dynamic and should always try the network first.
-
-     This prevents an old service worker from returning an
-     outdated Pulse page or outdated Pulse JavaScript.
-  */
-  if (isPulseRequest(url)) {
-    event.respondWith(networkFirst(request));
-    return;
-  }
-
-  /* =======================================================
-     2. PAGE NAVIGATION
-     =======================================================
-
-     HTML pages should always prefer the live website.
-  */
-  if (request.mode === "navigate") {
-    event.respondWith(networkFirstNavigation(request));
-    return;
-  }
-
-  /* =======================================================
-     3. DATA / JSON
-     =======================================================
-
-     Scores, standings, player data, etc. should prefer the
-     newest available data.
-  */
-  if (isDataRequest(url)) {
-    event.respondWith(networkFirst(request));
-    return;
-  }
-
-  /*
-   * Uploaded media is versioned by filename. Prefer the network so a newly
-   * published clip or replacement image never gets stuck behind an old cache.
-   */
-  if (isMediaRequest(url)) {
+  if (releaseAssets.has(request.url)) {
+    event.respondWith(readCache(request).then((cached) => cached || networkFirst(request)));
+  } else if (url.pathname.includes("/media/") || /\.(js|css)$/i.test(url.pathname)) {
     event.respondWith(networkFirst(request, { cache: "no-store" }));
-    return;
+  } else if (["image", "font"].includes(request.destination)) {
+    const update = networkFirst(request);
+    event.waitUntil(update);
+    event.respondWith(readCache(request).then((cached) => cached || update));
+  } else {
+    event.respondWith(networkFirst(request));
   }
-
-  /* =======================================================
-     4. LIVE SITE CODE
-     =======================================================
-
-     Site JavaScript and CSS should not wait for a background
-     stale-while-revalidate update before showing a new fix.
-  */
-  if (isNetworkFirstAsset(url)) {
-    event.respondWith(networkFirst(request, { cache: "no-store" }));
-    return;
-  }
-
-  /* =======================================================
-     5. STATIC ASSETS
-     =======================================================
-
-     CSS, normal JS, images, fonts, etc.
-
-     Serve cache immediately, then update the cache.
-  */
-  if (isStaticAsset(request)) {
-    event.respondWith(staleWhileRevalidate(request));
-    return;
-  }
-
-  /*
-   * Everything else gets network first.
-   */
-  event.respondWith(networkFirst(request));
 });
 
 /* =========================================================
@@ -547,26 +333,14 @@ async function networkFirst(request, fetchOptions = {}) {
 
   try {
     const response = await fetchWithTimeout(networkRequest);
-
-    /*
-     * Never replace a good cached file with an error response.
-     */
-    if (isCacheableResponse(response)) {
-      const cache = await caches.open(CACHE_NAME);
-      await cache.put(request, response.clone());
-    }
-
+    await saveResponse(request, response);
     return response;
-  } catch (error) {
-    console.warn(
-      "[LSL SW] Network failed:",
-      request.url
-    );
-
-    const cached = await caches.match(request);
-
-    if (cached) {
-      return cached;
+  } catch {
+    const cached = await readCache(request);
+    if (cached) return cached;
+    if (request.mode === "navigate") {
+      // A profile shell also works with another player's query string.
+      return (await readCache(request, true)) || offlinePageResponse();
     }
 
     return new Response("This LSL resource is unavailable offline.", {
@@ -650,98 +424,6 @@ function offlinePageResponse() {
       </body>
     </html>`,
     { status: 503, headers: { "Content-Type": "text/html; charset=UTF-8", "Cache-Control": "no-store" } }
-  );
-}
-
-/* =========================================================
-   NAVIGATION NETWORK FIRST
-   ========================================================= */
-
-async function networkFirstNavigation(request) {
-  try {
-    const response = await fetchWithTimeout(request);
-
-    if (isCacheableResponse(response)) {
-      const cache = await caches.open(CACHE_NAME);
-      await cache.put(request, response.clone());
-    }
-
-    return response;
-  } catch (error) {
-    console.warn(
-      "[LSL SW] Navigation network failed:",
-      request.url
-    );
-
-    /*
-     * First the exact page, then the same page saved with another link, such as
-     * a different player. The page reads its own address, so it shows the right one.
-     */
-    const cachedPage = (await caches.match(request)) || (await caches.match(request, { ignoreSearch: true }));
-
-    if (cachedPage) {
-      return cachedPage;
-    }
-
-    return offlinePageResponse();
-  }
-}
-
-/* =========================================================
-   STALE WHILE REVALIDATE
-   ========================================================= */
-
-async function staleWhileRevalidate(request) {
-  const cached = await caches.match(request);
-
-  const networkUpdate = fetch(request)
-    .then(async (response) => {
-      if (isCacheableResponse(response)) {
-        const cache = await caches.open(CACHE_NAME);
-
-        await cache.put(
-          request,
-          response.clone()
-        );
-      }
-
-      return response;
-    })
-    .catch((error) => {
-      console.warn(
-        "[LSL SW] Background update failed:",
-        request.url
-      );
-
-      return null;
-    });
-
-  /*
-   * If cached, return it immediately.
-   *
-   * The network request continues in the background.
-   */
-  if (cached) {
-    return cached;
-  }
-
-  /*
-   * Nothing cached yet, so wait for network.
-   */
-  const response = await networkUpdate;
-
-  if (response) {
-    return response;
-  }
-
-  return new Response(
-    "Resource unavailable.",
-    {
-      status: 503,
-      headers: {
-        "Content-Type": "text/plain",
-      },
-    }
   );
 }
 

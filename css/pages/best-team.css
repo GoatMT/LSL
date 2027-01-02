@@ -1,0 +1,328 @@
+.best-team-hero,
+.best-team-filter-card,
+.best-team-main-card {
+  background: var(--panel);
+}
+
+.best-team-filter-card {
+  display: grid;
+  gap: 16px;
+}
+
+.best-team-filter-card .section-head,
+.best-team-filter-card .controls {
+  margin-bottom: 0;
+}
+
+.best-team-controls {
+  grid-template-columns: 1fr;
+}
+
+.best-team-pitch-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.best-team-pitch-head h2 {
+  margin: 0;
+}
+
+.best-team-year-control {
+  width: 100%;
+}
+
+.best-team-year-toggle {
+  min-width: 0;
+  max-width: 620px;
+}
+
+.best-formation-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 8px 14px;
+  color: #ffffff;
+  background: rgba(39, 41, 39, 0.94);
+  border: 1px solid rgba(213, 181, 111, 0.55);
+  border-radius: 999px;
+  font-weight: 950;
+  white-space: nowrap;
+}
+
+.best-team-pitch-wrap {
+  display: grid;
+  justify-items: center;
+}
+
+.best-team-pitch {
+  position: relative;
+  width: min(100%, 780px);
+  aspect-ratio: 9 / 13.4;
+  overflow: hidden;
+  isolation: isolate;
+  margin-top: 18px;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0 2px, transparent 2px 20%),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.08), transparent 17%),
+    linear-gradient(180deg, #05995a 0%, #078f52 48%, #067f48 100%);
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  border-radius: 34px;
+  box-shadow: inset 0 0 0 2px rgba(39, 41, 39, 0.22), 0 20px 45px rgba(0, 0, 0, 0.22);
+}
+
+.pitch-lines,
+.pitch-lines span {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pitch-half {
+  inset: 50% 0 auto 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.pitch-circle {
+  width: 25%;
+  aspect-ratio: 1 / 1;
+  inset: 50% auto auto 50%;
+  border: 4px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.pitch-box {
+  left: 25%;
+  width: 50%;
+  height: 13%;
+  border: 4px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0 0 18px 18px;
+}
+
+.pitch-box.top {
+  inset: -2px auto auto 25%;
+}
+
+.pitch-box.bottom {
+  inset: auto auto -2px 25%;
+  border-radius: 18px 18px 0 0;
+}
+
+.pitch-goal {
+  left: 38%;
+  width: 24%;
+  height: 7%;
+  border: 4px solid rgba(255, 255, 255, 0.1);
+}
+
+.pitch-goal.top {
+  inset: -2px auto auto 38%;
+  border-radius: 0 0 14px 14px;
+}
+
+.pitch-goal.bottom {
+  inset: auto auto -2px 38%;
+  border-radius: 14px 14px 0 0;
+}
+
+.formation-player {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: 2;
+  width: clamp(72px, 10vw, 96px);
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  color: #ffffff;
+  text-align: center;
+  text-decoration: none;
+  transform: translate(-50%, -50%);
+}
+
+.formation-slot {
+  min-height: 20px;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 7px;
+  color: #ffffff;
+  background: rgba(39, 41, 39, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  font-size: 0.62rem;
+  font-weight: 950;
+}
+
+.formation-avatar {
+  position: relative;
+  width: clamp(54px, 7vw, 72px);
+  height: clamp(54px, 7vw, 72px);
+  display: grid;
+  place-items: center;
+  overflow: visible;
+  color: var(--green);
+  background: #ffffff;
+  border: 4px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+  font-weight: 950;
+}
+
+.formation-avatar > img,
+.formation-avatar > span:first-child {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.formation-avatar > img {
+  object-fit: cover;
+}
+
+.formation-avatar > span:first-child {
+  background: #eaf3ed;
+}
+
+.best-team-badge {
+  position: absolute;
+  right: -5px;
+  bottom: -4px;
+  width: clamp(20px, 3vw, 26px);
+  height: clamp(20px, 3vw, 26px);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 2px;
+  color: #ffffff;
+  background: var(--badge-bg, var(--green));
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  font-size: 0.55rem;
+  font-weight: 950;
+}
+
+.best-team-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.formation-player strong {
+  max-width: 100%;
+  color: #ffffff;
+  font-size: clamp(0.74rem, 1.55vw, 0.95rem);
+  line-height: 1.12;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  overflow-wrap: anywhere;
+}
+
+.best-team-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.best-detail-card {
+  margin-top: 0;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+.best-detail-card h2 {
+  margin: 0;
+}
+
+.best-detail-card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.why-card {
+  grid-column: 1 / -1;
+}
+
+.best-coaching-card {
+  grid-column: 1 / -1;
+}
+
+.best-bench-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.best-bench-pill,
+.best-coach-card,
+.best-assistant-card {
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.best-bench-pill {
+  display: grid;
+  gap: 3px;
+  padding: 10px 12px;
+}
+
+.best-bench-pill span,
+.best-coach-card small,
+.best-assistant-card small {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.best-coach-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.55fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.best-head-coach-block,
+.best-assistant-block {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+.best-head-coach-block h3,
+.best-assistant-block h3 {
+  margin: 0;
+  color: var(--gold);
+  font-size: 0.9rem;
+  font-weight: 950;
+  text-transform: uppercase;
+}
+
+.best-coach-card,
+.best-assistant-card {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+}
+
+.best-assistant-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.best-coach-card strong,
+.best-assistant-card strong {
+  font-size: 1.15rem;
+}

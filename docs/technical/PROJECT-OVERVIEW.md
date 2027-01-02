@@ -11,17 +11,9 @@ Lantern Soccer League (LSL) is a static multi-page league platform for seasons, 
 - Firebase is used for selected dynamic/account features; `functions/` contains Cloud Functions.
 - A service worker implements network/cache behavior and offline diagnostics.
 
-## Repository Inventory (Phase 1)
+## Maintenance
 
-These counts are from the Phase 1 audit; see PAGE-STRUCTURE.md for the current layout.
-
-- 41 active root HTML entry pages (including `404.html`).
-- 58 JavaScript modules in `js/`, plus 11 shared component modules.
-- 14 CSS files under `css/`.
-- 42 season JSON files across 2024-2027 plus shared site JSON data under `data/`; retired Franchise Mode data has been removed.
-- Approximately 50 logo assets and 180 media assets (119 MP4 files).
-- No root package manifest or checked-in test runner was found. `functions/package.json` is scoped to backend functions.
-- The LSL Website folder did not expose a Git worktree during this audit; repository history/status could not be verified here.
+See [the source map](../../README.md) for the working folders and [page inventory](PAGE-STRUCTURE.md) for entry points. The frontend has no build step. Run `node scripts/check-site.mjs` from the site folder for local checks. The package manifest under `functions/` is for backend code.
 
 ## Main Entry Points
 
@@ -38,8 +30,7 @@ Page entry HTML files mount `#site-navbar`, `#page-root`, and `#site-footer`. Ea
 
 - Player data is partly duplicated in team rosters and `players.json`; `js/core/dataLoader.js` merges them and canonicalizes aliases.
 - 2027 files are largely projected or placeholder-season records and must remain distinct from verified completed results.
-- The current system has a shared base and modernization layer, but many page-specific styles remain, so whole-site consistency still requires a staged audit.
-- The requested Hall of Fame double-scroll issue has not yet been reproduced in a browser. The document and body both declare visible vertical overflow; HOF-specific CSS does not show an obvious nested vertical scroller. Investigate actual viewport/browser behavior during the relevant implementation/QA phase.
+- Shared CSS loads before page overrides. Keep feature-specific styles out of the shared bundles and preserve the independent IMST palette.
 
 ## Source of Truth
 

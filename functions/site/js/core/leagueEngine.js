@@ -1,6 +1,6 @@
 // Copied by scripts/copy-to-functions.mjs. Edit js/core/leagueEngine.js instead.
 import { playoffRulesFor } from "./config.js";
-import { byId, formatPercent, unique } from "./utils.js";
+import { byId, formatPercent, slugify, unique } from "./utils.js";
 import { addResults, addTally, emptyTally, seasonTallies, tallyKey } from "../models/overallRating.js";
 
 // Ratings have their own file. Pages can keep asking the league engine for them.
@@ -832,19 +832,20 @@ export function buildCoachCareer(seasons, coachId) {
     .sort((a, b) => Number(b.year) - Number(a.year));
 }
 
-// Coach summaries are keyed by (coach id + division) - never merged across
-// divisions. A person who coached both Seniors and Juniors gets two fully
-// separate rows here, each with only that division's wins/losses/
-// championships, so a Juniors coach's record can never leak into a Seniors
-// leaderboard (or vice versa) just because the same person coaches both.
-export function computeCoachSummary(seasons, { stage = "regular", combineDivisions = false } = {}) {
+// Filter before grouping so a division-specific record never includes the other division.
+export function computeCoachSummary(seasons, { stage = "regular", division = "All", combineDivisions = false } = {}) {
   const map = new Map();
   seasons.forEach((data) => {
     coachEntries(data).forEach((coach) => {
+      if (division !== "All" && coach.division !== division) return;
       const teamStats = calculateTeamRecord(data, coach.teamId, { stage }) || {};
-      const key = combineDivisions ? coach.id : `${coach.id}::${coach.division || ""}`;
+      const id = coach.id || slugify(coach.name);
+      const key = combineDivisions ? id : `${id}::${coach.division || ""}`;
       const existing = map.get(key) || {
         ...coach,
+        id,
+        years: [],
+        points: 0,
         pastTeams: [],
         divisions: [coach.division].filter(Boolean),
         seasons: 0,
@@ -862,7 +863,9 @@ export function computeCoachSummary(seasons, { stage = "regular", combineDivisio
       existing.divisions = unique([...existing.divisions, coach.division].filter(Boolean));
       existing.division = existing.divisions.join(" / ");
       existing.notes = coach.notes || existing.notes || "";
-      existing.seasons += 1;
+      existing.years = unique([...existing.years, data.year]).sort();
+      existing.seasons = existing.years.length;
+      existing.points += teamStats.pts || 0;
       existing.gamesPlayed += teamStats.gp || 0;
       existing.wins += teamStats.w || 0;
       existing.ties += teamStats.d || 0;

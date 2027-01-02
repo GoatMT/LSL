@@ -1,0 +1,774 @@
+.awards-hero-panel {
+  padding: 24px;
+  border-color: rgba(213, 181, 111, 0.42);
+  background: #202822;
+}
+
+.awards-hero-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.72fr) minmax(0, 1.28fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
+.awards-hero-copy {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 86px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  padding: 24px;
+  background: #142b1b;
+  border: 1px solid rgba(213, 181, 111, 0.36);
+  border-radius: var(--radius-lg);
+}
+
+.awards-hero-copy h1 {
+  margin: 4px 0 8px;
+  font-size: clamp(2rem, 5vw, 3.7rem);
+  line-height: 1;
+}
+
+.awards-hero-copy p {
+  max-width: 520px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+
+.awards-trophy-mark {
+  width: 86px;
+  height: 86px;
+  display: grid;
+  place-items: center;
+  background: rgba(213, 181, 111, 0.12);
+  border: 1px solid rgba(213, 181, 111, 0.42);
+  border-radius: 22px;
+  font-size: 2.7rem;
+}
+
+.awards-latest-panel {
+  min-width: 0;
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.awards-latest-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: center;
+}
+
+.awards-latest-head h2 {
+  margin: 3px 0 0;
+  font-size: 1.35rem;
+}
+
+.awards-latest-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.award-latest-item {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  min-height: 74px;
+  padding: 11px;
+  background: rgba(39, 41, 39, 0.52);
+  border: 1px solid rgba(213, 181, 111, 0.24);
+  border-radius: 16px;
+}
+
+.award-latest-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: rgba(213, 181, 111, 0.11);
+  border: 1px solid rgba(213, 181, 111, 0.24);
+  border-radius: 12px;
+  font-size: 1.2rem;
+}
+
+.award-latest-item small {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--gold);
+  font-size: 0.68rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.award-latest-winner {
+  color: var(--ink);
+  font-weight: 900;
+  line-height: 1.2;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.awards-cup-panel {
+  border-color: rgba(213, 181, 111, 0.42);
+}
+
+.awards-cup-list {
+  display: grid;
+  gap: 16px;
+}
+
+.awards-cup-entry {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(220px, 0.5fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+  padding: 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.awards-cup-image-wrap {
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+  min-height: 260px;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(213, 181, 111, 0.2), transparent 45%),
+    var(--ls-deep);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(213, 181, 111, 0.4);
+  box-shadow: var(--shadow);
+}
+
+.awards-cup-image-wrap > img {
+  width: 100%;
+  max-height: 260px;
+  object-fit: contain;
+  display: block;
+  border-radius: 16px;
+}
+
+.awards-cup-engraved-logo {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  width: min(142px, 44%);
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  background: rgba(39, 41, 39, 0.9);
+  border: 1px solid rgba(213, 181, 111, 0.58);
+  border-radius: 18px;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+}
+
+.awards-cup-engraved-logo span {
+  color: var(--gold);
+  font-size: 0.62rem;
+  font-weight: 950;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.awards-cup-engraved-logo img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  padding: 8px;
+  background: #ffffff;
+  border-radius: 14px;
+}
+
+.awards-cup-copy {
+  min-width: 0;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.awards-cup-copy h3 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.15;
+}
+
+.awards-cup-copy p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.awards-cup-name-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 8px 14px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.awards-cup-coach-list {
+  display: grid;
+  gap: 8px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.awards-cup-coach-list li {
+  min-width: 0;
+  padding: 9px 12px;
+  color: #f0dfb8;
+  background: rgba(213, 181, 111, 0.16);
+  border: 1px solid rgba(213, 181, 111, 0.4);
+  border-radius: 10px;
+  font-weight: 900;
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+.awards-cup-name-list li {
+  min-width: 0;
+  padding: 9px 12px;
+  color: var(--ink);
+  background: rgba(213, 181, 111, 0.1);
+  border: 1px solid rgba(213, 181, 111, 0.3);
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+
+.awards-filter-panel,
+.awards-summary-panel,
+.awards-medal-panel,
+.awards-history-panel,
+.awards-honors-panel {
+  display: grid;
+  gap: 20px;
+}
+
+.awards-medal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.awards-medal-card {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(170px, 0.42fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: stretch;
+  padding: 18px;
+  background: #202920;
+  border: 1px solid rgba(213, 181, 111, 0.36);
+  border-radius: 24px;
+}
+
+.awards-medal-art {
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background: rgba(213, 181, 111, 0.1);
+  border: 1px solid rgba(213, 181, 111, 0.28);
+  border-radius: 20px;
+}
+
+.awards-medal-art img {
+  width: 100%;
+  max-height: 210px;
+  object-fit: contain;
+  border-radius: 16px;
+}
+
+.awards-medal-copy {
+  min-width: 0;
+  display: grid;
+  gap: 10px;
+  align-content: center;
+}
+
+.awards-medal-copy h3,
+.awards-medal-copy strong,
+.awards-medal-copy p {
+  margin: 0;
+}
+
+.awards-medal-copy h3 {
+  font-size: 1.45rem;
+  line-height: 1.12;
+}
+
+.awards-medal-copy strong {
+  color: var(--gold);
+  font-size: 1rem;
+}
+
+.awards-medal-copy p {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.awards-filter-controls {
+  grid-template-columns: minmax(170px, 0.7fr) minmax(170px, 0.7fr) minmax(240px, 1.2fr);
+}
+
+.award-search input {
+  width: 100%;
+  min-height: 48px;
+}
+
+.award-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  padding: 8px;
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.award-tabs button {
+  min-width: 0;
+  min-height: 50px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  align-items: center;
+  padding: 9px 12px;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.award-tabs button small {
+  min-width: 26px;
+  min-height: 26px;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  background: rgba(213, 181, 111, 0.1);
+  border: 1px solid rgba(213, 181, 111, 0.2);
+  border-radius: 999px;
+  font-size: 0.7rem;
+}
+
+.award-tabs button.active {
+  color: #ffffff;
+  background: var(--green);
+  border-color: rgba(213, 181, 111, 0.42);
+}
+
+.award-tabs button:hover {
+  border-color: rgba(213, 181, 111, 0.28);
+}
+
+.awards-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.award-summary-tile {
+  min-width: 0;
+  min-height: 122px;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  padding: 16px;
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.award-summary-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: rgba(213, 181, 111, 0.1);
+  border: 1px solid rgba(213, 181, 111, 0.24);
+  border-radius: 12px;
+  font-size: 1.15rem;
+}
+
+.award-summary-tile > div {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.award-summary-tile span:not(.award-summary-icon) {
+  color: var(--gold);
+  font-size: 0.68rem;
+  font-weight: 950;
+  text-transform: uppercase;
+}
+
+.award-summary-tile strong {
+  color: var(--ink);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1;
+}
+
+.award-summary-tile p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.award-season-list {
+  display: grid;
+  gap: 22px;
+}
+
+.award-season-section {
+  min-width: 0;
+  padding: 18px;
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.award-season-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  padding: 15px;
+  background: #142b1b;
+  border: 1px solid rgba(213, 181, 111, 0.28);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  list-style: none;
+}
+
+.award-season-head::-webkit-details-marker {
+  display: none;
+}
+
+.award-season-head h3 {
+  margin: 2px 0 0;
+  font-size: 1.18rem;
+  line-height: 1.2;
+}
+
+.award-season-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.award-season-total {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--gold-soft);
+  font-size: 0.82rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.award-season-total::after {
+  content: "\25BC";
+  color: var(--gold);
+  font-size: 0.72rem;
+}
+
+.award-season-section[open] .award-season-total::after {
+  content: "\25B2";
+}
+
+.award-season-body {
+  display: grid;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.award-season-row {
+  display: grid;
+  gap: 12px;
+}
+
+.award-season-row-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gold);
+  font-size: 0.74rem;
+  font-weight: 950;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.award-history-groups {
+  display: grid;
+  gap: 18px;
+}
+
+.award-history-block {
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.award-history-head {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.award-history-head > span {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: rgba(213, 181, 111, 0.1);
+  border: 1px solid rgba(213, 181, 111, 0.22);
+  border-radius: 11px;
+}
+
+.award-history-head h3 {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.award-history-table {
+  min-width: 0;
+  display: grid;
+  gap: 7px;
+}
+
+.award-history-table-head,
+.award-history-row {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 90px 130px minmax(160px, 1fr) minmax(140px, 0.8fr) minmax(130px, 0.65fr);
+  gap: 12px;
+  align-items: center;
+}
+
+.award-history-table-head {
+  padding: 0 13px 7px;
+  color: var(--gold);
+  font-size: 0.7rem;
+  font-weight: 950;
+  text-transform: uppercase;
+}
+
+.award-history-list {
+  display: grid;
+  gap: 7px;
+}
+
+.award-history-row {
+  min-height: 54px;
+  padding: 10px 13px;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.award-history-row strong {
+  min-width: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.awards-empty-panel {
+  min-height: 190px;
+  display: grid;
+  place-items: center;
+}
+
+.award-history-seasons {
+  display: grid;
+  gap: 8px;
+}
+
+.award-history-season {
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+}
+
+.award-history-season > summary {
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 14px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.award-history-season > summary::-webkit-details-marker {
+  display: none;
+}
+
+.award-history-season > summary > span:first-child {
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.award-history-season > summary strong {
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.award-history-season > summary small {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.award-history-season > summary:hover {
+  background: rgba(213, 181, 111, 0.08);
+}
+
+.award-history-toggle {
+  position: relative;
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border: 1px solid rgba(213, 181, 111, 0.42);
+  border-radius: 8px;
+}
+
+.award-history-toggle::before,
+.award-history-toggle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 2px;
+  background: var(--gold);
+  transform: translate(-50%, -50%);
+}
+
+.award-history-toggle::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.award-history-season[open] .award-history-toggle::after {
+  display: none;
+}
+
+.award-history-season > .award-history-table {
+  margin: 0 10px 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.award-history-season {
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+}
+
+.award-history-season > summary {
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 14px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.award-history-season > summary::-webkit-details-marker {
+  display: none;
+}
+
+.award-history-season > summary > span:first-child {
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.award-history-season > summary strong {
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.award-history-season > summary small {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.award-history-season > summary:hover {
+  background: rgba(213, 181, 111, 0.08);
+}
+
+.award-history-toggle {
+  position: relative;
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border: 1px solid rgba(213, 181, 111, 0.42);
+  border-radius: 8px;
+}
+
+.award-history-toggle::before,
+.award-history-toggle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 2px;
+  background: var(--gold);
+  transform: translate(-50%, -50%);
+}
+
+.award-history-toggle::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.award-history-season[open] .award-history-toggle::after {
+  display: none;
+}
+
+.award-history-season > .award-history-table {
+  margin: 0 10px 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}

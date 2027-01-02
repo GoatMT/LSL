@@ -1,11 +1,11 @@
-import { renderRecordWatch } from "./recordWatch.js?v=202701020241";
-import { SITE } from "../core/config.js?v=202701020241";
-import { loadAllSeasons } from "../core/dataLoader.js?v=202701020241";
-import { calculateTeamRecord, computeCoachSummary, computeCombinedPlayerStats, computePlayerStats } from "../core/leagueEngine.js?v=202701020241";
-import { setupLayout } from "../core/layout.js?v=202701020241";
-import { escapeHTML, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701020241";
-import { buildTeamCodeMap, formatTeamLabel, teamCodeFor } from "../core/teamNames.js?v=202701020241";
-import { joinWords, pickField, plainText, plural, readView, saveView, searchField, sharePlaces, tabRow, teamCrest } from "../features/statBook.js?v=202701020241";
+import { renderRecordWatch } from "../features/recordWatch.js?v=202701020314";
+import { SITE } from "../core/config.js?v=202701020314";
+import { loadAllSeasons } from "../core/dataLoader.js?v=202701020314";
+import { calculateTeamRecord, computeCoachSummary, computeCombinedPlayerStats, computePlayerStats } from "../core/leagueEngine.js?v=202701020314";
+import { setupLayout } from "../core/layout.js?v=202701020314";
+import { escapeHTML, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701020314";
+import { buildTeamCodeMap, formatTeamLabel, teamCodeFor } from "../core/teamNames.js?v=202701020314";
+import { joinWords, pickField, plainText, plural, readView, saveView, searchField, sharePlaces, tabRow, teamCrest } from "../features/statBook.js?v=202701020314";
 
 setupLayout("records.html");
 setDocumentTitle("Records");
@@ -316,55 +316,31 @@ function mostCleanSheetsInSeason(allData, stage) {
   return [...rows.values()].sort((a, b) => b.count - a.count || a.teamName.localeCompare(b.teamName));
 }
 
-function worstSingleGameDefense(allData, stage) {
-  const rows = [];
-  allData.forEach((season) => {
-    const teamsById = new Map((season.teams || []).map((team) => [team.id, team]));
-    (season.matches || [])
-      .filter((match) => Number.isFinite(match.homeScore) && Number.isFinite(match.awayScore))
-      .filter((match) => matchesStageValue(match, stage))
-      .filter(matchesDivision)
-      .forEach((match) => {
-        const home = teamsById.get(match.homeTeamId);
-        const away = teamsById.get(match.awayTeamId);
-        if (home) {
-          rows.push({ teamId: match.homeTeamId, teamName: home.name, opponent: away?.name || "Team TBA", season: season.year, conceded: match.awayScore, label: match.label || `Week ${match.week}` });
-        }
-        if (away) {
-          rows.push({ teamId: match.awayTeamId, teamName: away.name, opponent: home?.name || "Team TBA", season: season.year, conceded: match.homeScore, label: match.label || `Week ${match.week}` });
-        }
-      });
-  });
-  return rows
-    .filter((row) => row.conceded > 0)
-    .sort((a, b) => b.conceded - a.conceded || a.teamName.localeCompare(b.teamName));
+function coachesInView(data, stage) {
+  return computeCoachSummary(data, { stage, division: state.division, combineDivisions: true });
 }
 
 function bestCoachWinPct(allData, stage) {
-  return computeCoachSummary(allData, { stage })
-    .filter(matchesDivision)
+  return coachesInView(allData, stage)
     .filter((coach) => coach.gamesPlayed >= MIN_GAMES_FOR_RATE)
     .map((coach) => ({ ...coach, pct: coach.gamesPlayed ? coach.wins / coach.gamesPlayed : 0 }))
     .sort((a, b) => b.pct - a.pct || b.wins - a.wins || a.name.localeCompare(b.name));
 }
 
 function mostCoachGames(allData, stage) {
-  return computeCoachSummary(allData, { stage })
-    .filter(matchesDivision)
+  return coachesInView(allData, stage)
     .filter((coach) => coach.gamesPlayed > 0)
     .sort((a, b) => b.gamesPlayed - a.gamesPlayed || b.wins - a.wins || a.name.localeCompare(b.name));
 }
 
 function mostCoachingSeasons(allData, stage) {
-  return computeCoachSummary(allData, { stage })
-    .filter(matchesDivision)
+  return coachesInView(allData, stage)
     .filter((coach) => coach.seasons > 0)
     .sort((a, b) => b.seasons - a.seasons || b.gamesPlayed - a.gamesPlayed || a.name.localeCompare(b.name));
 }
 
 function mostFinalsAppearances(allData, stage) {
-  return computeCoachSummary(allData, { stage })
-    .filter(matchesDivision)
+  return coachesInView(allData, stage)
     .filter((coach) => coach.finals > 0)
     .sort((a, b) => b.finals - a.finals || b.championships - a.championships || a.name.localeCompare(b.name));
 }
@@ -385,8 +361,7 @@ function mostPostseasonGoals(allData) {
 }
 
 function coachChampionships(allData, stage) {
-  return computeCoachSummary(allData, { stage })
-    .filter(matchesDivision)
+  return coachesInView(allData, stage)
     .filter((coach) => coach.championships > 0)
     .sort((a, b) => b.championships - a.championships || b.wins - a.wins || a.name.localeCompare(b.name));
 }
@@ -726,8 +701,7 @@ function gameResult(row, side, other, won) {
 }
 
 function mostCoachWins(data, stage) {
-  return computeCoachSummary(data, { stage })
-    .filter(matchesDivision)
+  return coachesInView(data, stage)
     .filter((row) => row.wins > 0)
     .sort((a, b) => b.wins - a.wins || b.championships - a.championships || a.name.localeCompare(b.name));
 }
@@ -920,10 +894,12 @@ function renderShell() {
     <div class="book-results" data-results></div>
     <details id="record-watch" class="section-panel"><summary>Record Watch</summary>${renderRecordWatch(seasonsData)}</details>`;
   const watch = root.querySelector("#record-watch");
-  if (location.hash === "#record-watch") {
-    watch.open = true;
-    watch.scrollIntoView();
-  }
+  watch.open = location.hash === "#record-watch";
+  watch.addEventListener("toggle", () => {
+    if (!watch.open && location.hash === "#record-watch") {
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+  });
   root.querySelector('a[href="#record-watch"]').addEventListener("click", () => { watch.open = true; });
 
   root.addEventListener("click", (event) => {
@@ -976,6 +952,7 @@ async function init() {
     });
     renderShell();
     update();
+    if (location.hash === "#record-watch") root.querySelector("#record-watch").scrollIntoView();
   } catch (error) {
     console.error("Could not load records", error);
     root.innerHTML = statusMessage("error", "Records are temporarily unavailable. Please try again soon.");

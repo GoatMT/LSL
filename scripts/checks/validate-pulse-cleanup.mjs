@@ -38,6 +38,6 @@ assert.match(notifications, /requestPermission|getToken/);
 assert.match(tokens, /--ls-canvas: #171a18/);
 assert.match(styles, /prefers-reduced-motion/);
 assert.match(worker, /lsl-cache-v\d+/);
-assert.match(worker, /"\/js\/pulse\/lslPulse\.js"/);
+assert.match(worker, /!file\.includes\("\/js\/pulse\/"\)/, "Pulse code stays network-first");
 
 console.log("LSL Pulse checks passed: page shells, announcement, accounts, comments, reactions, tap-to-enable notifications, reduced motion, and cache entries.");

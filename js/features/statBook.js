@@ -1,6 +1,6 @@
 // Shared parts of the All-Time Stats and Records pages: tabs, filters, links that remember
 // the filters, and ranking where equal numbers share a place.
-import { escapeHTML, initials } from "../core/utils.js?v=202701020241";
+import { escapeHTML, initials } from "../core/utils.js?v=202701020314";
 
 const attribute = (name, value) => `data-${name}="${escapeHTML(value)}"`;
 
@@ -54,7 +54,8 @@ export function saveView(state, normal) {
     if (String(state[key]) !== String(value)) params.set(key, state[key]);
   });
   const query = params.toString();
-  window.history.replaceState(null, "", `${window.location.pathname}${query ? `?${query}` : ""}`);
+  const { pathname, hash } = window.location;
+  window.history.replaceState(null, "", `${pathname}${query ? `?${query}` : ""}${hash || ""}`);
 }
 
 // Rows must already be in order. Equal numbers share a place: 1, 2, 2, 4.
