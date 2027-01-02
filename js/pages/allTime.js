@@ -1,11 +1,11 @@
-import { SITE } from "../core/config.js?v=202701011652";
-import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701011652";
-import { decorateCoachGrade } from "../models/coachRatings.js?v=202701011652";
-import { calculateTeamRecord, computeCombinedPlayerStats, computePlayerStats, playersWithOVR } from "../core/leagueEngine.js?v=202701011652";
-import { escapeHTML, formatPercent, setDocumentTitle, slugify, statusMessage, teamProfileHref, unique } from "../core/utils.js?v=202701011652";
-import { setupLayout } from "../core/layout.js?v=202701011652";
-import { buildTeamCodeMap, formatTeamLabel, teamCodeFor } from "../core/teamNames.js?v=202701011652";
-import { joinWords, ordinal, pickField, plainText, plural, readView, saveView, searchField, sharePlaces, tabRow, teamCrest } from "../features/statBook.js?v=202701011652";
+import { SITE } from "../core/config.js?v=202701020217";
+import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701020217";
+import { decorateCoachGrade } from "../models/coachRatings.js?v=202701020217";
+import { calculateTeamRecord, computeCombinedPlayerStats, computePlayerStats, playersWithOVR } from "../core/leagueEngine.js?v=202701020217";
+import { escapeHTML, formatPercent, setDocumentTitle, slugify, statusMessage, teamProfileHref, unique } from "../core/utils.js?v=202701020217";
+import { setupLayout } from "../core/layout.js?v=202701020217";
+import { buildTeamCodeMap, formatTeamLabel, teamCodeFor } from "../core/teamNames.js?v=202701020217";
+import { joinWords, ordinal, pickField, plainText, plural, readView, saveView, searchField, sharePlaces, tabRow, teamCrest } from "../features/statBook.js?v=202701020217";
 
 setupLayout("all-time.html");
 setDocumentTitle("All-Time Stats");
@@ -42,7 +42,7 @@ const STATS = {
     { key: "perGame", label: "Goals per game", many: "goals a game", show: (value) => value.toFixed(2), about: "Goals divided by games." },
     { key: "wins", label: "Wins", one: "win", about: "Games the player's team won while they were on the roster." },
     { key: "championships", label: "Titles", one: "title", about: TITLES_NOTE },
-    { key: "ovr", label: "Rating", many: "rating", about: "An overall score out of 99 for the player's whole LSL career. It compares each player with others in the same position and division, per game, and 70 is average. Filters do not change it." },
+    { key: "ovr", label: "Rating", many: "rating", about: "An overall score from 0 to 99 for the player's whole LSL career. Every position and division uses the same league-wide comparison pool and formula; 90+ requires at least 10 games plus more than 0.75 goals per game. Filters do not change it." },
     { key: "seasons", label: "Seasons", one: "season", value: (row) => row.seasons.length, cell: (row) => row.seasons.join(", "), about: "Seasons the player was on a roster." },
   ],
   teams: [
@@ -70,7 +70,7 @@ const STATS = {
 };
 const CUP_KEYS = ["championships", "finals"];
 
-const NORMAL = { view: "players", games: "regular", season: "All", week: "All", division: "All", team: "All", min: "0", sort: "", order: "best", search: "" };
+const NORMAL = { view: "players", games: "all", season: "All", week: "All", division: "All", team: "All", min: "0", sort: "", order: "best", search: "" };
 let state = { ...NORMAL };
 let expanded = false;
 let seasonsData = [];

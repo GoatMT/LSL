@@ -1,5 +1,5 @@
-import { cleanTitle, renderPhoto } from "./mediaFrame.js?v=202701011652";
-import { escapeHTML, formatDate } from "../js/core/utils.js?v=202701011652";
+import { cleanTitle, renderPhoto } from "./mediaFrame.js?v=202701020217";
+import { escapeHTML, formatDate } from "../js/core/utils.js?v=202701020217";
 
 function detailRows(photo) {
   return [

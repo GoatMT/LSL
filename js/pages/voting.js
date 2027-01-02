@@ -1,7 +1,7 @@
-import { loadJSON } from "../core/dataLoader.js?v=202701011652";
-import { renderFanVoteCard, hydrateFanVote } from "./fanVote.js?v=202701011652";
-import { setupLayout } from "../core/layout.js?v=202701011652";
-import { setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011652";
+import { loadJSON } from "../core/dataLoader.js?v=202701020217";
+import { renderFanVoteCard, hydrateFanVote } from "./fanVote.js?v=202701020217";
+import { setupLayout } from "../core/layout.js?v=202701020217";
+import { setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020217";
 
 setupLayout("voting.html");
 setDocumentTitle("Voting");
@@ -14,7 +14,7 @@ function hasCandidates() {
 }
 
 function render() {
-  if (!hasCandidates()) {
+  if (Number(awardWatchData.season || awardWatchData.year || 0) < 2027 || !hasCandidates()) {
     root.innerHTML = `
       <section class="hero">
         <div class="hero-copy">

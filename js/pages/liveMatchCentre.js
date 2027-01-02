@@ -1,8 +1,8 @@
-import { loadAllSeasons } from "../core/dataLoader.js?v=202701011652";
-import { setupLayout } from "../core/layout.js?v=202701011652";
-import { escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011652";
-import { collectMatchCentreFixtures, fixtureStart, matchScore, matchStatus, statusLabel } from "../models/liveMatchCentreModel.js?v=202701011652";
-import { createLiveMatchCentreClient } from "../pulse/liveMatchCentreSync.js?v=202701011652";
+import { loadAllSeasons } from "../core/dataLoader.js?v=202701020217";
+import { setupLayout } from "../core/layout.js?v=202701020217";
+import { escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020217";
+import { collectMatchCentreFixtures, fixtureStart, matchScore, matchStatus, statusLabel } from "../models/liveMatchCentreModel.js?v=202701020217";
+import { createLiveMatchCentreClient } from "../pulse/liveMatchCentreSync.js?v=202701020217";
 
 setupLayout("live-match-centre.html");
 setDocumentTitle("LSL Live Match Centre");
@@ -64,8 +64,9 @@ function card(match) {
   const update = state.updates.get(match.liveDocumentId);
   const status = matchStatus(match, update);
   const score = scoreFor(match);
-  const stageLabel = match.stage === "playoffs" ? `Playoffs · ${match.roundName || "Round"}` : match.stage === "regular" ? "Regular season" : String(match.stage || "Match");
-  const href = match.matchType === "league" ? `./game.html?season=${encodeURIComponent(match.season)}&id=${encodeURIComponent(match.id)}` : "";
+  const stageLabel = match.stage === "playoffs" ? "Playoffs" : match.stage === "regular" ? "Regular season" : String(match.stage || "Match");
+  const fixtureId = match.fixtureId || (match.matchType === "league" ? match.id : "");
+  const href = fixtureId ? `./game.html?season=${encodeURIComponent(match.season)}&id=${encodeURIComponent(fixtureId)}` : "";
   return `<article class="match-centre-card status-card-${escapeHTML(status)}">
     <div class="match-centre-card-head"><div><span class="match-centre-stage">${escapeHTML(match.season)} · ${escapeHTML(match.division)} · ${escapeHTML(stageLabel)}</span><h3>${escapeHTML(match.label)}</h3></div><span class="match-centre-status status-${escapeHTML(status)}">${escapeHTML(statusLabel(status))}</span></div>
     <p class="match-centre-datetime">${escapeHTML(dateLabel(match))}</p>
@@ -83,7 +84,7 @@ function sortRecent(matches) {
   return [...matches].sort((a, b) => {
     const startA = fixtureStart(a)?.getTime() || 0;
     const startB = fixtureStart(b)?.getTime() || 0;
-    return startB - startA || String(b.date || "").localeCompare(String(a.date || ""));
+    return startB - startA || String(b.date || "").localeCompare(String(a.date || "")) || (b.roundIndex ?? -1) - (a.roundIndex ?? -1);
   });
 }
 
@@ -119,6 +120,11 @@ function renderEventFeed(fixtures) {
 function renderAdminPanel() {
   const adminRoot = root.querySelector("#match-centre-admin");
   if (!adminRoot) return;
+  adminRoot.closest("details").hidden = !state.auth.isAdmin && !new URLSearchParams(location.search).has("admin");
+  if (adminRoot.closest("details").hidden) {
+    adminRoot.replaceChildren();
+    return;
+  }
   if (!state.client) {
     adminRoot.innerHTML = `<p class="match-centre-admin-note">${escapeHTML(state.syncStatus || "Live publishing is unavailable until Firebase connects.")}</p>`;
     return;
@@ -285,7 +291,7 @@ function renderShell() {
       <div id="match-centre-completed"></div>
     </section>
     <section class="section-panel match-centre-alerts-panel"><div class="section-head"><div><span class="eyebrow">MATCH ALERTS</span><h2>Delayed, postponed, or cancelled</h2></div></div><div id="match-centre-alerts"></div></section>
-    <details class="section-panel match-centre-admin-panel"><summary><span class="eyebrow">LSL OPERATIONS</span><strong>Match admin</strong></summary><div id="match-centre-admin" class="match-centre-admin-content"><p>Connecting to secure match publishing...</p></div></details>
+    <details hidden class="section-panel match-centre-admin-panel"><summary><span class="eyebrow">LSL OPERATIONS</span><strong>Match admin</strong></summary><div id="match-centre-admin" class="match-centre-admin-content"><p>Connecting to secure match publishing...</p></div></details>
   `;
 
   root.querySelector("#match-centre-season")?.addEventListener("change", (event) => { state.season = event.target.value; state.showAllResults = false; renderMatchPanels(); });
@@ -307,7 +313,7 @@ async function init() {
         renderMatchPanels();
       },
       onStatus(message) {
-        state.syncStatus = message || "";
+        state.syncStatus = message ? "Live updates are offline. Showing published results." : "";
         renderMatchPanels();
         renderAdminPanel();
       },

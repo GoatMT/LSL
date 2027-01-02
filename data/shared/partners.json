@@ -224,8 +224,9 @@
       "id": "rawaha-fragrance",
       "name": "Rawaha Fragrance",
       "about": "Fragrances",
-      "logo": "./Logos/2026 Teams/Rawaha Royals.jpg",
+      "logo": "./Logos/Sponsors/rawaha-fragrance.png",
       "logoBg": "#0a0a0a",
+      "website": "https://buyrawaha.com/",
       "supported": [
         {
           "season": "2026",
@@ -239,6 +240,7 @@
       "about": "Heating and cooling",
       "logo": "./Logos/2026 Teams/Sharp Strikers.jpg",
       "logoBg": "#030e1d",
+      "instagram": "https://www.instagram.com/sharpheatingcooling/",
       "supported": [
         {
           "season": "2026",
@@ -263,8 +265,9 @@
       "id": "im-construction",
       "name": "IM Construction",
       "about": "Construction",
-      "logo": "./Logos/2025 Teams/IM Construction SC.jpg",
-      "logoBg": "#000000",
+      "logo": "./Logos/Sponsors/im-construction.png",
+      "logoBg": "#32368d",
+      "instagram": "https://www.instagram.com/imconstruction_/",
       "supported": [
         {
           "season": "2025",
@@ -277,15 +280,15 @@
       "id": "islamic-books-and-souvenirs",
       "name": "Islamic Books and Souvenirs",
       "about": "Bookstore",
-      "logo": "./Logos/2025 Teams/Islamic Bookstore.jpg",
-      "logoBg": "#000000",
+      "logo": "./Logos/Sponsors/islamic-books-and-souvenirs.png",
+      "logoBg": "#ffffff",
+      "instagram": "https://www.instagram.com/islamicbookstoronto/?hl=en",
       "supported": [
         {
           "season": "2025",
           "teamId": "islamic-bookstore-runners"
         }
-      ],
-      "logoRound": true
+      ]
     },
     {
       "id": "rafik-enterprise",
@@ -317,8 +320,9 @@
       "id": "jogiat-palace",
       "name": "Jogiat Palace",
       "about": null,
-      "logo": "./Logos/2024 Teams/jogiat-palace.png",
-      "logoBg": "#08684c",
+      "logo": "./Logos/Sponsors/jogiat-palace.png",
+      "logoBg": "#c7ddb6",
+      "instagram": "https://www.instagram.com/jogiatpalace/",
       "supported": [
         {
           "season": "2024",
@@ -332,6 +336,7 @@
       "about": "Pharmacy",
       "logo": "./Logos/2024 Teams/shifa-pharmacy-fc.png",
       "logoBg": "#94bcc5",
+      "instagram": "https://www.instagram.com/shifapharmacy/?hl=en",
       "supported": [
         {
           "season": "2024",

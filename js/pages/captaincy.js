@@ -1,6 +1,6 @@
-import { loadAllSeasons } from "../core/dataLoader.js?v=202701011652";
-import { setupLayout } from "../core/layout.js?v=202701011652";
-import { escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011652";
+import { loadAllSeasons } from "../core/dataLoader.js?v=202701020217";
+import { setupLayout } from "../core/layout.js?v=202701020217";
+import { escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020217";
 
 setupLayout("captaincy.html");
 setDocumentTitle("Captaincy History");

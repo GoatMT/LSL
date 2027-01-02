@@ -1,9 +1,9 @@
-import { renderBracketTree } from "../../components/bracketTree.js?v=202701011652";
-import { loadAllSeasons, loadJSON, loadSeasonData } from "../core/dataLoader.js?v=202701011652";
-import { setupLayout } from "../core/layout.js?v=202701011652";
-import { SITE } from "../core/config.js?v=202701011652";
-import { buildPlayerProjections } from "../models/playerProjectionModel.js?v=202701011652";
-import { emptyPage, escapeHTML, initials, leadershipRoleLabel, leadershipRoleShort, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701011652";
+import { renderBracketTree } from "../../components/bracketTree.js?v=202701020217";
+import { loadAllSeasons, loadJSON, loadSeasonData } from "../core/dataLoader.js?v=202701020217";
+import { setupLayout } from "../core/layout.js?v=202701020217";
+import { SITE } from "../core/config.js?v=202701020217";
+import { buildPlayerProjections } from "../models/playerProjectionModel.js?v=202701020217";
+import { emptyPage, escapeHTML, initials, leadershipRoleLabel, leadershipRoleShort, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701020217";
 
 function list(value) {
   return Array.isArray(value) ? value : value && typeof value === "object" ? [value] : [];
@@ -56,19 +56,7 @@ function renderHero(projected) {
         <div>
           <span class="eyebrow">${escapeHTML(projected.status || "Projected")} | ${escapeHTML(projected.officialStatus || "Not Official")}</span>
           <h1>${escapeHTML(projected.title || `${SITE.upcomingSeason} Projected Season`)}</h1>
-          <p>${escapeHTML(projected.summary || "Projection details coming soon.")}</p>
-          <div class="projected-warning">
-            <strong>Prediction only</strong>
-            <span>This page does not show official standings, official match results, or confirmed playoff outcomes.</span>
-          </div>
         </div>
-        <aside class="projected-method-card">
-          <span class="pill green">Projection Basis</span>
-          <ul class="clean-list">
-            ${(projected.methodology || []).map((item) => `<li>${escapeHTML(item)}</li>`).join("")}
-          </ul>
-          <p class="source-note">Last updated: ${escapeHTML(projected.lastUpdated || "Time TBA")}</p>
-        </aside>
       </div>
     </section>
   `;
@@ -438,6 +426,8 @@ function renderPlayerProjectionRows(projection, maps, filters = {}) {
     return matchesRole && matchesQuery;
   });
   const sorted = projectionSort(filtered, filters.sort || "goals");
+  const page = filters.page || 0;
+  const start = page * 10;
   if (!sorted.length) return { count: 0, markup: `<div class="projection-empty-state">${statusMessage("empty", "No player projections match these filters.")}</div>` };
 
   const markup = `
@@ -457,14 +447,13 @@ function renderPlayerProjectionRows(projection, maps, filters = {}) {
           </tr>
         </thead>
         <tbody>
-          ${sorted.map((player, index) => `
+          ${sorted.slice(start, start + 10).map((player, index) => `
             <tr>
-              <td data-label="Rank"><span class="rank-badge">${index + 1}</span></td>
+              <td data-label="Rank"><span class="rank-badge">${start + index + 1}</span></td>
               <td data-label="Player / Position">
                 <div class="projection-player-identity">
                   <a href="./player.html?id=${escapeHTML(player.id)}">${escapeHTML(player.name)}</a>
                   <span>${escapeHTML(projectionRoleLabel(player.role))} · ${escapeHTML(player.position)}</span>
-                  <small>${player.ageLabel === "Not recorded" ? "Age not recorded · no age adjustment" : `Age ${escapeHTML(player.ageLabel)} at expected start · model adjustment ${player.ageAdjustment}`}</small>
                 </div>
               </td>
               <td data-label="Team scenario">
@@ -484,13 +473,17 @@ function renderPlayerProjectionRows(projection, maps, filters = {}) {
         </tbody>
       </table>
     </div>
+    ${sorted.length > 10 ? `<div class="button-row league-pager">
+      <button class="button secondary" data-projection-page="${page-1}" ${page ? "" : "disabled"}>Previous</button>
+      <span>${start+1} - ${Math.min(start+10, sorted.length)} of ${sorted.length}</span>
+      <button class="button secondary" data-projection-page="${page+1}" ${start+10 < sorted.length ? "" : "disabled"}>Next</button>
+    </div>` : ""}
   `;
   return { count: sorted.length, markup };
 }
 
 function renderPlayerProjectionSection(projection, teamData) {
   const players = projection.players || [];
-  const ageKnown = players.filter((player) => player.ageLabel !== "Not recorded").length;
   const coverage = projection.coverage || { matches: 0, scoreboardGoals: 0, creditedGoals: 0, unattributedGoals: 0 };
   const coverageRows = (projection.scoringCoverageBySeason || []).map((season) =>
     `${season.year}: ${season.unattributedGoals} goals have no scorer event; ${season.unlinkedGoals} scorer goals are not linked to a player profile`
@@ -509,15 +502,13 @@ function renderPlayerProjectionSection(projection, teamData) {
       </div>
 
       <div class="projection-caveat" role="note">
-        <strong>2027 teams are not confirmed.</strong>
-        <p>Each club shown is a continuity scenario using the player's 2026 team, not a signed roster or team assignment. LSL rosters reset each season.</p>
+        <strong>Simulation only. Clubs reflect 2026, not confirmed 2027 signings.</strong>
       </div>
 
       <div class="projection-stat-grid" aria-label="Projection data summary">
         <div><strong>${players.length}</strong><span>2026 Seniors in the source pool</span></div>
         <div><strong>${formatExpected(projection.scheduleBaseline, 0)}</strong><span>2027 regular games assumed per team</span></div>
         <div><strong>${coverage.unattributedGoals}</strong><span>2026 goals without a player credit</span></div>
-        <div><strong>${ageKnown} / ${players.length}</strong><span>Players with recorded birth-year data</span></div>
       </div>
 
       <details class="projection-method-details">
@@ -528,8 +519,7 @@ function renderPlayerProjectionSection(projection, teamData) {
             <li>Goals use 65% of a player's 2026 regular-season scoring rate and 35% of their earlier recorded career rate, stabilized toward the 2026 role average for small samples. Only scorer events linked to a player ID are used; unrecorded or unlinked goals are never assigned to a player.</li>
             <li>Expected wins, ties, and losses apply the player's 2026 club's regular-season result rates to projected appearances. They are fractional expectations under the club-retention scenario, not match results.</li>
             <li>Goalkeeper GAA uses recorded goals-against per roster-based goalkeeper game, blended with earlier goalkeeper records and the 2026 goalkeeper average. Field-player GAA is not applicable.</li>
-            <li>Age is estimated for the expected first week, June 5, 2027. Recorded birth month is used when available; year-only ages are shown as a range. Missing birth data stays unknown and receives no age adjustment. Position-specific age curves are model assumptions, not measured LSL performance facts.</li>
-            <li>Age adjustments use assumed experience plateaus of age 24 for goalkeepers, 22 for defenders, 21 for midfielders/field players, and 20 for attackers. The model factor ranges from 0.88 for younger players to 1.00 at the assumed plateau.</li>
+            <li>Age and position adjustments are model assumptions, not individual assessments.</li>
             ${coverageRows.length ? `<li>Player-goal attribution gaps in source seasons: ${coverageRows.map(escapeHTML).join("; ")}.</li>` : ""}
             <li>2026 has no recorded Juniors player roster/results for this model, so no Juniors forecasts are generated.</li>
           </ul>
@@ -558,7 +548,7 @@ function renderPlayerProjectionSection(projection, teamData) {
         </label>
       </div>
 
-      <p class="projection-result-count" id="projection-result-count" role="status">Showing ${table.count} of ${players.length} players</p>
+      <p class="projection-result-count" id="projection-result-count" role="status">${table.count} players</p>
       <div id="projection-player-results">${table.markup}</div>
       <p class="projection-source-note">2026 GP is a roster-based estimate, not verified individual attendance. 2026 goals are credited scorer records only; ${coverage.unattributedGoals} of ${coverage.scoreboardGoals} regular-season scoreboard goals are unattributed.</p>
     </section>
@@ -573,11 +563,19 @@ function bindPlayerProjectionControls(projection, teamData) {
   const results = root.querySelector("#projection-player-results");
   if (!search || !role || !sort || !results || !resultCount) return;
   const maps = getTeamMaps(teamData);
-  const update = () => {
-    const result = renderPlayerProjectionRows(projection, maps, { query: search.value, role: role.value, sort: sort.value });
-    resultCount.textContent = `Showing ${result.count} of ${projection.players.length} players`;
+  const update = (event) => {
+    const page = event?.target?.closest("[data-projection-page]")?.dataset.projectionPage;
+    const result = renderPlayerProjectionRows(projection, maps, { page: Number(page) || 0, query: search.value, role: role.value, sort: sort.value });
+    resultCount.textContent = `${result.count} matching players`;
     results.innerHTML = result.markup;
   };
+  results.addEventListener("click", (event) => {
+    if (!event.target.closest("[data-projection-page]")) return;
+    update(event);
+    resultCount.tabIndex = -1;
+    resultCount.focus({ preventScroll: true });
+    resultCount.scrollIntoView({ block: "start" });
+  });
   search.addEventListener("input", update);
   role.addEventListener("change", update);
   sort.addEventListener("change", update);
@@ -593,7 +591,6 @@ function renderPendingTeamProjections(projected) {
           <p>2027 team finishes, fixtures, and playoffs are not projected yet.</p>
         </div>
       </div>
-      <p>Official 2027 team registrations, schedule, and playoff format are not available. This page will not present team placements or matchups as facts before those inputs exist.</p>
     </section>
   `;
 }
@@ -609,7 +606,6 @@ function render(projected, seasonData, history, playerProjections) {
   const latestSourceData = history.find((season) => String(season.year) === String(playerProjections.sourceSeason));
   root.innerHTML = `
     ${renderHero(projected)}
-    ${renderOpeningNotes(projected)}
     ${renderPlayerProjectionSection(playerProjections, latestSourceData || seasonData)}
     ${hasTeamProjection
       ? `${renderProjectedStandings(projected, maps)}

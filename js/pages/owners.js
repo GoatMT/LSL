@@ -1,5 +1,5 @@
-import { setupLayout } from "../core/layout.js?v=202701011652";
-import { escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011652";
+import { setupLayout } from "../core/layout.js?v=202701020217";
+import { escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020217";
 
 setupLayout("owners.html");
 setDocumentTitle("Owners");
@@ -41,17 +41,11 @@ async function init() {
           <p>Thank you to the people who organize, support, and keep Lantern Soccer League running.</p>
         </div>
       </div>
-      <div class="grid two">
+      <div class="grid">
         <div class="card">
           <h3>Owners</h3>
           <div class="owner-list">
             ${(data.owners || []).map((owner, index) => renderContactRow(owner, index + 1)).join("") || statusMessage("empty", "No owners listed yet.")}
-          </div>
-        </div>
-        <div class="card">
-          <h3>Admin Contacts</h3>
-          <div class="owner-list">
-            ${(data.admins || []).map((admin) => renderContactRow(admin, 0)).join("") || statusMessage("empty", "No admins listed yet.")}
           </div>
         </div>
       </div>

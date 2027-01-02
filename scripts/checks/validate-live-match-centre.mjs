@@ -82,7 +82,7 @@ assert.match(sync, /publishLiveMatchUpdate/);
 assert.match(server, /hasMatchAdminClaim\(request\.auth\)/);
 assert.match(server, /HttpsError\("permission-denied"/);
 assert.match(rules, /match \/liveMatchCentre\/\{matchId\} \{[\s\S]*allow read: if true;[\s\S]*allow write: if false;/);
-assert.match(config, /label: "Live Match Centre", href: "live-match-centre\.html"/);
+assert.doesNotMatch(config, /label: "Live Match Centre", href: "live-match-centre\.html"/);
 assert.match(styles, /@media \(max-width: 680px\)/);
 assert.match(styles, /prefers-reduced-motion/);
 assert.match(worker, /lsl-cache-v\d+/);

@@ -9,9 +9,9 @@
       "photo": "./Logos/Player Pics/Coach Ashique.png",
       "division": "Seniors",
       "championships": 0,
-      "finals": 2,
+      "finals": 0,
       "reportedSeasons": 3,
-      "notes": "Third year coaching with two finals appearances."
+      "notes": "Refuel Rovers reached the 2026 Seniors semifinals."
     },
     {
       "id": "coach-elhaj",
@@ -31,7 +31,7 @@
       "teamName": "Leeward Lions",
       "division": "Seniors",
       "championships": 0,
-      "finals": 0,
+      "finals": 1,
       "reportedSeasons": 2,
       "notes": "Second year coaching."
     },
@@ -74,10 +74,10 @@
       "teamId": "em-haulers-fc",
       "teamName": "EM Haulers FC",
       "division": "Seniors",
-      "championships": 0,
-      "finals": 0,
+      "championships": 1,
+      "finals": 1,
       "reportedSeasons": 1,
-      "notes": "First year coaching and youngest coach."
+      "notes": "Won the 2026 Seniors championship with EM Haulers FC."
     },
     {
       "id": "coach-sameer",

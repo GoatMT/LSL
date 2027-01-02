@@ -91,7 +91,7 @@
 @media (max-width: 760px) {
   .hall-of-fame-page .page-shell { gap: 26px; }
   .hof-hero-panel { grid-template-columns: 1fr; gap: 28px; padding: 28px 22px; }
-  .hof-hero-emblem { width: 132px; margin-inline: auto; }
+  .hof-hero-emblem { margin-inline: auto; }
   .hof-hero-copy h1 { font-size: 2.35rem; }
   .hof-hero-copy p { font-size: 0.94rem; }
   .hof-member-grid { grid-template-columns: 1fr; gap: 22px; }
@@ -662,6 +662,10 @@
 /* The HOF emblem is a heavy gold medallion with a slow, continuous turn. */
 .hof-hero-emblem {
   position: relative;
+  width: 180px;
+  height: 180px;
+  padding: 0;
+  justify-self: center;
   overflow: visible;
   background: transparent;
   border: 0;
@@ -671,13 +675,18 @@
 
 .hof-emblem-coin {
   position: absolute;
-  inset: 20px;
+  inset: 0;
+  margin: auto;
+  width: 148px;
+  height: 148px;
+  box-sizing: border-box;
+  white-space: nowrap;
   z-index: 2;
   display: grid;
   place-items: center;
   align-content: center;
   aspect-ratio: 1;
-  padding: 20px;
+  padding: 10px;
   color: #241707;
   background:
     radial-gradient(circle at 32% 24%, #fff5bb 0, #f4df9b 9%, #d4af37 28%, #a77c21 62%, #5e4214 100%);
@@ -769,8 +778,8 @@
 .hof-emblem-spark--five { top: 6%; right: 39%; animation-delay: -1.8s; transform: scale(0.55); }
 
 @keyframes hof-emblem-turn {
-  from { transform: rotateY(0deg); }
-  to { transform: rotateY(-360deg); }
+  0%, 100% { transform: rotateY(-10deg); }
+  50% { transform: rotateY(10deg); }
 }
 
 @keyframes hof-burn-pulse {

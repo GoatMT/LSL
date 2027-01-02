@@ -1,10 +1,10 @@
-import { setupLayout } from "../core/layout.js?v=202701011652";
-import { SITE } from "../core/config.js?v=202701011652";
-import { loadJSON } from "../core/dataLoader.js?v=202701011652";
-import { COMBINE_DAY, EXPECTED_LEAGUE_DATES } from "../core/seasonDates.js?v=202701011652";
-import { escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011652";
-import { matchToCalendarEvent, renderCalendarButtons } from "../features/calendarLinks.js?v=202701011652";
-import { renderCombineCountdown, startCountdown } from "../features/combineCountdown.js?v=202701011652";
+import { setupLayout } from "../core/layout.js?v=202701020217";
+import { SITE } from "../core/config.js?v=202701020217";
+import { loadJSON } from "../core/dataLoader.js?v=202701020217";
+import { COMBINE_DAY, EXPECTED_LEAGUE_DATES } from "../core/seasonDates.js?v=202701020217";
+import { escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020217";
+import { matchToCalendarEvent, renderCalendarButtons } from "../features/calendarLinks.js?v=202701020217";
+import { renderCombineCountdown, startCountdown } from "../features/combineCountdown.js?v=202701020217";
 
 // Sign-up opens by itself when the 2027 form in data/shared/forms.json gets
 // status "Open" and a link.
@@ -24,7 +24,7 @@ function signUpAction(form) {
   return "<strong>Sign-up opens soon</strong><p>The form will appear here as soon as the league opens it.</p>";
 }
 
-function render(form, event) {
+function render(form, event, forms) {
   const calendar = matchToCalendarEvent({ id: "combine-day", date: COMBINE_DAY, activityTitle: "LSL Combine Day (expected)", label: "Combine Day" }, { year: SITE.upcomingSeason, event });
   const details = [
     ["Field", known(event.venue)],
@@ -55,7 +55,11 @@ function render(form, event) {
         <dl class="signup-details">${details.map(([label, value]) => `<div><dt>${label}</dt><dd${value === NOT_SET ? ' class="is-unset"' : ""}>${escapeHTML(value)}</dd></div>`).join("")}</dl>
         <div class="signup-links"><a class="button secondary small" href="./rules.html">Read the rules</a><a class="button secondary small" href="./owners.html">League contacts</a></div>
       </section>
-    </div>`;
+    </div>
+    <details class="signup-panel" id="forms-list"><summary>Previous forms</summary>
+      ${forms.filter((entry) => entry !== form).map((entry) => `<p>${escapeHTML(entry.title)}: ${escapeHTML(entry.status)}</p>`).join("")}
+    </details>`;
+  if (location.hash === "#forms-list") root.querySelector("#forms-list").open = true;
   startCountdown(root);
 }
 
@@ -66,7 +70,7 @@ async function init() {
     loadJSON(`./data/${SITE.upcomingSeason}/teams.json`, { event: {} }),
   ]);
   const form = (forms.forms || []).find((item) => item.season === SITE.upcomingSeason && item.category === "League Registration");
-  render(form, season.event || {});
+  render(form, season.event || {}, forms.forms || []);
 }
 
 init();

@@ -1,6 +1,6 @@
-import { getMatchTeams, isCompletedMatch, playerMap, playerTeamForMatch, regularSeasonGameLabel, winnerTeamId } from "../js/core/leagueEngine.js?v=202701011652";
-import { matchToCalendarEvent, renderCalendarButtons } from "../js/features/calendarLinks.js?v=202701011652";
-import { escapeHTML, initials, teamProfileHref } from "../js/core/utils.js?v=202701011652";
+import { getMatchTeams, isCompletedMatch, playerMap, playerTeamForMatch, regularSeasonGameLabel, winnerTeamId } from "../js/core/leagueEngine.js?v=202701020217";
+import { matchToCalendarEvent, renderCalendarButtons } from "../js/features/calendarLinks.js?v=202701020217";
+import { escapeHTML, initials, teamProfileHref } from "../js/core/utils.js?v=202701020217";
 
 // Result and fixture card used on Standings (playoffs) and the game page.
 // Styles: css/pages/match-card.css.
@@ -139,6 +139,13 @@ function renderDetails(content, match, label) {
   return `<details class="fixture-details"${match.detailsOpen ? " open" : ""}><summary>${label}</summary><div>${content}</div></details>`;
 }
 
+export function missingGoalCount(match) {
+  if (!Number.isFinite(match.homeScore) || !Number.isFinite(match.awayScore)) return 0;
+  const credited = toList(match.scorers).reduce((sum, event) =>
+    sum + (event.playerId || event.name ? Number(event.goals) || 0 : 0), 0);
+  return Math.max(0, match.homeScore + match.awayScore - credited);
+}
+
 export function statusLabel(match) {
   const status = String(match.status || "").trim();
   if (isCompletedMatch(match)) return "Final";
@@ -179,6 +186,7 @@ export function renderMatchCard(data, match, { gameLink = true } = {}) {
   const winner = winnerTeamId(match);
   const result = (teamId) => (winner ? (winner === teamId ? "winner" : "loser") : "");
   const goals = statGroup("Goals", match.scorers, "goals", match, players, names);
+  const missing = missingGoalCount(match);
   const details = [
     statGroup("Assists", match.assists, "assists", match, players, names),
     statGroup("Shots", match.shots, "shots", match, players, names),
@@ -197,6 +205,7 @@ export function renderMatchCard(data, match, { gameLink = true } = {}) {
       </div>
       ${renderShootout(match, names)}
       ${goals}
+      ${missing > 0 && Number.isFinite(match.homeScore) && Number.isFinite(match.awayScore) ? `<p class="source-note">${missing} ${missing === 1 ? "goal has" : "goals have"} no recorded scorer.</p>` : ""}
       ${isUpcoming(match) ? renderCalendarButtons(matchToCalendarEvent(match, data, names), { compact: true }) : ""}
       ${renderDetails(details, match, toList(match.assists).length ? "Assists and notes" : "Match notes")}
       ${gameLink ? `<a class="button primary fixture-link" href="${escapeHTML(gameHref(match, data.year))}" aria-label="${escapeHTML(`Full game page: ${names.home} vs ${names.away}`)}">Full game page</a>` : ""}

@@ -539,6 +539,28 @@ function gamesForRatings(data, allowedStages) {
     .map((match) => ({ ...match, division: match.division || teams.get(match.homeTeamId)?.division || "" }));
 }
 
+function championshipTeamIds(data) {
+  const teamName = (value) => String(value || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const teams = teamMap(data);
+  const divisions = entries(data.playoffs?.divisions);
+  const playoffGroups = divisions.length ? divisions : [data.playoffs].filter(Boolean);
+  const isFinal = (label) => /^(?:grand |(?:lsl )?championship )?finals?$/i.test(String(label || "").trim());
+  return new Set(playoffGroups.flatMap((group) => {
+    // A Finals round can also include a third-place match, in either order.
+    const final = entries(group?.rounds)
+      .filter((round) => isFinal(round.name))
+      .flatMap((round) => entries(round.matches))
+      .find((match) => isFinal(match.label));
+    const winner = final && winnerTeamId(final);
+    if (winner && teams.has(winner) && [final.homeTeamId, final.awayTeamId].includes(winner)) return [winner];
+    const champion = teamName(group?.champion);
+    if (!champion) return [];
+    const team = [...teams.values()].find((item) => (!group.division || item.division === group.division) &&
+      (teamName(item.name) === champion || teamName(item.shortName) === champion));
+    return team ? [team.id] : [];
+  }));
+}
+
 export function computePlayerStats(data, { stage = "all" } = {}) {
   const players = playerMap(data);
   const stats = new Map();
@@ -548,6 +570,7 @@ export function computePlayerStats(data, { stage = "all" } = {}) {
     matches: gamesForRatings(data, allowedStages),
     teamFor: playerTeamForMatch,
   });
+  const champions = stage === "regular" ? new Set() : championshipTeamIds(data);
 
   players.forEach((player) => {
     stats.set(player.id, {
@@ -640,7 +663,14 @@ export function computePlayerStats(data, { stage = "all" } = {}) {
       const goalkeeperGames = goalie?.games || 0;
       return {
         ...row,
-        ratingTally: addResults(tallies.get(row.id) || emptyTally(), row),
+        ratingTally: (() => {
+          const tally = addResults(tallies.get(row.id) || emptyTally(), row);
+          if (row.gamesPlayed > 0) {
+            tally.championshipsGames = 1;
+            tally.championships = champions.has(row.teamId) ? 1 : 0;
+          }
+          return tally;
+        })(),
         points: row.goals + row.assists,
         mvpScore: row.goals,
         goalsAgainst: goalie ? goalie.goalsAgainst : null,
@@ -807,12 +837,12 @@ export function buildCoachCareer(seasons, coachId) {
 // separate rows here, each with only that division's wins/losses/
 // championships, so a Juniors coach's record can never leak into a Seniors
 // leaderboard (or vice versa) just because the same person coaches both.
-export function computeCoachSummary(seasons, { stage = "regular" } = {}) {
+export function computeCoachSummary(seasons, { stage = "regular", combineDivisions = false } = {}) {
   const map = new Map();
   seasons.forEach((data) => {
     coachEntries(data).forEach((coach) => {
       const teamStats = calculateTeamRecord(data, coach.teamId, { stage }) || {};
-      const key = `${coach.id}::${coach.division || ""}`;
+      const key = combineDivisions ? coach.id : `${coach.id}::${coach.division || ""}`;
       const existing = map.get(key) || {
         ...coach,
         pastTeams: [],
@@ -828,7 +858,9 @@ export function computeCoachSummary(seasons, { stage = "regular" } = {}) {
       existing.name = coach.name;
       existing.teamId = coach.teamId;
       existing.teamName = coach.teamName;
-      existing.division = coach.division || existing.division;
+      existing.photo = coach.photo || existing.photo;
+      existing.divisions = unique([...existing.divisions, coach.division].filter(Boolean));
+      existing.division = existing.divisions.join(" / ");
       existing.notes = coach.notes || existing.notes || "";
       existing.seasons += 1;
       existing.gamesPlayed += teamStats.gp || 0;

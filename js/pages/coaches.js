@@ -1,17 +1,15 @@
-import { renderCoachCard } from "../../components/coachCard.js?v=202701011652";
-import { renderFormStrip } from "../../components/formStrip.js?v=202701011652";
-import { COACH_GRADE_SCALE, decorateCoachGrade } from "../models/coachRatings.js?v=202701011652";
-import { SITE } from "../core/config.js?v=202701011652";
-import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701011652";
-import { calculateCoachForm, computeCoachSummary } from "../core/leagueEngine.js?v=202701011652";
-import { setupLayout } from "../core/layout.js?v=202701011652";
-import { controlInput, controlSelect, escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011652";
+import { renderCoachCard } from "../../components/coachCard.js?v=202701020217";
+import { renderFormStrip } from "../../components/formStrip.js?v=202701020217";
+import { SITE } from "../core/config.js?v=202701020217";
+import { loadAllSeasons } from "../core/dataLoader.js?v=202701020217";
+import { calculateCoachForm, computeCoachSummary } from "../core/leagueEngine.js?v=202701020217";
+import { setupLayout } from "../core/layout.js?v=202701020217";
+import { controlInput, controlSelect, escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020217";
 
 setupLayout("coaches.html");
 setDocumentTitle("Coaches");
 
 const root = document.getElementById("page-root");
-let coachRatings = {};
 let state = { stage: "regular", season: "All", division: "All", search: "", sort: "wins", compareA: "", compareB: "" };
 const stageOptions = [
   { value: "regular", label: "Regular Season" },
@@ -19,7 +17,6 @@ const stageOptions = [
   { value: "all", label: "All Games" },
 ];
 const sortOptions = [
-  { value: "gradeValue", label: "Coach Grade" },
   { value: "wins", label: "Wins" },
   { value: "points", label: "Points" },
   { value: "winPctValue", label: "Win %" },
@@ -47,11 +44,11 @@ function winPctValue(coach) {
 }
 
 function decorateCoach(coach) {
-  return decorateCoachGrade({
+  return {
     ...coach,
     points: coachPoints(coach),
     winPctValue: winPctValue(coach),
-  }, coachRatings);
+  };
 }
 
 function sortLabel() {
@@ -73,22 +70,9 @@ function summaryTile(label, value, note = "") {
   `;
 }
 
-function coachGradeGuide() {
-  return `
-    <div class="coach-grade-guide" aria-label="Coach grade scale">
-      ${COACH_GRADE_SCALE.map((item) => `
-        <div class="coach-grade-guide-item">
-          <strong>${escapeHTML(item.grade)}</strong>
-          <span>${escapeHTML(item.meaning)}</span>
-        </div>
-      `).join("")}
-    </div>
-  `;
-}
-
 function filteredCoaches(allData) {
   const seasons = selectedSeasons(allData);
-  return computeCoachSummary(seasons, { stage: state.stage })
+  return computeCoachSummary(seasons, { stage: state.stage, combineDivisions: state.division === "All" })
     .map(decorateCoach)
     .filter((coach) => state.division === "All" || (coach.divisions || [coach.division]).includes(state.division))
     .filter((coach) => coach.name.toLowerCase().includes(state.search.toLowerCase()) || (coach.teamName || "").toLowerCase().includes(state.search.toLowerCase()))
@@ -126,7 +110,6 @@ function coachLeaderCard(coach, index, compact = false) {
         <p>
           <span>${escapeHTML(coach.teamName || "Team TBA")}</span>
           <span>${escapeHTML(coach.division || "Division TBA")}</span>
-          <span class="coach-grade-inline">Grade ${escapeHTML(coach.overallGrade || "Not Rated")}</span>
         </p>
         ${renderFormStrip(coach.form || [])}
       </div>
@@ -205,8 +188,8 @@ function ranking(title, coaches, metric, label) {
 
 function comparison(coaches) {
   const options = coaches.map((coach) => ({ value: coach.id, label: coach.name }));
-  if (!state.compareA && coaches[0]) state.compareA = coaches[0].id;
-  if (!state.compareB && coaches[1]) state.compareB = coaches[1].id;
+  if (!coaches.some((coach) => coach.id === state.compareA) && coaches[0]) state.compareA = coaches[0].id;
+  if (!coaches.some((coach) => coach.id === state.compareB) || state.compareA === state.compareB) state.compareB = coaches.find((coach) => coach.id !== state.compareA)?.id;
   const a = coaches.find((coach) => coach.id === state.compareA);
   const b = coaches.find((coach) => coach.id === state.compareB);
 
@@ -236,7 +219,6 @@ function comparison(coaches) {
                     <div class="stat-box"><span>Win %</span><strong>${escapeHTML(coach.winPct || "0.0%")}</strong></div>
                     <div class="stat-box"><span>Finals</span><strong>${coach.finals || 0}</strong></div>
                     <div class="stat-box"><span>Titles</span><strong>${coach.championships || 0}</strong></div>
-                    <div class="stat-box coach-grade-stat"><span>Coach Grade</span><strong>${escapeHTML(coach.overallGrade || "Not Rated")}</strong></div>
                   </div>
                 </div>`
               : statusMessage("empty", "Select a coach to compare.")
@@ -278,10 +260,6 @@ function render(allData, focusSearch = false) {
         ${controlSelect("division", "Division", divisions, state.division)}
         ${controlSelect("sort", "Sort By", sortOptions, state.sort)}
         ${controlInput("search", "Search", "Coach or team")}
-      </div>
-      <div class="coach-grade-guide-wrap">
-        <span class="eyebrow">Coach Rating Scale</span>
-        ${coachGradeGuide()}
       </div>
     </section>
 
@@ -358,11 +336,7 @@ function render(allData, focusSearch = false) {
 
 async function init() {
   root.innerHTML = statusMessage("loading", "Loading coaches...");
-  const [allData, ratings] = await Promise.all([
-    loadAllSeasons(),
-    loadJSON("./data/shared/coach-ratings.json", { coaches: {} }),
-  ]);
-  coachRatings = ratings;
+  const allData = await loadAllSeasons();
   render(allData);
 }
 

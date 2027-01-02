@@ -1,11 +1,11 @@
-import { renderFormStrip } from "../../components/formStrip.js?v=202701011652";
-import { SITE } from "../core/config.js?v=202701011652";
-import { loadAllSeasons } from "../core/dataLoader.js?v=202701011652";
-import { renderStartingSevenPanel, setupStartingSevenGraphic } from "../features/teamStartingSeven.js?v=202701011652";
-import { calculateStandings, calculateTeamForm, calculateTeamRecord, computeCombinedPlayerStats, computePlayerStats, getAwards, getNextTeamMatch, isCompletedMatch, playersWithOVR, regularSeasonGameLabel, scoreText, teamOVR, winnerTeamId } from "../core/leagueEngine.js?v=202701011652";
-import { setupLayout } from "../core/layout.js?v=202701011652";
-import { emptyPage, escapeHTML, formatDate, getQueryParam, initials, leadershipRoleLabel, leadershipRoleShort, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011652";
-import { bindUserCollectionControls, recordRecentlyViewed, renderFollowButton } from "../features/userCollections.js?v=202701011652";
+import { renderFormStrip } from "../../components/formStrip.js?v=202701020217";
+import { SITE } from "../core/config.js?v=202701020217";
+import { loadAllSeasons } from "../core/dataLoader.js?v=202701020217";
+import { resolveConfirmedStartingSeven, renderStartingSevenPanel, setupStartingSevenGraphic } from "../features/teamStartingSeven.js?v=202701020217";
+import { calculateStandings, calculateTeamForm, calculateTeamRecord, computeCombinedPlayerStats, computePlayerStats, getAwards, getNextTeamMatch, isCompletedMatch, playersWithOVR, regularSeasonGameLabel, scoreText, teamOVR, winnerTeamId } from "../core/leagueEngine.js?v=202701020217";
+import { setupLayout } from "../core/layout.js?v=202701020217";
+import { emptyPage, escapeHTML, formatDate, getQueryParam, initials, leadershipRoleLabel, leadershipRoleShort, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020217";
+import { bindUserCollectionControls, recordRecentlyViewed, renderFollowButton } from "../features/userCollections.js?v=202701020217";
 
 setupLayout("teams.html");
 
@@ -26,12 +26,14 @@ function statBox(label, value) {
 }
 
 function teamMatches(data, teamId) {
+  const roundOrder = (match) => /quarter/i.test(match.label) ? 1 : /semi/i.test(match.label) ? 2 : /third|3rd/i.test(match.label) ? 3 : /final/i.test(match.label) ? 4 : 0;
   return (data.matches || [])
     .filter((match) => match.homeTeamId === teamId || match.awayTeamId === teamId)
     .sort(
       (a, b) =>
         String(a.date || "").localeCompare(String(b.date || "")) ||
         (Number(a.week) || 0) - (Number(b.week) || 0) ||
+        roundOrder(a) - roundOrder(b) ||
         String(a.time || "").localeCompare(String(b.time || ""))
     );
 }
@@ -363,11 +365,11 @@ function renderRosterMoves(team) {
   `;
 }
 
-function renderProfileNav() {
+function renderProfileNav(hasLineup) {
   const items = [
     ["overview", "Overview"],
     ["roster", "Roster"],
-    ["starting7", "Starting 7"],
+    ...(hasLineup ? [["starting7", "Starting 7"]] : []),
     ["stats", "Stats"],
     ["schedule", "Schedule"],
   ];
@@ -446,7 +448,7 @@ function nextMatchText(data, team, match) {
   return `${side} ${opponent?.name || "Opponent TBA"} | ${formatDate(match.date)} | ${match.time || "Time TBA"}`;
 }
 
-function renderTeamStatusGrid(data, team, form, standingRow, nextMatch) {
+function renderTeamStatusGrid(data, team, form, standingRow) {
   return `
     <div class="team-status-grid">
       <article class="team-status-card">
@@ -460,10 +462,6 @@ function renderTeamStatusGrid(data, team, form, standingRow, nextMatch) {
       <article class="team-status-card">
         <span>Playoff Position</span>
         <strong>${escapeHTML(playoffPositionText(standingRow, data.year))}</strong>
-      </article>
-      <article class="team-status-card next-match-card">
-        <span>Next Match</span>
-        <strong>${escapeHTML(nextMatchText(data, team, nextMatch))}</strong>
       </article>
     </div>
   `;
@@ -546,7 +544,7 @@ function render(allData) {
   const playoffs = calculateTeamRecord(data, team.id, { stage: "playoffs" }) || {};
   const form = calculateTeamForm(data, team.id);
   const standingRow = calculateStandings(data, { division: team.division }).find((row) => row.teamId === team.id);
-  const nextMatch = getNextTeamMatch(allData, team.id);
+  const hasLineup = Boolean(resolveConfirmedStartingSeven(team, data.year));
   const ratings = playerRatingMap(allData);
   const players = teamPlayers(data, team.id).map((player) => ({ ...player, ovr: ratings.get(player.id) ?? null }));
   const matches = teamMatches(data, team.id);
@@ -569,7 +567,7 @@ function render(allData) {
           </div>
         </div>
       </div>
-      ${renderProfileNav()}
+      ${renderProfileNav(hasLineup)}
       <div class="team-overview-grid" id="overview" data-team-panel="overview">
         <article class="card team-overview-card">
           <span class="eyebrow">Overview</span>
@@ -586,7 +584,7 @@ function render(allData) {
         ${renderTeamAchievementBadges(allData, team)}
         ${renderRosterMoves(team)}
       </div>
-      ${renderTeamStatusGrid(data, team, form, standingRow, nextMatch)}
+      ${renderTeamStatusGrid(data, team, form, standingRow)}
     </section>
 
     <section class="section-panel team-profile-panel" id="roster" data-team-panel="roster" hidden>
@@ -608,7 +606,7 @@ function render(allData) {
       ${renderPositionGroups(team, ratings)}
     </section>
 
-    ${renderStartingSevenPanel(team, data.year)}
+    ${hasLineup ? renderStartingSevenPanel(team, data.year) : ""}
 
     <section class="section-panel team-profile-panel" id="stats" data-team-panel="stats" hidden>
       <div class="section-head">
@@ -645,7 +643,7 @@ function render(allData) {
   `;
 
   setupProfilePanels();
-  setupStartingSevenGraphic(team, data.year);
+  if (hasLineup) setupStartingSevenGraphic(team, data.year);
   bindUserCollectionControls(root);
 }
 

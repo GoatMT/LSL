@@ -1,9 +1,9 @@
-import { SITE } from "../core/config.js?v=202701011652";
-import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701011652";
-import { computePlayerStats } from "../core/leagueEngine.js?v=202701011652";
-import { setupLayout } from "../core/layout.js?v=202701011652";
-import { teamCodeForTeam } from "../core/teamNames.js?v=202701011652";
-import { escapeHTML, getQueryParam, initials, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701011652";
+import { SITE } from "../core/config.js?v=202701020217";
+import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701020217";
+import { computePlayerStats } from "../core/leagueEngine.js?v=202701020217";
+import { setupLayout } from "../core/layout.js?v=202701020217";
+import { teamCodeForTeam } from "../core/teamNames.js?v=202701020217";
+import { escapeHTML, getQueryParam, initials, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701020217";
 
 // Trades & Signings, from data/shared/transactions.json. A move with type "Trade"
 // goes under Trades. Everything else (waiver pickups, team adjustments, signings)
@@ -41,13 +41,6 @@ function seasonInfo(year) {
 const teamIn = (year, id) => seasonInfo(year)?.teamsById.get(id);
 const playerIn = (year, id) => seasonInfo(year)?.playerStats.get(id);
 
-// Age at the start of that season (June), only when a birth year is on record.
-function ageIn(year, player) {
-  const born = Number(player?.birthYear);
-  if (!born || born < 1900) return "N/A";
-  return Number(year) - born - (Number(player.birthMonth) > 6 ? 1 : 0);
-}
-
 // ---------- Small parts ----------
 
 const chevron = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" /></svg>';
@@ -70,7 +63,6 @@ const facts = (pairs) => `<dl class="move-facts">${pairs.map(([label, value]) =>
 
 function seasonFacts(year, player) {
   return [
-    ["Age", ageIn(year, player)],
     ["Jersey", player?.jersey ? `#${player.jersey}` : "N/A"],
     ["Games", player ? player.gamesPlayed : "N/A"],
     ["Goals", player ? player.goals : "N/A"],
@@ -159,6 +151,11 @@ function renderList() {
   if (shown.length) return shown.map(state.tab === "trades" ? renderTrade : renderSigning).join("");
   const what = state.tab === "trades" ? "trades" : "signings";
   const where = state.team ? ` for ${teamIn(state.season, state.team)?.name || "this team"}` : "";
+  const otherTab = state.tab === "trades" ? "signings" : "trades";
+  const sameSeason = moves.filter(move => String(move.season) === state.season && isTrade(move) === (otherTab === "trades") && (!state.team || sidesOf(move).some(side => side.teamId === state.team)));
+  if (sameSeason.length) {
+    return `<div class="move-empty"><p>No ${what} recorded${escapeHTML(where)} in ${escapeHTML(state.season)}.</p><button type="button" class="button secondary" data-tab="${otherTab}">See ${escapeHTML(state.season)} ${otherTab} (${sameSeason.length})</button></div>`;
+  }
   const other = moves.filter((move) => isTrade(move) === (state.tab === "trades")).map((move) => String(move.season)).find((season) => season !== state.season);
   return `<div class="move-empty"><p>No ${what} recorded${escapeHTML(where)} in ${escapeHTML(state.season)}.</p>${!state.team && other ? `<button type="button" class="button secondary" data-go-season="${escapeHTML(other)}">See ${escapeHTML(other)} ${what}</button>` : ""}</div>`;
 }

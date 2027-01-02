@@ -1,7 +1,8 @@
 // Overall ratings. The full explanation is in docs/technical/OVERALLS.md.
 //
-// A rating answers one question: how well has this player done, per game, compared with
-// players in the same position and division? 75 is average. It uses three things the league
+// A rating answers one question: how well has this player done per game against one shared
+// league-wide pool? Position and division never alter a player's weights or comparison pool.
+// 75 is the baseline. It uses three things the league
 // records for everybody:
 //   scoring    goals the player scored in each game
 //   defending  goals the player's team let in, in games the player was there for
@@ -17,23 +18,26 @@ const SPREAD_DOWN = 9;
 // Averaging a goal a game is rare, so it is worth at least 90 in any position. The mark climbs
 // smoothly from average at half a goal a game and keeps climbing after one, so there is no cliff.
 export const GOAL_A_GAME_RATING = 90;
-const GOAL_MARK_GAMES = 6;
+export const MIN_GAMES_FOR_90_OVR = 10;
+export const MIN_GOALS_PER_GAME_FOR_90_OVR = 0.75;
+const GOAL_MARK_GAMES = MIN_GAMES_FOR_90_OVR;
 // A player needs about this many games before half of the rating is their own numbers.
 const STEADY_GAMES = 8;
 // One part can never count for more than this, so one freak season cannot decide a rating.
 const BIGGEST_GAP = 2.5;
 // A small group, such as goalkeepers, borrows part of its spread from everyone else.
 const STEADY_PLAYERS = 10;
-const PARTS = ["scoring", "defending", "results"];
+const PARTS = ["scoring", "defending", "results", "championships"];
+const COMMON_WEIGHTS = { scoring: 45, defending: 20, results: 30, championships: 5 };
 
-// How much each part counts, out of 100. Each job is judged on what that job is for. Goals are
-// the only thing recorded about one player alone, so they count for more wherever the job allows.
+// One formula and one comparison pool for every player, including goalkeepers.
 export const ROLES = {
-  attacker: { label: "Attackers", weights: { scoring: 75, defending: 5, results: 20 } },
-  midfielder: { label: "Midfielders", weights: { scoring: 50, defending: 25, results: 25 } },
-  defender: { label: "Defenders", weights: { scoring: 20, defending: 50, results: 30 } },
-  goalkeeper: { label: "Goalkeepers", weights: { scoring: 0, defending: 70, results: 30 } },
-  field: { label: "Players with no set position", weights: { scoring: 55, defending: 20, results: 25 } },
+  attacker: { label: "Attackers", weights: COMMON_WEIGHTS },
+  midfielder: { label: "Midfielders", weights: COMMON_WEIGHTS },
+  defender: { label: "Defenders", weights: COMMON_WEIGHTS },
+  goalkeeper: { label: "Goalkeepers", weights: COMMON_WEIGHTS },
+  field: { label: "Players with no set position", weights: COMMON_WEIGHTS },
+  all: { label: "All players", weights: COMMON_WEIGHTS },
 };
 
 export function roleOf(position = "") {
@@ -47,7 +51,7 @@ export function roleOf(position = "") {
 
 // ---------- Counting, one season at a time ----------
 
-export const emptyTally = () => ({ scoring: 0, scoringGames: 0, defending: 0, defendingGames: 0, results: 0, resultsGames: 0, goals: 0 });
+export const emptyTally = () => ({ scoring: 0, scoringGames: 0, defending: 0, defendingGames: 0, results: 0, resultsGames: 0, championships: 0, championshipsGames: 0, goals: 0 });
 
 export function addTally(target, source) {
   Object.keys(target).forEach((key) => {
@@ -98,7 +102,7 @@ export function seasonTallies({ players, matches, teamFor }) {
 
 // A win is 1, a tie is half, a loss is 0.
 export function addResults(tally, { wins = 0, ties = 0, losses = 0 }) {
-  tally.results += wins + ties / 2;
+  tally.results += wins;
   tally.resultsGames += wins + ties + losses;
   return tally;
 }
@@ -108,12 +112,16 @@ export function addResults(tally, { wins = 0, ties = 0, losses = 0 }) {
 function ratesOf(tally) {
   const rate = (part) => (tally[`${part}Games`] ? tally[part] / tally[`${part}Games`] : null);
   const letIn = rate("defending");
-  return { scoring: rate("scoring"), defending: letIn === null ? null : -letIn, results: rate("results") };
+  return {
+    scoring: rate("scoring"),
+    defending: letIn === null ? null : -letIn,
+    results: rate("results"),
+    championships: rate("championships"),
+  };
 }
 
-// Each season is judged on the position played that season. A career row therefore keeps one
-// tally for each division and position, and a season row has just one.
-export const tallyKey = (division, position) => `${division || "Seniors"}:${roleOf(position)}`;
+// All seasons and positions merge into the same career tally.
+export const tallyKey = () => "All:all";
 
 // The 2024 and 2025 lists often say only "Field". When the same player has a real position in
 // another season, use that, so a striker is not compared with defenders for part of a career.
@@ -256,8 +264,9 @@ export function ratingDetails(player = {}, comparisonPlayers = []) {
   const goals = entries.reduce((sum, entry) => sum + entry.tally.goals, 0);
   const mark = goals / games > 0.5 ? goalMark(goals, games) : 0;
   const compared = toRating(score);
+  const overall = Math.max(compared, mark);
   return {
-    overall: Math.max(compared, mark),
+    overall: games < MIN_GAMES_FOR_90_OVR || goals / games <= MIN_GOALS_PER_GAME_FOR_90_OVR ? Math.min(89, overall) : overall,
     liftedByGoals: mark > compared,
     goalsPerGame: goals / games,
     games,

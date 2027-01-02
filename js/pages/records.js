@@ -1,10 +1,11 @@
-import { SITE } from "../core/config.js?v=202701011652";
-import { loadAllSeasons } from "../core/dataLoader.js?v=202701011652";
-import { calculateTeamRecord, computeCoachSummary, computeCombinedPlayerStats, computePlayerStats } from "../core/leagueEngine.js?v=202701011652";
-import { setupLayout } from "../core/layout.js?v=202701011652";
-import { escapeHTML, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701011652";
-import { buildTeamCodeMap, formatTeamLabel, teamCodeFor } from "../core/teamNames.js?v=202701011652";
-import { joinWords, pickField, plainText, plural, readView, saveView, searchField, sharePlaces, tabRow, teamCrest } from "../features/statBook.js?v=202701011652";
+import { renderRecordWatch } from "./recordWatch.js?v=202701020217";
+import { SITE } from "../core/config.js?v=202701020217";
+import { loadAllSeasons } from "../core/dataLoader.js?v=202701020217";
+import { calculateTeamRecord, computeCoachSummary, computeCombinedPlayerStats, computePlayerStats } from "../core/leagueEngine.js?v=202701020217";
+import { setupLayout } from "../core/layout.js?v=202701020217";
+import { escapeHTML, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701020217";
+import { buildTeamCodeMap, formatTeamLabel, teamCodeFor } from "../core/teamNames.js?v=202701020217";
+import { joinWords, pickField, plainText, plural, readView, saveView, searchField, sharePlaces, tabRow, teamCrest } from "../features/statBook.js?v=202701020217";
 
 setupLayout("records.html");
 setDocumentTitle("Records");
@@ -689,14 +690,6 @@ const RECORDS = {
       rows: (data, stage) => leastGoalsAgainst(data, stage).map((row) => team(row, row.ga, [count(row.gp, "game")])) },
     { id: "clean-sheets", group: "Defending", title: "Most clean sheets", note: "Games where the other team scored nothing.", unit: ["clean sheet", "clean sheets"],
       rows: (data, stage) => mostCleanSheetsInSeason(data, stage).map((row) => team(row, row.count)) },
-    { id: "biggest-loss", group: "Tough days", title: "Heaviest loss", note: "The same games as the biggest wins, from the other side.", unit: null,
-      rows: (data, stage) => biggestWins(data, stage).map((row) => gameResult(row, row.loser, row.winner, false)) },
-    { id: "conceded", group: "Tough days", title: "Most goals let in during one game", note: "One team in a single game.", unit: ["goal let in", "goals let in"],
-      rows: (data, stage) => worstSingleGameDefense(data, stage).map((row) => team(row, row.conceded, [versus(row)])) },
-    { id: "loss-streak", group: "Tough days", title: "Longest losing run", note: "Losses in a row in one season.", unit: inARow("loss", "losses"),
-      rows: (data, stage) => longestResultStreaks(data, stage).loss.map((row) => team(row, row.length)) },
-    { id: "cold-streak", group: "Tough days", title: "Longest quiet run", note: "Games in a row with one goal or none.", unit: inARow("game", "games"),
-      rows: (data, stage) => biggestScoringStreaks(data, stage).cold.map((row) => team(row, row.length)) },
   ],
   coach: [
     { id: "coach-wins", group: "Winning", title: "Most wins", note: "Every season added together.", unit: ["win", "wins"],
@@ -912,7 +905,7 @@ function renderShell() {
       <h1>Records</h1>
       <div>
         <p>The best anyone has done in the LSL. The big number is the record. Open a list to see who is chasing it.</p>
-        <p class="book-links"><a href="./record-watch.html">Records close to falling</a><a href="./all-time.html">All-Time Stats</a><a href="./lsl-timeline.html">LSL Timeline</a></p>
+        <p class="book-links"><a href="#record-watch">Records close to falling</a><a href="./all-time.html">All-Time Stats</a><a href="./lsl-timeline.html">LSL Timeline</a></p>
       </div>
     </header>
     <section class="book-controls" aria-label="Choose what to show">
@@ -924,7 +917,14 @@ function renderShell() {
       </div>
       <p class="book-status" role="status" data-status></p>
     </section>
-    <div class="book-results" data-results></div>`;
+    <div class="book-results" data-results></div>
+    <details id="record-watch" class="section-panel"><summary>Record Watch</summary>${renderRecordWatch(seasonsData)}</details>`;
+  const watch = root.querySelector("#record-watch");
+  if (location.hash === "#record-watch") {
+    watch.open = true;
+    watch.scrollIntoView();
+  }
+  root.querySelector('a[href="#record-watch"]').addEventListener("click", () => { watch.open = true; });
 
   root.addEventListener("click", (event) => {
     const button = event.target.closest("button");

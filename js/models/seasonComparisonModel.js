@@ -1,5 +1,5 @@
-import { calculateStandings, getMatchTeams } from "../core/leagueEngine.js?v=202701011652";
-import { inspectMatchRecord } from "./matchRecordModel.js?v=202701011652";
+import { calculateStandings, getMatchTeams } from "../core/leagueEngine.js?v=202701020217";
+import { inspectMatchRecord } from "./matchRecordModel.js?v=202701020217";
 
 function isScoredLeagueMatch(match) {
   return ["regular", "playoffs"].includes(match.stage) &&
@@ -10,10 +10,12 @@ function matchesForDivision(data, division) {
   return (data.matches || []).filter((match) => isScoredLeagueMatch(match) && (division === "All" || match.division === division));
 }
 
-function reconciledScorerLeaders(data, division) {
+function creditedScorerLeaders(data, division) {
   const totals = new Map();
   matchesForDivision(data, division).forEach((match) => {
-    if (!inspectMatchRecord(match).scorerTotalsMatch) return;
+    // Keep recorded credits from partial sheets, but never inflate a final score.
+    const audit = inspectMatchRecord(match);
+    if (audit.scorerTotal > audit.scoreboardTotal) return;
     const scorers = Array.isArray(match.scorers) ? match.scorers : match.scorers ? [match.scorers] : [];
     scorers.forEach((event) => {
       const key = event.playerId || String(event.name || "").trim().toLowerCase();
@@ -50,9 +52,10 @@ export function buildSeasonComparison(data, { division = "All" } = {}) {
     year: String(data.year),
     division,
     scoredMatches: matches.length,
+    regularGoals: matches.filter((match) => match.stage === 'regular').reduce((sum, match) => sum + match.homeScore + match.awayScore, 0),
     goals: matches.reduce((sum, match) => sum + match.homeScore + match.awayScore, 0),
     standings,
-    topScorers: reconciledScorerLeaders(data, division),
+    topScorers: creditedScorerLeaders(data, division),
     records: recordHighlights(data, division),
   };
 }

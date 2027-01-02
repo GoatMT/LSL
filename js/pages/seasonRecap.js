@@ -1,10 +1,10 @@
-import { renderPlayoffBracket } from "../../components/playoffBracket.js?v=202701011652";
-import { renderStandingsTable } from "../../components/standingsTable.js?v=202701011652";
-import { SITE } from "../core/config.js?v=202701011652";
-import { loadAllSeasons, loadSeasonData } from "../core/dataLoader.js?v=202701011652";
-import { calculateStandings, computePlayerStats } from "../core/leagueEngine.js?v=202701011652";
-import { setupLayout } from "../core/layout.js?v=202701011652";
-import { controlSelect, escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011652";
+import { renderPlayoffBracket } from "../../components/playoffBracket.js?v=202701020217";
+import { renderStandingsTable } from "../../components/standingsTable.js?v=202701020217";
+import { SITE } from "../core/config.js?v=202701020217";
+import { loadAllSeasons, loadSeasonData } from "../core/dataLoader.js?v=202701020217";
+import { calculateStandings, computePlayerStats } from "../core/leagueEngine.js?v=202701020217";
+import { setupLayout } from "../core/layout.js?v=202701020217";
+import { controlSelect, escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020217";
 
 setupLayout("season-recap.html");
 setDocumentTitle("Season Recap");
@@ -62,6 +62,7 @@ function renderDivisionRecap(data, division) {
   const awardByCategory = new Map(awards.map((award) => [award.category, award]));
   const rows = calculateStandings(data, { division });
   const players = computePlayerStats(data, { stage: "regular" }).filter((player) => player.division === division);
+  const uncredited = rows.reduce((sum, row) => sum + row.gf, 0) - players.reduce((sum, player) => sum + player.goals, 0);
   const playoffData = playoffDataForDivision(data.playoffs, division);
 
   // 2024 and 2025 both had an actual third-place game on Finals Day, so
@@ -108,9 +109,10 @@ function renderDivisionRecap(data, division) {
           <div class="stat-grid">
             <div class="stat-box"><span>Teams</span><strong>${rows.length}</strong></div>
             <div class="stat-box"><span>Matches</span><strong>${(data.matches || []).filter((match) => match.division === division && match.stage === "regular").length}</strong></div>
-            <div class="stat-box"><span>Goals</span><strong>${players.reduce((sum, player) => sum + (Number(player.goals) || 0), 0)}</strong></div>
+            <div class="stat-box"><span>Goals</span><strong>${rows.reduce((sum, row) => sum + row.gf, 0)}</strong></div>
             <div class="stat-box"><span>Players</span><strong>${players.length}</strong></div>
           </div>
+          ${uncredited > 0 ? `<p>${uncredited} regular-season goals have no recorded scorer.</p>` : ""}
         </div>
       </div>
       <div class="recap-block">

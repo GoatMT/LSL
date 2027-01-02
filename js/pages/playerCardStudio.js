@@ -1,7 +1,7 @@
-import { loadAllSeasons } from "../core/dataLoader.js?v=202701011652";
-import { computeCombinedPlayerStats, computePlayerStats, getAwards, playerOVR } from "../core/leagueEngine.js?v=202701011652";
-import { setupLayout } from "../core/layout.js?v=202701011652";
-import { emptyPage, escapeHTML, getQueryParam, initials, setDocumentTitle, statusMessage, unique } from "../core/utils.js?v=202701011652";
+import { loadAllSeasons } from "../core/dataLoader.js?v=202701020217";
+import { computeCombinedPlayerStats, computePlayerStats, getAwards, playerOVR } from "../core/leagueEngine.js?v=202701020217";
+import { setupLayout } from "../core/layout.js?v=202701020217";
+import { emptyPage, escapeHTML, getQueryParam, initials, setDocumentTitle, statusMessage, unique } from "../core/utils.js?v=202701020217";
 
 setupLayout("player-card-studio.html");
 
@@ -140,15 +140,22 @@ function drawCover(ctx, image, x, y, width, height) {
   ctx.restore();
 }
 
-function renderCard(ctx, player, photo) {
+const cardStyles = {
+  classic: ["#1d211e", "#222623", "#14532d", "#d5b56f"],
+  night: ["#070e1a", "#101d32", "#213a61", "#9dd5ff"],
+  cup: ["#160e10", "#2c1a21", "#682440", "#ffdb83"],
+};
+
+function renderCard(ctx, player, photo, style) {
+  const [base, surface, header, accent] = cardStyles[style] || cardStyles.classic;
   const width = ctx.canvas.width;
   const height = ctx.canvas.height;
   ctx.clearRect(0, 0, width, height);
-  ctx.fillStyle = "#1d211e";
+  ctx.fillStyle = base;
   ctx.fillRect(0, 0, width, height);
-  roundedRect(ctx, 20, 20, width - 40, height - 40, 40, "#222623", "#d5b56f", 4);
-  roundedRect(ctx, 22, 22, width - 44, 335, 38, "#14532d", null);
-  ctx.fillStyle = "#d5b56f";
+  roundedRect(ctx, 20, 20, width - 40, height - 40, 40, surface, accent, 4);
+  roundedRect(ctx, 22, 22, width - 44, 335, 38, header, null);
+  ctx.fillStyle = accent;
   ctx.fillRect(22, 350, width - 44, 7);
 
   ctx.fillStyle = "#e1c783";
@@ -174,7 +181,7 @@ function renderCard(ctx, player, photo) {
     ctx.textAlign = "left";
   }
 
-  ctx.fillStyle = "#d5b56f";
+  ctx.fillStyle = accent;
   ctx.font = "900 26px system-ui, 'Segoe UI', sans-serif";
   ctx.fillText("JERSEY", 570, 445);
   ctx.fillStyle = "#f5f5f2";
@@ -182,14 +189,14 @@ function renderCard(ctx, player, photo) {
   fitText(ctx, jersey, 520, 72, 900);
   ctx.fillText(jersey, 570, 525);
   roundedRect(ctx, 570, 585, 280, 190, 24, "#1d211e", "#3c433e", 2);
-  ctx.fillStyle = "#d5b56f";
+  ctx.fillStyle = accent;
   ctx.font = "900 25px system-ui, 'Segoe UI', sans-serif";
   ctx.fillText("LSL OVR", 600, 632);
   ctx.fillStyle = "#f5f5f2";
   ctx.font = "900 92px system-ui, 'Segoe UI', sans-serif";
   ctx.fillText(String(player.ovr ?? "N/A"), 598, 732);
 
-  ctx.fillStyle = "#d5b56f";
+  ctx.fillStyle = accent;
   ctx.font = "900 25px system-ui, 'Segoe UI', sans-serif";
   ctx.fillText("CLUB HISTORY  |  2024-2026", 570, 838);
   ctx.fillStyle = "#f5f5f2";
@@ -211,7 +218,7 @@ function renderCard(ctx, player, photo) {
   statValues.forEach(([label, value], index) => {
     const x = statX + index * (statWidth + statGap);
     roundedRect(ctx, x, statY, statWidth, 150, 18, "#1d211e", "#3c433e", 2);
-    ctx.fillStyle = "#d5b56f";
+    ctx.fillStyle = accent;
     ctx.font = "900 20px system-ui, 'Segoe UI', sans-serif";
     ctx.textAlign = "center";
     ctx.fillText(label, x + statWidth / 2, statY + 43);
@@ -222,7 +229,7 @@ function renderCard(ctx, player, photo) {
   });
 
   roundedRect(ctx, 72, 1170, 1056, 235, 22, "#2b302c", "#3c433e", 2);
-  ctx.fillStyle = "#d5b56f";
+  ctx.fillStyle = accent;
   ctx.font = "900 25px system-ui, 'Segoe UI', sans-serif";
   ctx.fillText("HONORS & ACHIEVEMENTS", 105, 1220);
   ctx.fillStyle = "#f5f5f2";
@@ -256,12 +263,12 @@ function playerTranscript(player) {
 
 async function init() {
   root.innerHTML = '<section class="section-panel">' + statusMessage("loading", "Loading verified player records...") + "</section>";
-  const seasons = await loadAllSeasons(["2024", "2025", "2026"], ["teams", "players", "matches", "awards"]);
+  const seasons = await loadAllSeasons(["2024", "2025", "2026"], ["teams", "players", "matches", "awards", "playoffs"]);
   const players = makePlayerCardRows(seasons);
   if (!players.length) throw new Error("No player records were available.");
 
   const requestedId = getQueryParam("id");
-  const initialId = players.some((player) => player.id === requestedId) ? requestedId : players[0].id;
+  const initialId = players.some((player) => player.id === requestedId) ? requestedId : (players.find((player) => player.id === "muzamil-kharooti") || players[0]).id;
   setDocumentTitle("Player Card Studio");
   root.innerHTML = [
     '<section class="player-card-studio">',
@@ -270,6 +277,7 @@ async function init() {
     '<section class="card-studio-controls" aria-label="Player card controls">',
     '<div><label for="card-player-search">Find a player</label><input id="card-player-search" type="search" placeholder="Search name, position or club" autocomplete="off"></div>',
     '<div><label for="card-player-select">Player</label><select id="card-player-select"></select></div>',
+      '<div><label for="card-style">Card style</label><select id="card-style"><option value="classic">League green</option><option value="night">Night match</option><option value="cup">Cup final</option></select></div>',
     '<div class="card-studio-actions"><button class="button primary" type="button" id="card-download">Download PNG</button><button class="button secondary" type="button" id="card-share">Share card</button><button class="button secondary" type="button" id="card-copy-link">Copy link</button></div>',
     '<p class="card-studio-source">Stats and honors use recorded LSL data from 2024-2026. 2027 projections are not included. Missing goalkeeper or photo data stays unfilled.</p>',
     '<p class="card-studio-feedback" id="card-studio-feedback" aria-live="polite"></p>',
@@ -279,6 +287,7 @@ async function init() {
   ].join("");
 
   const select = document.getElementById("card-player-select");
+  const style = document.getElementById("card-style");
   const search = document.getElementById("card-player-search");
   const canvas = document.getElementById("player-card-canvas");
   const ctx = canvas.getContext("2d");
@@ -312,7 +321,7 @@ async function init() {
     feedback.textContent = "";
     const photo = await loadPlayerImage(player.photo);
     if (token !== renderToken) return;
-    renderCard(ctx, player, photo);
+    renderCard(ctx, player, photo, style.value);
     canvas.setAttribute("aria-label", "LSL player card for " + player.name + ". " + playerTranscript(player));
     transcript.innerHTML = "<h2>" + escapeHTML(player.name) + "</h2><p>" + escapeHTML(playerTranscript(player)) + "</p>";
     const url = new URL(window.location.href);
@@ -331,6 +340,7 @@ async function init() {
     if (select.value) updateCard();
   });
   select.addEventListener("change", updateCard);
+  style.addEventListener("change", updateCard);
 
   document.getElementById("card-download").addEventListener("click", () => {
     const player = players.find((item) => item.id === select.value);

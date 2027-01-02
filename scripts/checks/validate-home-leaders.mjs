@@ -46,13 +46,14 @@ const homeOrder = [
   home.indexOf('class="champion-ticker"'),
   home.indexOf("2027 Expected Dates"),
   home.indexOf("home-leaders-panel"),
-  home.indexOf("On This Week"),
+  ...(findOnThisWeekHighlight(seasons) ? [home.indexOf("On This Week")] : []),
   home.indexOf("Try Lantern Rush"),
   home.indexOf('id="history"'),
 ];
 assert.ok(homeOrder.every((position) => position >= 0), "homepage contains the approved content sequence");
 assert.deepEqual(homeOrder, [...homeOrder].sort((a, b) => a - b), "homepage sections follow the requested order");
-assert.match(home, /EM Truck wins the 2026 LSL title/, "the ticker names the champions");
+if (!findOnThisWeekHighlight(seasons)) assert.doesNotMatch(home, /On This Week/);
+assert.match(home, /EM Haulers FC wins the 2026 LSL title/, "the ticker names the champions");
 assert.match(home, /EM Haulers FC 2-1 Leeward Lions/, "the ticker shows the recorded final score");
 assert.doesNotMatch(home, /champion-banner/, "the large champion banner is gone");
 assert.doesNotMatch(home, /class="hero"|hero-logo-card/, "the duplicate home hero and logo are removed");

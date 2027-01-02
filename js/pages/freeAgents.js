@@ -1,8 +1,8 @@
-import { SITE } from "../core/config.js?v=202701011652";
-import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701011652";
-import { computeCombinedPlayerStats, computePlayerStats, playersWithOVR } from "../core/leagueEngine.js?v=202701011652";
-import { escapeHTML, initials, setDocumentTitle, slugify, statusMessage, unique } from "../core/utils.js?v=202701011652";
-import { setupLayout } from "../core/layout.js?v=202701011652";
+import { SITE } from "../core/config.js?v=202701020217";
+import { loadAllSeasons } from "../core/dataLoader.js?v=202701020217";
+import { computeCombinedPlayerStats, computePlayerStats, playersWithOVR } from "../core/leagueEngine.js?v=202701020217";
+import { escapeHTML, initials, setDocumentTitle, slugify, statusMessage, unique } from "../core/utils.js?v=202701020217";
+import { setupLayout } from "../core/layout.js?v=202701020217";
 
 setupLayout("free-agents.html");
 setDocumentTitle("Free Agents");
@@ -16,7 +16,7 @@ const state = {
   search: "",
 };
 
-const statusOptions = ["All", "Waiting", "Unconfirmed", "Retired"];
+const statusOptions = ["All", "Waiting", "Unconfirmed", "Did not play in 2026"];
 
 function number(value) {
   return Number.isFinite(Number(value)) ? Number(value) : 0;
@@ -49,40 +49,6 @@ function statusClass(status) {
 
 function dataText(value) {
   return String(value || "").toLowerCase();
-}
-
-function escapeRegex(value = "") {
-  return String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
-function newsTexts(news, articles) {
-  const values = [];
-  const collect = (value) => {
-    if (!value) return;
-    if (typeof value === "string") values.push(value);
-    else if (Array.isArray(value)) value.forEach(collect);
-    else if (typeof value === "object") Object.values(value).forEach(collect);
-  };
-  collect(news?.items || news);
-  collect(articles?.articles || articles);
-  return values;
-}
-
-function isOfficiallyRetired(player, officialNews) {
-  const name = dataText(player.name);
-  const achievementText = dataText((player.achievements || []).join(" "));
-  const escapedName = escapeRegex(name);
-  const directRetirement = new RegExp([
-    `\\b${escapedName}\\s+(?:(?:has|have|officially)\\s+)?retired\\b`,
-    `\\b${escapedName}\\s+(?:has\\s+)?announced\\s+(?:his|their)\\s+retirement\\b`,
-    `\\bretirement\\s+of\\s+${escapedName}\\b`,
-  ].join("|"), "i");
-  return Boolean(name) && (
-    directRetirement.test(achievementText) ||
-    officialNews.some((text) => {
-      return directRetirement.test(String(text));
-    })
-  );
 }
 
 function buildTeamMaps(allData) {
@@ -172,7 +138,7 @@ function championshipCounts(allData) {
   return counts;
 }
 
-function buildFreeAgents(allData, news, articles) {
+function buildFreeAgents(allData) {
   const records = buildPlayerRecords(allData);
   const statsMap = new Map(computeCombinedPlayerStats(allData, { stage: "all" }).map((player) => [player.id, player]));
   const latestCompletedYear = allData
@@ -187,14 +153,12 @@ function buildFreeAgents(allData, news, articles) {
   const ratingPool = [...statsMap.values()];
   const ratings = new Map(playersWithOVR(ratingPool, ratingPool).map((player) => [player.id, player.ovr]));
   const champions = championshipCounts(allData);
-  const officialNews = newsTexts(news, articles);
   return [...records.values()]
     .map((record) => {
       const stats = statsMap.get(record.id) || {};
       const lastSeason = Number(record.latestYear) || 0;
       const latestSeasonGames = number(latestSeasonStats.get(record.id)?.gamesPlayed);
-      const retired = isOfficiallyRetired({ ...record, ...stats, achievements: unique([...record.achievements, ...(stats.achievements || [])]) }, officialNews);
-      const status = retired || latestSeasonGames === 0 ? "Retired" : lastSeason >= latestCompletedYear - 1 ? "Waiting" : "Unconfirmed";
+      const status = latestSeasonGames === 0 ? "Did not play in 2026" : lastSeason >= latestCompletedYear - 1 ? "Waiting" : "Unconfirmed";
       const teams = unique(record.teams
         .sort((a, b) => Number(a.year) - Number(b.year))
         .map((entry) => entry.code));
@@ -289,14 +253,14 @@ function statusToggle() {
 
 function summary(players, allPlayers) {
   const waiting = allPlayers.filter((player) => player.status === "Waiting").length;
-  const retired = allPlayers.filter((player) => player.status === "Retired").length;
+  const absent = allPlayers.filter((player) => player.status === "Did not play in 2026").length;
   const goals = allPlayers.reduce((sum, player) => sum + player.goals, 0);
   const experienced = [...allPlayers].sort((a, b) => b.gamesPlayed - a.gamesPlayed || b.goals - a.goals)[0];
   return `
     <div class="free-agents-summary-grid" data-free-agent-summary>
       ${statTile("Showing", players.length, `${allPlayers.length} in the full pool`)}
       ${statTile("Waiting", waiting, "latest listed season")}
-      ${statTile("Retired", retired, "no latest-season game or confirmed retirement")}
+      ${statTile("Did not play in 2026", absent, "No appearances recorded")}
       ${statTile("Career Goals", goals, experienced ? `Most experienced: ${experienced.name}` : "Across this pool")}
     </div>
   `;
@@ -352,7 +316,7 @@ function renderRows(players, allPlayers) {
               </td>
               <td><span class="free-agent-status ${statusClass(player.status)}">${escapeHTML(player.status)}</span></td>
               <td class="free-agent-season-list">${escapeHTML(player.seasons.join(", "))}</td>
-              <td><div class="free-agent-teams">${teamCodes(player)}<small>${escapeHTML(player.teams.length ? "former club history" : "No former club listed")}</small></div></td>
+              <td><div class="free-agent-teams">${teamCodes(player)}</div></td>
               <td class="free-agent-chart-cell">${bar(player.goals, maxGoals)}</td>
               <td class="free-agent-number">${escapeHTML(player.gamesPlayed)}</td>
               <td><span class="free-agent-record">${escapeHTML(player.wins)}<span>W</span> - ${escapeHTML(player.ties)}<span>D</span> - ${escapeHTML(player.losses)}<span>L</span></span></td>
@@ -366,10 +330,17 @@ function renderRows(players, allPlayers) {
   `;
 }
 
-function renderResults(players, allPlayers) {
+function renderResults(players, allPlayers, page = 0) {
+  const start = page * 20;
+  const end = Math.min(start + 20, players.length);
   return `
-    <div class="free-agents-section-heading"><div><span class="eyebrow">Career chart</span><h2>Every Recorded Player</h2><p>Goals are charted against the largest career total in the player pool. Record format is Wins - Ties - Losses.</p></div><span class="free-agents-results-meta">${escapeHTML(players.length)} shown / ${escapeHTML(allPlayers.length)} total</span></div>
-    ${renderRows(players, allPlayers)}
+    <div class="free-agents-section-heading"><div><span class="eyebrow">Career chart</span><h2>Every Recorded Player</h2><p>Goals are charted against the largest career total in the player pool. Record format is Wins - Ties - Losses.</p></div><span class="free-agents-results-meta">${escapeHTML(players.length)} matching / ${escapeHTML(allPlayers.length)} total</span></div>
+    ${renderRows(players.slice(start, end), allPlayers)}
+    ${players.length > 20 ? `<div class="button-row league-pager">
+      <button class="button secondary" data-agent-page="${page-1}" ${page ? "" : "disabled"}>Previous</button>
+      <span>${start + 1} - ${end} of ${players.length}</span>
+      <button class="button secondary" data-agent-page="${page+1}" ${end < players.length ? "" : "disabled"}>Next</button>
+    </div>` : ""}
   `;
 }
 
@@ -382,7 +353,6 @@ function render(allPlayers) {
         <span class="eyebrow">LSL Transfer Board</span>
         <h1>Free Agents</h1>
         <p>Every player with at least one recorded LSL game is listed here. Rosters reset after every season, so all players are unattached between seasons.</p>
-        <div class="free-agents-note"><strong>Roster reset: every season</strong><span>Players without a game in the latest completed season are marked Retired; statuses are not contract announcements.</span></div>
       </div>
       <div class="free-agents-hero-actions"><a class="button primary" href="./all-time.html">All Time Stats</a><a class="button secondary" href="./players.html">All Players</a></div>
     </section>
@@ -405,6 +375,15 @@ function render(allPlayers) {
     </section>
   `;
 
+  const panel = root.querySelector("[data-free-agent-results]");
+  panel.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-agent-page]");
+    if (!button || button.disabled) return;
+    panel.innerHTML = renderResults(filteredAgents(allPlayers), allPlayers, Number(button.dataset.agentPage));
+    panel.tabIndex = -1;
+    panel.focus({ preventScroll: true });
+    panel.scrollIntoView({ block: "start" });
+  });
   root.querySelectorAll("[data-status]").forEach((button) => button.addEventListener("click", () => {
     state.status = button.dataset.status || "All";
     render(allPlayers);
@@ -425,12 +404,7 @@ function render(allPlayers) {
 async function init() {
   root.innerHTML = statusMessage("loading", "Loading the LSL free-agent board...");
   try {
-    const [allData, news, articles] = await Promise.all([
-      loadAllSeasons(),
-      loadJSON("./data/shared/news.json", { items: [] }),
-      loadJSON("./data/shared/news-articles.json", { articles: [] }),
-    ]);
-    const allPlayers = buildFreeAgents(allData, news, articles);
+    const allPlayers = buildFreeAgents(await loadAllSeasons());
     render(allPlayers);
   } catch (error) {
     console.error("Could not load free agents", error);

@@ -3,7 +3,7 @@ import { DATA_FILES, SITE } from "./config.js";
 import { slugify } from "./utils.js";
 
 let playerAliasCache;
-const DATA_CACHE_VERSION = "20261206-data-availability1";
+const DATA_CACHE_VERSION = "20270102-mvp2024";
 const DATA_CACHE_TTL_MS = 10 * 60_000;
 const DATA_FETCH_TIMEOUT_MS = 8_000;
 const jsonCache = new Map();
@@ -148,6 +148,16 @@ async function loadPlayerAliases() {
   return playerAliasCache;
 }
 
+// Display spelling is independent of legacy IDs, file paths and old profile links.
+function displayName(name) {
+  return typeof name === "string" ? name
+    .replace(/Ajmal Shakkari/gi, "Ajmal Chakkari")
+    .replace(/Marwan Ahmad\b/gi, "Marwan Ahmed")
+    .replace(/Umer Memon F\.C\.?/gi, "Umer Memon FC")
+    .replace(/Idrees Nawabi/gi, "Idris Nawabi")
+    .replace(/Mussadiq Khan/gi, "Musaddiq Khan") : name;
+}
+
 function canonicalPlayerId(id, aliases = {}) {
   return aliases[id] || id;
 }
@@ -159,12 +169,14 @@ function normalizeRosterId(player, aliases = {}) {
 function canonicalizePlayerEvent(event, aliases = {}) {
   if (!event || typeof event !== "object") return event;
   const id = event.playerId || (event.player ? slugify(event.player) : "");
-  return id ? { ...event, playerId: canonicalPlayerId(id, aliases) } : event;
+  return { ...event, ...(id ? { playerId: canonicalPlayerId(id, aliases) } : {}),
+    ...(event.name ? { name: displayName(event.name) } : {}),
+    ...(event.player ? { player: displayName(event.player) } : {}) };
 }
 
 function canonicalizeMatch(match, aliases = {}) {
   if (!match || typeof match !== "object") return match;
-  const next = { ...match };
+  const next = { ...match, homeTeamName: displayName(match.homeTeamName), awayTeamName: displayName(match.awayTeamName) };
   const hasSourceField = (key) => Object.prototype.hasOwnProperty.call(match, key) && match[key] != null;
   next.dataAvailability = {
     ...(match.dataAvailability || {}),
@@ -174,7 +186,7 @@ function canonicalizeMatch(match, aliases = {}) {
     shots: hasSourceField("shots"),
     matchSheet: Boolean(match.matchSheet || match.matchSheetUrl || match.sheetImage || match.sheetUrl),
   };
-  next.notes = toList(next.notes ?? next.note);
+  next.notes = toList(next.notes ?? next.note).map(displayName);
   ["scorers", "assists", "shots", "stars"].forEach((key) => {
     next[key] = toList(next[key]).map((event) => canonicalizePlayerEvent(event, aliases));
   });
@@ -189,8 +201,10 @@ function canonicalizeMatch(match, aliases = {}) {
 function canonicalizeRoster(teams, aliases = {}) {
   return (teams || []).map((team) => ({
     ...team,
+    name: displayName(team.name),
     roster: (team.roster || []).map((player) => ({
       ...player,
+      name: displayName(player.name),
       id: normalizeRosterId(player, aliases),
     })),
   }));
@@ -204,7 +218,12 @@ function normalizePlayoffRound(round) {
   const safeRound = round && typeof round === "object" ? round : {};
   return {
     ...safeRound,
-    matches: normalizeList(safeRound.matches),
+    matches: normalizeList(safeRound.matches).map(match => ({
+      ...match,
+      homeTeamName: displayName(match.homeTeamName),
+      awayTeamName: displayName(match.awayTeamName),
+      note: displayName(match.note),
+    })),
   };
 }
 
@@ -218,6 +237,7 @@ function normalizePlayoffs(playoffs) {
       ? {
           divisions: playoffs.divisions.map((division) => ({
             ...division,
+            champion: displayName(division.champion),
             ...(Array.isArray(division?.rounds) ? { rounds: division.rounds.map(normalizePlayoffRound) } : {}),
           })),
         }
@@ -264,6 +284,7 @@ function mergePlayers(teams, playerPayload, year, aliases = {}) {
     map.set(playerId, {
       ...existing,
       ...player,
+      name: displayName(player.name || existing.name),
       id: playerId,
       season: String(year),
       teamId: player.teamId || existing.teamId || "",
@@ -338,7 +359,7 @@ async function loadScopedSeasonData(seasonKey, requestedFiles) {
     noGameDays: normalizeList(seasonMeta?.noGameDays),
     teams,
     players: mergePlayers(teams, { players }, seasonKey, aliases),
-    coaches,
+    coaches: coaches.map((coach) => ({ ...coach, teamName: displayName(coach.teamName) })),
     matches: matches.map((match) => canonicalizeMatch(match, aliases)),
     standingsMeta: {
       season: seasonKey,
@@ -347,7 +368,10 @@ async function loadScopedSeasonData(seasonKey, requestedFiles) {
       divisions: standingsDivisions,
     },
     playoffs: normalizePlayoffs(playoffData),
-    awards: { season: seasonKey, awards },
+    awards: { season: seasonKey, awards: awards.map((award) => ({
+      ...award, winner: displayName(award.winner), sourceNote: displayName(award.sourceNote),
+      ...(award.playerId ? { playerId: canonicalPlayerId(award.playerId, aliases) } : {}),
+    })) },
     tournament: imst.tournament || null,
     photos: [...photoRows, ...normalizeList(sharedPhotos?.photos)],
     videos: [...videoRows, ...normalizeList(sharedVideos?.videos)],

@@ -1,6 +1,6 @@
-import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701011652";
-import { setupLayout } from "../core/layout.js?v=202701011652";
-import { emptyPage, escapeHTML, initials, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701011652";
+import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701020217";
+import { setupLayout } from "../core/layout.js?v=202701020217";
+import { emptyPage, escapeHTML, initials, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701020217";
 
 // Sponsors page, from data/shared/partners.json. Each sponsor lists what it
 // supported: a league team (teamId), a game day (date) or an event such as the
@@ -55,7 +55,7 @@ function supportedLine(item) {
 
 function renderCard(sponsor) {
   return `
-    <article class="sponsor-card">
+    <article id="${escapeHTML(sponsor.id)}" class="sponsor-card">
       ${renderPicture(sponsor)}
       <div class="sponsor-copy">
         <h3>${escapeHTML(sponsor.name)}</h3>
@@ -82,12 +82,12 @@ function renderTeamSponsors() {
 
 function render() {
   root.innerHTML = `
-    <header class="sponsors-head"><h1>LSL Sponsors</h1><p>The businesses behind our teams. Please support them back.</p></header>
+    <header class="sponsors-head"><h1>LSL Sponsors</h1><p>The businesses behind our teams. Please support them back.</p><a class="button primary" href="./owners.html">Become a sponsor</a></header>
 
     <section class="event-sponsors" aria-labelledby="event-title">
       <h2 id="event-title">2025 Inter-Madrasah team sponsors</h2>
       <p>These businesses sponsored Lantern's 2025 Inter-Madrasah Soccer Tournament team.</p>
-      <div class="sponsor-grid">${sponsors.filter(isEventSponsor).map(renderCard).join("")}</div>
+      <div class="sponsor-grid">${sponsors.filter((item) => isEventSponsor(item) && !item.supported.some((entry) => entry.teamId)).map(renderCard).join("")}</div>
     </section>
 
     <section class="event-sponsors" aria-labelledby="gameday-title">

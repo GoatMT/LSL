@@ -1,8 +1,8 @@
-import { SITE } from "../core/config.js?v=202701011652";
-import { loadAllSeasons } from "../core/dataLoader.js?v=202701011652";
-import { computePlayerStats, computeCombinedPlayerStats, playersWithOVR } from "../core/leagueEngine.js?v=202701011652";
-import { setupLayout } from "../core/layout.js?v=202701011652";
-import { escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011652";
+import { SITE } from "../core/config.js?v=202701020217";
+import { loadAllSeasons } from "../core/dataLoader.js?v=202701020217";
+import { computePlayerStats, computeCombinedPlayerStats, playersWithOVR } from "../core/leagueEngine.js?v=202701020217";
+import { setupLayout } from "../core/layout.js?v=202701020217";
+import { escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020217";
 
 setupLayout("players.html");
 setDocumentTitle("Players");
@@ -27,12 +27,12 @@ let aggregateCache = { source: null, key: "", players: null };
 
 const metricOptions = [
   { value: "goals", label: "Goals" },
-  { value: "goalsPerGame", label: "Goals Per Game Played" },
+  { value: "goalsPerGame", label: "Goals per game" },
   { value: "championships", label: "Championships" },
   { value: "ovr", label: "OVR" },
   { value: "gamesPlayed", label: "Games Played" },
   { value: "wins", label: "Wins" },
-  { value: "winsPerGame", label: "Wins Per Game Played" },
+  { value: "winsPerGame", label: "Wins per game" },
   { value: "ties", label: "Ties" },
   { value: "losses", label: "Losses" },
 ];
@@ -249,7 +249,7 @@ function filteredPlayers(allData) {
     .filter((player) => player.gamesPlayed >= min)
     .filter((player) => {
       if (!query) return true;
-      const teams = player.teamHistory.map((team) => team.name).join(" ");
+      const teams = player.teamHistory.map((team) => `${team.name} ${team.shortName}`).join(" ");
       return [player.name, teams, player.position, player.positionGroup, ...player.seasons]
         .join(" ")
         .toLowerCase()
@@ -257,6 +257,10 @@ function filteredPlayers(allData) {
     });
 
   return sortPlayers(players);
+}
+
+function playerAvatar(player) {
+  return player.photo ? `<img src="${escapeHTML(player.photo)}" alt="" loading="lazy">` : escapeHTML(initials(player.name));
 }
 
 function initials(name = "") {
@@ -273,6 +277,16 @@ function teamLabel(player) {
   const codes = unique(player.teamHistory.map((team) => team.shortName || teamCode(team)));
   if (!codes.length) return teamCode({ id: player.teamId, name: player.teamName });
   return codes.join(" / ");
+}
+
+function teamLinks(player) {
+  if (!player.teamHistory.length) return escapeHTML(teamLabel(player));
+  return player.teamHistory.map((team) => {
+    const code = escapeHTML(team.shortName);
+    if (!team.id) return code;
+    const label = escapeHTML(`${team.name} (${team.year})`);
+    return `<a class="players-team-link" href="./team.html?season=${encodeURIComponent(team.year)}&amp;id=${encodeURIComponent(team.id)}" aria-label="${label}" title="${label}">${code}</a>`;
+  }).join(" / ");
 }
 
 function metricValue(player) {
@@ -349,7 +363,7 @@ function leaderSpotlight(player) {
   return `
     <article class="players-leader-spotlight">
       <div class="players-leader-rank">1</div>
-      <div class="players-avatar large" aria-hidden="true">${escapeHTML(initials(player.name))}</div>
+      <div class="players-avatar large" aria-hidden="true">${playerAvatar(player)}</div>
       <div class="players-leader-copy">
       <span class="eyebrow">${state.sortDirection === "asc" ? "Lowest in" : "Number One in"} ${escapeHTML(metricLabel())}</span>
         <h3><a href="./player.html?id=${escapeHTML(player.id)}">${escapeHTML(player.name)}</a></h3>
@@ -380,10 +394,10 @@ function metricCell(player, metric, label) {
 function leaderboardTable(players) {
   const rows = state.leaderboardExpanded ? players : players.slice(0, 10);
   if (!rows.length) return statusMessage("empty", "No players match these filters.");
-  const showSelectedMetric = state.metric !== "goals";
+  const showSelectedMetric = !["goals", "gamesPlayed"].includes(state.metric);
   const selectedMetricLabel = metricLabel();
   const canExpand = players.length > 10;
-  const resultsLabel = state.leaderboardExpanded ? "All qualifying players" : "Top 10 players";
+  const resultsLabel = state.leaderboardExpanded ? "All qualifying players" : `First ${rows.length} players`;
 
   return `
     <div class="players-table-wrap">
@@ -409,7 +423,7 @@ function leaderboardTable(players) {
                   <td data-label="Rank"><span class="players-table-rank${index < 3 ? " top-three" : ""}">#${index + 1}</span></td>
                   <td data-label="Name">
                     <div class="players-name-cell">
-                      <span class="players-avatar" aria-hidden="true">${escapeHTML(initials(player.name))}</span>
+                      <span class="players-avatar" aria-hidden="true">${playerAvatar(player)}</span>
                       <span>
                         <a href="./player.html?id=${escapeHTML(player.id)}">${escapeHTML(player.name)}</a>
                         <small>${escapeHTML(player.divisions.join(" / ") || "Division coming soon")}</small>
@@ -417,7 +431,7 @@ function leaderboardTable(players) {
                     </div>
                   </td>
                   <td data-label="Team">
-                    ${player.teamId ? `<a class="players-team-link" href="./team.html?season=${escapeHTML(player.latestYear)}&id=${escapeHTML(player.teamId)}">${escapeHTML(teamLabel(player))}</a>` : escapeHTML(teamLabel(player))}
+                    <span>${teamLinks(player)}</span>
                   </td>
                   <td data-label="Position">${escapeHTML(player.positionGroup)}</td>
                   <td data-label="Season">${escapeHTML(player.seasons.join(", "))}</td>
@@ -447,27 +461,22 @@ function summaryTiles(players) {
   return `
     <div class="players-summary-row">
       <div><span>Eligible Players</span><strong>${escapeHTML(players.length)}</strong></div>
-      <div><span>Current Leader</span><strong>${escapeHTML(leader?.name || "Coming Soon")}</strong></div>
-      <div><span>Leading ${escapeHTML(metricLabel())}</span><strong>${escapeHTML(leader ? metricValue(leader) : 0)}</strong></div>
+      <div><span>${state.sortDirection === "asc" ? "First listed" : "Current Leader"}</span><strong>${escapeHTML(leader.name)}</strong></div>
+      <div><span>${state.sortDirection === "asc" ? "Lowest" : "Leading"} ${escapeHTML(metricLabel())}</span><strong>${escapeHTML(metricValue(leader))}</strong></div>
       <div><span>Games Range</span><strong>${escapeHTML(gameRangeLabel())}</strong></div>
     </div>
   `;
 }
 
-function render(allData, focusId = "") {
+function render(allData) {
   const positions = positionOptions(allData);
   if (!positions.includes(state.position)) state.position = "All";
-
-  const min = Math.max(0, Number(state.minGames) || 0);
-  const players = filteredPlayers(allData);
-
   root.innerHTML = `
     <div class="players-dashboard">
       <section class="section-panel players-page-hero">
         <div>
           <span class="eyebrow">LSL Player Rankings</span>
           <h1>Players</h1>
-          <p>Find every player, narrow the field, and rank the top 10 by the stat that matters to you.</p>
         </div>
         <div class="players-hero-actions">
           <a class="button primary" href="./player-vs-player.html">Compare Players</a>
@@ -480,7 +489,6 @@ function render(allData, focusId = "") {
           <div>
             <span class="eyebrow">Filters</span>
             <h2>Build Your Leaderboard</h2>
-            <p>Choose the ranking stat, then set who qualifies for the top 10.</p>
           </div>
           <button class="button secondary players-reset-button" id="reset-filters" type="button">Reset</button>
         </div>
@@ -504,85 +512,88 @@ function render(allData, focusId = "") {
         </div>
       </section>
 
-      <section class="section-panel players-leaderboard-card">
+      <section class="section-panel players-leaderboard-card"></section>
+    </div>
+  `;
+
+  const results = root.querySelector(".players-leaderboard-card");
+  function updateResults() {
+    const players = filteredPlayers(allData);
+    results.innerHTML = `
         <div class="players-section-heading players-results-heading">
           <div>
-            <span class="eyebrow">Top 10</span>
-            <h2>${escapeHTML(metricLabel())} Leaders</h2>
-            <p>${escapeHTML(players.length)} players qualify. ${escapeHTML(metricLabel())} are sorted ${escapeHTML(sortDirectionLabel())}.</p>
+            <span class="eyebrow">${state.leaderboardExpanded || players.length <= 10 ? "Results" : state.sortDirection === "asc" ? "Bottom 10" : "Top 10"}</span>
+            <h2>${escapeHTML(metricLabel())} Rankings</h2>
+            <p>${players.length} ${players.length === 1 ? "player" : "players"} &middot; ${state.sortDirection === "asc" ? "Lowest first" : "Highest first"}</p>
           </div>
           <div class="players-scope-row">${filterScopePills()}</div>
         </div>
 
-        ${summaryTiles(players)}
+        ${players.length ? summaryTiles(players) : ""}
         ${leaderSpotlight(players[0])}
         ${leaderboardTable(players)}
-      </section>
-    </div>
-  `;
+    `;
+  }
+  updateResults();
 
-  document.querySelectorAll("[data-player-metric]").forEach((button) => {
+  root.querySelectorAll("[data-player-metric]").forEach((button) => {
     button.addEventListener("click", () => {
-      const nextMetric = button.dataset.playerMetric || "goals";
+      const nextMetric = button.dataset.playerMetric;
+      state.sortDirection = state.metric === nextMetric && state.sortDirection === "desc" ? "asc" : "desc";
       state.metric = nextMetric;
-      state.sortDirection = "desc";
       state.leaderboardExpanded = false;
-      render(allData);
+      root.querySelectorAll("[data-player-metric]").forEach((control) => {
+        const option = metricOptions.find((item) => item.value === control.dataset.playerMetric);
+        const active = control === button;
+        control.classList.toggle("active", active);
+        control.setAttribute("aria-pressed", String(active));
+        control.setAttribute("aria-label", active ? `${option.label}: ${sortDirectionLabel()}` : option.label);
+        control.textContent = metricButtonLabel(option);
+      });
+      updateResults();
     });
   });
 
   ["stage", "season", "division", "position"].forEach((id) => {
-    document.getElementById(id)?.addEventListener("change", (event) => {
-      state[id] = event.target.value;
-      if (id === "season" || id === "division") state.position = "All";
-      state.leaderboardExpanded = false;
-      render(allData);
-    });
-  });
-
-  ["minGames"].forEach((id) => {
-    const input = document.getElementById(id);
-    input?.addEventListener("change", (event) => {
+    document.getElementById(id).addEventListener("change", (event) => {
       state[id] = event.target.value;
       state.leaderboardExpanded = false;
-      render(allData);
+      if (id === "season" || id === "division") {
+        state.position = "All";
+        render(allData);
+        document.getElementById(id).focus({ preventScroll: true });
+      } else updateResults();
     });
-    input?.addEventListener("keydown", (event) => {
-      if (event.key !== "Enter") return;
-      state[id] = event.currentTarget.value;
+  });
+  for (const id of ["minGames", "search"]) {
+    document.getElementById(id).addEventListener("input", (event) => {
+      state[id] = event.target.value;
       state.leaderboardExpanded = false;
-      render(allData);
+      updateResults();
     });
-  });
+  }
 
-  const search = document.getElementById("search");
-  search?.addEventListener("input", (event) => {
-    state.search = event.target.value;
-    state.leaderboardExpanded = false;
-    render(allData, "search");
-  });
-
-  document.getElementById("toggle-leaderboard")?.addEventListener("click", () => {
+  results.addEventListener("click", (event) => {
+    if (!event.target.closest("#toggle-leaderboard")) return;
     state.leaderboardExpanded = !state.leaderboardExpanded;
-    render(allData);
+    updateResults();
+    const focus = state.leaderboardExpanded
+      ? results.querySelector("tbody tr:nth-child(11) .players-name-cell a")
+      : results.querySelector("#toggle-leaderboard");
+    focus?.focus();
   });
 
-  document.getElementById("reset-filters")?.addEventListener("click", () => {
+  document.getElementById("reset-filters").addEventListener("click", () => {
     state = { ...defaults };
     render(allData);
+    document.getElementById("reset-filters").focus({ preventScroll: true });
   });
-
-  if (focusId) {
-    const focused = document.getElementById(focusId);
-    focused?.focus({ preventScroll: true });
-    if (focused?.setSelectionRange) focused.setSelectionRange(focused.value.length, focused.value.length);
-  }
 }
 
 async function init() {
   root.innerHTML = statusMessage("loading", "Loading players...");
   try {
-    render(await loadAllSeasons());
+    render(await loadAllSeasons(SITE.seasons, ["teams", "players", "matches", "awards", "playoffs"]));
   } catch (error) {
     console.error(error);
     root.innerHTML = `

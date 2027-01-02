@@ -2,35 +2,32 @@
 
 Code: `js/models/overallRating.js`. Pages get it through `js/core/leagueEngine.js`. Check: `node scripts/checks/validate-overalls.mjs`.
 
-A rating says how well a player has done per game, compared with players in the same position and division. 70 is average, 45 the lowest and 99 the highest. It is a derived number. Nothing in the data files stores a rating, and nobody can set one by hand.
+A rating says how well a player has done per game, compared with the same league-wide pool across positions and divisions. It ranges from 0 to 99, with 75 as the comparison baseline. A player needs at least 10 recorded games and more than 0.75 goals per game to receive 90 or higher. It is derived from match data; nobody can set a rating by hand.
 
 ## What goes in
 
 | Part | Recorded numbers used |
 | --- | --- |
-| Scoring | Goals by the player ÷ an average team's goals that season and division |
-| Team defending | Goals let in by the player's team ÷ the same average, lower is better |
-| Results | Win 1, tie 0.5, loss 0 |
+| Scoring | Goals by the player ÷ an average team's goals that season |
+| Team defending | Goals let in by the player's team ÷ the same season average, lower is better |
+| Win percentage | Recorded wins ÷ completed games (ties and losses remain in the denominator) |
+| Championships | Verified season title, credited only to players recorded with games for the champion team that season |
 
 Only games the player was there for count: absences and trade dates are respected, and regular season and playoff games are treated the same.
 
-| Position | Scoring | Team defending | Results |
+| All positions and divisions | Scoring | Team defending | Win percentage | Championships |
 | --- | --- | --- | --- |
-| Attacker | 75 | 5 | 20 |
-| Midfielder | 50 | 25 | 25 |
-| Defender | 20 | 50 | 30 |
-| Goalkeeper | 0 | 70 | 30 |
-| Not recorded ("Field") | 55 | 20 | 25 |
+| Everyone | 45% | 20% | 30% | 5% |
 
 ## Formula
 
-1. Work out each part per game for each player, division and position.
-2. `gap = (player - group average) / group spread`, kept between -2.5 and 2.5. A group is one position in one division. Its spread is mixed with the whole division's spread as if 10 extra players had it, so small groups stay steady.
-3. `group score = sum(gap × weight) / 100`, and the spread of these scores is measured for each position (`scale`).
+1. Work out scoring and team defending per game for each player. Goals for and against are normalized by that season's average goals per team. Calculate win percentage as wins ÷ completed games. Championship rate is verified titles ÷ seasons with recorded appearances.
+2. `gap = (player - league average) / league spread`, kept between -2.5 and 2.5. Everyone uses one shared league-wide comparison pool.
+3. `score = sum(gap × weight) / 100`, using scoring 45%, team defending 20%, win percentage 30%, and championships 5%, then normalize the score once against the same shared pool.
 4. `trust = games / (games + 8)`, from every game of the player's career. This pulls short runs toward average.
-5. `rating = 70 + 15 × sum(gap × trust × weight) / 100 / scale`, rounded and kept between 45 and 99.
+5. `comparison rating = 75 + 18 × positive score deviation or 9 × negative score deviation`, rounded and clamped from 0 to 99. For players above 0.5 goals per game, the final rating is at least the sample-adjusted scoring mark, capped at 99. Regardless of comparison score, the overall is capped at 89 until the player has both 10 games and more than 0.75 goals per game.
 
-A player who changed division or position is judged in each group, weighted by games. When one season says only "Field" and another season has a real position, the real position is used for both.
+A player who changed division or position uses the same league-wide comparison pool and formula as everyone else. Sustaining more than one goal per game after meeting the 10-game and 0.75-goals-per-game gates raises the scoring mark up to the 99 cap.
 
 ## Missing information
 
@@ -40,8 +37,8 @@ A player who changed division or position is judged in each group, weighted by g
 
 ## What it replaced
 
-The old rating was 60% goals totals and goals per game, 25% total wins, 10% MVP and Golden Boot awards and 5% games played. Goalkeepers could not pass about 87, Juniors-only players lost 10%, and playoff goals counted only from the second one. Averages by position were 85 for attackers, 66 for defenders and 58 for players with no recorded position. Now every position and division averages about 70.
+The old rating was 60% goals totals and goals per game, 25% total wins, 10% MVP and Golden Boot awards and 5% games played. Goalkeepers could not pass about 87, Juniors-only players lost 10%, and playoff goals counted only from the second one. The current model uses one comparison pool across all positions and divisions and applies the same four weights to every player.
 
 ## Limits
 
-Tackles, passes and saves are not recorded for every game, so defending and results are shared by the whole team. Teammates in the same position with the same games and goals get the same rating.
+Tackles, passes and saves are not recorded for every game, so defending and results use team-level data for everyone. Players with the same recorded inputs get the same rating, regardless of position or division.

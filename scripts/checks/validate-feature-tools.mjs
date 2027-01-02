@@ -68,7 +68,10 @@ assert.equal(parseCalendarDateKey("2026-02-30"), "", "reject impossible ISO date
 const tournament2025 = JSON.parse(await readFile(new URL("../../data/2025/inter-madrasah-soccer-tournament/tournament.json", import.meta.url), "utf8"));
 const tournament2026 = JSON.parse(await readFile(new URL("../../data/2026/inter-madrasah-soccer-tournament/tournament.json", import.meta.url), "utf8"));
 assert.ok(scheduleMatches(tournament2025).length > 0);
-assert.ok(scheduleMatches(tournament2026).length > 0);
+const tournamentGames = scheduleMatches(tournament2026);
+assert.equal(tournamentGames.length, 18);
+assert.equal(tournamentGames.filter(match => match.round === "Final").length, 1);
+assert.equal(tournamentGames.find(match => match.round === "Final").time, "5:50-6:20 PM");
 const imt2026Match = scheduleMatches(tournament2026)[0];
 const imtCalendarEvent = matchToCalendarEvent({ ...imt2026Match, date: tournament2026.event.isoDate }, { year: "2026", event: tournament2026.event }, { home: imt2026Match.homeTeamName, away: imt2026Match.awayTeamName });
 assert.equal(imtCalendarEvent.start.getHours(), 9);
@@ -123,7 +126,7 @@ for (const year of ["2024", "2025", "2026"]) {
 
 for (const [label, file] of [
   ["My LSL", "my-lsl.html"],
-  ["Season Comparison Lab", "season-comparison.html"],
+  ["LSL Timeline", "lsl-timeline.html"],
   ["Calendar", "calendar.html"],
 ]) {
   assert.ok(NAV_LINKS.some((link) => link.label === label && link.href === file), `${label} is in More navigation`);

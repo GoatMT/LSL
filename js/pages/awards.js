@@ -1,8 +1,8 @@
-import { SITE } from "../core/config.js?v=202701011652";
-import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701011652";
-import { getAwards } from "../core/leagueEngine.js?v=202701011652";
-import { setupLayout } from "../core/layout.js?v=202701011652";
-import { controlSelect, escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011652";
+import { SITE } from "../core/config.js?v=202701020217";
+import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701020217";
+import { getAwards } from "../core/leagueEngine.js?v=202701020217";
+import { setupLayout } from "../core/layout.js?v=202701020217";
+import { controlSelect, escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020217";
 
 setupLayout("awards.html");
 setDocumentTitle("Awards");
@@ -18,7 +18,7 @@ setDocumentTitle("Awards");
 
 const root = document.getElementById("page-root");
 const awardTabs = ["All", "Champions", "Player Awards", "Team MVPs", "Team Awards"];
-let state = { season: "All", division: "Seniors", tab: "All", search: "" };
+let state = { season: "All", division: "All", tab: "All", search: "" };
 let cupEngravings = [];
 let awardWatchData = {};
 
@@ -53,7 +53,7 @@ function awardIcon(award) {
     "golden-boot": "⚽",
     goalkeeper: "🧤",
     coach: "📋",
-    podium: "🥉",
+    podium: award.category === "2nd Place Team" ? "\u{1F948}" : "\u{1F949}",
     team: "🏅",
     player: "⭐",
   }[awardType(award)] || "🏅";
@@ -465,6 +465,7 @@ function filteredAwards(allData) {
 
 function render(allData, focusSearch = false) {
   const divisionOptions = [
+    { value: "All", label: "All divisions" },
     { value: "Seniors", label: "Seniors" },
     { value: "Juniors", label: "Juniors" },
   ];

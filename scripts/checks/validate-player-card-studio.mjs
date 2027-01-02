@@ -17,7 +17,7 @@ globalThis.fetch = async (request) => {
 const { loadAllSeasons } = await import("../../js/core/dataLoader.js");
 const { computeCombinedPlayerStats, getAwards, playerOVR } = await import("../../js/core/leagueEngine.js");
 const { NAV_LINKS } = await import("../../js/core/config.js");
-const seasons = await loadAllSeasons(["2024", "2025", "2026"], ["teams", "players", "matches", "awards"]);
+const seasons = await loadAllSeasons(["2024", "2025", "2026"], ["teams", "players", "matches", "awards", "playoffs"]);
 const players = computeCombinedPlayerStats(seasons, { stage: "all" });
 const awards = getAwards(seasons, { season: "All", division: "All" });
 
@@ -42,7 +42,7 @@ const serviceWorker = await readFile(resolve(siteRoot, "service-worker.js"), "ut
 assert.ok(NAV_LINKS.some((link) => link.label === "Card Studio" && link.href === "player-card-studio.html"));
 assert.match(page, /playerCardStudio\.js\?v=[\w.-]+/);
 assert.match(page, /player-card-studio\.css\?v=[\w.-]+/);
-assert.match(controller, /loadAllSeasons\(\["2024", "2025", "2026"\]/);
+assert.match(controller, /loadAllSeasons\(\["2024", "2025", "2026"\], \[[^\]]*"playoffs"/);
 assert.match(controller, /canvas\.toBlob/);
 assert.match(controller, /navigator\.share/);
 assert.match(controller, /playerOVR\(record, players\)/);

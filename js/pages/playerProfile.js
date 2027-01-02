@@ -1,12 +1,12 @@
-import { renderFormStrip } from "../../components/formStrip.js?v=202701011652";
-import { ratingText, renderRatingParts } from "../../components/ratingGuide.js?v=202701011652";
-import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701011652";
-import { buildPlayerCareer, computeCombinedPlayerStats, getAwards, getCurrentPlayer, ratingDetails } from "../core/leagueEngine.js?v=202701011652";
-import { setupLayout } from "../core/layout.js?v=202701011652";
-import { emptyPage, escapeHTML, formatDate, getQueryParam, initials, setDocumentTitle, statusMessage, teamProfileHref, unique } from "../core/utils.js?v=202701011652";
-import { bindUserCollectionControls, recordRecentlyViewed, renderFollowButton } from "../features/userCollections.js?v=202701011652";
-import { buildInterMadrasahRows, buildPlayerGames, groupByOpponent } from "../models/playerHistory.js?v=202701011652";
-import { SCOUTING_PLAYSTYLES } from "../models/scoutingReports.js?v=202701011652";
+import { renderFormStrip } from "../../components/formStrip.js?v=202701020217";
+import { ratingText, renderRatingParts } from "../../components/ratingGuide.js?v=202701020217";
+import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701020217";
+import { buildPlayerCareer, computeCombinedPlayerStats, getAwards, getCurrentPlayer, ratingDetails } from "../core/leagueEngine.js?v=202701020217";
+import { setupLayout } from "../core/layout.js?v=202701020217";
+import { emptyPage, escapeHTML, formatDate, getQueryParam, initials, setDocumentTitle, statusMessage, teamProfileHref, unique } from "../core/utils.js?v=202701020217";
+import { bindUserCollectionControls, recordRecentlyViewed, renderFollowButton } from "../features/userCollections.js?v=202701020217";
+import { buildInterMadrasahRows, buildPlayerGames, groupByOpponent } from "../models/playerHistory.js?v=202701020217";
+import { SCOUTING_PLAYSTYLES } from "../models/scoutingReports.js?v=202701020217";
 
 setupLayout("players.html");
 
@@ -18,21 +18,11 @@ const STAGES = [
   ["playoffs", "Playoffs"],
 ];
 const RESULT_NAMES = { W: "Win", D: "Draw", L: "Loss" };
-const OVR_NOTE = "A rating out of 99 that compares this player with others in the same position and division, per game. 70 is average.";
+const OVR_NOTE = "A rating from 0 to 99. 75 is the comparison baseline. Every position and division uses the same league-wide comparison pool and formula. A 90+ rating requires at least 10 recorded games and more than 0.75 goals per game.";
 
 const number = (value) => Number(value) || 0;
 const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
 const gameLink = (game) => `./game.html?season=${encodeURIComponent(game.season)}&id=${encodeURIComponent(game.matchId)}`;
-
-function currentAge(birthYear, birthMonth) {
-  const year = Number(birthYear);
-  // Number("") is 0, so a missing birth year must be rejected explicitly.
-  if (!Number.isFinite(year) || year < 1900) return "Not listed";
-  const today = new Date();
-  const month = Number(birthMonth);
-  const birthdayAhead = month >= 1 && month <= 12 && today.getMonth() + 1 < month;
-  return Math.max(0, today.getFullYear() - year - (birthdayAhead ? 1 : 0));
-}
 
 // ---------- Header ----------
 
@@ -54,7 +44,6 @@ function renderHeader(profile, current, ovr, seasons) {
         <p>${team}${latest ? ` (${escapeHTML(latest.year)} season)` : ""}</p>
         <dl>
           <div><dt>Jersey</dt><dd>${jersey ? `#${escapeHTML(jersey)}` : "Not listed"}</dd></div>
-          <div><dt>Age</dt><dd>${escapeHTML(currentAge(current?.birthYear || profile.birthYear, current?.birthMonth || profile.birthMonth))}</dd></div>
           <div><dt>Seasons</dt><dd>${seasons.length || "Not recorded"}</dd></div>
         </dl>
       </div>
@@ -153,7 +142,7 @@ function renderOpponents(games) {
 
 // ---------- Honours and firsts ----------
 
-// "2026 MVP: Haroon Ahmadi" reads as "MVP" under 2026. Notes such as trades are
+// "2026 MVP: Mudassir" reads as "MVP" under 2026. Notes such as trades are
 // not honours, so they are listed on their own.
 function readAchievement(text) {
   const match = String(text).match(/^(\d{4})\s+([^:]+)(?::\s*(.+))?$/);
@@ -255,7 +244,7 @@ async function init() {
       ${renderHeader(profile, getCurrentPlayer(allData, id), rating?.overall, seasons)}
       ${renderNumbers(profile)}
       ${renderRatingParts(rating)}
-      ${style ? `<section class="player-style"><h2>${escapeHTML(style.label)}</h2><p>${escapeHTML(style.description)}</p></section>` : ""}
+      ${style ? `<section class="player-style"><span class="eyebrow">Scouting opinion</span><h2>${escapeHTML(style.label)}</h2><p>${escapeHTML(style.description)}</p></section>` : ""}
       <section class="section-panel" id="player-record"></section>
       <div class="player-columns">${renderHonours(unique(profile.achievements || []), awards)}${renderFirsts(games)}</div>
       ${renderInterMadrasah(buildInterMadrasahRows(allData, id, aliases))}

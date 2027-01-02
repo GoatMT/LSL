@@ -1,10 +1,9 @@
-import { renderFooter } from "../../components/footer.js?v=202701011652";
-import { hydrateNavbar, renderNavbar } from "../../components/navbar.js?v=202701011652";
-import { initGlobalAudioDock } from "../../components/liveAudioDock.js?v=202701011652";
-import { hydrateTabs } from "../../components/tabs.js?v=202701011652";
-import { initPageAnimations } from "./animations.js?v=202701011652";
+import { renderFooter } from "../../components/footer.js?v=202701020217";
+import { hydrateNavbar, renderNavbar } from "../../components/navbar.js?v=202701020217";
+import { hydrateTabs } from "../../components/tabs.js?v=202701020217";
+import { initPageAnimations } from "./animations.js?v=202701020217";
 
-// Shared page shell: navigation, footer, audio dock, animations and PWA registration.
+// Shared page shell: navigation, footer, animations and PWA registration.
 // Every page controller in js/pages/ calls setupLayout("<its page>.html") first.
 
 function registerPWA() {
@@ -73,7 +72,6 @@ function hydrateMediaRecovery() {
 export function setupLayout(activeHref) {
   document.getElementById("site-navbar").innerHTML = renderNavbar(activeHref);
   document.getElementById("site-footer").innerHTML = renderFooter();
-  initGlobalAudioDock();
   hydrateNavbar();
   hydrateTabs();
   hydrateMediaRecovery();

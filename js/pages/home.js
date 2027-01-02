@@ -1,11 +1,11 @@
-import { setupLayout } from "../core/layout.js?v=202701011652";
-import { SITE } from "../core/config.js?v=202701011652";
-import { loadAllSeasons } from "../core/dataLoader.js?v=202701011652";
-import { calculateStandings, computePlayerStats, getAwards, isCompletedMatch } from "../core/leagueEngine.js?v=202701011652";
-import { controlSelect, escapeHTML, initials, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701011652";
-import { renderHomeOnThisWeek } from "../features/homeSpotlights.js?v=202701011652";
-import { EXPECTED_LEAGUE_DATES } from "../core/seasonDates.js?v=202701011652";
-import { renderCombineCountdown, startCountdown } from "../features/combineCountdown.js?v=202701011652";
+import { setupLayout } from "../core/layout.js?v=202701020217";
+import { SITE } from "../core/config.js?v=202701020217";
+import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701020217";
+import { calculateStandings, computePlayerStats, getAwards, isCompletedMatch } from "../core/leagueEngine.js?v=202701020217";
+import { controlSelect, escapeHTML, initials, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701020217";
+import { renderHomeOnThisWeek } from "../features/homeSpotlights.js?v=202701020217";
+import { EXPECTED_LEAGUE_DATES } from "../core/seasonDates.js?v=202701020217";
+import { renderCombineCountdown, startCountdown } from "../features/combineCountdown.js?v=202701020217";
 
 function playerHref(playerId = "") {
   return playerId ? `./player.html?id=${encodeURIComponent(playerId)}` : "./players.html";
@@ -370,7 +370,7 @@ function renderChampionTicker(data, allData = []) {
   const scorers = (final.scorers || []).filter((goal) => goal.teamId === team.id).map((goal) => goal.name);
 
   const items = [
-    `<b>EM Truck wins the ${escapeHTML(season.year)} LSL title</b>`,
+    `<b>${escapeHTML(team.name)} wins the ${escapeHTML(season.year)} LSL title</b>`,
     `${escapeHTML(team.name)} ${escapeHTML(score)} ${escapeHTML(rival)}`,
     extraTime ? "Won in extra time" : "",
     scorers.length ? `Goals: ${escapeHTML(scorers.join(" + "))}` : "",
@@ -386,18 +386,8 @@ function renderChampionTicker(data, allData = []) {
       <a href="${escapeHTML(teamProfileHref(team.id, season.year))}" aria-label="${escapeHTML(label)}">
         <div class="champion-ticker-track" aria-hidden="true"><div>${run}${run}</div><div>${run}${run}</div></div>
       </a>
-      <button type="button" data-ticker-pause aria-label="Pause the moving text" title="Pause"></button>
     </section>
   `;
-}
-
-function hydrateChampionTicker() {
-  const button = document.querySelector("[data-ticker-pause]");
-  button?.addEventListener("click", () => {
-    const paused = button.closest(".champion-ticker").classList.toggle("is-paused");
-    button.title = paused ? "Play" : "Pause";
-    button.setAttribute("aria-label", paused ? "Start the moving text" : "Pause the moving text");
-  });
 }
 
 // Picks the single most notable record tied to either team in a matchup: an outright
@@ -435,11 +425,8 @@ function renderExpectedDates(allData = []) {
           )
           .join("")}
       </div>
-      <div class="home-season-history">
-        <div class="home-season-history-heading">
-          <span class="eyebrow">Season Archive</span>
-          <h3>Past Season Dates</h3>
-        </div>
+      <details class="home-season-history">
+        <summary>Past season dates</summary>
         <div class="home-season-history-grid">
           ${pastSeasons
             .map((season) => {
@@ -464,7 +451,7 @@ function renderExpectedDates(allData = []) {
             })
             .join("")}
         </div>
-      </div>
+      </details>
     </section>
   `;
 }
@@ -515,7 +502,7 @@ export function renderHomeContent(data, allData) {
     ${renderSignUp()}
 
     ${renderExpectedDates(allData)}
-
+    <div id="home-updates"></div>
     ${renderHomeLeaders(allData)}
 
     ${renderHomeOnThisWeek(allData)}
@@ -571,9 +558,19 @@ async function renderHome() {
     const allData = await loadAllSeasons(["2024", "2025", "2026"], ["teams", "players", "matches", "standings", "playoffs", "awards"]);
     const data = allData.find((season) => String(season.year) === "2026") || allData.at(-1) || {};
     root.innerHTML = renderHomeContent(data, allData);
-    hydrateChampionTicker();
     hydrateHomeLeaders(allData);
     startCountdown(root);
+    const [news, partners] = await Promise.all([
+      loadJSON("./data/shared/news-articles.json", { articles: [] }),
+      loadJSON("./data/shared/partners.json", { sponsors: [] }),
+    ]);
+    const latest = news.articles?.[0];
+    root.querySelector("#home-updates").innerHTML = `
+      ${latest ? `<section class="section-panel home-news"><img src="${escapeHTML(latest.heroImage || latest.thumbnail)}" alt="" loading="lazy">
+        <div><span class="eyebrow">Latest news</span><h2><a href="./news.html?id=${encodeURIComponent(latest.id)}">${escapeHTML(latest.headline)}</a></h2><p>${escapeHTML(latest.subtitle)}</p><a class="text-link" href="./news.html">All news</a></div></section>` : ""}
+      <section class="section-panel"><div class="section-head"><h2>League sponsors</h2><a class="text-link" href="./unites.html">All sponsors</a></div>
+        <div class="home-sponsors">${(partners.sponsors || []).filter((item) => item.logo && item.supported.some((s) => s.season === "2026")).slice(0,6).map((item) => `<a href="./unites.html#${escapeHTML(item.id)}"><img src="${escapeHTML(item.logo)}" alt="${escapeHTML(item.name)}" loading="lazy"></a>`).join("")}</div>
+      </section>`;
   } catch (error) {
     console.error("Could not load the LSL homepage", error);
     root.innerHTML = `<section class="section-panel">${statusMessage("error", "The LSL homepage could not load right now. Please check your connection and try again.")}</section>`;

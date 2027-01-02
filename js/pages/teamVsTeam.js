@@ -1,8 +1,8 @@
-import { SITE } from "../core/config.js?v=202701011652";
-import { loadSeasonData } from "../core/dataLoader.js?v=202701011652";
-import { calculateStandings, getWeeks, isCompletedMatch, winnerTeamId } from "../core/leagueEngine.js?v=202701011652";
-import { setupLayout } from "../core/layout.js?v=202701011652";
-import { controlSelect, escapeHTML, formatPercent, initials, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701011652";
+import { SITE } from "../core/config.js?v=202701020217";
+import { loadSeasonData } from "../core/dataLoader.js?v=202701020217";
+import { calculateStandings, getWeeks, isCompletedMatch, winnerTeamId } from "../core/leagueEngine.js?v=202701020217";
+import { setupLayout } from "../core/layout.js?v=202701020217";
+import { controlSelect, escapeHTML, formatPercent, initials, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701020217";
 
 setupLayout("team-vs-team.html");
 setDocumentTitle("Team vs Team");
@@ -11,7 +11,7 @@ const root = document.getElementById("page-root");
 const TIERS = [
   { key: "elite", label: "Elite", range: "Top 3", tone: "green" },
   { key: "mid", label: "Mid", range: "Middle 2", tone: "gold" },
-  { key: "bad", label: "Bad", range: "Bottom 3", tone: "red" },
+  { key: "bad", label: "Lower table", range: "Bottom 3", tone: "red" },
 ];
 
 let state = {
@@ -213,14 +213,14 @@ function tierCell(row, tierKey) {
     <div class="team-vs-record-cell">
       <strong>${escapeHTML(recordText(record))}</strong>
       <span>${escapeHTML(pointsText(record))} | ${escapeHTML(gdLabel(record))}</span>
-      <small>${escapeHTML(opponents || "No games yet")}</small>
+      ${opponents ? `<small>${escapeHTML(opponents)}</small>` : ""}
     </div>
   `;
 }
 
 function bestTier(row) {
   const entries = TIERS.map((tier) => ({ tier, record: row.tiers[tier.key] })).filter((entry) => entry.record.gp);
-  if (!entries.length) return { label: "Coming Soon", value: "No games yet" };
+  if (!entries.length) return { label: "Coming Soon", value: "Not recorded" };
   entries.sort((a, b) => b.record.pts - a.record.pts || b.record.w - a.record.w || b.record.gd - a.record.gd);
   const best = entries[0];
   return {
@@ -241,7 +241,7 @@ function renderTable(rows, teamsById) {
             <th>Overall</th>
             <th>vs Elite</th>
             <th>vs Mid</th>
-            <th>vs Bad</th>
+            <th>vs Lower table</th>
             <th>Best Tier</th>
           </tr>
         </thead>
@@ -263,7 +263,7 @@ function renderTable(rows, teamsById) {
                 <td data-label="Overall">${tierCell({ ...row, teamLookup: teamsById, tiers: { overall: row.overall }, opponents: { overall: new Set() } }, "overall")}</td>
                 <td data-label="vs Elite">${tierCell({ ...row, teamLookup: teamsById }, "elite")}</td>
                 <td data-label="vs Mid">${tierCell({ ...row, teamLookup: teamsById }, "mid")}</td>
-                <td data-label="vs Bad">${tierCell({ ...row, teamLookup: teamsById }, "bad")}</td>
+                <td data-label="vs Lower table">${tierCell({ ...row, teamLookup: teamsById }, "bad")}</td>
                 <td data-label="Best Tier">
                   <div class="team-vs-record-cell">
                     <strong>${escapeHTML(best.label)}</strong>
@@ -312,6 +312,32 @@ function renderTeamCards(rows, teamsById) {
   `;
 }
 
+function bindDirectComparison(rows, matches) {
+  const panel = root.querySelector("#direct-comparison");
+  if (rows.length < 2) { panel.hidden = true; return; }
+  const options = rows.map((row) => ({ value: row.teamId, label: row.team.name }));
+  panel.innerHTML = `<h2>Head to head</h2><div class="controls">
+    ${controlSelect("club-a", "Team one", options, options[0].value)}
+    ${controlSelect("club-b", "Team two", options, options[1].value)}
+    </div><div class="club-comparison" aria-live="polite"></div>`;
+  const left = panel.querySelector("#club-a"), right = panel.querySelector("#club-b");
+  function update(event) {
+    if (left.value === right.value) {
+      const other = event.target === left ? right : left;
+      other.value = options.find((option) => option.value !== left.value).value;
+    }
+    const [a,b] = [left,right].map((select) => rows.find((row) => row.teamId === select.value));
+    const direct = matches.filter((match) => [match.homeTeamId, match.awayTeamId].includes(a.teamId) && [match.homeTeamId, match.awayTeamId].includes(b.teamId));
+    const fields = [["Games","gp"],["Wins","w"],["Draws","d"],["Losses","l"],["Goals for","gf"],["Goals against","ga"],["Points","pts"]];
+    panel.querySelector(".club-comparison").innerHTML = `
+      <table class="league-duel"><thead><tr><th>${escapeHTML(a.team.name)}</th><th>Season</th><th>${escapeHTML(b.team.name)}</th></tr></thead>
+      <tbody>${fields.map(([label,key]) => `<tr><td>${a.overall[key]}</td><th scope="row">${label}</th><td>${b.overall[key]}</td></tr>`).join("")}</tbody></table>
+      <h3>Meetings</h3>${direct.map((match) => `<a class="text-link" href="./game.html?season=${state.season}&amp;id=${encodeURIComponent(match.id)}">Week ${escapeHTML(match.week)}: ${escapeHTML(a.team.name)} ${match.homeTeamId === a.teamId ? match.homeScore + " - " + match.awayScore : match.awayScore + " - " + match.homeScore} ${escapeHTML(b.team.name)}</a>`).join("") || "<p>No meetings in the selected weeks.</p>"}`;
+  }
+  panel.addEventListener("change", update);
+  update();
+}
+
 function render(data) {
   const weeks = weekOptions(data);
   if (!weeks.some((item) => String(item.value) === String(state.week))) state.week = "all";
@@ -322,9 +348,9 @@ function render(data) {
     <section class="section-panel team-vs-header-panel">
       <div class="section-head">
         <div>
-          <span class="eyebrow">Team vs Team</span>
-          <h1>Competition Tiers</h1>
-          <p>See how every team performs against Elite, Mid, and Bad competition based on the selected standings.</p>
+          <span class="eyebrow">Regular season</span>
+          <h1>Team vs Team</h1>
+          <p>Compare two teams, their meetings and their results against each part of the table.</p>
         </div>
         <span class="pill green">${escapeHTML(state.season)}</span>
       </div>
@@ -335,7 +361,7 @@ function render(data) {
         <div>
           <span class="eyebrow">Filters</span>
           <h2>Choose The Scope</h2>
-          <p>Elite means top 3, Mid means the next 2, and Bad means the bottom teams for the selected view.</p>
+          <p>Elite means top 3, Mid means the next 2, and Lower table means the bottom teams for the selected view.</p>
         </div>
       </div>
       <div class="controls">
@@ -345,6 +371,7 @@ function render(data) {
       </div>
       ${renderTierBadges(tierTeams)}
     </section>
+    <section class="section-panel" id="direct-comparison"></section>
 
     <section class="section-panel team-vs-main-panel">
       <div class="section-head">
@@ -370,6 +397,7 @@ function render(data) {
     </section>
   `;
 
+  bindDirectComparison(rows, matches);
   ["season", "division", "week"].forEach((id) => {
     document.getElementById(id).addEventListener("change", async (event) => {
       state[id] = event.target.value;

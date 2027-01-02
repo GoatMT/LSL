@@ -15,13 +15,17 @@ export function scheduleMatches(tournament = {}) {
   const playoffMatches = playoffRounds(tournament).flatMap((round) =>
     round.matches.map((match) => ({ ...match, round: match.round || round.name }))
   );
-  const seen = new Set();
-  return [...asList(tournament.matches), ...playoffMatches].filter((match) => {
-    const key = match.id || `${match.round || ""}|${match.homeTeamId || ""}|${match.awayTeamId || ""}|${match.label || ""}`;
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
+  // The 2026 schedule has kickoff times; the bracket repeats those games without IDs.
+  const fixtures = asList(tournament.matches);
+  const key = (match) => [match.round, match.homeTeamId, match.awayTeamId].join("|");
+  const ids = new Set(fixtures.map((match) => match.id).filter(Boolean));
+  const scheduled = new Set(fixtures.filter((match) => match.round && match.homeTeamId && match.awayTeamId).map(key));
+  const bracket = new Map(playoffMatches.map(match => [key(match), match]));
+  const combined = fixtures.map(match => {
+    const result = bracket.get(key(match));
+    return result ? { ...result, ...match, label: result.label || match.label } : match;
   });
+  return [...combined, ...playoffMatches.filter(match => !ids.has(match.id) && !scheduled.has(key(match)))];
 }
 
 export function tournamentScore(match = {}) {

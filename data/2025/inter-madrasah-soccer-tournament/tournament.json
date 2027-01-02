@@ -1,6 +1,10 @@
 {
   "season": "2025",
+  "news": [
+    { "label": "2025 Final", "title": "Hifz City wins the first tournament", "body": "Hifz City beat Islamic Foundation (IFT) 4-0 in the final. IFT advanced with a 2-0 semifinal win over Lantern." }
+  ],
   "event": {
+    "runnerUp": "Islamic Foundation (IFT)",
     "host": "Lantern of Knowledge Academy",
     "name": "Inter-Madrasah Soccer Tournament",
     "dates": "Saturday, August 2, 2025",

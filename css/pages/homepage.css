@@ -38,15 +38,14 @@
 /* ---------- Champions ticker ---------- */
 
 body:not(#lsl) .champion-ticker {
-  display: flex;
-  align-items: stretch;
+  width: 100%;
   min-width: 0;
   border-block: 1px solid var(--ls-border);
   background: var(--ls-deep);
 }
 body:not(#lsl) .champion-ticker a {
-  flex: 1;
-  min-width: 0;
+  display: block;
+  width: 100%;
   overflow: hidden;
   color: var(--ls-muted);
   text-decoration: none;
@@ -72,32 +71,13 @@ body:not(#lsl) .champion-ticker a {
 .champion-ticker-track b { color: #43d675; font-weight: inherit; }
 html[data-lsl-theme="light"] .champion-ticker-track b { color: #14702f; }
 
-body:not(#lsl) .champion-ticker button {
-  display: grid;
-  flex: none;
-  width: 44px;
-  min-height: 44px;
-  padding: 0;
-  place-items: center;
-  border: 0;
-  border-left: 1px solid var(--ls-border);
-  border-radius: 0;
-  color: var(--ls-muted);
-  background: transparent;
-  box-shadow: none;
-}
-body:not(#lsl) .champion-ticker button:hover { color: var(--ls-text); background: var(--ls-hover); }
-body:not(#lsl) .champion-ticker :is(a, button):focus-visible { outline: 3px solid var(--ls-gold); outline-offset: -3px; }
-.champion-ticker button::before { width: 10px; height: 12px; border-inline: 3px solid currentColor; content: ""; }
-.champion-ticker.is-paused button::before { width: 0; height: 0; border-block: 7px solid transparent; border-right: 0; border-left: 11px solid currentColor; }
+body:not(#lsl) .champion-ticker a:focus-visible { outline: 3px solid var(--ls-gold); outline-offset: -3px; }
 
 @media (prefers-reduced-motion: no-preference) {
   .champion-ticker-track { animation: champion-ticker 60s linear infinite; }
-  .champion-ticker:is(.is-paused, :hover, :focus-within) .champion-ticker-track { animation-play-state: paused; }
+  .champion-ticker:is(:hover, :focus-within) .champion-ticker-track { animation-play-state: paused; }
 }
 @keyframes champion-ticker { to { transform: translateX(-50%); } }
-/* With reduced motion the strip stays still, so there is nothing to pause. */
 @media (prefers-reduced-motion: reduce) {
-  body:not(#lsl) .champion-ticker button { display: none; }
   body:not(#lsl) .champion-ticker a { padding-left: 14px; -webkit-mask-image: none; mask-image: none; }
 }

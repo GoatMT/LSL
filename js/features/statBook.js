@@ -1,6 +1,6 @@
 // Shared parts of the All-Time Stats and Records pages: tabs, filters, links that remember
 // the filters, and ranking where equal numbers share a place.
-import { escapeHTML, initials } from "../core/utils.js?v=202701011652";
+import { escapeHTML, initials } from "../core/utils.js?v=202701020217";
 
 const attribute = (name, value) => `data-${name}="${escapeHTML(value)}"`;
 

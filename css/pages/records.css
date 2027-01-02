@@ -5,7 +5,7 @@
 /* ---------- Shared: heading, tabs and filters ---------- */
 
 .book-title { display: grid; grid-template-columns: auto minmax(0, 46ch); align-items: end; justify-content: space-between; gap: 20px 48px; padding-block: 20px 0; }
-.book-title h1 { margin: 0; font-size: clamp(2.8rem, 8vw, 5.6rem); font-weight: 800; line-height: 0.92; letter-spacing: -0.05em; text-wrap: balance; }
+.book-title h1 { margin: 0; font-size: 3.25rem; font-weight: 800; line-height: 1.08; letter-spacing: 0; text-wrap: balance; }
 .book-title p { margin: 0; color: var(--ls-text); font-size: 1.1rem; line-height: 1.5; }
 .book-title .stat-totals { margin-top: 10px; color: var(--ls-muted); font-size: 0.95rem; }
 .book-title .stat-totals b { color: var(--ls-text); font-variant-numeric: tabular-nums; }
@@ -90,11 +90,12 @@ body:not(#lsl) .record-all { justify-self: start; }
 @media (max-width: 760px) {
   .records-page .page-shell { gap: 28px; }
   .book-title { grid-template-columns: minmax(0, 1fr); padding-top: 8px; }
+  .book-title h1 { font-size: 2rem; }
   .book-views { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; }
   body:not(#lsl) .book-views button { padding: 0 4px; font-size: 1rem; }
   .book-choices { grid-template-columns: minmax(0, 1fr) auto; padding: 16px; border-radius: 0 0 8px 8px; }
   .book-choices:has(.book-clear[hidden]) { grid-template-columns: minmax(0, 1fr); }
-  .book-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .book-fields { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 12px; }
   .record-row { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: 24px; }
   .record-part { grid-template-columns: minmax(92px, max-content) minmax(0, 1fr); gap: 8px 14px; }
   .record-mark strong { font-size: 2.5rem; }

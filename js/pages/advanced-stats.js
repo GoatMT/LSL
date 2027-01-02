@@ -1,8 +1,8 @@
-import { loadSeasonData } from "../core/dataLoader.js?v=202701011652";
-import { calculateStandings, computePlayerStats, isCompletedMatch, winnerTeamId } from "../core/leagueEngine.js?v=202701011652";
-import { setupLayout } from "../core/layout.js?v=202701011652";
-import { SITE } from "../core/config.js?v=202701011652";
-import { controlSelect, escapeHTML, formatPercent, initials, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701011652";
+import { loadSeasonData } from "../core/dataLoader.js?v=202701020217";
+import { calculateStandings, computePlayerStats, isCompletedMatch, winnerTeamId } from "../core/leagueEngine.js?v=202701020217";
+import { setupLayout } from "../core/layout.js?v=202701020217";
+import { SITE } from "../core/config.js?v=202701020217";
+import { controlSelect, escapeHTML, formatPercent, initials, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701020217";
 
 setupLayout("advanced-stats.html");
 setDocumentTitle("Advanced Stats");
@@ -188,7 +188,7 @@ function renderHero(rows, matchCount) {
         <article><span>Best Team</span><strong>${escapeHTML(leader?.team?.name || "Coming Soon")}</strong><small>${leader ? `${leader.pts} pts | ${recordLabel(leader)}` : "No results yet"}</small></article>
         <article><span>Most Goals</span><strong>${escapeHTML(attack?.team?.name || "Coming Soon")}</strong><small>${attack ? `${attack.gf} goals for` : "No results yet"}</small></article>
         <article><span>Best Defense</span><strong>${escapeHTML(defense?.team?.name || "Coming Soon")}</strong><small>${defense ? `${defense.ga} goals allowed` : "No results yet"}</small></article>
-        <article><span>Most Volatile</span><strong>${escapeHTML(volatile?.team?.name || "Coming Soon")}</strong><small>${volatile ? `${volatile.gf + volatile.ga} total goals` : "No results yet"}</small></article>
+        <article><span>Most combined goals</span><strong>${escapeHTML(volatile?.team?.name || "Coming Soon")}</strong><small>${volatile ? `${volatile.gf + volatile.ga} total goals` : "No results yet"}</small></article>
       </div>
     </section>
   `;
@@ -210,53 +210,6 @@ function renderControls(data) {
         ${controlSelect("week", "Week", weeks(data), state.week)}
       </div>
     </section>
-  `;
-}
-
-function renderTacticalQuadrant(rows) {
-  const maxAttack = Math.max(1, ...rows.map((row) => row.gfPerGame));
-  const maxConceded = Math.max(1, ...rows.map((row) => row.gaPerGame));
-  const bounds = [7, 93];
-  const points = declutterDots(
-    rows.map((row) => {
-      const defenseScore = maxConceded - row.gaPerGame;
-      return {
-        row,
-        x: scaleToBounds(row.gfPerGame, maxAttack, bounds),
-        y: 100 - scaleToBounds(defenseScore, maxConceded, bounds),
-      };
-    }),
-    { xUnit: 9, yUnit: 15, bounds }
-  );
-
-  return `
-    <article class="advanced-chart-card tactical">
-      <div class="advanced-chart-head">
-        <span>Attack vs Defense</span>
-        <h3>Tactical Quadrant</h3>
-      </div>
-      <div class="advanced-scatter">
-        <span class="axis top-left">Park The Bus</span>
-        <span class="axis top-right">Elite Balance</span>
-        <span class="axis bottom-left">Struggling</span>
-        <span class="axis bottom-right">Open Attack</span>
-        ${points
-          .map(
-            ({ row, x, y }) => `
-              <a class="advanced-dot ${escapeHTML(row.tier)}" style="left:${x}%; top:${y}%;" href="${escapeHTML(teamProfileHref(row.teamId, state.season))}" title="${escapeHTML(row.team.name)}">
-                ${escapeHTML(row.team.shortName || initials(row.team.name, 3))}
-              </a>
-            `
-          )
-          .join("")}
-      </div>
-      <div class="advanced-quadrant-legend">
-        <div><span>Park The Bus</span><small>Low goals scored, low goals conceded &mdash; cautious, defense-first teams.</small></div>
-        <div><span>Elite Balance</span><small>High goals scored, low goals conceded &mdash; the strongest all-around teams.</small></div>
-        <div><span>Struggling</span><small>Low goals scored, high goals conceded &mdash; teams still finding their form.</small></div>
-        <div><span>Open Attack</span><small>High goals scored, high goals conceded &mdash; entertaining but leaky teams.</small></div>
-      </div>
-    </article>
   `;
 }
 
@@ -282,50 +235,6 @@ function renderPointsBreakdown(rows) {
             `;
           })
           .join("")}
-      </div>
-    </article>
-  `;
-}
-
-function renderGoalsVsWins(rows) {
-  const maxGoals = Math.max(1, ...rows.map((row) => row.gf));
-  const maxPoints = Math.max(1, ...rows.map((row) => row.pts));
-  const bounds = [7, 93];
-  const points = declutterDots(
-    rows.map((row) => ({
-      row,
-      x: scaleToBounds(row.gf, maxGoals, bounds),
-      y: 100 - scaleToBounds(row.pts, maxPoints, bounds),
-    })),
-    { xUnit: 9, yUnit: 15, bounds }
-  );
-
-  return `
-    <article class="advanced-chart-card">
-      <div class="advanced-chart-head">
-        <span>Goals vs Wins</span>
-        <h3>Stat Padding Check</h3>
-      </div>
-      <div class="advanced-scatter">
-        <span class="axis top-left">Efficient Wins</span>
-        <span class="axis top-right">True Quality</span>
-        <span class="axis bottom-left">Low Output</span>
-        <span class="axis bottom-right">Stat Padding</span>
-        ${points
-          .map(
-            ({ row, x, y }) => `
-              <a class="advanced-dot ${escapeHTML(row.tier)}" style="left:${x}%; top:${y}%;" href="${escapeHTML(teamProfileHref(row.teamId, state.season))}" title="${escapeHTML(`${row.team.name}: ${row.gf} GF, ${row.pts} pts`)}">
-                ${escapeHTML(row.team.shortName || initials(row.team.name, 3))}
-              </a>
-            `
-          )
-          .join("")}
-      </div>
-      <div class="advanced-quadrant-legend">
-        <div><span>Efficient Wins</span><small>Fewer goals scored but still racking up points &mdash; wins on the scoreboard, not the stat sheet.</small></div>
-        <div><span>True Quality</span><small>High goals scored and high points &mdash; the production backs up the results.</small></div>
-        <div><span>Low Output</span><small>Few goals scored and few points &mdash; still building toward results.</small></div>
-        <div><span>Stat Padding</span><small>High goals scored but few points &mdash; racking up goals without matching wins.</small></div>
       </div>
     </article>
   `;
@@ -915,21 +824,11 @@ function render(data) {
       ${
         rows.length || matches.length
           ? `<div class="advanced-chart-grid">
-        ${renderTacticalQuadrant(rows)}
-        ${renderGoalsVsWins(rows)}
         ${renderPointsBreakdown(rows)}
-        ${renderRadar(rows)}
-        ${renderPpgHeatmap(rows)}
-        ${renderTugOfWar(rows)}
         ${renderScoringRates(rows, matches)}
-        ${renderElasticity(rows)}
-        ${renderGoalMarginHeatmap(rows)}
         ${renderPointsRace(matches, rows)}
         ${renderBiggestWins(matches, new Map(rows.map((row) => [row.teamId, row.team])))}
-        ${renderTopScorers(data)}
-        ${renderPowerRankings(rows)}
-        ${renderScoringDepth(data, rows)}
-        ${renderUpsetTracker(matches, rows)}
+        ${renderTopScorers({ ...data, matches })}
         ${renderCleanSheets(matches, rows)}
       </div>`
           : statusMessage("empty", `${escapeHTML(state.season)} advanced stats are coming soon.`)

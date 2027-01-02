@@ -1,12 +1,7 @@
-import { calculateTeamRecord, computeCombinedPlayerStats } from "../core/leagueEngine.js?v=202701011652";
-import { loadAllSeasons } from "../core/dataLoader.js?v=202701011652";
-import { setupLayout } from "../core/layout.js?v=202701011652";
-import { escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011652";
+import { calculateTeamRecord, computeCombinedPlayerStats } from "../core/leagueEngine.js?v=202701020217";
+import { escapeHTML } from "../core/utils.js?v=202701020217";
 
-setupLayout("record-watch.html");
-setDocumentTitle("Record Watch");
-
-const root = document.getElementById("page-root");
+if (location.pathname.endsWith("/record-watch.html")) location.replace("./records.html#record-watch");
 
 function playerMetricRows(players, key, minimumGames = 1) {
   return players
@@ -26,10 +21,11 @@ function teamMetricRows(rows, key) {
     .map((row) => ({
       name: row.teamName,
       value: Number(row[key]),
+      wins: row.w, gd: row.gd,
       sub: `${row.season} ${row.division} | ${row.w}-${row.d}-${row.l}`,
       href: `./team.html?season=${encodeURIComponent(row.season)}&id=${encodeURIComponent(row.teamId)}`,
     }))
-    .sort((a, b) => b.value - a.value || a.name.localeCompare(b.name));
+    .sort((a, b) => b.value - a.value || (key === "pts" && (b.wins - a.wins || b.gd - a.gd)) || a.name.localeCompare(b.name));
 }
 
 function formatValue(value, unit = "") {
@@ -71,7 +67,7 @@ function buildTeamRows(allData) {
   })));
 }
 
-function render(allData) {
+export function renderRecordWatch(allData) {
   const players = computeCombinedPlayerStats(allData, { stage: "all" });
   const teamRows = buildTeamRows(allData);
   const playerMetrics = [
@@ -87,16 +83,7 @@ function render(allData) {
     { label: "Best Goal Difference", scope: "Teams", key: "gd", unit: "GD" },
   ];
 
-  root.innerHTML = `
-    <section class="section-panel archive-hero">
-      <div>
-        <span class="eyebrow">LSL Record Book</span>
-        <h1>Record Watch</h1>
-        <p>See who currently owns the biggest marks and which players or teams are closest to catching them.</p>
-        <div class="button-row"><a class="button primary" href="./records.html">Open Records</a><a class="button" href="./lsl-timeline.html">League Timeline</a></div>
-      </div>
-      <div class="archive-hero-mark" aria-hidden="true">WATCH</div>
-    </section>
+  return `
     <section class="section-panel archive-section">
       <div class="archive-section-head"><div><span class="eyebrow">Player Records</span><h2>Who is closest?</h2><p>Career totals combine every listed LSL season.</p></div></div>
       <div class="archive-grid">${playerMetrics.map((metric) => watchCard(metric, playerMetricRows(playerRows, metric.key, metric.min))).join("")}</div>
@@ -108,16 +95,5 @@ function render(allData) {
   `;
 }
 
-async function init() {
-  root.innerHTML = `<section class="section-panel">${statusMessage("loading", "Loading record watch...")}</section>`;
-  try {
-    render(await loadAllSeasons());
-  } catch (error) {
-    console.error("Could not load record watch", error);
-    root.innerHTML = `<section class="section-panel">${statusMessage("error", "Record Watch is temporarily unavailable. Please try again soon.")}</section>`;
-  }
-}
-
-init();
 
 

@@ -1,6 +1,7 @@
-import { loadAllSeasons } from "../core/dataLoader.js?v=202701011652";
-import { setupLayout } from "../core/layout.js?v=202701011652";
-import { escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011652";
+import { renderSeasonComparison } from "./seasonComparison.js?v=202701020217";
+import { loadAllSeasons } from "../core/dataLoader.js?v=202701020217";
+import { setupLayout } from "../core/layout.js?v=202701020217";
+import { escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020217";
 
 setupLayout("lsl-timeline.html");
 setDocumentTitle("LSL Timeline");
@@ -27,14 +28,16 @@ function renderEntry(entry) {
   const { data } = entry;
   const facts = [
     entry.champion?.winner ? `Seniors champion: ${entry.champion.winner}` : "Seniors champion pending",
-    entry.juniorChampion?.winner ? `Juniors champion: ${entry.juniorChampion.winner}` : "Juniors champion pending",
+    ...(entry.juniorChampion?.winner ? [`Juniors champion: ${entry.juniorChampion.winner}`] : []),
     `${entry.matches.length} completed games`,
     entry.biggestGame ? `${entry.biggestGameGoals}-goal game recorded` : "Scoring records pending",
   ];
+  const photo = { 2024: "105.png", 2025: "107.jpg", 2026: "108.jpg" }[data.year];
   return `
     <article class="timeline-season">
       <div class="timeline-season-year">${escapeHTML(data.year)}</div>
       <div>
+        ${photo ? `<img class="timeline-photo" loading="lazy" src="./media/hof/hof-asset-${photo}" alt="${escapeHTML(data.year)} Seniors champions">` : ""}
         <span class="eyebrow">Season archive</span>
         <h3>${escapeHTML(data.event?.name || `${data.year} LSL season`)}</h3>
         <p>${escapeHTML(entry.champion?.sourceNote || "A season of league matches, standings, awards, and playoff moments.")}</p>
@@ -53,14 +56,18 @@ function render(allData) {
   const entries = allData.map(seasonEntry).filter(Boolean).sort((a, b) => Number(a.data.year) - Number(b.data.year));
   root.innerHTML = `
     <section class="section-panel archive-hero">
-      <div><span class="eyebrow">The League Story</span><h1>LSL Timeline</h1><p>Follow the league from season to season through champions, awards, scoring peaks, and the matches that defined each archive.</p><div class="button-row"><a class="button primary" href="./records.html">Explore Records</a><a class="button" href="./captaincy.html">Captaincy History</a></div></div>
+      <div><span class="eyebrow">The League Story</span><h1>LSL Timeline</h1><p>Follow the league from season to season through champions, awards, scoring peaks, and the matches that defined each archive.</p><div class="button-row"><a class="button primary" href="./records.html">Explore Records</a><a class="button" href="#comparison">Compare seasons</a><a class="button" href="./captaincy.html">Captaincy History</a></div></div>
       <div class="archive-hero-mark" aria-hidden="true">LSL</div>
     </section>
     <section class="section-panel archive-section">
       <div class="archive-section-head"><div><span class="eyebrow">Oldest to latest</span><h2>Every recorded season</h2><p>The timeline grows automatically as new season files are added.</p></div><span class="pill green">${entries.length} seasons</span></div>
       <div class="timeline-list">${entries.length ? entries.map(renderEntry).join("") : statusMessage("empty", "No completed season archive is available yet.")}</div>
     </section>
+    <div id="comparison"></div>
   `;
+  const comparison = root.querySelector("#comparison");
+  renderSeasonComparison(comparison, entries.map(entry => entry.data));
+  if (location.hash === "#comparison") comparison.scrollIntoView();
 }
 
 async function init() {

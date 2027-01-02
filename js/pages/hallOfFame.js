@@ -1,8 +1,8 @@
-import { computeCombinedPlayerStats, computePlayerStats, getAwards } from "../core/leagueEngine.js?v=202701011652";
-import { loadAllSeasons } from "../core/dataLoader.js?v=202701011652";
-import { setupLayout } from "../core/layout.js?v=202701011652";
-import { bindModalDialog } from "../../components/dialog.js?v=202701011652";
-import { escapeHTML, setDocumentTitle, statusMessage, unique } from "../core/utils.js?v=202701011652";
+import { computeCombinedPlayerStats, computePlayerStats, getAwards } from "../core/leagueEngine.js?v=202701020217";
+import { loadAllSeasons } from "../core/dataLoader.js?v=202701020217";
+import { setupLayout } from "../core/layout.js?v=202701020217";
+import { bindModalDialog } from "../../components/dialog.js?v=202701020217";
+import { escapeHTML, setDocumentTitle, statusMessage, unique } from "../core/utils.js?v=202701020217";
 
 setupLayout("hall-of-fame.html");
 setDocumentTitle("Hall of Fame");
@@ -19,12 +19,12 @@ const LEGACY_HOF_CANDIDATE_NOTES = [
     accent: "gold",
     teams: "Asif Gangat United",
     titles: 0,
-    honors: "2024 and 2025 Seniors MVP; 2025 Golden Boot",
+    honors: "2024 Asif Gangat United Team MVP; 2025 Seniors MVP and Golden Boot",
     achievements: [
-      "Led the 2025 Seniors with 9 regular-season goals.",
-      "Won back-to-back Seniors MVP awards in 2024 and 2025.",
+      "Led the 2025 Seniors with 8 regular-season goals and scored once in the playoffs.",
+      "Was named Asif Gangat United Team MVP in 2024 and Seniors MVP in 2025.",
       "Won the 2025 Seniors Golden Boot after another outstanding scoring season.",
-      "Retired at 17 and left a benchmark that Muzamil Kharooti and Mudassir later chased.",
+      "Left a benchmark that Muzamil Kharooti and Mudassir later chased.",
     ],
     impact: "Hafizullah gave the league its first true scoring benchmark. Even after retirement, his record shaped the conversation around every elite LSL scorer that followed.",
   },
@@ -37,9 +37,9 @@ const LEGACY_HOF_CANDIDATE_NOTES = [
     accent: "green",
     teams: "Refuel Juicery Kickers / Umer Memon FC / EM Haulers FC",
     titles: 2,
-    honors: "2024 Seniors Golden Boot; 2025 and 2026 Seniors champion",
+    honors: "2024 Seniors MVP and Golden Boot; 2025 and 2026 Seniors champion",
     achievements: [
-      "Won the 2024 Seniors Golden Boot with Refuel Juicery Kickers.",
+      "Won the 2024 Seniors MVP and Golden Boot with Refuel Juicery Kickers.",
       "Won back-to-back Seniors championships with Umer Memon FC in 2025 and EM Haulers FC in 2026.",
       "Scored in every round of EM's 2026 playoff run, including the Championship Final.",
       "Finished with 24 career goals across three seasons and 24 games played.",
@@ -55,7 +55,7 @@ const LEGACY_HOF_CANDIDATE_NOTES = [
     accent: "gold",
     teams: "Islamic Bookstore Runners / Leeward Lions",
     titles: 0,
-    honors: "2026 Seniors Golden Boot; 2026 regular-season champion",
+    honors: "2026 Seniors MVP and Golden Boot; 2026 regular-season champion",
     achievements: [
       "Scored 16 regular-season goals in 2026, the best single-season Seniors total on record.",
       "Set the Seniors single-game record with five goals against Memon Mavericks.",
@@ -73,7 +73,7 @@ const LEGACY_HOF_CANDIDATE_NOTES = [
     accent: "green",
     teams: "EM Haulers FC",
     titles: 1,
-    honors: "2026 Seniors MVP; 2026 LSL champion",
+    honors: "2026 EM Haulers FC Team MVP; 2026 LSL champion",
     achievements: [
       "Scored 13 regular-season goals and finished second in the 2026 Seniors scoring race.",
       "Scored four playoff goals, including goals in every playoff round.",
@@ -318,7 +318,7 @@ function renderTrophyRoom(allData) {
         <div>
           <span class="eyebrow">The Trophy Room</span>
           <h2>Championship Gallery</h2>
-          <p>Each championship season gets its own place in the LSL archive. Trophy photos are coming soon.</p>
+          <p>Each championship season gets its own place in the LSL archive.</p>
         </div>
       </div>
       <div class="hof-trophy-grid">

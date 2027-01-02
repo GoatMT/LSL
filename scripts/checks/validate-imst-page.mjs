@@ -94,9 +94,7 @@ assert.match(root.innerHTML, /Quarter-Finals/);
 assert.match(root.innerHTML, /Semi-Finals/);
 assert.match(root.innerHTML, /Championship Final/);
 
-await selectYear("2024");
-assert.match(root.innerHTML, /No 2024 Tournament Results/);
-assert.match(root.innerHTML, /did not start until 2025/i);
-assert.doesNotMatch(root.innerHTML, /Champion: Hifz City/);
-
-console.log("Inter-Madrasah page renders 2024, 2025, and 2026 bracket/schedule states correctly.");
+assert.equal((root.innerHTML.match(/Championship Final/g) || []).length, 1);
+assert.match(root.innerHTML, /5:50-6:20 PM/);
+assert.doesNotMatch(root.innerHTML, /value="2024"/);
+console.log("Inter-Madrasah bracket and schedule checks passed for the two recorded tournaments.");

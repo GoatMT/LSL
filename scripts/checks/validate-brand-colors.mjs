@@ -54,7 +54,7 @@ assert.match(redesign, /body:not\(\.imt-blue-page\) \.controls\s*\{[\s\S]*?borde
 assert.match(redesign, /standings-table tbody tr\s*\{[\s\S]*?grid-template-columns:\s*repeat\(4, minmax\(0, 1fr\)\)/);
 assert.match(redesign, /standings-table \.standings-team-cell\s*\{[\s\S]*?grid-column:\s*2 \/ -1/);
 assert.match(redesign, /standings-table td\.standings-stat-cell::before\s*\{[\s\S]*?content:\s*attr\(data-label\)/);
-assert.match(redesign, /nav-links\s*\{[\s\S]*grid-template-columns:\s*repeat\(7,\s*minmax\(0,\s*1fr\)\)/);
+assert.match(redesign, /nav-links\s*\{[\s\S]*grid-template-columns:\s*repeat\(8,\s*minmax\(0,\s*1fr\)\)/);
 assert.match(redesign, /records-filter-bar\s*\{[\s\S]*grid-template-columns/);
 assert.match(redesign, /@media \(max-width: 1180px\)/);
 assert.match(redesign, /@media \(max-width: 760px\)/);

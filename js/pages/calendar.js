@@ -1,10 +1,10 @@
-import { setupLayout } from "../core/layout.js?v=202701011652";
-import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701011652";
-import { matchToCalendarEvent, parseCalendarDateKey, renderCalendarDownloadButton } from "../features/calendarLinks.js?v=202701011652";
-import { EXPECTED_LEAGUE_DATES } from "../core/seasonDates.js?v=202701011652";
-import { scheduleMatches } from "../models/tournamentData.js?v=202701011652";
-import { getMatchTeams, regularSeasonGameLabel } from "../core/leagueEngine.js?v=202701011652";
-import { escapeHTML, formatDate, matchesPageHref, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011652";
+import { setupLayout } from "../core/layout.js?v=202701020217";
+import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701020217";
+import { matchToCalendarEvent, parseCalendarDateKey, renderCalendarDownloadButton } from "../features/calendarLinks.js?v=202701020217";
+import { EXPECTED_LEAGUE_DATES } from "../core/seasonDates.js?v=202701020217";
+import { scheduleMatches } from "../models/tournamentData.js?v=202701020217";
+import { getMatchTeams, regularSeasonGameLabel } from "../core/leagueEngine.js?v=202701020217";
+import { escapeHTML, formatDate, matchesPageHref, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020217";
 
 setupLayout("calendar.html");
 
@@ -190,7 +190,7 @@ function render(focusSelector = "") {
     date.setDate(start.getDate() + index);
     const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
     const count = eventDays.get(key) || 0;
-    days.push(`<button type="button" class="calendar-day${date.getMonth() !== month ? " is-outside" : ""}${selectedDate === key ? " is-selected" : ""}${key === todayKey ? " is-today" : ""}${count ? " has-events" : ""}" data-calendar-day="${key}" aria-controls="calendar-selected-events" aria-label="${escapeHTML(formatDate(key))}${key === todayKey ? ", today" : ""}${count ? `, ${count} ${count === 1 ? "event" : "events"}` : ""}" aria-pressed="${selectedDate === key}"><span>${date.getDate()}</span>${count ? `<small>${count} ${count === 1 ? "event" : "events"}</small>` : ""}</button>`);
+    days.push(`<button type="button" class="calendar-day${date.getMonth() !== month ? " is-outside" : ""}${selectedDate === key ? " is-selected" : ""}${key === todayKey ? " is-today" : ""}${count ? " has-events" : ""}" data-calendar-day="${key}" aria-controls="calendar-selected-events" aria-label="${escapeHTML(formatDate(key))}${key === todayKey ? ", today" : ""}${count ? `, ${count} ${count === 1 ? "event" : "events"}` : ""}" aria-pressed="${selectedDate === key}"><span>${date.getDate()}</span>${count ? `<small>${count}<span> ${count === 1 ? "event" : "events"}</span></small>` : ""}</button>`);
   }
   const dayEvents = selectedDate ? events.filter((event) => event.dateKey === selectedDate) : monthEvents;
   const download = renderCalendarDownloadButton(events, `lsl-calendar-${filters.year.toLowerCase()}-${filters.division.toLowerCase()}.ics`, "Download filtered calendar (.ics)");
@@ -214,7 +214,7 @@ function render(focusSelector = "") {
       </div>
     </section>
     <section class="section-panel calendar-events-panel" id="calendar-selected-events" aria-live="polite"><div class="section-head compact-head"><div><span class="eyebrow">${selectedDate ? "Selected Day" : "This Month"}</span><h2 id="calendar-selected-day-title" tabindex="-1">${selectedDate ? escapeHTML(formatDate(selectedDate)) : "Events"}</h2><p>${dayEvents.length} published ${dayEvents.length === 1 ? "event" : "events"}</p></div>${selectedDate ? `<button type="button" class="button secondary" data-calendar-clear-day>Show Month</button>` : ""}</div>${eventRows(dayEvents)}</section>
-    <p class="source-note">Downloads include dated fixtures, activities, and expected planning events. Past season ranges remain source notes, not invented calendar events. The calendar does not infer kickoff times or unpublished fixtures.</p>
+    <p class="source-note">2027 dates are tentative. Downloads include dated events only.</p>
     ${renderSeasonDateNotes()}
   `;
 

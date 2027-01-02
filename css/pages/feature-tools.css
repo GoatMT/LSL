@@ -536,6 +536,39 @@ body:not(.imt-blue-page) .match-summary-status {
   }
 }
 
+/* Date buttons keep the full event count in their accessible name. */
+body:not(.imt-blue-page) .calendar-panel { container-type: inline-size; }
+
+@container (max-width: 545px) {
+  body:not(.imt-blue-page) .calendar-grid { gap: 3px; }
+  body:not(.imt-blue-page) .calendar-weekday {
+    padding-inline: 0;
+    white-space: nowrap;
+    font-size: 0.72rem;
+  }
+  body:not(.imt-blue-page) .calendar-day {
+    justify-items: center;
+    align-content: start;
+    padding: 6px 0;
+    min-height: 52px;
+    gap: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+  body:not(.imt-blue-page) .calendar-day.has-events > span::after { display: none; }
+  body:not(.imt-blue-page) .calendar-day small {
+    display: grid;
+    place-items: center;
+    min-width: 20px;
+    padding: 2px 3px;
+    color: var(--ls-gold);
+    background: var(--ls-gold-wash);
+    border-radius: 5px;
+    font-weight: 800;
+    font-size: 0.68rem;
+  }
+  body:not(.imt-blue-page) .calendar-day small span { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   body:not(.imt-blue-page) .comparison-bar span,
   body:not(.imt-blue-page) .calendar-day {

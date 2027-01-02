@@ -1,10 +1,9 @@
-import { findOnThisWeekHighlight, renderOnThisWeekCallout } from "../models/onThisWeek.js?v=202701011652";
+import { findOnThisWeekHighlight, renderOnThisWeekCallout } from "../models/onThisWeek.js?v=202701020217";
 
 export function renderHomeOnThisWeek(allData = []) {
   const highlight = findOnThisWeekHighlight(allData);
-  const content = highlight
-    ? renderOnThisWeekCallout(highlight)
-    : `<p class="home-on-this-week-empty">No completed LSL match from this calendar week is in the archive yet.</p>`;
+  if (!highlight) return "";
+  const content = renderOnThisWeekCallout(highlight);
 
   return `
     <section class="section-panel home-on-this-week" aria-labelledby="home-on-this-week-title">

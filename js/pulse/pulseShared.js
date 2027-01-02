@@ -1,10 +1,22 @@
 // Shared by the Pulse feed (lslPulse.js) and the account page (pulseUser.js):
 // league posts, photo handling, and the markup for posts and comments.
 
-import { escapeHTML } from "../core/utils.js?v=202701011652";
-import { usernameKey } from "./pulseAccounts.js?v=202701011652";
+import { escapeHTML } from "../core/utils.js?v=202701020217";
+import { usernameKey } from "./pulseAccounts.js?v=202701020217";
 
 export const OFFICIAL_BASE_POSTS = [
+  {
+    id: "lsl-2027-planning-dates", type: "league", author: "LSL Official",
+    badge: "Season update", date: "January 2, 2027", source: "LSL Pulse",
+    title: "2027 dates to watch",
+    body: "Combine Day is planned for May 24 and the first Saturday of league play for June 5. Both dates are tentative. Sign-up details will follow.",
+  },
+  {
+    id: "lsl-2026-season-recap", type: "league", author: "LSL Official",
+    badge: "League News", date: "January 2, 2027", source: "LSL Pulse",
+    title: "Two trophies, two champions",
+    body: "Leeward Lions finished first on goal difference after three teams tied on 16 points. EM Haulers FC then won the Cup with a 2-1 extra-time victory against Leeward.",
+  },
   {
     id: "lantern-rush-2-coming-soon",
     type: "league",

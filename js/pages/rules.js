@@ -1,6 +1,6 @@
-import { loadJSON } from "../core/dataLoader.js?v=202701011652";
-import { setupLayout } from "../core/layout.js?v=202701011652";
-import { emptyPage, escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011652";
+import { loadJSON } from "../core/dataLoader.js?v=202701020217";
+import { setupLayout } from "../core/layout.js?v=202701020217";
+import { emptyPage, escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020217";
 
 setupLayout("rules.html");
 setDocumentTitle("Rules");
@@ -123,24 +123,6 @@ function renderPhases(rules) {
   }).join("");
 }
 
-function renderSuspensions(data) {
-  const items = list(data.suspensions);
-  return `
-    <section class="rulebook-suspensions" aria-labelledby="suspensions-title">
-      <div>
-        <h2 id="suspensions-title">Suspensions</h2>
-        <p>${escapeHTML(items.length ? data.suspensionsNote || "" : "No player suspensions are posted right now.")}</p>
-      </div>
-      ${items.map((item) => `
-        <article>
-          <h3>${item.playerId ? `<a href="./player.html?id=${encodeURIComponent(item.playerId)}">${escapeHTML(item.title)}</a>` : escapeHTML(item.title)}</h3>
-          <strong>${escapeHTML(item.status || "Suspension")}</strong>
-          ${list(item.body).map((line) => `<p>${escapeHTML(line)}</p>`).join("")}
-        </article>`).join("")}
-    </section>
-  `;
-}
-
 function showFor(reader) {
   root.querySelectorAll("[data-rules-for]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.rulesFor === reader)));
   root.querySelectorAll(".rulebook-rule").forEach((rule) => {
@@ -184,7 +166,6 @@ async function init() {
       ${renderShortVersion(list(data.summary))}
       ${renderReaders(rules)}
       <div class="rulebook-day">${renderPhases(rules)}</div>
-      ${renderSuspensions(data)}
     `;
     hydrate(data);
   } catch (error) {

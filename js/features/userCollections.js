@@ -1,4 +1,4 @@
-import { escapeHTML } from "../core/utils.js?v=202701011652";
+import { escapeHTML } from "../core/utils.js?v=202701020217";
 
 const STORAGE_KEY = "lsl-user-collections-v1";
 const MAX_RECENT = 12;

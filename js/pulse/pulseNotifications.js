@@ -1,5 +1,5 @@
-import { firebaseConfigured, firebaseService } from "./firebaseClient.js?v=202701011652";
-import { FIREBASE_VAPID_KEY } from "./firebaseConfig.js?v=202701011652";
+import { firebaseConfigured, firebaseService } from "./firebaseClient.js?v=202701020217";
+import { FIREBASE_VAPID_KEY } from "./firebaseConfig.js?v=202701020217";
 
 // Turns push notifications on or off for this browser.
 //

@@ -37,10 +37,8 @@ assert.match(config, /label: "Flemingdon Live", href: "live-audio\.html", group:
 assert.match(navbar, /const secondary = NAV_LINKS\.filter\(\(link\) => !MAIN_NAV_HREFS\.has\(link\.href\)\)/);
 assert.match(navbar, /\$\{secondary[\s\S]*?nav-dropdown-menu/);
 assert.match(navbar, /window\.matchMedia\?\.\("\(max-width: 1040px\)"\)\?\.matches \?\? window\.innerWidth <= 1040/);
-assert.match(main, /initGlobalAudioDock\(\)/);
-assert.match(main, /liveAudioDock\.js\?v=[\w.-]+/);
-assert.match(tournament, /liveAudioDock\.js\?v=[\w.-]+/);
-assert.match(tournament, /initGlobalAudioDock\(\)/);
+assert.doesNotMatch(main, /initGlobalAudioDock|liveAudioDock\.js/);
+assert.doesNotMatch(tournament, /initGlobalAudioDock|liveAudioDock\.js/);
 assert.match(worker, /lsl-cache-v\d+/);
 assert.match(worker, /\.\/live-audio\.html/);
 assert.match(worker, /\.\/css\/base\/site-redesign\.css\?v=[\w.-]+/);
@@ -81,10 +79,10 @@ for (const pageName of rootPages) {
       }
     }
   }
-  assert.equal(loadsDock, true, `${pageName} should load the shared LOK Live Audio dock`);
+  assert.equal(loadsDock, false, `${pageName} should not load the shared LOK Live Audio dock`);
   dockCoveredPages += 1;
 }
-assert.ok(dockCoveredPages >= 44, `Expected the dock on every non-IMST LSL page; found ${dockCoveredPages}`);
+assert.ok(dockCoveredPages >= 44, `Expected to check every public page; found ${dockCoveredPages}`);
 
 const makeElement = (tagName) => ({
   tagName,
@@ -193,4 +191,4 @@ assert.equal(body.children.some((item) => item.dataset.globalLiveAudio !== undef
 assert.equal(bodyClasses.has("has-lsl-audio-dock"), false, "mobile leaves no bottom spacer class");
 assert.equal(bodyClasses.has("lsl-audio-expanded"), false, "mobile clears expanded footer spacing");
 
-console.log(`Live audio checks passed: ${dockCoveredPages} pages load the shared dock, Flemingdon Live is in More, footer clearance follows dock state, mobile unload/removal works, and cache/reduced-motion checks pass.`);
+console.log(`Live audio checks passed: ${dockCoveredPages} pages without the shared dock, Flemingdon Live is in More, footer clearance follows dock state, mobile unload/removal works, and cache/reduced-motion checks pass.`);

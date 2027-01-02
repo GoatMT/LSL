@@ -1,12 +1,34 @@
 {
   "articles": [
     {
+      "id": "2027-season-planning",
+      "category": "League News",
+      "storyLabel": "Looking ahead",
+      "isLatest": true,
+      "headline": "LSL looks ahead to 2027 after a three-way tie at the top",
+      "subtitle": "May 24 is the expected Combine Day, with the first Saturday of league play planned for June 5.",
+      "date": "January 2, 2027",
+      "author": "LSL News Desk",
+      "thumbnail": "./media/2026/2026-asset-067.jpg",
+      "heroImage": "./media/2026/2026-asset-067.jpg",
+      "caption": "EM Haulers FC and Leeward Lions in the 2026 championship final.",
+      "tags": [
+        "2027",
+        "Combine Day"
+      ],
+      "body": [
+        "Leeward Lions, EM Haulers FC and Sharp Strikers each finished the 2026 regular season on 16 points. With five wins apiece, goal difference settled the order: +18, +12 and +11.",
+        "The two leaders met again in the final. Haroon Ahmadi scored in extra time to give EM Haulers FC a 2-1 win over Leeward Lions.",
+        "The next dates to watch are May 24 for Combine Day and June 5 for the opening Saturday. Both dates are tentative. Registration fees, eligible ages and the deadline have not been announced."
+      ]
+    },
+    {
       "id": "abdul-ghiyas-solyman-championship-flex-2026",
       "category": "Player Spotlight",
       "storyLabel": "Achievement Flex",
       "isDeveloping": false,
       "reportStatus": "Official",
-      "isLatest": true,
+      "isLatest": false,
       "headline": "Abdul Ghiyas Solyman Has a Championship Medal and Golden Boot Confidence",
       "subtitle": "The medal is real, the flex is loud, and the 23-game stat line is asking for a little more evidence.",
       "date": "September 26, 2026",
@@ -168,7 +190,7 @@
         "THE 2010 CLASS",
         "Ishaaq Ali, Uthman Manjra, Mohammad Ibrahim, and Taaha Nakhuda are all 15 until their November birthdays. Their stories are not limited to 2026: the group has already moved through different clubs, divisions of responsibility, awards, championship moments, and playoff pressure across several LSL seasons.",
         "ISHAAQ ALI: LEADERSHIP AND FLEXIBILITY",
-        "Ishaaq Ali's LSL career has been defined by adaptability. He first appeared in the senior record through Umer Memon F.C.'s 2025 championship-winning group, then became part of Refuel Rovers' 2026 setup as a defender and leader. His career impact is not captured by goals alone: in Week 1 of 2026 he was forced into goal, handled an emergency role, and later returned to defense before scoring in Refuel's Week 3 win.",
+        "Ishaaq Ali's LSL career has been defined by adaptability. He first appeared in the senior record through Umer Memon FC's 2025 championship-winning group, then became part of Refuel Rovers' 2026 setup as a defender and leader. His career impact is not captured by goals alone: in Week 1 of 2026 he was forced into goal, handled an emergency role, and later returned to defense before scoring in Refuel's Week 3 win.",
         "Across his career, Ishaaq has represented the kind of player coaches trust when a match stops going according to plan. He brings championship experience, defensive responsibility, and the flexibility to protect a team in more than one position. If he eventually steps away, Refuel would be losing a leader and the league would be losing one of its most useful problem-solvers.",
         "UTHMAN MANJRA: RAWAHA'S BIG-MOMENT SCORER",
         "Uthman Manjra's career has developed from a 2025 season with Amax Optical Kickers into a bigger attacking role with Rawaha Royals in 2026. He scored one regular-season goal in 2025, then broke through with six in 2026, earned Rawaha's 2026 Team MVP award, converted the penalty that started the Week 2 comeback against Memon Mavericks, and produced a hat trick in the Week 7 win over Gangat Warriors.",
@@ -333,13 +355,13 @@
         "For EM, the extra-time final completed a perfect 3-0 playoff record. They scored eight goals across the bracket and allowed only three. Their path included a 4-1 quarterfinal, a 2-1 semifinal against another 16-point team, and a 2-1 extra-time final against the regular-season champion.",
         "THE CHAMPIONSHIP PARTNERSHIP",
         "Haroon Ahmadi scored in every playoff round. He scored twice against Gangat, once against Sharp, and once in the final for four playoff goals. Muzamil Kharooti matched that four-goal total by scoring twice in the quarterfinal, once in the semifinal, and once in the final. Together they scored all eight of EM's playoff goals.",
-        "That balance made EM difficult to stop. Opponents could not focus on only one scorer, and both players delivered in every round. Haroon's extra-time championship winner completed an MVP season, while Muzamil added another title to his LSL career after helping Umer Memon F.C. win in 2025.",
+        "That balance made EM difficult to stop. Opponents could not focus on only one scorer, and both players delivered in every round. Haroon's extra-time winner secured the championship for EM Haulers FC, while Muzamil added another title to his LSL career after helping Umer Memon FC win in 2025.",
         "MUDASSIR'S PLAYOFF RUN",
         "Mudassir remained the central figure for Leeward. He scored the only goal in the quarterfinal, added two in the semifinal, and scored in the Championship Final. His four playoff goals tied Haroon and Muzamil for the postseason lead and gave him 20 goals across the complete 2026 LSL season.",
         "THE UPSETS AND CLOSE CALLS",
         "Two quarterfinals were decided by a single goal, another required penalties, and only EM won its opening match by more than one. Refuel's win over Rawaha was the bracket's clearest seed upset. Sharp's shootout victory showed that regular-season separation could disappear in one playoff match. Leeward and EM then restored the top of the bracket by reaching the final.",
         "WHAT THE TITLE MEANS",
-        "EM Haulers FC became the third different LSL Seniors champion in three seasons, following Shifa Pharmacy F.C. in 2024 and Umer Memon F.C. in 2025. EM did it after finishing second in a three-team tie for first-place points, then beating the third seed and first seed in consecutive rounds.",
+        "EM Haulers FC became the third different LSL Seniors champion in three seasons, following Shifa Pharmacy F.C. in 2024 and Umer Memon FC in 2025. EM did it after finishing second in a three-team tie for first-place points, then beating the third seed and first seed in consecutive rounds.",
         "The 2026 playoffs ultimately belonged to a team that improved as the stakes rose. EM had explosive regular-season wins, but the championship required something different: three controlled performances, one-goal wins in the semifinal and final, and goals from the same two leaders in every round. When Finals Day ended, EM Haulers FC had survived all three tests and earned the 2026 LSL Cup."
       ]
     },
@@ -351,7 +373,7 @@
       "reportStatus": "Official",
       "isLatest": true,
       "headline": "The Championship Formula: What the 2024, 2025, and 2026 LSL Winners All Share",
-      "subtitle": "Shifa Pharmacy F.C., Umer Memon F.C., and EM Haulers FC took different roads to the cup, but their title runs were built on the same championship habits.",
+      "subtitle": "Shifa Pharmacy F.C., Umer Memon FC, and EM Haulers FC took different roads to the cup, but their title runs were built on the same championship habits.",
       "date": "September 6, 2026",
       "time": "Championship history feature",
       "author": "LSL News Desk",
@@ -364,7 +386,7 @@
         "2025",
         "2026",
         "Shifa Pharmacy F.C.",
-        "Umer Memon F.C.",
+        "Umer Memon FC",
         "EM Haulers FC",
         "LSL History"
       ],
@@ -381,10 +403,10 @@
       "caption": "Three seasons, three different LSL Seniors champions, and three unbeaten playoff runs.",
       "related": null,
       "body": [
-        "The first three completed LSL Seniors seasons produced three different champions. Shifa Pharmacy F.C. won in 2024, Umer Memon F.C. won in 2025, and EM Haulers FC won in 2026. The teams had different rosters, different coaches, different regular-season records, and different paths through the bracket. Yet the shape of all three championship runs reveals a clear LSL formula.",
+        "The first three completed LSL Seniors seasons produced three different champions. Shifa Pharmacy F.C. won in 2024, Umer Memon FC won in 2025, and EM Haulers FC won in 2026. The teams had different rosters, different coaches, different regular-season records, and different paths through the bracket. Yet the shape of all three championship runs reveals a clear LSL formula.",
         "THE THREE CHAMPIONS",
         "Shifa Pharmacy F.C. entered the 2024 playoffs as the second-place regular-season team. Coach Aadil's side had gone 3-1-1 for 10 points, scoring 12 goals and allowing 7. The top-two bye sent Shifa directly to the semifinals, where they beat Jogiat Palace 5-3. In the final, Shifa delivered the most decisive championship result in league history by shutting out first-place Refuel Juicery Kickers 3-0.",
-        "Umer Memon F.C. entered the 2025 playoffs from fourth place after a 1-2-2 regular season worth 5 points. Their path was the longest of the first two champions. Umer beat Amax Optical Kickers 3-0 in the quarterfinal, then held first-place Asif Gangat United to a 1-1 draw before winning the semifinal shootout 3-2. In the final, Umer beat Refuel Juicery Athletic 2-1 to complete one of the strongest underdog runs in LSL history.",
+        "Umer Memon FC entered the 2025 playoffs from fourth place after a 1-2-2 regular season worth 5 points. Their path was the longest of the first two champions. Umer beat Amax Optical Kickers 3-0 in the quarterfinal, then held first-place Asif Gangat United to a 1-1 draw before winning the semifinal shootout 3-2. In the final, Umer beat Refuel Juicery Athletic 2-1 to complete one of the strongest underdog runs in LSL history.",
         "EM Haulers FC entered the 2026 playoffs as the second seed after finishing 5-1-1 with 16 points. They were level with Leeward Lions and Sharp Strikers in points and wins, but goal difference placed them second. EM beat Gangat Warriors 4-1, Sharp Strikers 2-1, and Leeward Lions 2-1 after extra time to win the cup. Haroon Ahmadi and Muzamil Kharooti scored in every round and combined for all eight EM playoff goals.",
         "1. NONE OF THEM WON THE REGULAR-SEASON TITLE",
         "The most striking connection is that none of the three playoff champions finished first in the regular season. Refuel Juicery Kickers were the 2024 regular-season winners. Asif Gangat United finished first in 2025. Leeward Lions won the 2026 regular-season title. Each of those teams entered the playoffs with the strongest regular-season position, but a different team lifted the cup.",
@@ -402,7 +424,7 @@
         "Penalty shootouts have played an important part in LSL playoff history, but no Championship Final has been decided by one. Shifa and Umer won in regulation, while EM stayed composed through extra time and found the winner during the final five minutes of play.",
         "Umer needed penalties to survive its semifinal, then answered with a 2-1 regulation win in the final. EM also won its semifinal 2-1 before Haroon Ahmadi broke a 1-1 tie late in extra time against Leeward. Shifa turned a 5-3 semifinal into a controlled 3-0 final. Each champion found a decisive finish without relying on a final shootout.",
         "6. CHAMPIONSHIP EXPERIENCE CARRIED INTO THE NEXT ERA",
-        "The championship teams were different, but the league's winning experience did not disappear. Muzamil Kharooti was part of Umer Memon F.C.'s 2025 championship and then scored in every round for EM Haulers FC during the 2026 title run. Uwais Bemat also moved from the 2025 Umer championship roster to the 2026 EM championship roster.",
+        "The championship teams were different, but the league's winning experience did not disappear. Muzamil Kharooti was part of Umer Memon FC's 2025 championship and then scored in every round for EM Haulers FC during the 2026 title run. Uwais Bemat also moved from the 2025 Umer championship roster to the 2026 EM championship roster.",
         "Tayyib Mohammed connected the first and third champions, appearing with Shifa Pharmacy F.C. in 2024 and later scoring for EM during the 2026 regular season before their title run. Those links show how championship habits moved through the league even while the cup changed teams.",
         "7. EACH TEAM HAD A DIFFERENT KIND OF LEADERSHIP",
         "Coach Aadil guided Shifa through the pressure of being the second seed and into a dominant final. Coach Abdul Hakeem led Umer through the lowest regular-season position of any LSL champion and a semifinal shootout. Coach Asim managed an explosive EM roster through a one-day, three-round playoff schedule.",
@@ -413,7 +435,7 @@
         "Shifa remain the standard for a dominant final. Their 3-0 win is the largest championship-final victory and the only final clean sheet. Umer remain the standard for an underdog run. No other champion has climbed from fourth place, won a quarterfinal, survived a semifinal shootout against the first seed, and then taken the cup. EM remain the standard for a complete one-day bracket run, winning three rounds through the combined scoring of Haroon and Muzamil.",
         "THE LSL CHAMPIONSHIP FORMULA",
         "Three seasons have produced a clear pattern. Finish high enough to enter with belief, but do not depend on the regular-season table. Beat an elite opponent directly. Stay alive in every kind of match. Defend the final better than at any other point in the season. Find the decisive goal before a shootout becomes necessary. Lean on players and coaches who remain calm when the format becomes unforgiving.",
-        "Shifa Pharmacy F.C., Umer Memon F.C., and EM Haulers FC did not win the same way, but they all met those demands. That is what the first three LSL Seniors champions share, and it is now the standard every future title contender must overcome."
+        "Shifa Pharmacy F.C., Umer Memon FC, and EM Haulers FC did not win the same way, but they all met those demands. That is what the first three LSL Seniors champions share, and it is now the standard every future title contender must overcome."
       ]
     },
     {
@@ -517,7 +539,7 @@
         "PLAYOFFS",
         "Where EM separated themselves from the pack was August 8. They beat Gangat Warriors 4-1 in the quarterfinal, held off a Sharp Strikers side that had just survived a penalty shootout 2-1 in the semifinal, and closed it out with a 2-1 extra-time win over #1 seed Leeward Lions in the Championship Final. Three playoff games, three wins, never allowing more than two goals in any of them.",
         "COMBINED RECORD",
-        "Add the regular season and playoffs together and EM Haulers FC finish 2026 at 8-1-1 in 10 games. Haroon Ahmadi and Muzamil Kharooti were the constants throughout, combining for goals in the quarterfinal, the semifinal, and the final alike, with Haroon named the league's regular-season MVP and Muzamil closing his own career-goals race in the same run.",
+        "Add the regular season and playoffs together and EM Haulers FC finish 2026 at 8-1-1 in 10 games. Haroon Ahmadi and Muzamil Kharooti were the constants throughout, combining for goals in the quarterfinal, the semifinal, and the final alike. Haroon earned EM Haulers FC's Team MVP award, while Mudassir of Leeward Lions won the Seniors MVP and Golden Boot.",
         "WHERE THEY RANK",
         "That 8-1-1 combined record is the best of any team-season on record in LSL history, out of 20 tracked Seniors team-seasons across 2024, 2025, and 2026. It's also, unsurprisingly, the best record of any team in the league this season, ahead of Leeward Lions' 7-1-2 and Sharp Strikers' 6-1-2. A team that finished 3rd on goal difference in its own regular-season table ended the year with the best combined season anyone has put together in LSL's three-year history."
       ]
@@ -864,7 +886,7 @@
         "Adding playoff goals to regular-season totals for the first time this season changes the picture at the very top. Muzamil Kharooti finishes with 24 career goals across 24 games played over three seasons (2024, 2025, and 2026). Mudassir finishes with 23 career goals across just 15 games played over two seasons (2025 and 2026). Hafizullah, the retired Asif Gangat United star both of them chased, finished his career with 14 goals across 13 games before stepping away in 2025.",
         "That's a one-goal race at the top of LSL history, and it only got that close because of what happened on August 8. Muzamil scored in Quarterfinal 2, Semifinal 1, and the Championship Final, four playoff goals in three games, pulling his season total from 7 regular-season goals to 11 goals in all competitions and vaulting him past Mudassir's career mark by a single goal.",
         "THE CASE FOR MUZAMIL KHAROOTI",
-        "Muzamil has been doing this since LSL's very first season. His 3-goal debut in a 2024 Week 1 win started a run that's now spanned three different years, two different franchises' worth of continuity (Refuel Juicery Kickers in 2024, Umer Memon F.C. in 2025, EM Haulers FC in 2026), and 24 career goals, the most anyone has scored in league history. He set the single-season regular-season record at 8 goals in 2024, a mark that stood as the standard for two full years before this season's scoring explosion buried it. He's the only player in LSL history to win a championship with two different teams, lifting the title with Umer Memon F.C. in 2025 as team captain and again with EM Haulers FC in 2026. Longevity, volume, and now championships with two different rosters: that's the case for Muzamil as the greatest player LSL has produced.",
+        "Muzamil has been doing this since LSL's very first season. His 3-goal debut in a 2024 Week 1 win started a run that's now spanned three different years, two different franchises' worth of continuity (Refuel Juicery Kickers in 2024, Umer Memon FC in 2025, EM Haulers FC in 2026), and 24 career goals, the most anyone has scored in league history. He set the single-season regular-season record at 8 goals in 2024, a mark that stood as the standard for two full years before this season's scoring explosion buried it. He's the only player in LSL history to win a championship with two different teams, lifting the title with Umer Memon FC in 2025 as team captain and again with EM Haulers FC in 2026. Longevity, volume, and now championships with two different rosters: that's the case for Muzamil as the greatest player LSL has produced.",
         "THE CASE FOR MUDASSIR",
         "Mudassir's case isn't about being around the longest. It's about what he did in less time than anyone else needed. He arrived in LSL in 2025 with a modest 3 goals in 5 games, gave no hint of what was coming, and then produced 20 goals in his very next season, the 2026 regular season and playoffs combined. His 16 regular-season goals in 2026 alone doubled the old single-season record. His 5-goal game against Memon Mavericks in Week 4 is the new single-game scoring record. And his career scoring rate, 23 goals in only 15 games played, works out to roughly 1.53 goals per game, well ahead of Muzamil's 1.00. If the question is who is the more dangerous scorer on a given Saturday, the numbers say Mudassir, clearly and by a wide margin.",
         "WHERE HAFIZULLAH FITS",
@@ -1198,22 +1220,22 @@
         }
       ],
       "body": [
-        "UPDATE, AUGUST 8: EM Haulers FC won the 2026 LSL Championship, which means the back-to-back case laid out below for Muzamil Kharooti and Uwais Bemat is now real. Both won the 2025 Seniors title with Umer Memon F.C. and have now won again with EM Haulers FC in 2026, making them the first confirmed back-to-back Seniors champions in LSL history. The rest of this piece is the original pre-tournament breakdown.",
-        "Only one LSL Cup is on the line on August 8, but for a handful of players across the bracket, a win with their current team would mean something more than a first title. Cross-referencing every 2026 Seniors roster against the 2024 champion (Shifa Pharmacy F.C.) and the 2025 champions (Umer Memon F.C. in the Seniors, Dhahabiya Strikers in the Juniors) turns up ten players spread across five of the eight quarterfinal teams who already have a championship on their resume.",
-        "Two are true back-to-back cases, on the roster of the reigning champions themselves: Gangat Warriors are coached by Abdul Hakeem \"Ya Salaam,\" who won the 2025 title with Umer Memon F.C., but no player from that title roster followed him to Gangat. The closer back-to-back threats are actually scattered across the rest of the bracket, on rosters that faced Gangat's former teammates in trades and transfers over the last year.",
+        "UPDATE, AUGUST 8: EM Haulers FC won the 2026 LSL Championship, which means the back-to-back case laid out below for Muzamil Kharooti and Uwais Bemat is now real. Both won the 2025 Seniors title with Umer Memon FC and have now won again with EM Haulers FC in 2026, making them the first confirmed back-to-back Seniors champions in LSL history. The rest of this piece is the original pre-tournament breakdown.",
+        "Only one LSL Cup is on the line on August 8, but for a handful of players across the bracket, a win with their current team would mean something more than a first title. Cross-referencing every 2026 Seniors roster against the 2024 champion (Shifa Pharmacy F.C.) and the 2025 champions (Umer Memon FC in the Seniors, Dhahabiya Strikers in the Juniors) turns up ten players spread across five of the eight quarterfinal teams who already have a championship on their resume.",
+        "Two are true back-to-back cases, on the roster of the reigning champions themselves: Gangat Warriors are coached by Abdul Hakeem \"Ya Salaam,\" who won the 2025 title with Umer Memon FC, but no player from that title roster followed him to Gangat. The closer back-to-back threats are actually scattered across the rest of the bracket, on rosters that faced Gangat's former teammates in trades and transfers over the last year.",
         "REFUEL ROVERS (vs Rawaha Royals)",
-        "• Yousaf Hosseinzada, Ishaaq Ali, and Azizullah all won the 2025 Seniors title with Umer Memon F.C. — a Refuel Rovers win would make it back-to-back for all three.",
+        "• Yousaf Hosseinzada, Ishaaq Ali, and Azizullah all won the 2025 Seniors title with Umer Memon FC — a Refuel Rovers win would make it back-to-back for all three.",
         "• Abdul Ghiyas Solyman and Ayub Jan both won in 2024 with Shifa Pharmacy F.C. — a second title, but not consecutive.",
         "• Hasibullah Kharooti won the 2025 Juniors title with Dhahabiya Strikers, a different division's trophy but still a repeat if it counts.",
         "RAWAHA ROYALS (vs Refuel Rovers)",
-        "• Saad Khan won the 2025 Seniors title with Umer Memon F.C. and is one win from back-to-back.",
+        "• Saad Khan won the 2025 Seniors title with Umer Memon FC and is one win from back-to-back.",
         "• Tulha Ahmed won the 2024 title with Shifa Pharmacy F.C. and scored in that Grand Final — a second title, but not consecutive.",
         "EM HAULERS FC (vs Gangat Warriors)",
-        "• Muzamil Kharooti and Uwais Bemat both won the 2025 Seniors title with Umer Memon F.C. — Muzamil as team captain, no less — and both are back-to-back candidates.",
+        "• Muzamil Kharooti and Uwais Bemat both won the 2025 Seniors title with Umer Memon FC — Muzamil as team captain, no less — and both are back-to-back candidates.",
         "• Mohammed Wahedi won the 2025 Juniors title with Dhahabiya Strikers.",
         "• Tayyib Mohammed won in 2024 with Shifa Pharmacy F.C., a second title with a gap in between.",
         "LEEWARD LIONS (vs Memon Mavericks)",
-        "• Muhummud Teli won the 2025 Seniors title with Umer Memon F.C. and is a back-to-back candidate.",
+        "• Muhummud Teli won the 2025 Seniors title with Umer Memon FC and is a back-to-back candidate.",
         "• Ajmal Chakkari won the 2025 Juniors title with Dhahabiya Strikers.",
         "MEMON MAVERICKS (vs Leeward Lions)",
         "• Muhammad Affan won in 2024 with Shifa Pharmacy F.C., picked up on waivers this year — a second title with a gap in between.",
@@ -1223,9 +1245,9 @@
         "SHARP STRIKERS (vs Amax Visionaries)",
         "• No player on the roster has a prior LSL Cup win.",
         "AMAX VISIONARIES (vs Sharp Strikers)",
-        "• Adil Mubashir won the 2025 Seniors title with Umer Memon F.C. and is a back-to-back candidate.",
+        "• Adil Mubashir won the 2025 Seniors title with Umer Memon FC and is a back-to-back candidate.",
         "• Shafiullah won the 2025 Juniors title with Dhahabiya Strikers.",
-        "Put together, the 2025 Seniors champions from Umer Memon F.C. did not stay together long. Between trades and the offseason, that title-winning roster is now scattered across five different 2026 quarterfinal teams: Refuel Rovers, Rawaha Royals, EM Haulers FC, Leeward Lions, and Amax Visionaries all carry at least one player from that team. If any of those five wins on August 8, it produces a genuine back-to-back champion.",
+        "Put together, the 2025 Seniors champions from Umer Memon FC did not stay together long. Between trades and the offseason, that title-winning roster is now scattered across five different 2026 quarterfinal teams: Refuel Rovers, Rawaha Royals, EM Haulers FC, Leeward Lions, and Amax Visionaries all carry at least one player from that team. If any of those five wins on August 8, it produces a genuine back-to-back champion.",
         "A short note on the count: the 2025 Juniors title (Dhahabiya Strikers) is a different division's championship than the Seniors Cup being decided in this bracket, so those five names — Hasibullah Kharooti, Mohammed Wahedi, Ajmal Chakkari, Rafiullah, and Shafiullah — are flagged separately above rather than folded into the Seniors repeat-champion count.",
         "This is a historical cross-reference, not a prediction of who will actually win on August 8. It only identifies who would extend their championship history if their team comes through the bracket."
       ]
@@ -2402,7 +2424,7 @@
         "Haroon Ahmadi's first two games with EM Haulers FC have produced seven goals and two wins.",
         "After scoring four in the 9-4 opening victory over Amax Visionaries, Haroon scored all three EM goals in the 3-2 Week 2 win over Sharp Strikers.",
         "His Week 2 performance included a goal from kickoff and another run through the Sharp defense. He now leads the current 2026 senior scoring table by three goals.",
-        "The strongest single-season regular-season total listed by LSL is Ajmal Shakkari's 10 goals for Dhahabiya Strikers in the 2025 Juniors division. The Seniors League record is eight goals, shared by Muzamil Kharooti in 2024 and Hafizullah in 2025. The Seniors League is a different, tougher division, and Haroon is already only one goal away from the senior record and three goals away from Ajmal's Juniors mark after only two matches.",
+        "The strongest single-season regular-season total listed by LSL is Ajmal Chakkari's 10 goals for Dhahabiya Strikers in the 2025 Juniors division. The Seniors League record is eight goals, shared by Muzamil Kharooti in 2024 and Hafizullah in 2025. The Seniors League is a different, tougher division, and Haroon is already only one goal away from the senior record and three goals away from Ajmal's Juniors mark after only two matches.",
         "The pace will be difficult to maintain, but Haroon has turned the early Golden Boot race into one of the biggest stories of the season."
       ]
     },
@@ -2891,8 +2913,8 @@
         "His best season came in 2025, when he scored 9 goals in 7 total games and helped lead Asif Gangat United close to the finals. He was also mentioned as a Golden Boot race leader that season.",
         "In 2024, Hafizullah already showed signs of becoming a top player. He had 5 goals, 5 points, and 12 shots in 6 games, while also earning a Player of the Week mention.",
         "But the one thing missing from his career is a championship.",
-        "In 2025, Asif Gangat United was only one game away from the finals. Hafizullah had the chance to lead his team there, but Umer Memon F.C. stood in the way. With Muhummud Teli defending him, Hafizullah could not fully take over the game the way he usually did.",
-        "The match finished 1-1, and Umer Memon F.C. went on to win 3-2 on penalties, ending Hafizullah's season and what would become the final game of his LSL career.",
+        "In 2025, Asif Gangat United was only one game away from the finals. Hafizullah had the chance to lead his team there, but Umer Memon FC stood in the way. With Muhummud Teli defending him, Hafizullah could not fully take over the game the way he usually did.",
+        "The match finished 1-1, and Umer Memon FC went on to win 3-2 on penalties, ending Hafizullah's season and what would become the final game of his LSL career.",
         "Even after retirement, Hafizullah has still been seen around the league. He was recently spotted helping the Juniors league by setting up cones for skills, dribbling, and scrimmage drills. It showed that even though he is done playing, he is still connected to the game and still helping the next group of LSL players improve.",
         "That moment also adds to his legacy. Hafizullah was not only a top scorer, but someone younger players could look up to. Seeing him help with drills after retiring shows respect for the league and the next generation coming up through LSL.",
         "For some players, not winning a championship can hurt their legacy. But for Hafizullah, his numbers, impact, and scoring ability still speak for themselves. He was a player every team had to prepare for, and whenever Asif Gangat United needed a big goal, he was usually the one expected to deliver.",
@@ -3028,7 +3050,7 @@
       "category": "Final",
       "storyLabel": "Coach Watch",
       "headline": "Coach Abdul Hakeem Starts Title-Defense Year With Gangat Warriors Win",
-      "subtitle": "After winning the 2025 championship with Umer Memon F.C., Coach Abdul Hakeem opened 2026 with a 1-0 win leading Gangat Warriors.",
+      "subtitle": "After winning the 2025 championship with Umer Memon FC, Coach Abdul Hakeem opened 2026 with a 1-0 win leading Gangat Warriors.",
       "date": "June 6, 2026",
       "time": "Score update",
       "author": "LSL Score Desk",
@@ -3039,7 +3061,7 @@
       "caption": "Gangat Warriors opened with a 1-0 win over Memon Mavericks under Coach Abdul Hakeem.",
       "body": [
         "Coach Abdul Hakeem entered 2026 with a different team but the same pressure.",
-        "After winning the 2025 senior championship with Umer Memon F.C., he is now leading Gangat Warriors. That makes every Gangat match feel connected to the bigger question of whether he can prove last year's title run was not a one-season moment.",
+        "After winning the 2025 senior championship with Umer Memon FC, he is now leading Gangat Warriors. That makes every Gangat match feel connected to the bigger question of whether he can prove last year's title run was not a one-season moment.",
         "Gangat Warriors opened with a 1-0 win over Memon Mavericks in Week 1. Taaha Nakhuda scored the winning goal on a penalty kick, giving Gangat exactly the kind of tight result that championship-minded teams need to survive.",
         "The result gives Gangat Warriors three points, one goal for, zero goals against, and a +1 goal difference. Memon Mavericks move to 0 points with a -1 goal difference after a difficult opener.",
         "It was not a high-scoring statement like EM Haulers FC or Sharp Strikers made, but it was still important. Gangat showed they can win a close game, protect a lead, and start Coach Abdul Hakeem's new chapter with control.",

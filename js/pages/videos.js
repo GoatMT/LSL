@@ -1,10 +1,10 @@
-import { initMedia } from "../../components/mediaFrame.js?v=202701011652";
-import { renderPhotoCard } from "../../components/photoCard.js?v=202701011652";
-import { renderVideoCard } from "../../components/videoCard.js?v=202701011652";
-import { SITE } from "../core/config.js?v=202701011652";
-import { loadSeasonData } from "../core/dataLoader.js?v=202701011652";
-import { setupLayout } from "../core/layout.js?v=202701011652";
-import { controlSelect, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011652";
+import { initMedia } from "../../components/mediaFrame.js?v=202701020217";
+import { renderPhotoCard } from "../../components/photoCard.js?v=202701020217";
+import { renderVideoCard } from "../../components/videoCard.js?v=202701020217";
+import { SITE } from "../core/config.js?v=202701020217";
+import { loadSeasonData } from "../core/dataLoader.js?v=202701020217";
+import { setupLayout } from "../core/layout.js?v=202701020217";
+import { controlSelect, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020217";
 
 setupLayout("videos.html");
 setDocumentTitle("Photos and Videos");
@@ -13,7 +13,6 @@ const root = document.getElementById("page-root");
 let state = {
   photoSeason: "2026",
   photoDivision: "all",
-  videoSeason: "2026",
   videoDivision: "all",
 };
 
@@ -61,13 +60,28 @@ function renderPhotoGroups(photos = []) {
 
 let latestRender = 0;
 
+function renderVideoGroups(videos) {
+  if (!videos.length) return statusMessage("empty", "No video clips are published for this selection yet.");
+  const groups = new Map();
+  for (const clip of videos) {
+    const reference = clip.matchReference || clip.title || "";
+    const week = /week\s*(\d+)/i.exec(reference);
+    const label = week ? "Week " + week[1] : /final|playoff/i.test(reference) ? "Playoffs" : "Other highlights";
+    if (!groups.has(label)) groups.set(label, []);
+    groups.get(label).push(clip);
+  }
+  return [...groups].map(([label, clips]) => `<details class="clean-details media-details">
+    <summary>${label} (${clips.length})</summary><div class="grid two media-video-grid">${clips.map(renderVideoCard).join("")}</div>
+  </details>`).join("");
+}
+
 async function render() {
   const thisRender = (latestRender += 1);
-  const [photoData, videoData] = await Promise.all([loadSeasonData(state.photoSeason), loadSeasonData(state.videoSeason)]);
+  const photoData = await loadSeasonData(state.photoSeason);
   // A newer choice was made while this one was loading.
   if (thisRender !== latestRender) return;
   const photos = byDivision(photoData.photos || [], state.photoDivision);
-  const videos = byDivision(videoData.videos || [], state.videoDivision);
+  const videos = byDivision(photoData.videos || [], state.videoDivision);
 
   root.innerHTML = `
     <section class="section-panel">
@@ -77,6 +91,7 @@ async function render() {
           <h1>LSL Media Gallery</h1>
           <p>Photos and video cards are organized by year so the gallery stays clean and easy to update.</p>
         </div>
+        ${controlSelect("photoSeason", "Season", SITE.seasons, state.photoSeason)}
       </div>
     </section>
 
@@ -89,7 +104,6 @@ async function render() {
         </div>
       </div>
       <div class="controls">
-        ${controlSelect("photoSeason", "Photo season", SITE.seasons, state.photoSeason)}
         ${controlSelect("photoDivision", "Photo division", MEDIA_DIVISIONS, state.photoDivision)}
       </div>
       <div class="media-groups">
@@ -106,18 +120,15 @@ async function render() {
         </div>
       </div>
       <div class="controls">
-        ${controlSelect("videoSeason", "Video season", SITE.seasons, state.videoSeason)}
         ${controlSelect("videoDivision", "Video division", MEDIA_DIVISIONS, state.videoDivision)}
       </div>
-      <div class="grid two media-video-grid">
-        ${videos.length ? videos.map(renderVideoCard).join("") : statusMessage("empty", "No video clips are published for this selection yet.")}
-      </div>
+      ${renderVideoGroups(videos)}
     </section>
   `;
 }
 
 root.addEventListener("change", (event) => {
-  if (!["photoSeason", "photoDivision", "videoSeason", "videoDivision"].includes(event.target.id)) return;
+  if (!["photoSeason", "photoDivision", "videoDivision"].includes(event.target.id)) return;
   state[event.target.id] = event.target.value;
   render();
 });

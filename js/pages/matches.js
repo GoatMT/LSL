@@ -1,10 +1,10 @@
-import { goalsBySide, gameHref, isUpcoming, renderShootout, statusLabel } from "../../components/matchCard.js?v=202701011652";
-import { matchToCalendarEvent, renderCalendarDownloadButton } from "../features/calendarLinks.js?v=202701011652";
-import { SITE } from "../core/config.js?v=202701011652";
-import { loadJSON, loadSeasonData } from "../core/dataLoader.js?v=202701011652";
-import { getMatchTeams, playerMap, regularSeasonGameLabel, winnerTeamId } from "../core/leagueEngine.js?v=202701011652";
-import { setupLayout } from "../core/layout.js?v=202701011652";
-import { escapeHTML, getQueryParam, initials, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011652";
+import { missingGoalCount, goalsBySide, gameHref, isUpcoming, renderShootout, statusLabel } from "../../components/matchCard.js?v=202701020217";
+import { matchToCalendarEvent, renderCalendarDownloadButton } from "../features/calendarLinks.js?v=202701020217";
+import { SITE } from "../core/config.js?v=202701020217";
+import { loadJSON, loadSeasonData } from "../core/dataLoader.js?v=202701020217";
+import { getMatchTeams, playerMap, regularSeasonGameLabel, winnerTeamId } from "../core/leagueEngine.js?v=202701020217";
+import { setupLayout } from "../core/layout.js?v=202701020217";
+import { escapeHTML, getQueryParam, initials, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020217";
 
 // Matches: one Saturday at a time. The arrows move a week, including Saturdays
 // without games. Reasons for those come from noGameDays in the season's season-meta.json.
@@ -94,6 +94,7 @@ function renderRow(match) {
   const names = { home: home?.name || match.homeTeamName || "Home team", away: away?.name || match.awayTeamName || "Away team" };
   const winner = winnerTeamId(match);
   const goals = goalsBySide(match, players);
+  const missing = missingGoalCount(match);
   return `
     <li class="score-row">
       <header><h3><a href="${escapeHTML(gameHref(match, data.year))}" aria-label="${escapeHTML(`${label}: ${names.home} vs ${names.away}, full game page`)}">${escapeHTML(label)}</a></h3>${match.time ? `<span>${escapeHTML(match.time)}</span>` : ""}</header>
@@ -101,6 +102,7 @@ function renderRow(match) {
         ${teamLine(home, names.home, match.homeScore, winner && winner !== match.homeTeamId, scorerLinks(goals.home, players))}
         ${teamLine(away, names.away, match.awayScore, winner && winner !== match.awayTeamId, scorerLinks(goals.away, players))}
         ${goals.unknown.length ? `<p class="score-unknown">Team not recorded: ${scorerLinks(goals.unknown, players)}</p>` : ""}
+        ${missing ? `<p class="score-unknown">${missing} ${missing === 1 ? "goal has" : "goals have"} no recorded scorer.</p>` : ""}
       </div>
       <div class="score-status"><strong>${escapeHTML(statusLabel(match) || (isUpcoming(match) ? "Upcoming" : "Not recorded"))}</strong>${renderShootout(match, names)}</div>
       ${arrow("m9 6 6 6-6 6")}

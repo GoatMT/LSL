@@ -1,11 +1,10 @@
-import { renderMatchCard } from "../../components/matchCard.js?v=202701011652";
-import { renderPlayoffBracket } from "../../components/playoffBracket.js?v=202701011652";
-import { renderStandingsTable } from "../../components/standingsTable.js?v=202701011652";
-import { playoffRulesFor, SITE } from "../core/config.js?v=202701011652";
-import { loadSeasonData } from "../core/dataLoader.js?v=202701011652";
-import { filterMatches, getWeeks, standingsWithMovement } from "../core/leagueEngine.js?v=202701011652";
-import { setupLayout } from "../core/layout.js?v=202701011652";
-import { controlSelect, escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011652";
+import { renderMatchCard } from "../../components/matchCard.js?v=202701020217";
+import { renderStandingsTable } from "../../components/standingsTable.js?v=202701020217";
+import { playoffRulesFor, SITE } from "../core/config.js?v=202701020217";
+import { loadSeasonData } from "../core/dataLoader.js?v=202701020217";
+import { filterMatches, getWeeks, standingsWithMovement } from "../core/leagueEngine.js?v=202701020217";
+import { setupLayout } from "../core/layout.js?v=202701020217";
+import { controlSelect, escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020217";
 
 setupLayout("standings.html");
 setDocumentTitle("Standings");
@@ -78,15 +77,7 @@ function render(data) {
           : `<div class="fixture-grid">${playoffMatches.length ? playoffMatches.map((match) => renderMatchCard(data, match)).join("") : statusMessage("empty", state.season === SITE.upcomingSeason ? "Not started yet" : "No playoff matches are published for this selection yet.")}</div>`
       }
     </section>
-    <section class="section-panel">
-      <div class="section-head">
-        <div>
-          <h2>Playoff Bracket</h2>
-          <p>Playoff brackets stay separate from regular standings and update as results are confirmed.</p>
-        </div>
-      </div>
-      ${renderPlayoffBracket(playoffData)}
-    </section>
+    <a class="button secondary" href="./playoffs.html">Playoff brackets</a>
   `;
 
   ["season", "division", "phase", "week"].forEach((id) => {

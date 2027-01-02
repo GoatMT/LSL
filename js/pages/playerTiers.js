@@ -1,9 +1,9 @@
-import { renderRatingGuide } from "../../components/ratingGuide.js?v=202701011652";
-import { loadAllSeasons } from "../core/dataLoader.js?v=202701011652";
-import { computeCombinedPlayerStats, computePlayerStats, playersWithOVR, playerTeamForMatch } from "../core/leagueEngine.js?v=202701011652";
-import { setupLayout } from "../core/layout.js?v=202701011652";
-import { SITE } from "../core/config.js?v=202701011652";
-import { controlSelect, escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011652";
+import { renderRatingGuide } from "../../components/ratingGuide.js?v=202701020217";
+import { loadAllSeasons } from "../core/dataLoader.js?v=202701020217";
+import { computeCombinedPlayerStats, computePlayerStats, playersWithOVR } from "../core/leagueEngine.js?v=202701020217";
+import { setupLayout } from "../core/layout.js?v=202701020217";
+import { SITE } from "../core/config.js?v=202701020217";
+import { controlSelect, escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020217";
 
 setupLayout("player-tiers.html");
 
@@ -13,8 +13,9 @@ const state = {
   division: "All",
   position: "All",
   stage: "all",
-  metric: "goals",
-  minGames: "0",
+  metric: "ovr",
+  expandedTiers: new Set(),
+  minGames: "",
   search: "",
   collapsedTiers: new Set(),
   guideOpen: typeof window !== "undefined" && window.location.hash === "#how-overalls-work",
@@ -29,14 +30,12 @@ const stageOptions = [
 
 const metricOptions = [
   { value: "goals", label: "Goals" },
-  { value: "goalsPerGame", label: "Goals Per Game Played" },
+  { value: "goalsPerGame", label: "Goals per game" },
   { value: "championships", label: "Championships" },
   { value: "ovr", label: "OVR" },
   { value: "gamesPlayed", label: "Games Played" },
   { value: "wins", label: "Wins" },
-  { value: "winsPerGame", label: "Wins Per Game Played" },
-  { value: "ties", label: "Ties" },
-  { value: "losses", label: "Losses" },
+  { value: "winsPerGame", label: "Wins per game" },
 ];
 
 const goalkeeperMetricOptions = [
@@ -45,10 +44,8 @@ const goalkeeperMetricOptions = [
   { value: "ovr", label: "OVR" },
   { value: "gamesPlayed", label: "Games Played" },
   { value: "wins", label: "Wins" },
-  { value: "ties", label: "Ties" },
-  { value: "losses", label: "Losses" },
-  { value: "winsPerGame", label: "Wins Per Game Played" },
-  { value: "goalsAgainstPerGame", label: "Goals Against Per Game" },
+  { value: "winsPerGame", label: "Wins per game" },
+  { value: "goalsAgainstPerGame", label: "Goals against per game" },
   { value: "cleanSheets", label: "Clean Sheets" },
 ];
 
@@ -147,13 +144,8 @@ function metricValue(player, metric, ovr) {
     const total = metric === "goalsPerGame" ? Number(player.goals) || 0 : Number(player.wins) || 0;
     return total / games;
   }
-  if (metric === "goalsAgainstPerGame") {
-    const value = Number(player.goalsAgainstPerGame);
-    return Number.isFinite(value) ? value : null;
-  }
-  if (metric === "cleanSheets") {
-    const value = Number(player[metric]);
-    return Number.isFinite(value) ? value : null;
+  if (metric === "goalsAgainstPerGame" || metric === "cleanSheets") {
+    return player.goalkeeperGames ? player[metric] : null;
   }
   const value = Number(player[metric]);
   return Number.isFinite(value) ? value : 0;
@@ -175,7 +167,8 @@ function selectedStageLabel() {
 }
 
 function metricOptionsForPosition() {
-  return state.position === "Goalkeeper" ? goalkeeperMetricOptions : metricOptions;
+  const options = state.position === "Goalkeeper" ? goalkeeperMetricOptions : metricOptions;
+  return state.stage === "regular" ? options.filter((option) => option.value !== "championships") : options;
 }
 
 function positionGroup(position = "") {
@@ -191,17 +184,17 @@ function tierRange(tier, metric) {
   const ranges = {
     goals: { S: "10+", A: "7–9", B: "5–6", C: "3–4", D: "1–2", F: "0" },
     goalsPerGame: { S: "1.40+", A: "1.00–1.39", B: "0.65–0.99", C: "0.40–0.64", D: "0.20–0.39", F: "<0.20" },
-    championships: { S: "3+", A: "2", B: "1", C: "0", D: "0", F: "0" },
-    ovr: { S: "85–99", A: "80–84", B: "74–79", C: "67–73", D: "60–66", F: "45–59" },
+    championships: { S: "3+", A: "2", B: "1", F: "0" },
+    ovr: { S: "85–99", A: "80–84", B: "74–79", C: "67–73", D: "60–66", F: "0–59" },
     gamesPlayed: { S: "20+", A: "15–19", B: "10–14", C: "7–9", D: "3–6", F: "0–2" },
     wins: { S: "10+", A: "7–9", B: "5–6", C: "3–4", D: "1–2", F: "0" },
     winsPerGame: { S: "0.75+", A: "0.60–0.74", B: "0.45–0.59", C: "0.33–0.44", D: ">0–0.32", F: "0" },
     goalsAgainstPerGame: { S: "0.00–0.75", A: "0.76–1.25", B: "1.26–1.75", C: "1.76–2.25", D: "2.26–3.00", F: "3.01+" },
     cleanSheets: { S: "10+", A: "7–9", B: "5–6", C: "3–4", D: "1–2", F: "0" },
-    ties: { S: "4+", A: "3", B: "2", C: "1", D: "0", F: "0" },
+    ties: { S: "4+", A: "3", B: "2", C: "1", F: "0" },
     losses: { S: "0", A: "1", B: "2", C: "3", D: "4", F: "5+" },
   };
-  return ranges[metric]?.[tier] || "—";
+  return ranges[metric]?.[tier];
 }
 
 function seasonRows(allData) {
@@ -210,104 +203,37 @@ function seasonRows(allData) {
   return season ? computePlayerStats(season, { stage: state.stage }) : [];
 }
 
-function selectedSeasons(allData) {
-  if (state.season === "All") return allData;
-  return allData.filter((data) => String(data.year) === state.season);
+// Compute once per scope. Searching and changing tier metrics only filter the rated rows.
+let cachedScope;
+function ratedRows(allData) {
+  const key = [state.season, state.stage, state.division].join(":");
+  if (cachedScope?.key === key && cachedScope.data === allData) return cachedScope.rows;
+  const everyone = seasonRows(allData);
+  // Filter before combining careers so returning Seniors retain their Juniors records.
+  const scoped = state.division === "All" ? everyone : seasonRows(allData.map((season) => ({
+    ...season,
+    players: season.players.filter((player) => player.division === state.division),
+  })));
+  const rows = playersWithOVR(scoped, everyone).map((player) => ({
+    ...player,
+    championships: player.ratingTally?.championships ??
+      Object.values(player.ratingTallies || {}).reduce((sum, tally) => sum + tally.championships, 0),
+  }));
+  cachedScope = { key, data: allData, rows };
+  return rows;
 }
 
-function playoffMatchesForSeason(data = {}) {
-  if (Array.isArray(data.playoffs?.divisions)) {
-    return data.playoffs.divisions.flatMap((division) =>
-      (division.rounds || []).flatMap((round) =>
-        (round.matches || []).map((match) => ({
-          ...match,
-          stage: match.stage || "playoffs",
-          division: match.division || division.division,
-        }))
-      )
-    );
-  }
-  return (data.playoffs?.rounds || []).flatMap((round) =>
-    (round.matches || []).map((match) => ({
-      ...match,
-      stage: match.stage || "playoffs",
-      division: match.division || data.playoffs?.division || data.division || "Seniors",
-    }))
-  );
-}
-
-function seasonMatches(data) {
-  return [...(data.matches || []), ...playoffMatchesForSeason(data)];
-}
-
-function goalkeeperGoalsAgainstMap(seasons) {
-  const totals = new Map();
-  seasons.forEach((data) => {
-    const goalkeepers = computePlayerStats(data, { stage: "all" }).filter((player) => positionGroup(player.position) === "Goalkeeper");
-    const seenMatches = new Set();
-    seasonMatches(data).forEach((match) => {
-      const matchKey = `${data.year}-${match.id}`;
-      if (seenMatches.has(matchKey) || !match.id) return;
-      if (state.stage !== "all" && (match.stage || "regular") !== state.stage) return;
-      if (!Number.isFinite(match.homeScore) || !Number.isFinite(match.awayScore)) return;
-      seenMatches.add(matchKey);
-      goalkeepers.forEach((player) => {
-        if ((match.absences || []).includes(player.id)) return;
-        const teamId = playerTeamForMatch(player, match);
-        if (!teamId || (match.homeTeamId !== teamId && match.awayTeamId !== teamId)) return;
-        const opponentScore = match.homeTeamId === teamId ? match.awayScore : match.homeScore;
-        const current = totals.get(player.id) || { games: 0, goalsAgainst: 0, cleanSheets: 0 };
-        current.games += 1;
-        current.goalsAgainst += Number(opponentScore) || 0;
-        if (Number(opponentScore) === 0) current.cleanSheets += 1;
-        totals.set(player.id, current);
-      });
-    });
-  });
-  return new Map([...totals.entries()].map(([id, total]) => [id, {
-    goalsAgainstPerGame: total.games ? total.goalsAgainst / total.games : null,
-    cleanSheets: total.cleanSheets,
-  }]));
-}
-
-function championshipMap(seasons) {
-  const champions = new Map();
-  seasons.forEach((season) => {
-    const awards = season.awards?.awards || [];
-    awards
-      .filter((award) => award.category === "Champion Team")
-      .filter((award) => state.division === "All" || award.division === state.division)
-      .forEach((award) => {
-        const team = (season.teams || []).find((candidate) => candidate.id === award.teamId);
-        (team?.roster || []).forEach((player) => {
-          const current = champions.get(player.id) || { count: 0 };
-          current.count += 1;
-          champions.set(player.id, current);
-        });
-      });
-  });
-  return champions;
+function ascending(metric) {
+  return metric === "losses" || metric === "goalsAgainstPerGame";
 }
 
 function tierRows(allData) {
-  // Ratings compare with everyone in the chosen season and games, so the other filters never change them.
-  const everyone = seasonRows(allData);
-  let rows = everyone;
-  if (state.division !== "All") rows = rows.filter((player) => player.division === state.division);
+  let rows = ratedRows(allData);
   if (state.position !== "All") rows = rows.filter((player) => positionGroup(player.position) === state.position);
   const minGames = Math.max(0, Number(state.minGames) || 0);
   if (minGames > 0) rows = rows.filter((player) => (Number(player.gamesPlayed) || 0) >= minGames);
-  const championships = championshipMap(selectedSeasons(allData));
-  const goalkeeperRates = goalkeeperGoalsAgainstMap(selectedSeasons(allData));
   const search = state.search.trim().toLowerCase();
-  const enrichedRows = playersWithOVR(rows.map((player) => ({
-    ...player,
-    championships: championships.get(player.id)?.count || 0,
-    goalsAgainstPerGame: goalkeeperRates.get(player.id)?.goalsAgainstPerGame ?? null,
-    cleanSheets: goalkeeperRates.get(player.id)?.cleanSheets ?? null,
-  })), everyone);
-  return enrichedRows
-    .filter((player) => state.metric !== "ovr" || Number.isFinite(player.ovr))
+  return rows
     .filter((player) => !search || `${player.name} ${player.teamName} ${player.position}`.toLowerCase().includes(search))
     .map((player) => {
       const value = metricValue(player, state.metric, player.ovr);
@@ -317,10 +243,9 @@ function tierRows(allData) {
         tier: metricTier(value, state.metric),
       };
     })
+    .filter((player) => Number.isFinite(player.value))
     .sort((a, b) => {
-      const aValue = Number.isFinite(a.value) ? a.value : -1;
-      const bValue = Number.isFinite(b.value) ? b.value : -1;
-      if (bValue !== aValue) return bValue - aValue;
+      if (a.value !== b.value) return ascending(state.metric) ? a.value - b.value : b.value - a.value;
       const goalsTie = (Number(b.goals) || 0) - (Number(a.goals) || 0);
       if (goalsTie) return goalsTie;
       const winsTie = (Number(b.wins) || 0) - (Number(a.wins) || 0);
@@ -346,7 +271,7 @@ function renderMetricToggle() {
             class="player-tiers-metric-button${state.metric === option.value ? " active" : ""}"
             data-tier-metric="${escapeHTML(option.value)}"
             aria-pressed="${state.metric === option.value ? "true" : "false"}"
-            aria-label="${escapeHTML(option.label)}: highest to lowest"
+            aria-label="${escapeHTML(option.label)}: ${ascending(option.value) ? "lowest first" : "highest first"}"
           >${escapeHTML(metricButtonLabel(option))}</button>
         `).join("")}
       </div>
@@ -356,91 +281,62 @@ function renderMetricToggle() {
 
 function renderPlayerRow(player, metric) {
   const href = `./player.html?id=${encodeURIComponent(player.id)}`;
+  const detail = [player.teamName, player.position].filter(Boolean).map(escapeHTML).join(" &middot; ");
   return `
-    <article class="player-tier-row">
-      <div class="player-tier-identity">
-        <a class="player-tier-name" href="${escapeHTML(href)}">${escapeHTML(player.name || "Player TBA")}</a>
-        <span>${escapeHTML(player.teamName || "Team TBA")}</span>
-        <small>${escapeHTML(player.position || "Position TBA")}</small>
-      </div>
-      <div class="player-tier-stat">
+    <a class="player-tier-row" href="${escapeHTML(href)}">
+      <span class="player-tier-identity">
+        <strong class="player-tier-name">${escapeHTML(player.name || "Player TBA")}</strong>
+        <span>${detail}</span>
+        <small>${player.gamesPlayed} GP &middot; ${Number.isFinite(player.ovr) ? `${player.ovr} OVR` : "Not rated"}</small>
+      </span>
+      <span class="player-tier-stat">
         <strong>${escapeHTML(formatMetric(player.value, state.metric))}</strong>
         <small>${escapeHTML(metric.label)}</small>
-      </div>
-      <div class="player-tier-secondary">
-        <span class="pill">${player.gamesPlayed || 0} GP</span>
-        <span class="pill">${Number.isFinite(player.ovr) ? `${player.ovr} OVR` : "Not rated"}</span>
-        <span class="pill tier-stage-pill">${escapeHTML(selectedStageLabel())}</span>
-      </div>
-      <a class="player-tier-open text-link" href="${escapeHTML(href)}">View profile</a>
-    </article>
+      </span>
+    </a>
   `;
-}
-
-function renderCompactPlayer(player) {
-  const href = `./player.html?id=${encodeURIComponent(player.id)}`;
-  return `<a class="player-tier-compact-player" href="${escapeHTML(href)}">${escapeHTML(player.name || "Player TBA")}</a>`;
 }
 
 function renderTierColumn(tier, rows, metric) {
   const players = rows.filter((player) => player.tier === tier);
+  const expanded = state.expandedTiers.has(tier);
+  const visible = expanded ? players : players.slice(0, 5);
   const tierKey = tier.toLowerCase();
   const collapsed = state.collapsedTiers.has(tier);
   return `
     <section class="player-tier-column tier-${tierKey}" aria-labelledby="tier-${tierKey}-title">
       <div class="player-tier-column-head">
         <div>
-          <span class="tier-mark">${tier}</span>
-          <h2 id="tier-${tierKey}-title">${tier}-Tier <span class="player-tier-range" title="${escapeHTML(metric.label)} range: ${escapeHTML(tierRange(tier, state.metric))}">(${escapeHTML(tierRange(tier, state.metric))})</span></h2>
+          <span class="tier-mark">${tier === "F" ? "–" : tier}</span>
+          <h2 id="tier-${tierKey}-title">${tier === "F" ? "Other results" : `${tier}-Tier`} <span class="player-tier-range" title="${escapeHTML(metric.label)} range: ${escapeHTML(tierRange(tier, state.metric))}">(${escapeHTML(tierRange(tier, state.metric))})</span></h2>
         </div>
         <div class="player-tier-column-actions">
           <span class="pill">${players.length} player${players.length === 1 ? "" : "s"}</span>
-          <button class="player-tier-toggle" type="button" data-tier-toggle="${tier}" aria-expanded="${String(!collapsed)}" aria-controls="tier-players-${tierKey}" title="${collapsed ? "Show" : "Hide"} ${tier}-Tier players">
+          <button class="player-tier-toggle" type="button" data-tier-toggle="${tier}" aria-expanded="${String(!collapsed)}" aria-controls="tier-players-${tierKey}" title="${collapsed ? "Show" : "Hide"} ${tier === "F" ? "other" : tier + "-Tier"} players">
             <span aria-hidden="true">${collapsed ? "+" : "-"}</span>
             <span>${collapsed ? "Show" : "Hide"}</span>
           </button>
         </div>
       </div>
-      ${collapsed
-        ? `<div class="player-tier-compact-list" id="tier-players-${tierKey}">${players.length ? players.map((player) => renderCompactPlayer(player)).join("") : `<p class="player-tier-empty">No players in ${tier}-Tier for this selection.</p>`}</div>`
-        : `<div class="player-tier-list" id="tier-players-${tierKey}">${players.length ? players.map((player) => renderPlayerRow(player, metric)).join("") : `<p class="player-tier-empty">No players in ${tier}-Tier for this selection.</p>`}</div>`}
+      <div class="player-tier-list" id="tier-players-${tierKey}"${collapsed ? " hidden" : ""}>
+        ${collapsed ? "" : players.length ? visible.map((player) => renderPlayerRow(player, metric)).join("") : `<p class="player-tier-empty">No players in ${tier}-Tier for this selection.</p>`}
+        ${!collapsed && players.length > 5 ? `<button class="button secondary" data-tier-more="${tier}" aria-expanded="${expanded}">${expanded ? "Show less" : "Show all " + players.length}</button>` : ""}
+      </div>
     </section>
   `;
 }
 function render(allData) {
-  const availableMetrics = metricOptionsForPosition();
-  if (!availableMetrics.some((option) => option.value === state.metric)) {
-    state.metric = availableMetrics[0].value;
-  }
-  const rows = tierRows(allData);
-  const metric = selectedMetric();
-  const seasonLabel = state.season === "All" ? "All Seasons" : state.season;
-  const divisionLabel = state.division === "All" ? "All Divisions" : state.division;
-  const positionLabel = positionOptions.find((option) => option.value === state.position)?.label || "All Positions";
-  const stageLabel = stageOptions.find((option) => option.value === state.stage)?.label || "All Games";
-  const minGames = Math.max(0, Number(state.minGames) || 0);
-  const minGamesLabel = minGames ? `Minimum ${minGames} GP` : "No GP minimum";
-  const allTiersCollapsed = tierOrder.every((tier) => state.collapsedTiers.has(tier));
-
   root.innerHTML = `
     <section class="section-panel page-title-panel player-tiers-hero">
       <span class="eyebrow">PLAYER RATINGS</span>
       <h1>Player Tiers</h1>
-      <p>See every player grouped by the selected performance tier, with the exact stat behind the grade.</p>
     </section>
 
     ${renderRatingGuide(state.guideOpen)}
 
     <section class="section-panel player-tiers-filter-card">
-      <div class="section-head compact-head">
-        <div>
-          <span class="eyebrow">FILTERS</span>
-          <h2>Choose a stat to rank</h2>
-          <p>Rankings use goals, championships, OVR, games played, wins, ties, losses, and goalkeeper defensive results. Points, assists, shots, and saves never affect a tier.</p>
-        </div>
-      </div>
       <details class="player-tiers-filter-drawer" id="tier-filter-drawer"${state.filtersOpen ? " open" : ""}>
-        <summary><span>Filter Players</span><small>Season, division, position, games, and search</small></summary>
+        <summary><span>Player filters</span></summary>
         <div class="player-tiers-controls">
           ${controlSelect("tier-season", "Season", [{ value: "All", label: "All Seasons" }, ...SITE.seasons.map((year) => ({ value: year, label: year }))], state.season)}
           ${controlSelect("tier-division", "Division", [{ value: "All", label: "All Divisions" }, ...SITE.divisions.map((division) => ({ value: division, label: division }))], state.division)}
@@ -450,14 +346,30 @@ function render(allData) {
             <span>Minimum Games</span>
             <input type="number" min="0" step="1" data-tier-min-games value="${escapeHTML(state.minGames)}" placeholder="0">
           </label>
-          ${renderMetricToggle()}
           <label class="player-tiers-search">
             <span>Search Players</span>
             <input type="search" data-tier-search value="${escapeHTML(state.search)}" placeholder="Search by name or team">
           </label>
+          ${renderMetricToggle()}
         </div>
       </details>
-      <div class="player-tiers-scope" aria-live="polite">
+      <div class="player-tiers-scope" aria-live="polite"></div>
+    </section>
+    <section class="section-panel player-tiers-main"></section>
+  `;
+
+  function updateBoard() {
+    const rows = tierRows(allData);
+    const metric = selectedMetric();
+    const seasonLabel = state.season === "All" ? "All Seasons" : state.season;
+    const divisionLabel = state.division === "All" ? "All Divisions" : state.division;
+    const positionLabel = positionOptions.find((option) => option.value === state.position)?.label || "All Positions";
+    const stageLabel = stageOptions.find((option) => option.value === state.stage)?.label || "All Games";
+    const minGames = Math.max(0, Number(state.minGames) || 0);
+    const minGamesLabel = minGames ? `Minimum ${minGames} GP` : "No GP minimum";
+    const tiers = tierOrder.filter((tier) => rows.some((row) => row.tier === tier));
+    const allTiersCollapsed = tiers.every((tier) => state.collapsedTiers.has(tier));
+    root.querySelector(".player-tiers-scope").innerHTML = `
         <span>Showing</span>
         <strong>${escapeHTML(seasonLabel)}</strong>
         <strong>${escapeHTML(divisionLabel)}</strong>
@@ -466,92 +378,79 @@ function render(allData) {
         <strong>${escapeHTML(metric.label)}</strong>
         <strong>${escapeHTML(minGamesLabel)}</strong>
         <strong>${rows.length} player${rows.length === 1 ? "" : "s"}</strong>
-      </div>
-    </section>
-
-    <section class="section-panel player-tiers-main">
+    `;
+    root.querySelector(".player-tiers-main").innerHTML = `
       <div class="section-head compact-head">
         <div>
-          <span class="eyebrow">TIER BOARD</span>
-          <h2>${escapeHTML(metric.label)} Tiers</h2>
-          <p>${escapeHTML(metric.label)} are ranked highest to lowest. Tie-breakers: Goals, Wins, least Losses, then OVR.</p>
+          <span class="eyebrow">Tier board</span>
+          <h2>${escapeHTML(metric.label)}</h2>
+          <p>${ascending(state.metric) ? "Lowest" : "Highest"} first. Ties: goals, wins, fewer losses, then OVR.</p>
         </div>
-        <button class="player-tier-all-toggle" type="button" data-tier-all-toggle>${allTiersCollapsed ? "Expand all" : "Collapse all"}</button>
+        ${rows.length ? `<button class="player-tier-all-toggle" type="button" data-tier-all-toggle>${allTiersCollapsed ? "Expand all" : "Collapse all"}</button>` : ""}
       </div>
-      ${rows.length ? `<div class="player-tier-grid">${tierOrder.map((tier) => renderTierColumn(tier, rows, metric)).join("")}</div>` : statusMessage("empty", "No players match these filters.")}
-    </section>
-  `;
+      ${rows.length ? `<div class="player-tier-grid">${tiers.map((tier) => renderTierColumn(tier, rows, metric)).join("")}</div>` : statusMessage("empty", "No players match these filters.")}
+    `;
+  }
 
-  root.querySelector("#how-overalls-work")?.addEventListener("toggle", (event) => {
-    state.guideOpen = event.target.open;
-  });
-  root.querySelector("#tier-filter-drawer")?.addEventListener("toggle", (event) => {
-    state.filtersOpen = event.target.open;
-  });
-  root.querySelector("[data-tier-all-toggle]")?.addEventListener("click", () => {
-    if (allTiersCollapsed) state.collapsedTiers.clear();
-    else state.collapsedTiers = new Set(tierOrder);
-    render(allData);
-  });
-  root.querySelectorAll("[data-tier-toggle]").forEach((button) => {
-    button.addEventListener("click", () => {
-      const tier = button.dataset.tierToggle;
-      const key = tier?.toLowerCase();
-      if (!tier) return;
-      const isCollapsed = state.collapsedTiers.has(tier);
-      if (isCollapsed) state.collapsedTiers.delete(tier);
+  root.querySelector(".player-tiers-main").addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    const tier = button.dataset.tierToggle;
+    const more = button.dataset.tierMore;
+    if (more) {
+      if (state.expandedTiers.has(more)) state.expandedTiers.delete(more);
+      else state.expandedTiers.add(more);
+      updateBoard();
+      root.querySelector(`[data-tier-more="${more}"]`)?.focus({ preventScroll: true });
+      return;
+    }
+    if (tier) {
+      if (state.collapsedTiers.has(tier)) state.collapsedTiers.delete(tier);
       else state.collapsedTiers.add(tier);
-      render(allData);
-    });
+    } else if (button.hasAttribute("data-tier-all-toggle")) {
+      state.collapsedTiers = root.querySelector('[data-tier-toggle][aria-expanded="true"]') ? new Set(tierOrder) : new Set();
+    } else return;
+    updateBoard();
+    root.querySelector(tier ? `[data-tier-toggle="${tier}"]` : "[data-tier-all-toggle]")?.focus({ preventScroll: true });
   });
-  root.querySelector("#tier-season")?.addEventListener("change", (event) => {
-    state.season = event.target.value;
-    render(allData);
-  });
-  root.querySelector("#tier-division")?.addEventListener("change", (event) => {
-    state.division = event.target.value;
-    render(allData);
-  });
-  root.querySelector("#tier-position")?.addEventListener("change", (event) => {
-    state.position = event.target.value;
-    render(allData);
-  });
-  root.querySelector("#tier-stage")?.addEventListener("change", (event) => {
-    state.stage = event.target.value;
-    render(allData);
-  });
-  root.querySelector("[data-tier-min-games]")?.addEventListener("input", (event) => {
-    state.minGames = String(Math.max(0, Number(event.target.value) || 0));
-    render(allData);
-    const input = root.querySelector("[data-tier-min-games]");
-    input?.focus();
-    input?.setSelectionRange(input.value.length, input.value.length);
-  });
-  root.querySelectorAll("[data-tier-metric]").forEach((button) => {
-    button.addEventListener("click", () => {
-      const nextMetric = button.dataset.tierMetric || "goals";
-      if (state.metric === nextMetric) {
-        return;
-      } else {
-        state.metric = nextMetric;
+
+  for (const key of ["season", "division", "position", "stage"]) {
+    root.querySelector(`#tier-${key}`).addEventListener("change", (event) => {
+      state[key] = event.target.value;
+      if (key === "position" || key === "stage") {
+        state.metric = selectedMetric().value;
+        root.querySelector(".player-tiers-stat-type").outerHTML = renderMetricToggle();
       }
-      render(allData);
+      updateBoard();
     });
+  }
+  root.querySelector(".player-tiers-controls").addEventListener("click", (event) => {
+    const metric = event.target.closest("[data-tier-metric]")?.dataset.tierMetric;
+    if (!metric || metric === state.metric) return;
+    state.metric = metric;
+    root.querySelectorAll("[data-tier-metric]").forEach((button) => {
+      const active = button.dataset.tierMetric === metric;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    updateBoard();
   });
-  root.querySelector("[data-tier-search]")?.addEventListener("input", (event) => {
+  root.querySelector("[data-tier-min-games]").addEventListener("input", (event) => {
+    state.minGames = event.target.value;
+    updateBoard();
+  });
+  root.querySelector("[data-tier-search]").addEventListener("input", (event) => {
     state.search = event.target.value;
-    render(allData);
-    const input = root.querySelector("[data-tier-search]");
-    input?.focus();
-    input?.setSelectionRange(state.search.length, state.search.length);
+    updateBoard();
   });
+  updateBoard();
 }
 
 async function init() {
   setDocumentTitle("Player Tiers");
   root.innerHTML = statusMessage("loading", "Loading player tiers...");
   try {
-    const allData = await loadAllSeasons();
+    const allData = await loadAllSeasons(SITE.seasons, ["teams", "players", "matches", "awards", "playoffs"]);
     if (!allData.length) {
       root.innerHTML = statusMessage("empty", "Player tiers are coming soon.");
       return;

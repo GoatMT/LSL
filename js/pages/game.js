@@ -1,14 +1,14 @@
-import { cleanTitle, initMedia, renderPhoto, renderVideo } from "../../components/mediaFrame.js?v=202701011652";
-import { renderFormStrip } from "../../components/formStrip.js?v=202701011652";
-import { renderMatchCard } from "../../components/matchCard.js?v=202701011652";
-import { renderMatchLineupsAndRatings } from "../../components/matchLineupRatings.js?v=202701011652";
-import { SITE } from "../core/config.js?v=202701011652";
-import { loadAllSeasons } from "../core/dataLoader.js?v=202701011652";
-import { calculateTeamForm, calculateTeamRecord, computePlayerStats, getMatchTeams, matchGameNumberForWeek, regularSeasonGameLabel, scoreText, winnerTeamId } from "../core/leagueEngine.js?v=202701011652";
-import { setupLayout } from "../core/layout.js?v=202701011652";
-import { initShareButtons, renderShareButtons } from "../features/shareLinks.js?v=202701011652";
-import { escapeHTML, formatDate, getQueryParam, initials, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701011652";
-import { initializeMatchSummaryImage, renderMatchSummarySection } from "../features/matchSummaryImage.js?v=202701011652";
+import { cleanTitle, initMedia, renderPhoto, renderVideo } from "../../components/mediaFrame.js?v=202701020217";
+import { renderFormStrip } from "../../components/formStrip.js?v=202701020217";
+import { renderMatchCard } from "../../components/matchCard.js?v=202701020217";
+import { confirmedLineup, renderMatchLineupsAndRatings } from "../../components/matchLineupRatings.js?v=202701020217";
+import { SITE } from "../core/config.js?v=202701020217";
+import { loadAllSeasons } from "../core/dataLoader.js?v=202701020217";
+import { calculateTeamForm, calculateTeamRecord, computePlayerStats, getMatchTeams, matchGameNumberForWeek, regularSeasonGameLabel, scoreText, winnerTeamId } from "../core/leagueEngine.js?v=202701020217";
+import { setupLayout } from "../core/layout.js?v=202701020217";
+import { initShareButtons, renderShareButtons } from "../features/shareLinks.js?v=202701020217";
+import { escapeHTML, formatDate, getQueryParam, initials, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701020217";
+import { initializeMatchSummaryImage, renderMatchSummarySection } from "../features/matchSummaryImage.js?v=202701020217";
 
 setupLayout("matches.html");
 
@@ -79,12 +79,12 @@ function teamTopScorers(data, teamId, stageKey) {
 
 function renderTopScorers(data, teamId, stageKey) {
   const players = teamTopScorers(data, teamId, stageKey);
-  if (!players.length) return `<div class="game-top-scorers"><span class="eyebrow">Most Likely To Score</span>${statusMessage("empty", "No goals recorded yet this season.")}</div>`;
+  if (!players.length) return `<div class="game-top-scorers"><span class="eyebrow">Season scoring leaders</span>${statusMessage("empty", "No goals recorded yet this season.")}</div>`;
   const maxRate = Math.max(...players.map((player) => player.goalsPerGame), 0.01);
 
   return `
     <div class="game-top-scorers">
-      <span class="eyebrow">Most Likely To Score</span>
+      <span class="eyebrow">Season scoring leaders</span>
       <div class="game-top-scorer-list">
         ${players
           .map(
@@ -246,7 +246,7 @@ function renderMissing(title, message, detail = "The link may be old, incomplete
       <h1>${escapeHTML(message)}</h1>
       <p>${escapeHTML(detail)}</p>
       <div class="button-row not-found-actions">
-        <a class="button primary" href="./matchday.html">Matchday Hub</a>
+        <a class="button primary" href="./matches.html">Matches</a>
         <a class="button" href="./matches.html">All Matches</a>
       </div>
     </section>
@@ -323,7 +323,7 @@ async function init() {
           <h1>${escapeHTML(homeName)} vs ${escapeHTML(awayName)}</h1>
           <p>${escapeHTML(formatDate(match.date))} | ${escapeHTML(match.time || "Time TBA")}</p>
         </div>
-        <a class="text-link" href="./matchday.html">Matchday hub</a>
+        <a class="text-link" href="./matches.html">Matches</a>
       </div>
       <div class="game-hero-scoreline">
         <a class="game-hero-team${winner && home?.id === winner ? " winner" : ""}" href="${escapeHTML(teamProfileHref(home?.id, data.year))}">
@@ -336,7 +336,7 @@ async function init() {
           <strong>${escapeHTML(awayName)}</strong>
         </a>
       </div>
-      ${renderWinProbability(homeName, awayName, homeRecord, awayRecord, homeForm, awayForm)}
+      ${winner || (Number.isFinite(match.homeScore) && Number.isFinite(match.awayScore)) ? "" : renderWinProbability(homeName, awayName, homeRecord, awayRecord, homeForm, awayForm)}
       ${renderStartingGoalies(data, home, away)}
       ${renderShareButtons(window.location.href, `${homeName} vs ${awayName}`, { label: "Share This Game" })}
     </section>
@@ -346,7 +346,7 @@ async function init() {
       ${renderMatchCard(data, { ...match, detailsOpen: true }, { gameLink: false })}
     </section>
 
-    ${renderMatchLineupsAndRatings(match, home, away)}
+    ${confirmedLineup(match, home?.id) || confirmedLineup(match, away?.id) ? renderMatchLineupsAndRatings(match, home, away) : ""}
 
     ${renderMatchSummarySection(match, data, homeName, awayName)}
 

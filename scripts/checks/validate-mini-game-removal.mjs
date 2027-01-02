@@ -15,7 +15,8 @@ for (const file of [
   await assert.rejects(access(resolve(siteRoot, file)), `${file} should be removed`);
 }
 
-assert.ok(NAV_LINKS.some((link) => link.href === "admin.html"), "Admin remains available");
+await access(resolve(siteRoot, "admin.html"));
+assert.ok(!NAV_LINKS.some(link => link.href === "admin.html"), "Admin is not public navigation");
 assert.ok(NAV_LINKS.every((link) => link.href !== "franchise.html"), "Franchise Mode is absent from navigation and search index");
 
 const worker = await readFile(resolve(siteRoot, "service-worker.js"), "utf8");

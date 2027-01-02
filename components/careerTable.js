@@ -1,4 +1,4 @@
-import { escapeHTML } from "../js/core/utils.js?v=202701011652";
+import { escapeHTML } from "../js/core/utils.js?v=202701020217";
 
 export function renderCoachCareerTable(rows = []) {
   if (!rows.length) return `<div class="empty-state">No career rows found for this coach.</div>`;

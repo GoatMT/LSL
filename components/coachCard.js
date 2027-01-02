@@ -1,14 +1,9 @@
-import { escapeHTML, initials, joinNames } from "../js/core/utils.js?v=202701011652";
-import { renderFormStrip } from "./formStrip.js?v=202701011652";
+import { escapeHTML, initials, joinNames } from "../js/core/utils.js?v=202701020217";
+import { renderFormStrip } from "./formStrip.js?v=202701020217";
 
 export function renderCoachCard(coach, index = null) {
   const rank = Number.isFinite(index) ? index + 1 : "";
   const points = (Number(coach.points) || 0) || ((Number(coach.wins) || 0) * 3 + (Number(coach.ties) || 0));
-  const grade = coach.overallGrade || "Not Rated";
-  const gradeMeaning = coach.gradeMeaning || "Not enough rating information";
-  const style = coach.tacticalStyle || "Not Rated";
-  const strength = coach.strength || "Not Rated";
-  const weakness = coach.weakness || "Not Rated";
   const avatar = coach.photo
     ? `<img class="person-photo" src="${escapeHTML(coach.photo)}" alt="">`
     : `<span class="person-avatar">${escapeHTML(initials(coach.name))}</span>`;
@@ -22,18 +17,6 @@ export function renderCoachCard(coach, index = null) {
           <p>${escapeHTML(coach.teamName || "Team TBA")} | ${escapeHTML(coach.division || "Seniors")}</p>
         </div>
         <a class="text-link compact" href="./coach.html?id=${escapeHTML(coach.id)}">Profile</a>
-      </div>
-      <div class="coach-card-rating prominent">
-        <div class="coach-card-grade-badge">
-          <span>Overall Coach Grade</span>
-          <strong>${escapeHTML(grade)}</strong>
-          <small>${escapeHTML(gradeMeaning)}</small>
-        </div>
-        <div class="coach-card-style-stack">
-          <p><span>Tactical Style</span><strong>${escapeHTML(style)}</strong></p>
-          <p><span>Strength</span><strong>${escapeHTML(strength)}</strong></p>
-          <p><span>Weakness</span><strong>${escapeHTML(weakness)}</strong></p>
-        </div>
       </div>
       <div class="stat-grid coach-stat-grid">
         <div class="stat-box"><span>Games</span><strong>${coach.gamesPlayed || 0}</strong></div>

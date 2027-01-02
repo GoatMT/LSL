@@ -21,7 +21,7 @@
             {
               "playerId": "zayd-badin",
               "name": "Zaid Badin",
-              "note": "Moved from Memon Mavericks to Leeward Lions."
+              "note": "Joined Leeward Lions."
             },
             {
               "playerId": "ibrahim-kadam",
@@ -49,8 +49,7 @@
       ],
       "impact": [
         "Leeward Lions add two roster pieces while keeping their main leadership group intact.",
-        "Gangat Warriors bring in Byram Loukil and Umar Manjra as they look for a response after a tough stretch.",
-        "The move changes the senior playoff race because both teams are fighting for position."
+        "Gangat Warriors received Byram Loukil and Umar Manjra."
       ]
     },
     {
@@ -302,7 +301,7 @@
       "division": "Juniors",
       "type": "Team Adjustment",
       "status": "Official",
-      "summary": "Dhahabiya Strikers added Ajmal Shakkari and Rafiullah after the 2025 exhibition match.",
+      "summary": "Dhahabiya Strikers added Ajmal Chakkari and Rafiullah after the 2025 exhibition match.",
       "teams": [
         {
           "teamId": "dhahabiya-strikers",
@@ -310,7 +309,7 @@
           "receives": [
             {
               "playerId": "ajmal-shakkari",
-              "name": "Ajmal Shakkari",
+              "name": "Ajmal Chakkari",
               "note": "Added to Dhahabiya Strikers."
             },
             {
@@ -330,7 +329,7 @@
         }
       ],
       "impact": [
-        "Dhahabiya Strikers added Ajmal Shakkari and Rafiullah to the junior roster.",
+        "Dhahabiya Strikers added Ajmal Chakkari and Rafiullah to the junior roster.",
         "The move strengthened the eventual 2025 Juniors champion roster."
       ]
     },
@@ -365,7 +364,7 @@
       ],
       "impact": [
         "EM Truck Repair FC added Abrar Makrod to the junior roster.",
-        "Dhahabiya Strikers adjusted after adding Ajmal Shakkari and Rafiullah."
+        "Dhahabiya Strikers adjusted after adding Ajmal Chakkari and Rafiullah."
       ]
     },
     {
@@ -376,14 +375,14 @@
       "division": "Juniors",
       "type": "Team Adjustment",
       "status": "Official",
-      "summary": "Travel Builder United received Idrees Nawabi after the 2025 exhibition match.",
+      "summary": "Travel Builder United received Idris Nawabi after the 2025 exhibition match.",
       "teams": [
         {
           "teamId": "the-travel-builder-united",
           "teamName": "Travel Builder United",
           "receives": {
-            "playerId": "idrees-nawabi-travel",
-            "name": "Idrees Nawabi",
+            "playerId": "idrees-nawabi",
+            "name": "Idris Nawabi",
             "note": "Moved to Travel Builder United."
           }
         },
@@ -398,7 +397,7 @@
         }
       ],
       "impact": [
-        "Travel Builder United added Idrees Nawabi to the junior roster.",
+        "Travel Builder United added Idris Nawabi to the junior roster.",
         "EM Truck Repair FC opened a roster spot as part of the adjustment."
       ]
     }

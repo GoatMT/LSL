@@ -1,8 +1,8 @@
-import { initMedia, renderVideo } from "../../components/mediaFrame.js?v=202701011652";
-import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701011652";
-import { setupLayout } from "../core/layout.js?v=202701011652";
-import { initShareButtons, renderShareButtons } from "../features/shareLinks.js?v=202701011652";
-import { emptyPage, escapeHTML, getQueryParam, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011652";
+import { initMedia, renderVideo } from "../../components/mediaFrame.js?v=202701020217";
+import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701020217";
+import { setupLayout } from "../core/layout.js?v=202701020217";
+import { initShareButtons, renderShareButtons } from "../features/shareLinks.js?v=202701020217";
+import { emptyPage, escapeHTML, getQueryParam, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020217";
 
 // news.html shows the front page; news.html?id=<article> shows one story.
 setupLayout("news.html");
@@ -48,7 +48,10 @@ function readingTime(article) {
 function picture(article, { lead = false } = {}) {
   const name = article.heroName || article.thumbnailName;
   if (name) return `<div class="story-picture is-name"><strong>${escapeHTML(name)}</strong></div>`;
-  const src = (lead && article.heroImage) || article.thumbnail || article.heroImage || LOGO;
+  const original = (lead && article.heroImage) || article.thumbnail || article.heroImage || LOGO;
+  const year = String(article.date || "").slice(-4);
+  const matchPhoto = { "2024": "./media/2024/2024-asset-001.jpg", "2025": "./media/2025/2025-asset-064.jpg", "2026": "./media/2026/2026-asset-067.jpg" }[year];
+  const src = matchPhoto && /\/Logos\//i.test(original) ? matchPhoto : original;
   return `
     <div class="story-picture">
       <img src="${escapeHTML(src)}" alt="" ${lead ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">

@@ -1,19 +1,17 @@
-import { initMedia, renderPhoto, renderVideo } from "../../components/mediaFrame.js?v=202701011652";
-import { renderBracketTree } from "../../components/bracketTree.js?v=202701011652";
-import { loadSeasonData } from "../core/dataLoader.js?v=202701011652";
-import { renderFooter } from "../../components/footer.js?v=202701011652";
-import { initGlobalAudioDock } from "../../components/liveAudioDock.js?v=202701011652";
-import { hydrateThemeToggle, renderThemeToggle } from "../core/theme.js?v=202701011652";
-import { controlSelect, escapeHTML, initials, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011652";
-import { initPageAnimations } from "../core/animations.js?v=202701011652";
-import { asList, normalizeTournamentArchive, playoffRounds, scheduleMatches, tournamentScore, tournamentWinner } from "../models/tournamentData.js?v=202701011652";
+import { initMedia, renderPhoto, renderVideo } from "../../components/mediaFrame.js?v=202701020217";
+import { renderBracketTree } from "../../components/bracketTree.js?v=202701020217";
+import { loadSeasonData } from "../core/dataLoader.js?v=202701020217";
+import { renderFooter } from "../../components/footer.js?v=202701020217";
+import { hydrateThemeToggle, renderThemeToggle } from "../core/theme.js?v=202701020217";
+import { controlSelect, escapeHTML, initials, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020217";
+import { initPageAnimations } from "../core/animations.js?v=202701020217";
+import { asList, normalizeTournamentArchive, playoffRounds, scheduleMatches, tournamentScore, tournamentWinner } from "../models/tournamentData.js?v=202701020217";
 
 document.getElementById("site-navbar").innerHTML = "";
 document.getElementById("site-footer").innerHTML = renderFooter();
 setDocumentTitle("Inter-Madrasah Tournament");
 document.body.classList.add("imt-blue-page");
 hydrateThemeToggle();
-initGlobalAudioDock();
 
 const root = document.getElementById("page-root");
 initPageAnimations();
@@ -33,7 +31,7 @@ const VIEWS = [
 let drawn = false; // the hero only makes its entrance once
 let latestMove = null;
 let state = {
-  season: YEARS.includes(requestedSeason) ? requestedSeason : "2027",
+  season: YEARS.includes(requestedSeason) ? requestedSeason : "2026",
   view: window.location.hash?.replace("#", "") || "home",
   standingsView: "",
 };
@@ -243,33 +241,6 @@ function renderDivisionCards(tournament) {
   `;
 }
 
-function renderInterestForm(tournament) {
-  const form = tournament.event?.interestForm || {};
-  const event = tournament.event || {};
-  if (!event.interestFormUrl && !form.title) return "";
-  return `
-    <section class="imt-section imt-form-panel">
-      <div class="imt-section-head">
-        <span class="imt-blue-kicker">Registration Interest</span>
-        <h2>${escapeHTML(form.title || event.interestFormLabel || "Inter-Madrasah Interest Form")}</h2>
-      </div>
-      <div class="imt-form-layout">
-        <div>
-          ${form.greeting ? `<strong>${escapeHTML(form.greeting)}</strong>` : ""}
-          ${(form.body || []).map((paragraph) => `<p>${escapeHTML(paragraph)}</p>`).join("")}
-        </div>
-        <aside>
-          <span>Team Cost</span>
-          <strong>$300</strong>
-          <small>Youth born in 2011 or younger.</small>
-          ${event.interestFormUrl ? `<a class="imt-blue-button" href="${escapeHTML(event.interestFormUrl)}" target="_blank" rel="noopener">Open Interest Form</a>` : ""}
-          ${(form.contacts || []).map((contact) => `<small>${escapeHTML(contact)}</small>`).join("")}
-        </aside>
-      </div>
-    </section>
-  `;
-}
-
 function mediaKey(title = "") {
   return title
     .toLowerCase()
@@ -351,7 +322,6 @@ function renderHome(tournament) {
     ${renderStatusPanel(tournament)}
     ${renderIntroPanel(tournament)}
     ${renderDivisionCards(tournament)}
-    ${renderInterestForm(tournament)}
   `;
 }
 
@@ -668,7 +638,7 @@ function renderTeams(tournament) {
 function renderLanternTeam(tournament) {
   const lantern = tournament.lanternTeam || allTeams(tournament).find((team) => /lantern/i.test(team.name)) || {};
   const roster = lantern.roster || [];
-  const lanternMatches = asList(tournament.matches).filter((match) => match.homeTeamId === "lantern-of-knowledge-academy" || match.awayTeamId === "lantern-of-knowledge-academy");
+  const lanternMatches = scheduleMatches(tournament).filter((match) => match.homeTeamId === "lantern-of-knowledge-academy" || match.awayTeamId === "lantern-of-knowledge-academy");
 
   return `
     <section class="imt-section">
@@ -720,7 +690,7 @@ function renderView(tournament) {
     case "lantern":
       return renderLanternTeam(tournament);
     case "news":
-      return renderNewsPanel(tournament) + renderInterestForm(tournament);
+      return renderNewsPanel(tournament);
     case "media":
       return renderMediaStrip(tournament);
     case "home":

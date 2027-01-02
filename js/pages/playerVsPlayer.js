@@ -1,5 +1,5 @@
-import { SITE } from "../core/config.js?v=202701011652";
-import { loadAllSeasons } from "../core/dataLoader.js?v=202701011652";
+import { SITE } from "../core/config.js?v=202701020217";
+import { loadAllSeasons } from "../core/dataLoader.js?v=202701020217";
 import {
   computeCombinedPlayerStats,
   computePlayerStats,
@@ -7,8 +7,8 @@ import {
   playerOVR,
   playerTeamForMatch,
   winnerTeamId,
-} from "../core/leagueEngine.js?v=202701011652";
-import { setupLayout } from "../core/layout.js?v=202701011652";
+} from "../core/leagueEngine.js?v=202701020217";
+import { setupLayout } from "../core/layout.js?v=202701020217";
 import {
   controlSelect,
   escapeHTML,
@@ -17,7 +17,7 @@ import {
   setDocumentTitle,
   statusMessage,
   teamProfileHref,
-} from "../core/utils.js?v=202701011652";
+} from "../core/utils.js?v=202701020217";
 
 setupLayout("player-vs-player.html");
 setDocumentTitle("Player vs Player");
@@ -48,7 +48,7 @@ const comparisonMetrics = [
   { key: "ties", label: "Ties", format: (value) => numberText(value) },
   { key: "losses", label: "Losses", format: (value) => numberText(value) },
   { key: "goals", label: "Goals", format: (value) => numberText(value) },
-  { key: "shots", label: "Shots", format: (value) => numberText(value) },
+  { key: "shots", label: "Shots", format: (value) => value > 0 ? numberText(value) : "Not recorded" },
   { key: "winPct", label: "Win %", format: (value) => percentText(value) },
   { key: "goalsPerGame", label: "Goals Per Game", format: (value) => numberText(value, 2) },
   { key: "seasonsPlayed", label: "Seasons Played", format: (value) => numberText(value) },
@@ -176,7 +176,7 @@ function playerHonorCounts(data, profile) {
   const trophyCategories = new Set(["Champion Team", "2nd Place Team", "3rd Place Team", "Best Regular Season Team"]);
 
   return {
-    mvps: playerAwards.filter((award) => /MVP/i.test(award.category || "")).length,
+    mvps: playerAwards.filter((award) => /^MVP$/i.test((award.category || "").trim())).length,
     goldenBoots: playerAwards.filter((award) => /Golden Boot/i.test(award.category || "")).length,
     teamTrophies: awards.filter((award) => trophyCategories.has(award.category) && teamIds.has(award.teamId)).length,
   };
@@ -362,7 +362,7 @@ function renderPlayerCard(stats, entry, side) {
 
 function metricValue(stats, metric) {
   if (!stats || stats.missing) return null;
-  return stats[metric.key];
+  return metric.key === "shots" && !stats.shots ? null : stats[metric.key];
 }
 
 function metricRow(metric, left, right) {
@@ -370,9 +370,9 @@ function metricRow(metric, left, right) {
   const rightValue = metricValue(right, metric);
   const leftNumber = Number(leftValue);
   const rightNumber = Number(rightValue);
-  const canCompare = Number.isFinite(leftNumber) && Number.isFinite(rightNumber) && leftNumber !== rightNumber;
-  const leftWinner = canCompare && leftNumber > rightNumber;
-  const rightWinner = canCompare && rightNumber > leftNumber;
+  const canCompare = leftValue != null && rightValue != null && Number.isFinite(leftNumber) && Number.isFinite(rightNumber) && leftNumber !== rightNumber;
+  const leftWinner = canCompare && (metric.key === "losses" ? leftNumber < rightNumber : leftNumber > rightNumber);
+  const rightWinner = canCompare && !leftWinner;
 
   return (
     '<div class="pvp-metric-row">' +
@@ -490,95 +490,6 @@ function renderSharedMatch(entry, playerA, playerB) {
   );
 }
 
-const verdictMetrics = [
-  { key: "ovr", label: "OVR", direction: "higher", weight: 3 },
-  { key: "goals", label: "goals", direction: "higher", weight: 2 },
-  { key: "wins", label: "games won", direction: "higher", weight: 1 },
-  { key: "winPct", label: "win rate", direction: "higher", weight: 2 },
-  { key: "goalsPerGame", label: "goals per game", direction: "higher", weight: 2 },
-  { key: "shots", label: "shots", direction: "higher", weight: 1 },
-  { key: "mvps", label: "MVP awards", direction: "higher", weight: 1 },
-  { key: "goldenBoots", label: "Golden Boots", direction: "higher", weight: 1 },
-  { key: "teamTrophies", label: "team trophies", direction: "higher", weight: 1 },
-  { key: "losses", label: "fewer losses", direction: "lower", weight: 1 },
-];
-
-function comparisonVerdict(leftStats, rightStats, leftEntry, rightEntry) {
-  if (!leftStats || !rightStats || leftStats.missing || rightStats.missing || !leftEntry || !rightEntry || leftEntry.id === rightEntry.id) {
-    return {
-      winner: "Not enough recorded totals",
-      summary: "Choose two players who are listed in the selected season and game type.",
-      leftScore: 0,
-      rightScore: 0,
-      leftReasons: [],
-      rightReasons: [],
-    };
-  }
-
-  let leftScore = 0;
-  let rightScore = 0;
-  const leftReasons = [];
-  const rightReasons = [];
-
-  verdictMetrics.forEach((metric) => {
-    if (leftStats[metric.key] === null || rightStats[metric.key] === null) return;
-    const leftValue = Number(leftStats[metric.key]);
-    const rightValue = Number(rightStats[metric.key]);
-    if (!Number.isFinite(leftValue) || !Number.isFinite(rightValue) || leftValue === rightValue) return;
-
-    const leftBetter = metric.direction === "lower" ? leftValue < rightValue : leftValue > rightValue;
-    if (leftBetter) {
-      leftScore += metric.weight;
-      leftReasons.push(metric.label);
-    } else {
-      rightScore += metric.weight;
-      rightReasons.push(metric.label);
-    }
-  });
-
-  if (leftScore === rightScore) {
-    return {
-      winner: "Too close to call",
-      summary: "The selected categories are even, so neither player gets a clear edge.",
-      leftScore,
-      rightScore,
-      leftReasons,
-      rightReasons,
-    };
-  }
-
-  const leftWins = leftScore > rightScore;
-  const winner = leftWins ? leftEntry.name : rightEntry.name;
-  const reasons = (leftWins ? leftReasons : rightReasons).slice(0, 4);
-  return {
-    winner,
-    summary: reasons.length
-      ? winner + " leads in " + reasons.join(", ") + "."
-      : winner + " has the stronger overall category score.",
-    leftScore,
-    rightScore,
-    leftReasons,
-    rightReasons,
-  };
-}
-
-function renderVerdict(leftStats, rightStats, leftEntry, rightEntry) {
-  const verdict = comparisonVerdict(leftStats, rightStats, leftEntry, rightEntry);
-  const leftReasons = verdict.leftReasons.length ? verdict.leftReasons.join(", ") : "No category edge";
-  const rightReasons = verdict.rightReasons.length ? verdict.rightReasons.join(", ") : "No category edge";
-
-  return (
-    '<section class="pvp-verdict-card">' +
-    '<div class="pvp-verdict-head"><div><span class="eyebrow">Final Read</span><h2>Who is better?</h2>' +
-    '<p>Based on the selected season and game type. Direct output and record are weighted most heavily; only MVP awards, Golden Boots, and team trophies count as honors.</p></div>' +
-    '<span class="pvp-verdict-badge">' + escapeHTML(verdict.winner) + "</span></div>" +
-    '<div class="pvp-verdict-result"><strong>' + escapeHTML(verdict.winner) + "</strong><span>" + escapeHTML(verdict.summary) + "</span></div>" +
-    '<div class="pvp-verdict-edges"><div><span>' + escapeHTML(leftEntry?.name || "Player A") + " leads in</span><strong>" + escapeHTML(leftReasons) + "</strong></div>" +
-    '<div><span>' + escapeHTML(rightEntry?.name || "Player B") + " leads in</span><strong>" + escapeHTML(rightReasons) + "</strong></div></div>" +
-    "</section>"
-  );
-}
-
 function renderSharedGames(leftEntry, rightEntry, leftStats, rightStats) {
   const groups = selectedSeasonData().map((data) => ({
     year: String(data.year),
@@ -609,8 +520,7 @@ function renderSharedGames(leftEntry, rightEntry, leftStats, rightStats) {
     '<div class="pvp-games-head"><div><span class="eyebrow">Shared Match History</span>' +
     '<h2>Games They Both Played</h2><p>' + escapeHTML(String(total)) + " completed " + (total === 1 ? "game" : "games") + " found in the selected scope.</p></div>" +
     '<span class="pill">' + escapeHTML(state.season === "All" ? "All listed seasons" : state.season) + " | " + escapeHTML(stageLabel()) + "</span></div>" +
-    groupMarkup +
-    renderVerdict(leftStats, rightStats, leftEntry, rightEntry)
+    groupMarkup
   );
 }
 
@@ -697,7 +607,7 @@ function render() {
     "</section>" +
     '<section class="section-panel pvp-main-panel">' +
     '<div class="section-head"><div><span class="eyebrow">Head-to-Head</span><h2>' + escapeHTML(leftEntry?.name || "Player A") + " vs " + escapeHTML(rightEntry?.name || "Player B") + "</h2>" +
-    '<p>Higher numbers are highlighted in gold for each comparison category.</p></div>' +
+    '<p>Gold marks higher totals, except for losses where fewer is better.</p></div>' +
     '<span class="pill green">' + escapeHTML(scopeText) + "</span></div>" +
     renderComparison(leftStats, rightStats, leftEntry, rightEntry) +
     "</section>" +

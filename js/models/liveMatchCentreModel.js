@@ -17,6 +17,7 @@ function asArray(value) {
 }
 
 function readableScore(value) {
+  if ([value?.homeScore, value?.awayScore].some((score) => score == null || score === "")) return null;
   const home = Number(value?.homeScore);
   const away = Number(value?.awayScore);
   return Number.isInteger(home) && home >= 0 && Number.isInteger(away) && away >= 0
@@ -76,8 +77,16 @@ export function collectMatchCentreFixtures(seasons = []) {
           if (!match || typeof match !== "object") return;
           const roundName = round.name || "Playoffs";
           const id = String(match.id || `playoff-${idPart(division)}-${idPart(roundName)}-${matchIndex + 1}`);
+          const fixture = asArray(season.matches).find((game) =>
+            game.stage === "playoffs" && game.division === division &&
+            game.homeTeamId === match.homeTeamId && game.awayTeamId === match.awayTeamId
+          );
           rows.push({
             ...match,
+            fixtureId: fixture?.id,
+            date: fixture?.date || match.date,
+            time: fixture?.time || match.time,
+            roundIndex,
             id,
             season: year,
             division,

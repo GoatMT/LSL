@@ -1,6 +1,6 @@
-import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701011652";
-import { setupLayout } from "../core/layout.js?v=202701011652";
-import { emptyPage, escapeHTML, initials, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701011652";
+import { loadAllSeasons, loadJSON } from "../core/dataLoader.js?v=202701020217";
+import { setupLayout } from "../core/layout.js?v=202701020217";
+import { emptyPage, escapeHTML, initials, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020217";
 
 setupLayout("best-all-time-team.html");
 setDocumentTitle("Best All-Time Team");
@@ -40,7 +40,7 @@ function buildLookups(seasons = []) {
 }
 
 function playerAvatar(player, storedPlayer) {
-  const image = player.image || storedPlayer?.image || "";
+  const image = player.image || storedPlayer?.photo || storedPlayer?.image || "";
   if (image) {
     return `<img src="${escapeHTML(image)}" alt="${escapeHTML(player.name)}">`;
   }
@@ -92,7 +92,7 @@ function renderPitch(lineup, lookups) {
       <div class="best-team-pitch-head">
         <div>
           <span class="eyebrow">${escapeHTML(lineup.seasonLabel || lineup.label || "All-Time")}</span>
-          <h2>${escapeHTML(lineup.formationName || "Best XI")}</h2>
+          <h2>${escapeHTML(lineup.formationName || "Best Seven")}</h2>
         </div>
         <span class="best-formation-pill">Formation: ${escapeHTML(lineup.formation || "TBA")}</span>
       </div>
@@ -110,24 +110,6 @@ function renderPitch(lineup, lookups) {
         </div>
       </div>
     </section>
-  `;
-}
-
-function renderBench(bench = []) {
-  if (!bench.length) return `<p class="muted-text">No bench listed yet.</p>`;
-  return `
-    <div class="best-bench-list">
-      ${bench
-        .map(
-          (player) => `
-            <a href="${escapeHTML(playerHref(player.id))}" class="best-bench-pill">
-              <strong>${escapeHTML(player.name)}</strong>
-              <span>${escapeHTML(player.teamName || "Team TBA")}</span>
-            </a>
-          `
-        )
-        .join("")}
-    </div>
   `;
 }
 
@@ -172,11 +154,6 @@ function renderDetails(lineup) {
         <h2>${escapeHTML(lineup.formation || "TBA")}</h2>
         <p>${escapeHTML(lineup.description || "Lineup description coming soon.")}</p>
       </article>
-      <article class="section-panel best-detail-card">
-        <span class="eyebrow">Bench</span>
-        <h2>Honorable Mentions</h2>
-        ${renderBench(lineup.bench || [])}
-      </article>
       <article class="section-panel best-detail-card best-coaching-card">
         <span class="eyebrow">Sideline</span>
         <h2>Coach Section</h2>
@@ -209,9 +186,9 @@ function renderPage(data, lookups) {
     <section class="section-panel best-team-hero">
       <div class="section-head">
         <div>
-          <span class="eyebrow">Best XI</span>
+          <span class="eyebrow">Best Seven</span>
           <h1>Best All-Time Team</h1>
-          <p>Manual LSL lineup boards by year. These picks are editable and are not auto-generated from stats yet.</p>
+          <p>Editorial selections by season, not confirmed matchday lineups.</p>
         </div>
       </div>
     </section>
@@ -221,7 +198,7 @@ function renderPage(data, lookups) {
         <div>
           <span class="eyebrow">Filters</span>
           <h2>Lineup Year</h2>
-          <p>Switch between the all-time team and season-specific best XI boards.</p>
+          <p>Switch between the all-time team and season-specific best seven boards.</p>
         </div>
       </div>
       <div class="controls best-team-controls">

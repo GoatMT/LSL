@@ -31,27 +31,6 @@
       "note": "Parents and spectators must stay off the grass during games."
     }
   ],
-  "suspensions": [
-    {
-      "status": "2 Game Suspension",
-      "title": "Muzamil Kharooti",
-      "team": "EM Haulers FC",
-      "body": [
-        "Muzamil Kharooti (EM Haulers FC) is serving a 2 game suspension.",
-        "He did not play in Week 6 against Gangat Warriors and will not play in Week 7."
-      ],
-      "playerId": "muzamil-kharooti"
-    },
-    {
-      "status": "1 Game Suspension (Reduced)",
-      "title": "Basir Ahmad Dastagiri",
-      "body": [
-        "Last season, Basir Ahmad Dastagiri received a 2 game suspension for throwing fireworks on the field.",
-        "The suspension was reduced to 1 game due to \"good behavior\"."
-      ]
-    }
-  ],
-  "suspensionsNote": "Posted July 25, 2026, during the 2026 season. That season has finished.",
   "sections": [
     {
       "title": "Arrive Before Your Game",
@@ -216,7 +195,7 @@
         "LSL will send a message on the morning of matchday if weather changes the schedule. Check the latest league update before travelling."
       ],
       "link": {
-        "href": "./matchday.html",
+        "href": "./matches.html",
         "label": "Open Matchday"
       }
     }

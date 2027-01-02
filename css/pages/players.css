@@ -462,8 +462,16 @@
 }
 
 .players-title-count {
-  color: var(--ls-gold-soft);
+  color: #ffedbc;
   background: #55411f;
+}
+
+.players-team-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 @media (max-width: 1080px) {
@@ -498,18 +506,18 @@
   .players-rank-table tbody {
     display: grid;
     gap: 12px;
-    padding: 12px;
+    padding: 0;
     background: var(--ls-deep);
   }
 
   .players-rank-table tbody tr,
   .players-rank-table tbody tr:nth-child(even) {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 56px minmax(0, 1fr);
     overflow: hidden;
     background: var(--ls-surface);
     border: 1px solid var(--ls-gold-line);
-    border-radius: 13px;
+    border-radius: 8px;
   }
 
   .players-rank-table td,
@@ -518,7 +526,8 @@
     display: flex;
     justify-content: space-between;
     gap: 10px;
-    padding: 11px 12px;
+    padding: 6px 10px;
+    align-items: center;
     border: 0;
     border-bottom: 1px solid var(--ls-border-soft);
   }
@@ -531,9 +540,7 @@
     text-transform: uppercase;
   }
 
-  .players-rank-table td:first-child,
-  .players-rank-table td:nth-child(2),
-  .players-rank-table td:nth-child(3) {
+  .players-rank-table td:nth-child(n+3) {
     grid-column: 1 / -1;
   }
 
@@ -541,9 +548,12 @@
     justify-content: flex-start;
   }
 
+  .players-rank-table td:first-child::before,
   .players-rank-table td:nth-child(2)::before {
     display: none;
   }
+
+  .players-rank-table td.active-metric::before { color: #fff; }
 
   .players-rank-table .numeric {
     text-align: right;
@@ -651,19 +661,11 @@
 }
 
 @media (max-width: 480px) {
-  .players-summary-row {
-    grid-template-columns: 1fr;
-  }
-
-  .players-rank-table tbody tr,
-  .players-rank-table tbody tr:nth-child(even) {
-    grid-template-columns: 1fr;
-  }
-
-  .players-rank-table td,
-  .players-rank-table td:first-child,
-  .players-rank-table td:nth-child(2),
-  .players-rank-table td:nth-child(3) {
-    grid-column: 1;
-  }
+  .players-summary-row { gap: 6px; }
+  .players-summary-row > div { padding: 10px; min-height: 64px; }
+  .players-summary-row strong { font-size: 1rem; }
+  .players-leader-spotlight { grid-template-columns: 48px minmax(0, 1fr); }
+  .players-leader-spotlight .players-leader-rank { display: none; }
+  .players-leader-spotlight .players-avatar.large { width: 48px; height: 48px; }
+  .players-rank-table .players-avatar { display: none; }
 }

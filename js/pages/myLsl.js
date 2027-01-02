@@ -1,6 +1,6 @@
-import { setupLayout } from "../core/layout.js?v=202701011652";
-import { escapeHTML, setDocumentTitle } from "../core/utils.js?v=202701011652";
-import { bindUserCollectionControls, getUserCollections, renderCollectionLink } from "../features/userCollections.js?v=202701011652";
+import { setupLayout } from "../core/layout.js?v=202701020217";
+import { escapeHTML, setDocumentTitle } from "../core/utils.js?v=202701020217";
+import { bindUserCollectionControls, getUserCollections, renderFollowButton, renderCollectionLink } from "../features/userCollections.js?v=202701020217";
 
 setupLayout("my-lsl.html");
 
@@ -21,6 +21,10 @@ function render() {
   const follows = view === "all" ? collections.follows : collections.follows.filter((entry) => entry.type === view);
   const recent = view === "all" ? collections.recent : collections.recent.filter((entry) => entry.type === view);
   setDocumentTitle("My LSL");
+  const suggestions = [
+    ["muzamil-kharooti", "Muzamil Kharooti"], ["mudassir", "Mudassir"],
+    ["haroon-ahmadi", "Haroon Ahmadi"], ["hafizullah", "Hafizullah"],
+  ].filter(([id]) => !follows.some(entry => entry.type === "player" && entry.id === id));
   root.innerHTML = `
     <section class="section-panel feature-page-heading">
       <span class="eyebrow">Saved on this device</span>
@@ -37,6 +41,13 @@ function render() {
         ${recent.length ? `<div class="lsl-collection-list">${recent.map((entry) => renderCollectionLink(entry)).join("")}</div>` : `<div class="empty-state">Player and team profiles you open will appear here.</div>`}
       </section>
     </div>
+    ${view !== "team" && suggestions.length ? `<section class="section-panel">
+      <h2>Players to follow</h2>
+      <div class="lsl-collection-list">${suggestions.map(([id, name]) => {
+        const href = "./player.html?id=" + id;
+        return `<div class="suggested-player"><a href="${href}">${name}</a>${renderFollowButton({ type: "player", id, name, href })}</div>`;
+      }).join("")}</div>
+    </section>` : ""}
     <p class="source-note lsl-local-note">Your saved profiles are stored only in this browser on this device. They are not uploaded to an account.</p>
   `;
   bindUserCollectionControls(root);
