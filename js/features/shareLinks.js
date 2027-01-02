@@ -1,4 +1,4 @@
-import { escapeHTML } from "../core/utils.js?v=202701020217";
+import { escapeHTML } from "../core/utils.js?v=202701020241";
 
 export function absoluteUrl(path) {
   try {

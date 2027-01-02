@@ -1,10 +1,10 @@
-import { initMedia } from "../../components/mediaFrame.js?v=202701020217";
-import { renderPhotoCard } from "../../components/photoCard.js?v=202701020217";
-import { renderVideoCard } from "../../components/videoCard.js?v=202701020217";
-import { SITE } from "../core/config.js?v=202701020217";
-import { loadSeasonData } from "../core/dataLoader.js?v=202701020217";
-import { setupLayout } from "../core/layout.js?v=202701020217";
-import { controlSelect, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020217";
+import { initMedia } from "../../components/mediaFrame.js?v=202701020241";
+import { renderPhotoCard } from "../../components/photoCard.js?v=202701020241";
+import { renderVideoCard } from "../../components/videoCard.js?v=202701020241";
+import { SITE } from "../core/config.js?v=202701020241";
+import { loadSeasonData } from "../core/dataLoader.js?v=202701020241";
+import { setupLayout } from "../core/layout.js?v=202701020241";
+import { controlSelect, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020241";
 
 setupLayout("videos.html");
 setDocumentTitle("Photos and Videos");

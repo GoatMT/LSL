@@ -1,5 +1,5 @@
-import { teamMap, winnerTeamId } from "../core/leagueEngine.js?v=202701020217";
-import { escapeHTML, formatDate } from "../core/utils.js?v=202701020217";
+import { teamMap, winnerTeamId } from "../core/leagueEngine.js?v=202701020241";
+import { escapeHTML, formatDate } from "../core/utils.js?v=202701020241";
 
 function calendarWeek(referenceDate) {
   const start = new Date(referenceDate.getFullYear(), referenceDate.getMonth(), referenceDate.getDate());

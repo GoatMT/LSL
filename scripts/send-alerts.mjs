@@ -6,6 +6,7 @@ import { createSign } from "node:crypto";
 import { createRequire } from "node:module";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { factAlertDue } from "../functions/site/js/models/funFacts.js";
 
 const require = createRequire(import.meta.url);
 const { newArticles } = require("../functions/leagueNews.js");
@@ -15,7 +16,6 @@ const PROJECT = "lsl-pulse1";
 const SITE_URL = "https://goatmt.github.io/LSL/";
 const DOCS = `projects/${PROJECT}/databases/(default)/documents`;
 const FIRESTORE = `https://firestore.googleapis.com/v1/${DOCS}`;
-const SLOT_MS = 15 * 60 * 1000;
 // GitHub can start late, so each run looks back an hour for new posts.
 const LOOK_BACK_MS = 60 * 60 * 1000;
 const POST_GAP_MS = 10 * 60 * 1000;
@@ -225,13 +225,16 @@ export async function run({ keyText, now = Date.now(), test = false }) {
   await step("Fun fact", async () => {
     const path = "lslPulse/main/serverState/fun-fact";
     const last = await db.get(path);
-    if (!test && Math.floor(now / SLOT_MS) <= (last?.data.slot || 0)) return;
+    if (!factAlertDue(now, last?.data, test)) {
+      if (test) console.log("Today's fun fact was already sent.");
+      return;
+    }
     const devices = await devicesFor(wantsFacts);
     if (test) console.log(`Test: ${devices.length} device(s) have fun facts on.`);
     if (!devices.length) return;
     const fact = await funFactAt(now, SITE_URL);
     if (!fact) return;
-    if (!(await db.claim(path, { slot: fact.slot }, last)) && !test) return;
+    if (!(await db.claim(path, { day: fact.slot }, last))) return;
     console.log("Fun fact");
     await send(db, devices, { title: `Fun fact: ${fact.type}`, body: truncate(fact.text, 300), url: "./lsl-pulse.html", keepFor: 3600 });
   });

@@ -1,6 +1,6 @@
-import { NAV_LINKS } from "../core/config.js?v=202701020217";
-import { setupLayout } from "../core/layout.js?v=202701020217";
-import { escapeHTML, setDocumentTitle } from "../core/utils.js?v=202701020217";
+import { NAV_LINKS } from "../core/config.js?v=202701020241";
+import { setupLayout } from "../core/layout.js?v=202701020241";
+import { escapeHTML, setDocumentTitle } from "../core/utils.js?v=202701020241";
 
 setupLayout("404.html");
 setDocumentTitle("Page Not Found");

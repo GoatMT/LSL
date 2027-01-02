@@ -1,4 +1,4 @@
-// Works out the fun fact for a 15-minute slot with the same code as the website.
+// Works out the fun fact for each Toronto day with the same code as the website.
 // scripts/copy-to-functions.mjs keeps that code in ./site, because Firebase only
 // uploads this folder. Scores and awards are read from the live website each time.
 let modules;

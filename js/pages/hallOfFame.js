@@ -1,8 +1,8 @@
-import { computeCombinedPlayerStats, computePlayerStats, getAwards } from "../core/leagueEngine.js?v=202701020217";
-import { loadAllSeasons } from "../core/dataLoader.js?v=202701020217";
-import { setupLayout } from "../core/layout.js?v=202701020217";
-import { bindModalDialog } from "../../components/dialog.js?v=202701020217";
-import { escapeHTML, setDocumentTitle, statusMessage, unique } from "../core/utils.js?v=202701020217";
+import { computeCombinedPlayerStats, computePlayerStats, getAwards } from "../core/leagueEngine.js?v=202701020241";
+import { loadAllSeasons } from "../core/dataLoader.js?v=202701020241";
+import { setupLayout } from "../core/layout.js?v=202701020241";
+import { bindModalDialog } from "../../components/dialog.js?v=202701020241";
+import { escapeHTML, setDocumentTitle, statusMessage, unique } from "../core/utils.js?v=202701020241";
 
 setupLayout("hall-of-fame.html");
 setDocumentTitle("Hall of Fame");

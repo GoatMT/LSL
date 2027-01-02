@@ -80,41 +80,43 @@ const load = Module._load;
 Module._load = (name, ...rest) => standIns[name] || load(name, ...rest);
 const { sendFunFact, onOfficialPostCreated } = createRequire(import.meta.url)("../../functions/index.js");
 
-assert.equal(sendFunFact.options.schedule, "*/15 * * * *");
-
-// A full day: 96 runs, 96 different facts, each the one the website shows.
+assert.equal(sendFunFact.options.schedule, "0 9 * * *");
+assert.equal(sendFunFact.options.timeZone, "America/Toronto");
+const DAY = 86_400_000;
 const { loadFactData, factAtSlot } = await import("../../functions/site/js/models/funFactData.js");
 const { factSlot } = await import("../../functions/site/js/models/funFacts.js");
-const start = Date.parse("2027-01-02T05:00:00Z"); // midnight in Toronto
-for (let run = 0; run < 96; run += 1) await sendFunFact({ scheduleTime: new Date(start + run * 900_000).toISOString() });
-assert.equal(sent.length, 96, "96 facts a day");
-assert.equal(new Set(sent.map((message) => message.data.body)).size, 96, "no repeats in a day");
+const start = Date.parse("2027-01-02T14:00:00Z");
+for (const offset of [0, 900_000, 12 * 3_600_000, DAY]) {
+  await sendFunFact({ scheduleTime: new Date(start + offset).toISOString() });
+}
+assert.equal(sent.length, 2, "one push per day");
+assert.notEqual(sent[0].data.body, sent[1].data.body);
 assert.deepEqual(sent[0].tokens, ["facts", "both", "gone"], "only devices that chose fun facts");
 assert.deepEqual(sent[1].tokens, ["facts", "both"], "dead devices are removed");
 const page = await loadFactData();
 sent.forEach((message, run) => {
-  const fact = factAtSlot(page, factSlot(start + run * 900_000));
+  const fact = factAtSlot(page, factSlot(start + run * DAY));
   assert.equal(message.data.body, fact.text);
   assert.equal(message.data.title, `Fun fact: ${fact.type}`);
   assert.equal(message.data.url, "./lsl-pulse.html");
 });
 
 // Running a slot twice, or a little late, sends nothing extra.
-await sendFunFact({ scheduleTime: new Date(start + 95 * 900_000 + 20_000).toISOString() });
-assert.equal(sent.length, 96);
+await sendFunFact({ scheduleTime: new Date(start + DAY + 20_000).toISOString() });
+assert.equal(sent.length, 2);
 
 // A corrected score reaches the next facts, and a missing file stops the send.
 const before = requests;
 edit = (path, data) => (path.endsWith("transactions.json") ? { ...data, transactions: [] } : data);
-await sendFunFact({ scheduleTime: new Date(start + 96 * 900_000).toISOString() });
+await sendFunFact({ scheduleTime: new Date(start + 2 * DAY).toISOString() });
 assert.ok(requests > before, "the live files are read again each time");
-assert.equal(sent.length, 97);
+assert.equal(sent.length, 3);
 broken = "data/shared/transactions.json";
 const quiet = console.warn;
 console.warn = () => {};
-await assert.rejects(sendFunFact({ scheduleTime: new Date(start + 97 * 900_000).toISOString() }), /could not be read/);
+await assert.rejects(sendFunFact({ scheduleTime: new Date(start + 3 * DAY).toISOString() }), /could not be read/);
 console.warn = quiet;
-assert.equal(sent.length, 97);
+assert.equal(sent.length, 3);
 
 // Posts still go to people who chose news, and to devices from before the choice.
 await onOfficialPostCreated({ params: { postId: "p" }, data: { data: () => ({ alert: true, title: "T", body: "B" }) } });
@@ -123,7 +125,7 @@ assert.deepEqual(sent.at(-1).tokens, ["old", "news", "both"]);
 // Nobody signed up: nothing is read or sent.
 ["facts", "both"].forEach((id) => stored.delete(`pushTokens/${id}`));
 const idle = requests;
-await sendFunFact({ scheduleTime: new Date(start + 98 * 900_000).toISOString() });
+await sendFunFact({ scheduleTime: new Date(start + 4 * DAY).toISOString() });
 assert.equal(requests, idle);
 
-console.log("Fun fact alert checks passed: 96 different facts in a day, the right devices, no doubles.");
+console.log("Fun fact alert checks passed: one daily fact, the right devices, no doubles.");

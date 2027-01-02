@@ -1,10 +1,10 @@
-import { renderCoachCard } from "../../components/coachCard.js?v=202701020217";
-import { renderFormStrip } from "../../components/formStrip.js?v=202701020217";
-import { SITE } from "../core/config.js?v=202701020217";
-import { loadAllSeasons } from "../core/dataLoader.js?v=202701020217";
-import { calculateCoachForm, computeCoachSummary } from "../core/leagueEngine.js?v=202701020217";
-import { setupLayout } from "../core/layout.js?v=202701020217";
-import { controlInput, controlSelect, escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020217";
+import { renderCoachCard } from "../../components/coachCard.js?v=202701020241";
+import { renderFormStrip } from "../../components/formStrip.js?v=202701020241";
+import { SITE } from "../core/config.js?v=202701020241";
+import { loadAllSeasons } from "../core/dataLoader.js?v=202701020241";
+import { calculateCoachForm, computeCoachSummary } from "../core/leagueEngine.js?v=202701020241";
+import { setupLayout } from "../core/layout.js?v=202701020241";
+import { controlInput, controlSelect, escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020241";
 
 setupLayout("coaches.html");
 setDocumentTitle("Coaches");

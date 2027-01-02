@@ -1,5 +1,5 @@
-import { firebaseConfigured, firebaseService } from "./firebaseClient.js?v=202701020217";
-import { FIREBASE_VAPID_KEY } from "./firebaseConfig.js?v=202701020217";
+import { firebaseConfigured, firebaseService } from "./firebaseClient.js?v=202701020241";
+import { FIREBASE_VAPID_KEY } from "./firebaseConfig.js?v=202701020241";
 
 // Turns push notifications on or off for this browser.
 //
@@ -16,7 +16,7 @@ const CHOICES_KEY = "lsl-push-choices";
 // "news" and "funFacts" are also the field names in pushTokens.
 export const ALERT_KINDS = {
   news: { label: "Posts and news", about: "Official posts, community posts and League News." },
-  funFacts: { label: "Fun facts", about: "About one every 15 minutes, day and night. That is up to 96 a day." },
+  funFacts: { label: "Fun facts", about: "One fact a day, starting at 9 a.m. Toronto time." },
 };
 
 function isIOS() {

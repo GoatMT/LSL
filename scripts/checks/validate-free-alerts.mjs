@@ -87,31 +87,31 @@ const go = async (now, more) => {
   return { problems, sent, to: sent.map((message) => message.token).sort() };
 };
 
-// A whole day with a run every 5 minutes: 96 facts, each the one on the website.
+// Check a full day of five-minute runs, including before the morning delivery.
 const { loadFactData, factAtSlot } = await import("../../functions/site/js/models/funFactData.js");
-const day = [];
+const { factSlot } = await import("../../functions/site/js/models/funFacts.js");
+const { SITE } = await import("../../functions/site/js/core/config.js");
+SITE.dataPath = new URL("data", SITE_URL).href;
+const page = await loadFactData();
+const fact = factAtSlot(page, factSlot(start));
 for (let run = 0; run < 288; run += 1) {
   const result = await go(start + (run * 5 + 2) * MINUTE);
   assert.deepEqual(result.problems, []);
-  if (run % 3) assert.equal(result.sent.length, 0, "a fact is only sent once");
-  else day.push(result);
-}
-assert.equal(day.length, 96);
-assert.ok(day.every((result) => result.to.join() === "both:a,facts"), "only devices that chose fun facts");
-assert.equal(new Set(day.map((result) => result.sent[0].data.body)).size, 96, "no repeats in a day");
-assert.equal(stored.has("pushTokens/gone"), false, "devices that are gone are removed");
-const page = await loadFactData();
-day.forEach((result, index) => {
-  const fact = factAtSlot(page, Math.floor((start + index * 15 * MINUTE) / (15 * MINUTE)));
+  if (run !== 9 * 12) {
+    assert.equal(result.sent.length, 0, "only one morning delivery");
+    continue;
+  }
+  assert.deepEqual(result.to, ["both:a", "facts"]);
   assert.equal(result.sent[0].data.body, fact.text, "the same fact the website shows");
   assert.equal(result.sent[0].data.url, "./lsl-pulse.html");
-});
+}
+assert.equal(stored.has("pushTokens/gone"), false, "devices that are gone are removed");
 
-// A late or missed run sends one fact, not a pile. A test sends the fact again.
-let now = start + 24 * 60 * MINUTE + 50 * MINUTE;
+// A late run sends one fact. Manual runs also respect the daily cap.
+let now = start + (24 * 60 + 9 * 60 + 50) * MINUTE;
 assert.equal((await go(now)).sent.length, 2);
 assert.equal((await go(now)).sent.length, 0);
-assert.equal((await go(now, { test: true })).sent.length, 2);
+assert.equal((await go(now, { test: true })).sent.length, 0);
 
 // Official posts: once, only with the box ticked, to people who want posts and news.
 posts.officialPosts.push({ id: "a", title: "Rain", body: "Game off", alert: true, createdAtMs: now - MINUTE }, { id: "b", title: "Quiet", body: "x", alert: false, createdAtMs: now - MINUTE }, { id: "c", title: "Old", body: "x", alert: true, createdAtMs: now - 90 * MINUTE });
@@ -139,7 +139,7 @@ assert.equal(result.sent.length, 3);
 assert.equal((await go(now)).sent.length, 0);
 
 // Two runs at the same moment: only one wins.
-now += 60 * MINUTE;
+now += 24 * 60 * MINUTE;
 sent = [];
 await Promise.all([run({ keyText, now }), run({ keyText, now })]);
 assert.equal(sent.length, 2, "two runs at once do not send doubles");
@@ -168,7 +168,7 @@ stored.delete("pushTokens/none");
 // A bad message never deletes devices, and is reported.
 fcm = () => 400;
 const before = stored.size;
-result = await go(now + 15 * MINUTE);
+result = await go(now + 24 * 60 * MINUTE);
 assert.match(result.problems.join(), /refused every message/);
 assert.equal(stored.size, before, "no device is removed by mistake");
 
@@ -182,4 +182,4 @@ assert.match(workflow, /cron: "2-57\/5 \* \* \* \*"/);
 assert.match(workflow, /permissions:\n\s+contents: read\n/);
 assert.doesNotMatch(workflow.replace(/\r/g, ""), /pull_request|push:/);
 
-log("Free alert checks passed: 96 different facts in a day, posts and news once each, no doubles.");
+log("Free alert checks passed: one daily fact, posts and news once each, no doubles.");

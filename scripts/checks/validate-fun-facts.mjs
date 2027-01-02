@@ -18,7 +18,7 @@ globalThis.fetch = async (request) => {
 };
 
 const { loadAllSeasons } = await import("../../js/core/dataLoader.js");
-const { arrangeFacts, buildFunFacts, factForSlot, factSlot, slotStart } = await import("../../js/models/funFacts.js");
+const { arrangeFacts, buildFunFacts, factForSlot, factSlot, slotStart, factAlertDue } = await import("../../js/models/funFacts.js");
 const seasons = await loadAllSeasons(["2024", "2025", "2026"]);
 const { transactions } = await readJSON("data/shared/transactions.json");
 const now = new Date(2027, 0, 1, 12);
@@ -26,7 +26,7 @@ const facts = buildFunFacts({ seasons, transactions, now });
 const text = (id) => facts.find((fact) => fact.id === id)?.text || "";
 
 // Every fact reads properly and links to a real page.
-assert.ok(facts.length >= 96, "there are enough facts for a full day without a repeat");
+assert.ok(facts.length >= 96, "the archive has at least 96 days of facts");
 assert.equal(new Set(facts.map((fact) => fact.id)).size, facts.length, "fact ids are unique");
 assert.equal(new Set(facts.map((fact) => fact.text)).size, facts.length, "no two facts say the same thing");
 for (const fact of facts) {
@@ -86,11 +86,22 @@ assert.match(text("date-Combine Day Expected"), /143 days away/);
 assert.ok(!buildFunFacts({ seasons, transactions, now: new Date(2027, 5, 10) }).some((fact) => fact.type === "Update"));
 assert.deepEqual(buildFunFacts({ seasons: [] }), []);
 
-// The clock changes the fact every 15 minutes and shows them all before repeating.
+// The same fact stays up until Toronto midnight, even on clock-change days.
 const arranged = arrangeFacts(facts);
 const start = factSlot(now.getTime());
-assert.equal(slotStart(start + 1) - slotStart(start), 15 * 60 * 1000);
+for (const [iso, hours] of [["2027-01-02T05:00Z", 24], ["2027-03-14T05:00Z", 23], ["2027-11-07T04:00Z", 25]]) {
+  const midnight = Date.parse(iso);
+  const slot = factSlot(midnight);
+  const next = midnight + hours * 3_600_000;
+  assert.equal(slotStart(slot), midnight);
+  assert.equal(slotStart(slot + 1), next);
+  assert.equal(factSlot(next - 1), slot);
+  assert.equal(factSlot(next), slot + 1);
+  const oldState = { slot: Math.floor(midnight / 900_000) };
+  assert.equal(factAlertDue(next - 1, oldState), false, "legacy delivery counts today");
+  assert.equal(factAlertDue(next + 9 * 3_600_000, oldState), true);
+}
 assert.equal(new Set(arranged.map((_, step) => factForSlot(arranged, start + step).id)).size, facts.length);
 assert.deepEqual(arrangeFacts([...facts].reverse()).map((fact) => fact.id), arranged.map((fact) => fact.id), "everyone gets the same order");
 
-console.log(`Fun fact checks passed: ${facts.length} facts, ${Math.floor(facts.length / 4)} hours before one repeats.`);
+console.log(`Fun fact checks passed: ${facts.length} facts, one per Toronto day.`);

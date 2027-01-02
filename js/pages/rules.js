@@ -1,6 +1,6 @@
-import { loadJSON } from "../core/dataLoader.js?v=202701020217";
-import { setupLayout } from "../core/layout.js?v=202701020217";
-import { emptyPage, escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020217";
+import { loadJSON } from "../core/dataLoader.js?v=202701020241";
+import { setupLayout } from "../core/layout.js?v=202701020241";
+import { emptyPage, escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020241";
 
 setupLayout("rules.html");
 setDocumentTitle("Rules");

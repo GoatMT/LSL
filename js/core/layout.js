@@ -1,7 +1,7 @@
-import { renderFooter } from "../../components/footer.js?v=202701020217";
-import { hydrateNavbar, renderNavbar } from "../../components/navbar.js?v=202701020217";
-import { hydrateTabs } from "../../components/tabs.js?v=202701020217";
-import { initPageAnimations } from "./animations.js?v=202701020217";
+import { renderFooter } from "../../components/footer.js?v=202701020241";
+import { hydrateNavbar, renderNavbar } from "../../components/navbar.js?v=202701020241";
+import { hydrateTabs } from "../../components/tabs.js?v=202701020241";
+import { initPageAnimations } from "./animations.js?v=202701020241";
 
 // Shared page shell: navigation, footer, animations and PWA registration.
 // Every page controller in js/pages/ calls setupLayout("<its page>.html") first.

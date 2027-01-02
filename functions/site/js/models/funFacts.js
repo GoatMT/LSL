@@ -11,15 +11,16 @@ import { playoffRounds } from "./tournamentData.js";
 // Scorers were not written down for every older game, so player totals say
 // "recorded". LSL and Inter-Madrasah numbers are never added together.
 
-export const FACT_MINUTES = 15;
-const SLOT_MS = FACT_MINUTES * 60_000;
+const zone = "America/Toronto";
+const torontoDate = new Intl.DateTimeFormat("en-CA", { timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit" });
+const torontoHour = new Intl.DateTimeFormat("en-CA", { timeZone: zone, hour: "2-digit", hourCycle: "h23" });
 const DAY_MS = 86_400_000;
 
 const toList = (value) => (Array.isArray(value) ? value : value ? [value] : []);
 const count = (number, one, many = `${one}s`) => `${number} ${number === 1 ? one : many}`;
 const joinNames = (names) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`);
 const href = (page, params) => `./${page}?${new URLSearchParams(params)}`;
-const day = (date) => Date.parse(`${date}T12:00:00`);
+const day = (date) => Date.parse(`${date}T00:00:00Z`);
 
 // Everyone tied for the best value, or nothing when it is zero or a crowd.
 function leaders(rows, value, limit = 3) {
@@ -329,7 +330,8 @@ export function buildFunFacts({ seasons = [], transactions = [], now = new Date(
 
 // The date in Toronto, so phones and the alert sender count the same days.
 function localDate(date) {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto", year: "numeric", month: "2-digit", day: "2-digit" }).format(date);
+  const parts = Object.fromEntries(torontoDate.formatToParts(date).map(({ type, value }) => [type, value]));
+  return `${parts.year}-${parts.month}-${parts.day}`;
 }
 
 // ---------- Whose turn it is ----------
@@ -351,8 +353,20 @@ export function arrangeFacts(facts) {
     .map(({ fact }) => fact);
 }
 
-export const factSlot = (time = Date.now()) => Math.floor(time / SLOT_MS);
-export const slotStart = (slot) => slot * SLOT_MS;
+// Number the local calendar dates, not elapsed 24-hour intervals across DST.
+export const factSlot = (time = Date.now()) => day(localDate(time)) / DAY_MS;
+
+export function slotStart(slot) {
+  // At 05:00 UTC Toronto is either at midnight or one hour past it.
+  const fiveUTC = slot * DAY_MS + 5 * 3_600_000;
+  return fiveUTC - Number(torontoHour.format(fiveUTC)) * 3_600_000;
+}
+
+export function factAlertDue(time, previous, manual = false) {
+  // Older senders stored a Unix quarter-hour instead of a Toronto day.
+  const sentDay = previous?.day ?? (previous?.slot ? factSlot(previous.slot * 900_000) : -1);
+  return factSlot(time) > sentDay && (manual || Number(torontoHour.format(time)) >= 9);
+}
 
 // The clock picks the fact, so everyone sees the same one and nothing repeats
 // until the whole list has been shown.

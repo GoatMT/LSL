@@ -134,21 +134,21 @@ exports.checkLeagueNews = onSchedule({ schedule: "every 30 minutes", timeZone: "
   });
 });
 
-// Every fun fact, every 15 minutes, for devices that turned fun facts on. It is the
-// same fact the website shows at that time. A phone that is off gets at most the
-// last hour of facts when it comes back.
-exports.sendFunFact = onSchedule({ schedule: "*/15 * * * *", timeZone: "America/Toronto", memory: "512MiB", timeoutSeconds: 120, maxInstances: 1 }, async (event) => {
+// The free sender uses the same Toronto day and Firestore claim.
+exports.sendFunFact = onSchedule({ schedule: "0 9 * * *", timeZone: "America/Toronto", memory: "512MiB", timeoutSeconds: 120, maxInstances: 1 }, async (event) => {
   const devices = (await db.collection("pushTokens").where("funFacts", "==", true).get()).docs;
   if (!devices.length) return;
-  const fact = await funFactAt(Date.parse(event.scheduleTime) || Date.now(), SITE_URL);
+  const time = Date.parse(event.scheduleTime) || Date.now();
+  const { factAlertDue } = await import("./site/js/models/funFacts.js");
+  const fact = await funFactAt(time, SITE_URL);
   if (!fact) return;
 
   // Firebase can run the same schedule twice, so each slot is sent once.
   const ref = pulse.collection("serverState").doc("fun-fact");
   const first = await db.runTransaction(async (transaction) => {
-    const last = Number((await transaction.get(ref)).data()?.slot) || 0;
-    if (fact.slot <= last) return false;
-    transaction.set(ref, { slot: fact.slot });
+    const previous = (await transaction.get(ref)).data();
+    if (!factAlertDue(time, previous)) return false;
+    transaction.set(ref, { day: fact.slot });
     return true;
   });
   if (!first) return;

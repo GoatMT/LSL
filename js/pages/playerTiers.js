@@ -1,9 +1,9 @@
-import { renderRatingGuide } from "../../components/ratingGuide.js?v=202701020217";
-import { loadAllSeasons } from "../core/dataLoader.js?v=202701020217";
-import { computeCombinedPlayerStats, computePlayerStats, playersWithOVR } from "../core/leagueEngine.js?v=202701020217";
-import { setupLayout } from "../core/layout.js?v=202701020217";
-import { SITE } from "../core/config.js?v=202701020217";
-import { controlSelect, escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020217";
+import { renderRatingGuide } from "../../components/ratingGuide.js?v=202701020241";
+import { loadAllSeasons } from "../core/dataLoader.js?v=202701020241";
+import { computeCombinedPlayerStats, computePlayerStats, playersWithOVR } from "../core/leagueEngine.js?v=202701020241";
+import { setupLayout } from "../core/layout.js?v=202701020241";
+import { SITE } from "../core/config.js?v=202701020241";
+import { controlSelect, escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020241";
 
 setupLayout("player-tiers.html");
 

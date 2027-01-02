@@ -1,8 +1,8 @@
 // Shared by the Pulse feed (lslPulse.js) and the account page (pulseUser.js):
 // league posts, photo handling, and the markup for posts and comments.
 
-import { escapeHTML } from "../core/utils.js?v=202701020217";
-import { usernameKey } from "./pulseAccounts.js?v=202701020217";
+import { escapeHTML } from "../core/utils.js?v=202701020241";
+import { usernameKey } from "./pulseAccounts.js?v=202701020241";
 
 export const OFFICIAL_BASE_POSTS = [
   {

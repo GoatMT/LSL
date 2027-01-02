@@ -1,5 +1,5 @@
-import { buildSeasonComparison } from "../models/seasonComparisonModel.js?v=202701020217";
-import { escapeHTML, formatDate } from "../core/utils.js?v=202701020217";
+import { buildSeasonComparison } from "../models/seasonComparisonModel.js?v=202701020241";
+import { escapeHTML, formatDate } from "../core/utils.js?v=202701020241";
 
 if (location.pathname.endsWith("/season-comparison.html")) location.replace("./lsl-timeline.html#comparison");
 
@@ -49,4 +49,3 @@ export function renderSeasonComparison(root, seasonData, division = "All") {
     root.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
   }));
 }
-

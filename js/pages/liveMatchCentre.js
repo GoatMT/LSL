@@ -1,8 +1,8 @@
-import { loadAllSeasons } from "../core/dataLoader.js?v=202701020217";
-import { setupLayout } from "../core/layout.js?v=202701020217";
-import { escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020217";
-import { collectMatchCentreFixtures, fixtureStart, matchScore, matchStatus, statusLabel } from "../models/liveMatchCentreModel.js?v=202701020217";
-import { createLiveMatchCentreClient } from "../pulse/liveMatchCentreSync.js?v=202701020217";
+import { loadAllSeasons } from "../core/dataLoader.js?v=202701020241";
+import { setupLayout } from "../core/layout.js?v=202701020241";
+import { escapeHTML, setDocumentTitle, statusMessage } from "../core/utils.js?v=202701020241";
+import { collectMatchCentreFixtures, fixtureStart, matchScore, matchStatus, statusLabel } from "../models/liveMatchCentreModel.js?v=202701020241";
+import { createLiveMatchCentreClient } from "../pulse/liveMatchCentreSync.js?v=202701020241";
 
 setupLayout("live-match-centre.html");
 setDocumentTitle("LSL Live Match Centre");

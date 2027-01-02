@@ -4,7 +4,7 @@ The active root pages below are current entry points. Pages are grouped by user-
 
 ## Core League
 
-`index.html` home; `news.html` news; `lsl-pulse.html` Official and Community feeds side by side, with a fun fact every 15 minutes (`js/features/funFactCard.js`, `js/models/funFacts.js`); `standings.html`; `matches.html`; `matchday.html`; `game.html` individual match; `playoffs.html`; `projected.html`; `season-recap.html`; `advanced-stats.html`; `records.html`; `record-watch.html`; `all-time.html`; `lsl-timeline.html`; `captaincy.html`.
+`index.html` home; `news.html` news; `lsl-pulse.html` Official and Community feeds side by side, with one daily fun fact (`js/features/funFactCard.js`, `js/models/funFacts.js`); `standings.html`; `matches.html`; `matchday.html`; `game.html` individual match; `playoffs.html`; `projected.html`; `season-recap.html`; `advanced-stats.html`; `records.html`; `record-watch.html`; `all-time.html`; `lsl-timeline.html`; `captaincy.html`.
 
 ## Players and Staff
 

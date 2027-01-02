@@ -1,4 +1,4 @@
-import { computePlayerStats, isCompletedMatch, playerTeamForMatch } from "../core/leagueEngine.js?v=202701020217";
+import { computePlayerStats, isCompletedMatch, playerTeamForMatch } from "../core/leagueEngine.js?v=202701020241";
 
 export const PROJECTION_TARGET_SEASON = 2027;
 export const EXPECTED_FIRST_WEEK = "2027-06-05";

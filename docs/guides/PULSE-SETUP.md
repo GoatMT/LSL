@@ -106,7 +106,7 @@ GitHub hides secrets, also in a public project.
 
 1. On the live site, open LSL Pulse, open the alerts box, turn on **Fun facts** and allow notifications.
 2. On GitHub, open **Actions > LSL notifications > Run workflow**, leave the test box ticked and press the green button.
-3. A fun fact should arrive within a minute or two. Do step 5 to make it automatic.
+3. The test sends today's fact only if it has not already been sent. Check the workflow log for the result. Do step 5 to make it automatic.
 
 Also check:
 
@@ -155,9 +155,8 @@ The button belongs to the login that made the GoatMT account. Nobody else sees i
 
 ### What free means here
 
-- Alerts are not exactly on time. With Google's timer (step 5), most facts come within a few minutes of :00, :15, :30 and :45. With only GitHub's timer, many are late or missed.
+- The first timer run after 9 a.m. Toronto time sends the daily fact. A late run does not send missed days.
 - GitHub turns the workflow off after 60 days with no changes to the project. Google's timer turns it back on by itself. Without that timer, open **Actions > LSL notifications** and press **Enable workflow**, or upload any change.
-- Firebase's free plan allows 50,000 reads a day. One fact every 15 minutes uses 96 a day for each device, so about 400 devices fit.
 
 ## Part C: old accounts and admin tools (optional, paid plan)
 
@@ -223,8 +222,8 @@ The first time can take several minutes. This command leaves out the alert progr
 
 ## Fun facts on the Official side
 
-A new fun fact shows every 15 minutes, at :00, :15, :30 and :45. The card needs no Firebase setup. Facts come from the scores, awards and trades on file, so fixing a score also fixes the facts.
+The Official feed shows one fact per Toronto calendar day. It changes at midnight. Facts come from recorded scores, awards and trades.
 
-**Alerts:** people can turn on **Fun facts** in the alerts box. It starts off and is separate from **Posts and news**. It sends up to 96 a day, including at night. This needs Part B. The program is `scripts/send-alerts.mjs`, and it reads scores from the live website.
+**Alerts:** people can turn on **Fun facts** in the alerts box. It starts off and is separate from **Posts and news**. It sends at most one fact per day. This needs Part B. The program is `scripts/send-alerts.mjs`, and it reads scores from the live website.
 
 When 2027 results are ready, add `"2027"` to `SEASONS` at the top of `js/models/funFactData.js`. After changing anything about the facts, upload the website, including the `functions` folder, so alerts match the page.

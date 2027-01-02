@@ -1,9 +1,9 @@
-import { renderBracketTree } from "../../components/bracketTree.js?v=202701020217";
-import { loadAllSeasons, loadJSON, loadSeasonData } from "../core/dataLoader.js?v=202701020217";
-import { setupLayout } from "../core/layout.js?v=202701020217";
-import { SITE } from "../core/config.js?v=202701020217";
-import { buildPlayerProjections } from "../models/playerProjectionModel.js?v=202701020217";
-import { emptyPage, escapeHTML, initials, leadershipRoleLabel, leadershipRoleShort, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701020217";
+import { renderBracketTree } from "../../components/bracketTree.js?v=202701020241";
+import { loadAllSeasons, loadJSON, loadSeasonData } from "../core/dataLoader.js?v=202701020241";
+import { setupLayout } from "../core/layout.js?v=202701020241";
+import { SITE } from "../core/config.js?v=202701020241";
+import { buildPlayerProjections } from "../models/playerProjectionModel.js?v=202701020241";
+import { emptyPage, escapeHTML, initials, leadershipRoleLabel, leadershipRoleShort, setDocumentTitle, statusMessage, teamProfileHref } from "../core/utils.js?v=202701020241";
 
 function list(value) {
   return Array.isArray(value) ? value : value && typeof value === "object" ? [value] : [];

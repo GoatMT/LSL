@@ -1,9 +1,9 @@
-import { playoffRulesFor } from "./config.js?v=202701020217";
-import { byId, formatPercent, unique } from "./utils.js?v=202701020217";
-import { addResults, addTally, emptyTally, seasonTallies, tallyKey } from "../models/overallRating.js?v=202701020217";
+import { playoffRulesFor } from "./config.js?v=202701020241";
+import { byId, formatPercent, unique } from "./utils.js?v=202701020241";
+import { addResults, addTally, emptyTally, seasonTallies, tallyKey } from "../models/overallRating.js?v=202701020241";
 
 // Ratings have their own file. Pages can keep asking the league engine for them.
-export { playerOVR, playersWithOVR, ratingDetails, teamOVR } from "../models/overallRating.js?v=202701020217";
+export { playerOVR, playersWithOVR, ratingDetails, teamOVR } from "../models/overallRating.js?v=202701020241";
 
 function entries(value) {
   return Array.isArray(value) ? value : value && typeof value === "object" ? [value] : [];

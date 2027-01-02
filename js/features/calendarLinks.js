@@ -1,4 +1,4 @@
-import { escapeHTML } from "../core/utils.js?v=202701020217";
+import { escapeHTML } from "../core/utils.js?v=202701020241";
 
 function pad(value) {
   return String(value).padStart(2, "0");
